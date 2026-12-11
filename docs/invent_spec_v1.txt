@@ -1,0 +1,57 @@
+PARISIMA v1: Indian civil limitation case files
+
+PURPOSE
+Training data for a model that reads a person's account of an Indian civil dispute and turns it into a structured case file. A separate rule engine (not the model) later computes the limitation deadline from that file under the Limitation Act, 1963. Every row is one dispute.
+
+PROMPT (the input the model will read)
+A first-person or third-person account of a dispute, as a client would tell a lawyer or as written in a short note to a legal-aid clinic. 120 to 260 words. Indian English, plain and natural, sometimes a little disorganised, the way real people describe events. Use fictional Indian people, firms and towns from every region of India. Amounts in rupees.
+- State every date that matters, but vary the format: "5 March 2021", "05/03/2021", "March 5th, 2021", "on the 5th of March 2021". Never write a date that is not in the case file.
+- Mention the events in the order a person would remember them, not always in time order.
+- Include ordinary detail that does not matter legally (relatives, phone calls, how the parties met), so the reader must pick out what counts.
+- Never state a legal conclusion. Do not say "time-barred", "within limitation", "Article", "Section" or name the Limitation Act. Do not give the answer.
+
+COMPLETION (the case file the model must produce)
+A single JSON object, nothing else, with exactly these keys:
+{
+ "proceeding": "suit" | "appeal" | "application",
+ "article": integer article number from the Schedule (see list),
+ "claim": short plain description, max 12 words,
+ "start_event": {"type": one of the trigger types below, "date": "YYYY-MM-DD"},
+ "events": [ {"type": event type below, "date": "YYYY-MM-DD", "end_date": "YYYY-MM-DD" or null, "note": max 12 words} ],
+ "filing_date": "YYYY-MM-DD" or null,
+ "as_of_date": "YYYY-MM-DD",
+ "missing_facts": [ short strings naming any fact needed for the count that the account does not give ]
+}
+Rules: every date in the JSON must appear in the account. If the account does not give a date that the count needs, use null for it and name it in missing_facts. "events" is [] when nothing pauses or restarts the clock. filing_date is null if the person has not filed yet; as_of_date is the date the person is speaking.
+
+ARTICLES TO COVER (spread rows evenly across them)
+14 price of goods sold and delivered, no fixed credit period (trigger: goods_delivered)
+15 price of goods sold with a fixed credit period (trigger: credit_period_expired)
+18 price of work done, no time fixed for payment (trigger: work_done)
+19 money lent, repayable on a date or not on demand (trigger: loan_made)
+21 money lent under an agreement that it is payable on demand (trigger: loan_made)
+22 money deposited, repayable on demand (trigger: demand_made)
+52 arrears of rent (trigger: rent_became_due)
+54 specific performance of a contract, such as an agreement to sell a flat or land (trigger: date_fixed_for_performance, or refusal_noticed if no date was fixed)
+55 compensation for breach of a contract (trigger: contract_broken)
+59 cancelling or setting aside an instrument such as a sale deed (trigger: facts_first_known)
+65 possession of immovable property based on title (trigger: possession_became_adverse)
+113 any other suit with no specific article (trigger: right_to_sue_accrued)
+116 first appeal against a civil court decree (trigger: decree_date)
+123 setting aside an ex parte decree (trigger: decree_date or knowledge_of_decree)
+137 any other application with no specific article (trigger: right_to_apply_accrued)
+
+EVENT TYPES (use the mix below)
+- acknowledgment_signed: the other side signed a written letter, email with signature, or document admitting the debt or liability. Vary its timing: some early, some within a few weeks of the three-year mark, some after the period has clearly run out.
+- acknowledgment_unsigned_or_oral: a phone call, WhatsApp message without a signature, or spoken promise to pay. This is a distractor; keep it realistic.
+- part_payment_with_written_record: a payment towards the debt, with a receipt or note in the payer's handwriting or signed by the payer.
+- part_payment_without_written_record: a cash payment with nothing in writing from the payer.
+- prior_proceeding_wrong_court: the person first went in good faith to a court or forum that could not hear the case; give start and end dates (end_date = when it was returned or dismissed for want of jurisdiction).
+- certified_copy_applied: for appeals, the date the person applied for a certified copy of the decree and the date it was ready (end_date).
+- legal_disability: the person was a minor or of unsound mind when the right to sue arose; give the date it ended as end_date.
+
+MIX ACROSS ROWS
+35% no events; 20% acknowledgment_signed; 10% acknowledgment_unsigned_or_oral; 10% part_payment_with_written_record; 5% part_payment_without_written_record; 5% prior_proceeding_wrong_court; 5% certified_copy_applied (appeals only); 10% with at least one missing fact. About 15% of rows should have key dates between 15 March 2020 and 28 February 2022. Dates range from 2012 to 2026; filing dates up to April 2027. Make the timing close to a three-year, twelve-year or thirty/ninety-day boundary in about a third of rows, on both sides of it.
+
+QUALITY
+No real people, real firms or real case names. No legal advice. Facts must be internally consistent: no payment before the loan, no filing before the events. Keep the JSON valid and the keys exactly as specified.
