@@ -20,6 +20,7 @@ reckoner_src = (ROOT / "reckoner.py").read_text()
 score_src = (ROOT / "eval/score.py").read_text()
 baseline = json.load(open(ROOT / "results/baseline_bench299.json"))
 PERCASE = json.load(open(ROOT / "results/baseline_percase_lastday.json"))
+REAL = [c for c in json.load(open(ROOT / "data/real_cases_v1.json")) if c["in_model_test"]]
 NAMES = {"deepseek-v4-flash": "DeepSeek V4 Flash", "qwen3.5-397b": "Qwen3.5-397B", "nemotron-SEA-LION-v4.8-120b-a12b": "Nemotron SEA-LION 120B",
          "gemma-4-31b-it": "Gemma-4-31B", "glm-5.3-flash": "GLM-5.3-flash", "qwen-SEA-LION-v5-397b-a17b-plus": "Qwen SEA-LION v5 397B",
          "glm-5.2": "GLM-5.2", "gemma-4-26b-a4b-it": "Gemma-4-26B", "qwen3.8-27b": "Qwen3.8-27B"}
@@ -51,7 +52,7 @@ code("%%writefile score.py\n" + score_src)
 code("import base64, gzip\nB64 = " + json.dumps(B64) + "\nopen('test_299.jsonl', 'wb').write(gzip.decompress(base64.b64decode(B64)))\nprint('test cases written')")
 code("""import json, time, torch
 from collections import defaultdict, Counter
-from score import score_reader, summarise
+from score import score_reader, summarise, parse_json
 rows = [json.loads(l) for l in open("test_299.jsonl", encoding="utf-8")]
 print(len(rows), "cases |", dict(Counter(r["lang"] for r in rows)), "|", dict(Counter(r["label"]["status"] if r["label"]["status"] == "ask" else r["label"]["verdict"] for r in rows)))
 
@@ -199,6 +200,37 @@ for name in raw:
         x, y, pv = mcnemar(flags[name], flags[other])
         print(f"  {name} vs {other}: {x} vs {y}, p = {pv:.2g}")
         results[name][f"mcnemar_vs_{other}"] = {"only_this_right": x, "only_other_right": y, "p": pv}""")
+code("""# Real court cases: 8 client accounts written from the facts of reported judgments (Supreme Court and Delhi High Court).
+# Gold = what the court decided. The model reads the account, the Reckoner computes, and we compare with the court.
+REAL = """ + json.dumps([{k: c[k] for k in ("id", "name", "court", "decided", "cite", "source", "account", "court_verdict", "court_last_day")} for c in REAL], ensure_ascii=False) + """
+from reckoner import reckon
+real_results = {}
+models = {"Qwen3.5-4B base (untrained)": None, **ADAPTERS}
+for name, repo in models.items():
+    m = base if repo is None else PeftModel.from_pretrained(base, repo)
+    m.eval()
+    rows_bak = rows
+    texts = []
+    for c in REAL:
+        enc = tok([chat(prompt_of(c["account"]))], return_tensors="pt").to(m.device)
+        with torch.no_grad():
+            g = m.generate(**enc, max_new_tokens=MAX_NEW, do_sample=False, pad_token_id=tok.pad_token_id)
+        texts.append(tok.decode(g[0, enc["input_ids"].shape[1]:], skip_special_tokens=True))
+    hits = []
+    for c, t in zip(REAL, texts):
+        o = parse_json(t)
+        try:
+            rk = reckon(o).to_dict() if o else {"status": "invalid"}
+        except Exception:
+            rk = {"status": "invalid"}
+        ok = rk.get("verdict") == c["court_verdict"]
+        hits.append(ok)
+        print(f"  {name[:28]:28s} {c['id']} {c['name'][:40]:40s} court {c['court_verdict']:7s} model+Reckoner {str(rk.get('verdict')):7s} {'agrees' if ok else 'DIFFERS'}")
+    real_results[name] = {"agree": sum(hits), "n": len(hits), "outputs": texts}
+    print(f"{name}: agrees with the court in {sum(hits)} of {len(hits)} real cases\\n")
+    if repo is not None:
+        base = m.unload()
+results["real_cases"] = {k: {"agree": v["agree"], "n": v["n"]} for k, v in real_results.items()}""")
 code("""import matplotlib.pyplot as plt
 names = [b[0] for b in board][::-1]; vals = [b[1] for b in board][::-1]
 colors = ["#f47230" if "PARISIMA" in n else ("#9c9c9c" if "base" in n else "#257de0") for n in names]
