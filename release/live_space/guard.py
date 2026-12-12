@@ -47,7 +47,8 @@ MONTHS = {
 }
 _MONTH_OF = {name: m for m, names in MONTHS.items() for name in names}
 _MONTH_RE = "|".join(sorted((re.escape(n) for n in _MONTH_OF), key=len, reverse=True))
-_ORD = r"(?:st|nd|rd|th)?"
+# ordinal endings after the day: English, Gujarati (1લી 2જી 4થી 5મી), Bengali/Assamese (১লা ২রা ৪ঠা ৫ই ২১শে), Hindi/Punjabi
+_ORD = r"(?:st|nd|rd|th|મી|લી|જી|થી|ই|শে|লা|রা|ঠা|वीं|वां|वाँ|ਵੀਂ)?"
 
 PATTERNS = [
     ("dmy", re.compile(r"(?<!\d)(\d{1,2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{4})(?!\d)")),
