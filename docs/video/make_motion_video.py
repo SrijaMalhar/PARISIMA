@@ -136,7 +136,7 @@ def s_board(cx, t):
 
 def s_adaption(cx, t):
     bg(cx, MIST); kicker(cx, t, "Built on Adaption")
-    rows = [("Invent", "22,570 new accounts in 10 languages, every row screened"),
+    rows = [("Invent", "new accounts in all 22 official languages of India, every row screened"),
             ("Expand", "22,631 verified accounts translated, 3 new languages"),
             ("Adaptive Data + Blueprint", "PARISIMA's safety rules applied to the training data"),
             ("Visualize", "found rewrites changed the legal article in 34% of rows"),
@@ -189,7 +189,7 @@ SCENES = [
     (8.0, s_danger, [(0.0, "When AI models do the date arithmetic themselves, they make 201 dangerous errors."), (4.6, "When they only read, and the engine counts: 33.")]),
     (5.0, s_proof, [(0.0, "The engine matches 11 of 11 real Supreme Court and High Court verdicts.")]),
     (10.0, s_board, [(0.0, "And running offline on an ordinary laptop processor, PARISIMA got the exact last day in 96% of test cases."), (6.4, "The best large hosted model got 59.")]),
-    (6.0, s_adaption, [(0.0, "Built end to end on Adaption: Invent, Expand, Visualize and AutoScientist.")]),
+    (8.0, s_adaption, [(0.0, "Built end to end on Adaption: Invent, Expand, Visualize and AutoScientist,"), (4.2, "with training data in all 22 official languages of India.")]),
     (5.0, s_offline, [(0.0, "A client's account never leaves the lawyer's machine.")]),
     (4.5, s_end, [(0.0, "PARISIMA. Open weights on Hugging Face and Kaggle.")]),
 ]
