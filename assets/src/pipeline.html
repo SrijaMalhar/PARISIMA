@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}body{width:1280px;background:#fff;font-family:Inter;color:#14213D;padding:36px 40px 40px}
+.row{display:flex;align-items:stretch;gap:0}
+.card{flex:1;border-radius:16px;padding:18px 18px 16px;border:2px solid #D9DFEA;background:#F7F9FC;display:flex;flex-direction:column;gap:8px}
+.k{font-size:11.5px;white-space:nowrap;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6A7590}
+.h{font-family:'Inter Display';font-weight:800;font-size:21px;line-height:1.15}
+.b{font-size:14.5px;line-height:1.45;color:#3A4560}
+.model{background:#FFF6E6;border-color:#E9A23B}.model .k{color:#B86E06}
+.rule{background:#EEF2FA;border-color:#14213D}
+.out{background:#14213D;border-color:#14213D;color:#fff}.out .b{color:#D7DDEB}.out .k{color:#E9A23B}
+.arrow{width:46px;flex:none;display:flex;align-items:center;justify-content:center}
+.arrow svg{width:38px}
+.dev{font-family:'Anek Devanagari';font-weight:600}
+.stop{margin:22px 0 0 calc(40% + 10px);width:390px;border-radius:14px;border:2px dashed #C0392B;background:#FDF0EE;padding:12px 16px;font-size:14.5px;line-height:1.45;position:relative}
+.stop b{color:#A12C20}
+.stop:before{content:"";position:absolute;left:58px;top:-24px;height:22px;border-left:2px dashed #C0392B}
+</style></head><body>
+<div class="row">
+ <div class="card"><div class="k">1 · The client</div><div class="h">Their account, in their language</div><div class="b">English, Hindi, Marathi, Tamil, Telugu, Kannada or Bengali, with dates written the way people write them.</div></div>
+ <div class="arrow"><svg viewBox="0 0 40 20"><path d="M2 10h30M24 3l9 7-9 7" fill="none" stroke="#14213D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ <div class="card model"><div class="k">2 · Reader · the only model</div><div class="h">Qwen3.5-4B + LoRA</div><div class="b">Trained with Adaption AutoScientist on engine-verified rows. Writes a case file: article, start event, events, filing date, missing facts.</div></div>
+ <div class="arrow"><svg viewBox="0 0 40 20"><path d="M2 10h30M24 3l9 7-9 7" fill="none" stroke="#14213D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ <div class="card rule"><div class="k">3 · Guard · no model</div><div class="h">Are the facts really there?</div><div class="b">Every date is in the account · the order is possible · the engine accepts it · 116(a) only if the High Court is named.</div></div>
+ <div class="arrow"><svg viewBox="0 0 40 20"><path d="M2 10h30M24 3l9 7-9 7" fill="none" stroke="#14213D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ <div class="card rule"><div class="k">4 · Reckoner · no model</div><div class="h">Counts the way the Act does</div><div class="b">16 Schedule articles, ss. 3, 4, 6, 8, 12, 14, 18, 19 and the COVID-19 order. Deterministic, every step logged.</div></div>
+ <div class="arrow"><svg viewBox="0 0 40 20"><path d="M2 10h30M24 3l9 7-9 7" fill="none" stroke="#14213D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ <div class="card out"><div class="k">5 · For the lawyer</div><div class="h">Last day, verdict, a note for the file</div><div class="b">In time or late, days to spare, every step of the count, and the Section 5 route where the law allows it.</div></div>
+</div>
+<div class="stop"><b>A check fails?</b> No deadline is given. PARISIMA names the fact the lawyer must confirm. A wrong deadline is worse than none.</div>
+</body></html>

@@ -62,21 +62,9 @@ No account, key or install is needed for the demo, the engine or the tests.
 
 ## How it works
 
-```mermaid
-flowchart TD
-    A["Client's account, in their language<br/>English · Hindi · Marathi · Tamil · Telugu · Kannada · Bengali"] --> R["Reader: Qwen3.5-4B + LoRA, trained with AutoScientist"]
-    R --> C["Case file: article · start event · events · filing date · missing facts"]
-    C --> G["Grounding guard, no model<br/>every date in the account · possible order · engine accepts · right appeal court"]
-    G -->|"a check fails"| Q["No deadline. The lawyer confirms the named fact."]
-    G -->|"all checks pass"| K["Reckoner, deterministic<br/>16 articles · ss. 3 to 19 · COVID-19 order"]
-    K --> N["Last day · in time or late · every step · limitation note"]
-    classDef model fill:#FFF4E0,stroke:#E9A23B,color:#14213D
-    classDef rule fill:#E8EDF7,stroke:#14213D,color:#14213D
-    classDef stop fill:#FDECEA,stroke:#C0392B,color:#14213D
-    class R model
-    class G,K rule
-    class Q stop
-```
+<div align="center">
+<img src="assets/pipeline.png" alt="The PARISIMA pipeline: the client's account goes to the 4B reader, the only model, which writes a case file; the grounding guard checks it against the account with no model; the Reckoner counts the days with no model; the lawyer gets the last day, the verdict and a note. If a check fails, no deadline is given and the lawyer is asked to confirm the named fact." width="100%" />
+</div>
 
 Language models are good at reading messy text and bad at date arithmetic. So the model only extracts facts, and the Reckoner, a plain Python rule engine for 16 Schedule articles and sections 3, 4, 6/8, 12, 14, 18 and 19 (plus the Supreme Court's COVID-19 order), does every calculation. If a needed date is missing, it answers `ask` and names the fact instead of guessing. The same hosted model, DeepSeek V4 Flash, got the exact last day right **58.2%** of the time as a reader feeding the Reckoner, against **47.5%** when it computed the deadline itself.
 
