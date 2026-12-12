@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-13",
+ "rows_checked": 3317,
+ "sets": {
+  "adaption-indian-civil-case-extraction": {
+   "rows": 1390,
+   "exact_account_matches": 0,
+   "max_8gram_overlap": 0.158,
+   "rows_over_20pct": 0,
+   "rows_over_50pct": 0,
+   "identical_case_files": 5,
+   "identical_case_file_test_ids": [
+    "pj00144",
+    "pj00207",
+    "pj00396",
+    "pj00690"
+   ]
+  },
+  "adaption-indian-civil-dispute-extraction": {
+   "rows": 1927,
+   "exact_account_matches": 0,
+   "max_8gram_overlap": 0.158,
+   "rows_over_20pct": 0,
+   "rows_over_50pct": 0,
+   "identical_case_files": 9,
+   "identical_case_file_test_ids": [
+    "pj00144",
+    "pj00207",
+    "pj00396",
+    "pj00690"
+   ]
+  }
+ },
+ "note": "The 4 shared case files are dateless 'ask' skeletons that also repeat inside the 3,000 gold cases; the accounts differ."
+}

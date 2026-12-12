@@ -84,7 +84,7 @@ Every training and test case is built backwards from a correct answer:
 
 `data/gold_cases_3000.jsonl` holds 3,000 gold case files with labels. The fixed test set is 299 of them (`data/test_ids_299.json`). The training sets (1,390 and 1,927 rows) were built from cases outside the test set.
 
-**Leakage check.** 200 training rows (the first 100 of each training set) were matched back to their source cases by story text. All 200 matched, and none was a test case.
+**Leakage check, every row.** All 3,317 published training rows were compared with the 299 test accounts: 0 identical accounts, no training account with more than 20% of its word 8-grams in the test set (the highest is 15.8%), and the only identical case files are four dateless "ask" skeletons that repeat inside the gold set itself ([`results/decontamination_audit.md`](results/decontamination_audit.md)).
 
 **Translated, never relabelled.** The verified rows were translated by Adaption Expand into Hindi, Bengali, Tamil, Marathi, Telugu, Gujarati, Punjabi and Urdu (22,631 new rows). A translation changes the words, not the facts, so each row keeps its verified case file; the guard reads all the new scripts, and in the translated benchmark 100 of 100 sampled rows kept every date ([`results/bench10_translation_check.md`](results/bench10_translation_check.md)).
 
