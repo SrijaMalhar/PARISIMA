@@ -40,14 +40,16 @@ About 60 models tagged `adaption_` were published on Hugging Face since the chal
 
 ## 4. Scorecard (my estimate, out of 20 per criterion)
 
-| Criterion | PARISIMA today | PARISIMA after the plan | Rohit | Srajan | Padmini |
-|---|---|---|---|---|---|
-| C1 Improvement over baseline | 10 | 18 (if the Kaggle numbers are strong) | 19 | 18 | 17 |
-| C2 Dataset quality and originality | 13 | 19 | 16 | 17 | 16 |
-| C3 Real-world applicability | 16 | 19 | 17 | 15 | 13 |
-| C4 Use of Adaption's tools | 15 | 18 | 17 | 14 | 14 |
-| C5 Open release quality | 8 | 19 | 18 | 17 | 16 |
-| **Total** | **62** | **93** | **87** | **81** | **76** |
+| Criterion | PARISIMA this morning | PARISIMA now | After the plan | Rohit | Srajan | Padmini |
+|---|---|---|---|---|---|---|
+| C1 Improvement over baseline | 10 | 10 | 18 (if the Kaggle numbers are strong) | 19 | 18 | 17 |
+| C2 Dataset quality and originality | 13 | 14 | 19 | 16 | 17 | 16 |
+| C3 Real-world applicability | 16 | 18 | 20 | 17 | 15 | 13 |
+| C4 Use of Adaption's tools | 15 | 15 | 18 | 17 | 14 | 14 |
+| C5 Open release quality | 8 | 9 | 19 | 18 | 17 | 16 |
+| **Total** | **62** | **66** | **94** | **87** | **81** | **76** |
+
+"Now" counts what was added on 12 Dec afternoon (grounding guard with measured results, limitation note, metamorphic test, self-consistency abstention). It moves C3 most; C1 and C5 still wait on Kaggle and on publishing.
 
 Why today is lower than the 74 I gave this morning: the official criteria give release quality a full fifth, and checking showed that **neither training dataset is published on Hugging Face or Kaggle, there is no public repo, no public demo, and the head-to-head notebook has not been run.** All of that is fixable in a day, and none of it needs credits.
 
@@ -59,8 +61,11 @@ Honest limit: nobody can promise a one-sided win. The decisive unknown is C1, th
 2. **A head-to-head against 9 large hosted models in 2 modes (18 configurations)** on the same 299 cases, with per-case answers published and significance tests. The best entries compare against 1 or 2 models.
 3. **A safety metric, not only accuracy.** "Dangerous errors" (telling a client they have more time than the law gives): 201 when hosted models compute dates themselves, 33 when they only read and the Reckoner computes (down 84%).
 4. **The judge-versus-truth ablation.** Adaption's own AutoScientist judge gave the model trained on Adaptive Data rewrites an 89.1% win rate, against 68.6% for the verified data, although Visualize showed those rewrites changed or erased the legal article in 473 of 1,390 rows (34%). The head-to-head notebook now tests both models on exact last days. Either outcome is a finding Adaption will care about.
-5. **Offline and private.** A GGUF build that runs on a laptop, so a client's privileged account never leaves the lawyer's machine, with the cost of quantization measured on real cases. The pipeline is already proven end to end on a tiny model of the same architecture.
-6. **Seven Indian languages** (English, Hindi, Marathi, Tamil, Telugu, Kannada, Bengali) and a problem with scale: about 5 crore cases are pending in Indian courts, and limitation is the first bar every civil case must clear.
+5. **A grounding guard that stops wrong deadlines before a client sees them.** No model involved: every date in the case file must appear in the client's words (7 scripts), the dates must be in a possible order, the engine must accept the article, and the appeal court must match the account. On all 2,691 reader answers from the 9 hosted models it cut wrong deadlines from 36 to 5 and dangerous ones from 33 to 3, while flagging 0 of the 299 correct case files.
+6. **A lawyer-ready limitation note** with what to do next under Sections 3 and 5 (condonation for late appeals and applications, never for suits), checked on every late case in the test set.
+7. **A metamorphic test**: the same 299 accounts with every date moved by 400 to 2,400 days and the gold answer recomputed by the engine, so robustness is measured exactly, not guessed.
+8. **Offline and private.** A GGUF build that runs on a laptop, so a client's privileged account never leaves the lawyer's machine, with the cost of quantization measured on real cases. The pipeline is already proven end to end on a tiny model of the same architecture.
+9. **Seven Indian languages** (English, Hindi, Marathi, Tamil, Telugu, Kannada, Bengali) and a problem with scale: about 5 crore cases are pending in Indian courts, and limitation is the first bar every civil case must clear.
 
 ## 6. The plan, in order of points per hour
 
@@ -84,6 +89,28 @@ Honest limit: nobody can promise a one-sided win. The decisive unknown is C1, th
 - **T4 GPUs have no bfloat16.** Both notebooks smoke-test float16 and fall back to float32.
 - **The page says the challenge is "aimed at working professionals".** It is open globally and does not exclude students, but strong evidence matters even more.
 - **Submissions cannot be edited.** Submit once, last, with every link public.
+
+## 8. What went wrong (and what each mistake cost)
+
+| # | What happened | What it cost | Fix |
+|---|---|---|---|
+| 1 | Credits went to the weekly prize: about 1,250 spent, most on Invent rows that failed quality (Invent ignored the controlled vocabulary; 2,000 Invent rows reached a 1.9% win rate) | Nothing left for Forge, Blueprint and Expand, which the challenge names; C4 has less to show | Tell the story honestly: Invent was measured and rejected with row-level evidence, which is itself a finding |
+| 2 | Analysis was built before the headline number: the 4B head-to-head has still not run | C1, the criterion that decides most, is unmeasured 5 days before the deadline | Run the Kaggle notebook first thing |
+| 3 | Release was left for last | No dataset, benchmark, demo or repo is public yet; the HF model cards are Adaption's auto-cards | One release day (plan steps 3 to 8) |
+| 4 | The notebook was never executed end to end before today | A bug would have crashed the real-cases cell on Kaggle (JSON `null` inside Python code) | Found and fixed by the stand-in run; both notebooks are now smoke-tested end to end |
+| 5 | Two numbers were wrong when first stated: the label mix ("67.2%"), and today the guard's first figure ("catches 91.6% of wrong answers") counted answers the engine already rejects | Credibility, if a judge had checked | Both corrected; the guard is now measured on silent errors only, the ones a client would see |
+| 6 | The ablation changed two things at once: AutoScientist picked r16 and lr 5e-5 for the rewrites, r64 and lr 2e-4 for the verified data | It is not a clean one-variable test | Disclose it in the card; the exact-metric result still shows which model is safer to use |
+| 7 | The test accounts are written by a model from gold facts, and the 8 real accounts were written by us from judgments | Real-world evidence is thinner than it looks; no lawyer has reviewed an output | Ask one practising advocate or law-school teacher to rate 20 limitation notes; even 20 ratings change C3 |
+| 8 | English is 129 of the 299 cases; each Indian language has 24 to 40 | Per-language numbers have wide intervals | Report intervals per language; never claim more than they show |
+| 9 | The leakage audit covers 200 of the 3,317 training rows (the view API returns at most 100 rows per dataset) | A judge could question train-test separation | Full audit as soon as the datasets are exported |
+| 10 | The weekly-prize rule (tokens or credits, and which prize) was never confirmed in writing before spending | Effort may have gone to a prize that is not the one we wanted | The official FAQ says credit usage plus a LinkedIn post; Avi has been asked |
+
+## 9. Ideas not built yet (worth it only after the plan above is done)
+
+- **Voice-note intake, offline.** Clients send voice notes; offline speech recognition in front of the reader would make the whole chain work from a phone recording without internet.
+- **Court holiday calendars.** The engine already accepts holidays (Section 4); loading the Supreme Court and High Court calendars would remove assumption A2.
+- **Evidence spans.** Training the reader to quote the sentence each date came from would make the guard's check visible to the lawyer.
+- **More of the Schedule.** 16 articles cover the common money, contract, property and appeal cases; each new article needs its own legal checks before it is added.
 
 ## Sources
 
