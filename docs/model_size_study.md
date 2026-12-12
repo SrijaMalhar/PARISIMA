@@ -47,3 +47,13 @@ Asked to break down `parisima_invent_scale_a` (5,000 invented rows) by Schedule 
 | `parisima_scheduled22_hard_b`: hard cases (appeals, vague dates, restarts, near-boundary) in the same ten languages | Invent (spec v3, hard mix) | 5,000 | 500 |
 
 Translated rows keep their verified case files. Every invented row is screened by `tools/verify_invented.py` (schema, article and trigger, event rules, the grounding guard and the Reckoner) before it is used; the share kept is reported per job and per script.
+
+## Results as they arrive
+
+| Run | Data | Adaption win rate on the dataset (base → adapted) | Legal domain win rate |
+|---|---|---|---|
+| Qwen3.5 4B, r64 (`18f71f8a`, the released PARISIMA reader) | verified 1,390 rows | 11 → 89 | 40 → 70 |
+| Qwen3.5 4B, r64 (`6e8a386b`, 10-language) | 13,475 rows: the verified 1,927 rows plus their translations into Hindi, Bengali, Tamil, Gujarati, Punjabi and Urdu | 25 → 75 | 40 → 70 |
+| 2B, 20B, 70B, 120B | verified 1,390 rows | still training at 21:05 IST | |
+
+Adaption's win rate is a judge's preference, not the exact last day; earlier runs showed the two can disagree (the Adaptive Data rewrites scored higher with the judge while changing the legal article in 34% of rows). The exact-last-day score from the head-to-head notebook decides which reader is released.
