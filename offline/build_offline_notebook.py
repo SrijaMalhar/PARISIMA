@@ -70,6 +70,8 @@ code("%%writefile reckoner.py\n" + (ROOT / "reckoner.py").read_text())
 code("%%writefile score.py\n" + (ROOT / "eval/score.py").read_text())
 code("%%writefile analyze.py\n" + (ROOT / "eval/analyze.py").read_text())
 code("%%writefile merge_adapter.py\n" + (ROOT / "offline/merge_adapter.py").read_text())
+code("%%writefile guard.py\n" + (ROOT / "guard.py").read_text())
+code("%%writefile note.py\n" + (ROOT / "note.py").read_text())
 code("%%writefile parisima_offline.py\n" + (ROOT / "offline/parisima_offline.py").read_text().replace(
     'ROOT = Path(__file__).resolve().parent.parent', 'ROOT = Path(__file__).resolve().parent'))
 code("%%writefile Modelfile\n" + (ROOT / "offline/Modelfile").read_text())
@@ -106,6 +108,20 @@ def evaluate(name, texts, seconds):
     a = analyse("reader", texts, rows)
     s.update(dangerous_errors=a["dangerous_errors"], invented_deadline_on_ask=a["invented_deadline_on_ask_cases"],
              seconds_per_case=round(seconds / len(rows), 2))
+    from guard import check   # what a client would actually be told: deadlines that pass the grounding guard
+    given = right = 0
+    for t, r in zip(texts, rows):
+        o = parse_json(t)
+        if o is None:
+            continue
+        try:
+            rk = reckon(o).to_dict()
+        except Exception:
+            continue
+        if rk["status"] == "decided" and check(o, r["story"])["ok"]:
+            given += 1
+            right += r["label"]["status"] != "ask" and rk["last_day"] == r["label"]["last_day"]
+    s.update(deadlines_given_after_guard=given, right_when_given_after_guard=round(100 * right / max(1, given), 1))
     RESULTS[name] = {"summary": s, "texts": texts, "per_case": [x["last_day"] for x in res]}
     print(f"{name}: exact last day {s['last_day']}% | json {s['json']}% | article {s['article']}% | dangerous errors {s['dangerous_errors']} | {s['seconds_per_case']} s/case")""")
 
@@ -229,6 +245,7 @@ md("## 8. One account, start to finish, offline\nThe same command a lawyer would
 code("""srv = serve(FILES[EVAL_QUANTS[0]]["path"])
 open("account.txt", "w", encoding="utf-8").write(rows[0]["story"])
 !python parisima_offline.py --file account.txt
+!python parisima_offline.py --file account.txt --note
 srv.send_signal(signal.SIGINT); srv.wait(timeout=60)""")
 
 md("## 9. Bundle (and optional upload)")
@@ -236,7 +253,7 @@ code("""bundle = f"{OUTDIR}/bundle"
 os.makedirs(bundle, exist_ok=True)
 for q in QUANTS:
     shutil.move(FILES[q]["path"], f"{bundle}/{NAME}-{q}.gguf")
-for f in ("Modelfile", "parisima_offline.py", "reckoner.py", "prompts.py"):
+for f in ("Modelfile", "parisima_offline.py", "reckoner.py", "prompts.py", "guard.py", "note.py"):
     shutil.copy(f, bundle)
 shutil.copy(f"{OUTDIR}/offline_results.json", bundle)
 rows_md = "\\n".join(f"| {r['model']} | {r['exact_last_day_%']}% | {r['dangerous_errors']} | {r.get('same_outcome_as_full_precision_%', '-')} | {r['seconds_per_case']} |" for r in table)
