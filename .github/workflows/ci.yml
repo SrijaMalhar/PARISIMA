@@ -20,6 +20,8 @@ jobs:
         run: python test_reckoner.py
       - name: 12 legal properties on 4,000 random case files
         run: python test_properties.py
+      - name: Every article matches the Schedule of the Act
+        run: python test_schedule.py
       - name: Grounding guard and limitation note
         run: python test_guard_note.py
       - name: Checker for invented rows (299 gold kept, 299 corrupted rejected)
