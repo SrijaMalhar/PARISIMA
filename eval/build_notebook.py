@@ -68,6 +68,19 @@ ADAPTERS = {
     "PARISIMA 4B, verified 1,390": "Srija9632/adaption_indian_civil_case_extraction",
     "PARISIMA 4B, verified 1,927": "Srija9632/adaption_indian_civil_dispute_extract",
 }
+# Ablation (optional): the same 1,390 cases, but trained on Adaption's "enhanced" rewrites instead of the verified completions.
+# Export it from Adaption to Kaggle, then attach it here with "Add Input" -> Models; it is picked up automatically.
+# Or paste a Hugging Face repo id into ABLATION_HF.
+import glob, os
+ABLATION_HF = ""
+KNOWN = ("36806449", "6edc8fe5")   # Kaggle copies of the two models above, skipped if attached
+found = sorted({os.path.dirname(p) for p in glob.glob("/kaggle/input/**/adapter_config.json", recursive=True)})
+found = [d for d in found if not any(k in d for k in KNOWN)]
+for k, d in enumerate(found):
+    ADAPTERS["Ablation: Adaptive Data rewrites" + (f" #{k + 1}" if len(found) > 1 else "")] = d
+if ABLATION_HF:
+    ADAPTERS["Ablation: Adaptive Data rewrites (HF)"] = ABLATION_HF
+print("models to run:", json.dumps(ADAPTERS, indent=1))
 MAX_NEW, BATCH = 512, 8""")
 code("READER_INSTRUCTIONS = " + json.dumps(READER) + "\n\ndef prompt_of(story):\n    return READER_INSTRUCTIONS + \"\\n\\nClient's account:\\n\" + story")
 code("""import transformers
@@ -207,7 +220,22 @@ for name in raw:
     for other in [base_name] + list(HOSTED_PERCASE):
         x, y, pv = mcnemar(flags[name], flags[other])
         print(f"  {name} vs {other}: {x} vs {y}, p = {pv:.2g}")
-        results[name][f"mcnemar_vs_{other}"] = {"only_this_right": x, "only_other_right": y, "p": pv}""")
+        results[name][f"mcnemar_vs_{other}"] = {"only_this_right": x, "only_other_right": y, "p": pv}
+
+# The ablation question: does Adaption's LLM-judged win rate agree with exact correctness?
+# AutoScientist's judge (Gemini 3.1 Pro) gave the verified 1,390 model 68.6% and the model trained on the
+# Adaptive Data rewrites 89.1%, although the rewrites changed or erased the legal article in 473 of 1,390 rows (34%).
+JUDGE_WIN_RATE = {"PARISIMA 4B, verified 1,390": 68.6}
+for name in raw:
+    if name.startswith("Ablation"):
+        JUDGE_WIN_RATE[name] = 89.1
+        ref = "PARISIMA 4B, verified 1,390"
+        x, y, pv = mcnemar(flags[ref], flags[name])
+        print(f"\\nABLATION | judge win rate: verified {JUDGE_WIN_RATE[ref]}% vs rewrites {JUDGE_WIN_RATE[name]}%"
+              f" | exact last day: verified {100 * sum(flags[ref]) / 299:.1f}% vs rewrites {100 * sum(flags[name]) / 299:.1f}%"
+              f" | only verified right {x}, only rewrites right {y}, McNemar p = {pv:.2g}")
+        results[name]["judge_win_rate"] = 89.1
+        results[name]["mcnemar_vs_verified_1390"] = {"only_verified_right": x, "only_ablation_right": y, "p": pv}""")
 code("""# Robustness: add one irrelevant dated sentence to every English account (a wedding, an office move).
 # A good reader ignores it; a weak one may take it as the start date or the filing date.
 import random, re
@@ -259,7 +287,7 @@ for name, repo in {"Qwen3.5-4B base (untrained)": None, **ADAPTERS}.items():
 results["robustness_distractor"] = robust""")
 code("""# Real court cases: 8 client accounts written from the facts of reported judgments (Supreme Court and Delhi High Court).
 # Gold = what the court decided. The model reads the account, the Reckoner computes, and we compare with the court.
-REAL = """ + json.dumps([{k: c[k] for k in ("id", "name", "court", "decided", "cite", "source", "account", "court_verdict", "court_last_day")} for c in REAL], ensure_ascii=False) + """
+REAL = json.loads(""" + json.dumps(json.dumps([{k: c[k] for k in ("id", "name", "court", "decided", "cite", "source", "account", "court_verdict", "court_last_day")} for c in REAL], ensure_ascii=False), ensure_ascii=False) + """)
 from reckoner import reckon
 real_results = {}
 models = {"Qwen3.5-4B base (untrained)": None, **ADAPTERS}
