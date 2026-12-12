@@ -146,7 +146,8 @@ from reckoner import reckon
 
 def guard_stats(texts, rows_):
     # What would a client actually be told? Count the deadlines the system gives, before and after the grounding guard.
-    c = Counter()
+    c = Counter({k: 0 for k in ("unreadable", "deadlines", "deadlines_right", "dangerous", "deadlines_after_guard",
+                                 "right_after_guard", "dangerous_after_guard", "right_blocked")})
     for t, r in zip(texts, rows_):
         o = parse_json(t)
         if o is None:
@@ -193,6 +194,7 @@ t = time.time()
 raw["Qwen3.5-4B base (untrained)"] = generate_all(base)
 results["Qwen3.5-4B base (untrained)"] = evaluate("Qwen3.5-4B base (untrained)", raw["Qwen3.5-4B base (untrained)"])
 results["Qwen3.5-4B base (untrained)"]["seconds_per_case_T4"] = round((time.time() - t) / len(rows), 2)
+json.dump({"results": results, "raw": raw}, open("headtohead_partial.json", "w"), ensure_ascii=False)  # checkpoint
 spc = (time.time() - t) / len(rows); n_m = len(ADAPTERS) + 1
 print(f"{(time.time() - t) / 60:.1f} min for the base model ({spc:.2f} s per case)")
 print(f"Estimated time still to go: trained models {spc * 299 * (n_m - 1) / 60:.0f} min"
@@ -210,6 +212,7 @@ code("""for name, repo in ADAPTERS.items():
     raw[name] = generate_all(model)
     results[name] = evaluate(name, raw[name])
     results[name]["seconds_per_case_T4"] = round((time.time() - t) / len(rows), 2)
+    json.dump({"results": results, "raw": raw}, open("headtohead_partial.json", "w"), ensure_ascii=False)  # checkpoint
     base = model.unload()
     print(f"{(time.time() - t) / 60:.1f} min")""")
 code("# The 9 hosted models on the same 299 cases, same scoring (best of their two modes: direct, or reader + Reckoner)\nBASELINE = " + json.dumps({m: {"last_day": v[0], "mode": v[1], "article": v[2], "json": v[3], "last_day_of_completed": v[4], "completed": v[5]} for m, v in sorted(best.items(), key=lambda x: -x[1][0])}, indent=1) + """
