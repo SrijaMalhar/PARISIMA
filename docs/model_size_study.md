@@ -1,0 +1,25 @@
+# Does a bigger model read case files better?
+
+Launched 12 Dec 2026 on Adaption AutoScientist. Every run uses the same verified data (`indian_civil_case_extraction`, 1,390 rows, original completions, no augmentation), so the only thing that changes is the base model.
+
+| Base model | Size | Recipe AutoScientist proposed | Status |
+|---|---|---|---|
+| Qwen3.5 2B | 2B | LoRA r16, 3 epochs | training |
+| Qwen3.5 4B (PARISIMA reader) | 4B | LoRA r64, alpha 128 | done |
+| gpt-oss 20B | 20B | LoRA r4, 1 epoch | training |
+| Llama 3.3 70B Instruct | 70B | LoRA r64, 5 epochs | training |
+| gpt-oss 120B | 120B | LoRA r4, 1 epoch | training |
+
+## The question it answers
+
+If the 4B reader matches the 70B and 120B models on the exact-last-day score, a lawyer can run PARISIMA on a laptop without sending a client's account to a cloud model. If the larger models are clearly better, the gap is reported here as it is.
+
+Each adapter will be scored with the same head-to-head notebook (`eval/parisima_headtohead_kaggle.ipynb`): exact last day, article accuracy and dangerous errors, all after the grounding guard. Results go in the table above when the runs finish.
+
+## Ten languages
+
+The same verified 1,390 rows were also translated by Adaption's Expand job into Gujarati, Punjabi and Urdu (4,170 new rows, 42 credits). A translation changes the words of the account, not the facts, so each translated row keeps its verified case file. The grounding guard now reads dates and High Court names in all three new scripts; every translated row will be checked by the guard before it is used.
+
+## A finding from Visualize
+
+Asked to break down `parisima_invent_scale_a` (5,000 invented rows) by Schedule article, Visualize reported Article 19 in about 35% of rows and inconsistent trigger events in about 64% of the Article 55 rows. This is why PARISIMA trains on verified rows and checks every invented row with the Reckoner rather than trusting generated labels.
