@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  engine:
+    name: Reckoner, guard and checker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Legal checks on the engine
+        run: python test_reckoner.py
+      - name: 12 legal properties on 4,000 random case files
+        run: python test_properties.py
+      - name: Grounding guard and limitation note
+        run: python test_guard_note.py
+      - name: Checker for invented rows (299 gold kept, 299 corrupted rejected)
+        run: python tools/tests/test_verify_invented.py
+      - name: Python and JavaScript engines agree
+        run: node eval/crosscheck_js_py.js
+      - name: Guard on 2,691 hosted-model answers
+        run: python eval/guard_eval.py
