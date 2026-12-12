@@ -19,6 +19,7 @@ READER = open(ROOT / "prompts.py").read().split('READER_INSTRUCTIONS = """')[1].
 reckoner_src = (ROOT / "reckoner.py").read_text()
 score_src = (ROOT / "eval/score.py").read_text()
 baseline = json.load(open(ROOT / "results/baseline_bench299.json"))
+PERCASE = json.load(open(ROOT / "results/baseline_percase_lastday.json"))
 NAMES = {"deepseek-v4-flash": "DeepSeek V4 Flash", "qwen3.5-397b": "Qwen3.5-397B", "nemotron-SEA-LION-v4.8-120b-a12b": "Nemotron SEA-LION 120B",
          "gemma-4-31b-it": "Gemma-4-31B", "glm-5.3-flash": "GLM-5.3-flash", "qwen-SEA-LION-v5-397b-a17b-plus": "Qwen SEA-LION v5 397B",
          "glm-5.2": "GLM-5.2", "gemma-4-26b-a4b-it": "Gemma-4-26B", "qwen3.8-27b": "Qwen3.8-27B"}
@@ -163,6 +164,41 @@ for name, texts in raw.items():
     hits = sum(score_reader(texts[i], rows[i]["case"], rows[i]["label"])["last_day"] for i in subset)
     results[name]["last_day_on_deepseek_273"] = round(100 * hits / len(subset), 1)
     print(f"{name:30s} exact last day on DeepSeek's 273 finished cases: {100 * hits / len(subset):5.1f}%   (DeepSeek: 63.7%)")""")
+code("PERCASE_IDS = " + json.dumps(PERCASE["ids"]))
+code("""# How sure are these numbers? Wilson 95% intervals, and exact McNemar tests on the same 299 cases.
+from math import comb, sqrt
+HOSTED_PERCASE = """ + json.dumps({"DeepSeek V4 Flash (reader)": PERCASE["last_day_correct"]["deepseek-v4-flash|reader"],
+                                  "Qwen3.5-397B (direct)": PERCASE["last_day_correct"]["qwen3.5-397b|direct"]}) + """
+assert PERCASE_IDS == [r["id"] for r in rows]
+
+def wilson(k, n, z=1.96):
+    p = k / n; d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d; h = z * sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return 100 * (c - h), 100 * (c + h)
+
+def mcnemar(a, b):
+    # a, b: lists of 0/1 per case. Returns (a right only, b right only, exact two-sided p)
+    x = sum(1 for i, j in zip(a, b) if i and not j); y = sum(1 for i, j in zip(a, b) if j and not i)
+    n = x + y
+    if n == 0: return x, y, 1.0
+    k = min(x, y)
+    p = min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n)
+    return x, y, p
+
+flags = {name: [int(score_reader(t, r["case"], r["label"])["last_day"]) for t, r in zip(texts, rows)] for name, texts in raw.items()}
+flags.update({k: [int(c) for c in v] for k, v in HOSTED_PERCASE.items()})
+print("Exact last day, 95% Wilson interval (n = 299)")
+for name, f in flags.items():
+    lo, hi = wilson(sum(f), len(f))
+    print(f"  {name:32s} {100 * sum(f) / len(f):5.1f}%  [{lo:4.1f} to {hi:4.1f}]")
+base_name = "Qwen3.5-4B base (untrained)"
+print("\\nMcNemar exact test (cases only one side got right)")
+for name in raw:
+    if name == base_name: continue
+    for other in [base_name] + list(HOSTED_PERCASE):
+        x, y, pv = mcnemar(flags[name], flags[other])
+        print(f"  {name} vs {other}: {x} vs {y}, p = {pv:.2g}")
+        results[name][f"mcnemar_vs_{other}"] = {"only_this_right": x, "only_other_right": y, "p": pv}""")
 code("""import matplotlib.pyplot as plt
 names = [b[0] for b in board][::-1]; vals = [b[1] for b in board][::-1]
 colors = ["#f47230" if "PARISIMA" in n else ("#9c9c9c" if "base" in n else "#257de0") for n in names]
