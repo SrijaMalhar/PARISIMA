@@ -18,6 +18,7 @@ B64 = base64.b64encode(gzip.compress(test_jsonl.encode("utf-8"), 9)).decode()
 READER = open(ROOT / "prompts.py").read().split('READER_INSTRUCTIONS = """')[1].split('"""')[0]
 reckoner_src = (ROOT / "reckoner.py").read_text()
 score_src = (ROOT / "eval/score.py").read_text()
+analyze_src = (ROOT / "eval/analyze.py").read_text()
 baseline = json.load(open(ROOT / "results/baseline_bench299.json"))
 PERCASE = json.load(open(ROOT / "results/baseline_percase_lastday.json"))
 REAL = [c for c in json.load(open(ROOT / "data/real_cases_v1.json")) if c["in_model_test"]]
@@ -49,10 +50,12 @@ Everything needed is inside this notebook: the Reckoner, the scorer and the 299 
 code("!pip -q install -U transformers peft accelerate")
 code("%%writefile reckoner.py\n" + reckoner_src)
 code("%%writefile score.py\n" + score_src)
+code("%%writefile analyze.py\n" + analyze_src)
 code("import base64, gzip\nB64 = " + json.dumps(B64) + "\nopen('test_299.jsonl', 'wb').write(gzip.decompress(base64.b64decode(B64)))\nprint('test cases written')")
 code("""import json, time, torch
 from collections import defaultdict, Counter
 from score import score_reader, summarise, parse_json
+from analyze import analyse
 rows = [json.loads(l) for l in open("test_299.jsonl", encoding="utf-8")]
 print(len(rows), "cases |", dict(Counter(r["lang"] for r in rows)), "|", dict(Counter(r["label"]["status"] if r["label"]["status"] == "ask" else r["label"]["verdict"] for r in rows)))
 
@@ -127,6 +130,9 @@ def evaluate(name, texts):
     for r, x in zip(rows, res):
         by_lang[r["lang"]].append(x["last_day"])
     s["last_day_by_lang"] = {k: round(100 * sum(v) / len(v), 1) for k, v in sorted(by_lang.items())}
+    s["analysis"] = analyse("reader", texts, rows)
+    a = s["analysis"]
+    print(f"   dangerous errors (more time than the law gives): {a['dangerous_errors']} | invented a deadline on {a['invented_deadline_on_ask_cases']} of {a['ask_cases']} missing-date cases | error causes: {a['error_causes']}")
     print(f"{name:30s} json {s['json']:5.1f} | article {s['article']:5.1f} | verdict {s['verdict']:5.1f} | EXACT LAST DAY {s['last_day']:5.1f}")
     print("   exact last day by language:", s["last_day_by_lang"])
     return s""")
@@ -134,6 +140,7 @@ code("""results, raw = {}, {}
 t = time.time()
 raw["Qwen3.5-4B base (untrained)"] = generate_all(base)
 results["Qwen3.5-4B base (untrained)"] = evaluate("Qwen3.5-4B base (untrained)", raw["Qwen3.5-4B base (untrained)"])
+results["Qwen3.5-4B base (untrained)"]["seconds_per_case_T4"] = round((time.time() - t) / len(rows), 2)
 print(f"{(time.time() - t) / 60:.1f} min")""")
 code("""for name, repo in ADAPTERS.items():
     t = time.time()
@@ -146,6 +153,7 @@ code("""for name, repo in ADAPTERS.items():
     print(f"{name}: {len(lora_b)} LoRA matrices loaded, |B| = {norm:.1f}")
     raw[name] = generate_all(model)
     results[name] = evaluate(name, raw[name])
+    results[name]["seconds_per_case_T4"] = round((time.time() - t) / len(rows), 2)
     base = model.unload()
     print(f"{(time.time() - t) / 60:.1f} min")""")
 code("# The 9 hosted models on the same 299 cases, same scoring (best of their two modes: direct, or reader + Reckoner)\nBASELINE = " + json.dumps({m: {"last_day": v[0], "mode": v[1], "article": v[2], "json": v[3], "last_day_of_completed": v[4], "completed": v[5]} for m, v in sorted(best.items(), key=lambda x: -x[1][0])}, indent=1) + """
@@ -200,6 +208,55 @@ for name in raw:
         x, y, pv = mcnemar(flags[name], flags[other])
         print(f"  {name} vs {other}: {x} vs {y}, p = {pv:.2g}")
         results[name][f"mcnemar_vs_{other}"] = {"only_this_right": x, "only_other_right": y, "p": pv}""")
+code("""# Robustness: add one irrelevant dated sentence to every English account (a wedding, an office move).
+# A good reader ignores it; a weak one may take it as the start date or the filing date.
+import random, re
+from datetime import date as _d, timedelta as _td
+rng = random.Random(7)
+TEMPL = ["My cousin's wedding was on {d}, so the whole family was busy around then.",
+         "Our office moved to a new building on {d}.",
+         "My son's school admission was done on {d}."]
+def case_dates(c):
+    ds = {c["start_event"]["date"], c["filing_date"], c["as_of_date"]}
+    for e in c["events"]:
+        ds |= {e["date"], e.get("end_date")}
+    return {x for x in ds if x}
+def distract(r):
+    known = case_dates(r["case"]); anchor_day = _d.fromisoformat(r["case"]["as_of_date"])
+    while True:
+        d = anchor_day - _td(days=rng.randrange(30, 900))
+        if d.isoformat() not in known:
+            break
+    parts = re.split(r"(?<=[.!?])\\s+", r["story"], maxsplit=1)
+    extra = rng.choice(TEMPL).format(d=d.strftime("%d.%m.%Y"))
+    return parts[0] + " " + extra + ((" " + parts[1]) if len(parts) > 1 else "")
+eng = [i for i, r in enumerate(rows) if r["lang"] == "en"]
+distracted = {i: distract(rows[i]) for i in eng}
+
+@torch.no_grad()
+def gen_stories(model, idx, stories):
+    out = {}
+    order = sorted(idx, key=lambda i: len(stories[i]))
+    for k in range(0, len(order), BATCH):
+        b = order[k:k + BATCH]
+        enc = tok([chat(prompt_of(stories[i])) for i in b], return_tensors="pt", padding=True).to(model.device)
+        g = model.generate(**enc, max_new_tokens=MAX_NEW, do_sample=False, pad_token_id=tok.pad_token_id)
+        for i, t in zip(b, tok.batch_decode(g[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)):
+            out[i] = t
+    return out
+
+robust = {}
+for name, repo in {"Qwen3.5-4B base (untrained)": None, **ADAPTERS}.items():
+    m = base if repo is None else PeftModel.from_pretrained(base, repo)
+    m.eval()
+    outs = gen_stories(m, eng, distracted)
+    clean = sum(score_reader(raw[name][i], rows[i]["case"], rows[i]["label"])["last_day"] for i in eng)
+    noisy = sum(score_reader(outs[i], rows[i]["case"], rows[i]["label"])["last_day"] for i in eng)
+    robust[name] = {"clean": round(100 * clean / len(eng), 1), "with_distractor": round(100 * noisy / len(eng), 1), "n": len(eng)}
+    print(f"{name:30s} exact last day on {len(eng)} English accounts: clean {robust[name]['clean']}%  ->  with a distractor date {robust[name]['with_distractor']}%")
+    if repo is not None:
+        base = m.unload()
+results["robustness_distractor"] = robust""")
 code("""# Real court cases: 8 client accounts written from the facts of reported judgments (Supreme Court and Delhi High Court).
 # Gold = what the court decided. The model reads the account, the Reckoner computes, and we compare with the court.
 REAL = """ + json.dumps([{k: c[k] for k in ("id", "name", "court", "decided", "cite", "source", "account", "court_verdict", "court_last_day")} for c in REAL], ensure_ascii=False) + """
