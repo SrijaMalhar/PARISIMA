@@ -73,6 +73,9 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:7
       <svg id="tl" height="150" role="img" aria-label="Timeline of the case"></svg>
       <div><div style="font-weight:700;margin-bottom:6px">How the engine got there</div><ol class="steps" id="steps"></ol></div>
       <div class="court" id="court" hidden></div>
+      <details class="note" id="noteBox"><summary>Limitation note for the file</summary>
+        <p class="mute" style="margin:8px 0">Everything below comes from the facts above, the engine's own steps and the text of the Limitation Act. What to do next follows Section 3 and Section 5: a late appeal or application can ask for condonation of delay; a late suit cannot.</p>
+        <pre id="note"></pre><button type="button" class="btn" id="copyNote">Copy the note</button> <span class="mute" id="copied"></span></details>
     </div>
   </div>
 </div></section>
@@ -92,6 +95,13 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:7
   <div class="figs"><div class="fig"><b>201</b>when the model computes the deadline itself</div><div class="fig"><b style="color:#ff6b5e">−84%</b>when it only reads and the engine counts</div><div class="fig"><b>33</b>dangerous errors left</div></div>
   <div class="key"><span><i style="background:#ff6b5e"></i>Model computes the deadline</span><span><i style="background:#f2f2f2"></i>Model reads, engine counts</span></div>
   <div class="pair" id="danger"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>A grounding guard then stopped 30 of the 33 that were left</h2>
+  <p class="mute">Before any deadline is given, PARISIMA checks the case file against the client's own words, with no model involved: every date must appear in the account (any of the 7 scripts and date formats), the dates must be in a possible order, the engine must accept the article, and the appeal court must match. That last check matters most: almost every remaining dangerous error was an appeal to a district court (30 days, Article 116(b)) read as an appeal to a High Court (90 days, Article 116(a)).</p>
+  <div class="figs"><div class="fig"><b>33 → 3</b>dangerous deadlines from 9 hosted readers</div><div class="fig"><b>36 → 5</b>wrong deadlines of any kind</div><div class="fig"><b>0 of 299</b>correct case files flagged</div></div>
+  <p class="mute">The guard also held back 9 answers whose last day happened to be right: in each, the case file used the wrong article or a wrong date, and the result was right only by coincidence (mostly the COVID-19 order pulling both readings to the same day). Holding those back is the point.</p>
 </div></section>
 
 <style>
@@ -129,6 +139,8 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 </div></section>
 
 <style>
+.note{border:1px solid var(--line);border-radius:10px;padding:12px 14px}.note summary{cursor:pointer;font-weight:700}
+.note pre{white-space:pre-wrap;font-size:13px;line-height:1.45;background:var(--panel);padding:12px;border-radius:8px;max-height:420px;overflow:auto}
 footer{border-top:1px solid var(--line)}footer a{overflow-wrap:anywhere}footer ul{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
 </style>
 <footer class="band"><div class="wrap">
@@ -310,6 +322,7 @@ function run() {
   }
   $("steps").innerHTML = (r.status === "ask" ? r.questions : r.reasons).map((s) => `<li>${esc(s)}</li>`).join("");
   drawTL(r);
+  $("note").textContent = noteText(caseFile(), r);
   const c = preset.c, ct = $("court");
   if (preset.real) {
     ct.hidden = false;
@@ -319,6 +332,38 @@ function run() {
   } else {
     ct.hidden = false; ct.innerHTML = `<div style="font-weight:700">${esc(preset.label)}</div><div class="mute">Made-up example to show this rule.</div>`;
   }
+}
+const SCHED = {"14": "price of goods sold and delivered, where no fixed period of credit is agreed", "15": "price of goods sold and delivered, to be paid after a fixed period of credit",
+  "18": "price of work done at the defendant's request, where no time for payment is fixed", "19": "money payable for money lent", "21": "money lent under an agreement that it is payable on demand",
+  "22": "money deposited under an agreement that it is payable on demand", "52": "arrears of rent", "54": "specific performance of a contract",
+  "55": "compensation for breach of a contract not otherwise provided for", "59": "cancelling or setting aside an instrument or decree, or rescinding a contract",
+  "65": "possession of immovable property based on title", "113": "any suit for which no other period is provided in the Schedule",
+  "116(a)": "appeal under the Code of Civil Procedure to a High Court", "116(b)": "appeal under the Code of Civil Procedure to any other court",
+  "123": "setting aside a decree passed ex parte, or re-hearing an appeal decreed or heard ex parte", "137": "any other application for which no period is provided elsewhere"};
+function noteText(c, r) {
+  const a = PE.A[c.article], proc = a ? a[3] : c.proceeding, L = ["LIMITATION NOTE", ""];
+  if (a) L.push(`Article ${c.article}, Schedule to the Limitation Act, 1963: ${SCHED[c.article]}. Period: ${a[1]} ${a[0] === "y" ? "years" : "days"}.`);
+  L.push(`Time starts: ${c.start_event.type.split("_").join(" ")} on ${c.start_event.date ? PE.dmy(PE.toD(c.start_event.date)) : "a date not yet known"}.`, "");
+  if (r.status === "ask") { L.push("A fact is missing. Ask the client:", ...r.questions.map((q) => "- " + q)); }
+  else if (r.status !== "decided") { L.push("These facts cannot be counted:", ...r.reasons.map((q) => "- " + q)); }
+  else {
+    const m = r.margin_days;
+    L.push(`LAST DAY TO FILE: ${PE.dmy(PE.toD(r.last_day))}`, { in_time: `Filed in time, with ${m} days to spare.`, late: `Filed ${-m} days late.`, open: `Not yet filed: ${m} days left.`, expired: `Not yet filed: time ran out ${-m} days ago.` }[r.verdict] || "", "", "How it was counted:");
+    r.reasons.forEach((x, i) => L.push(`${i + 1}. ${x}`));
+    L.push("", "What to do:");
+    if (r.verdict === "open") L.push(`- File on or before ${PE.dmy(PE.toD(r.last_day))}. Do not plan for the last day: Section 4 helps only if the court is closed that day.`);
+    else if ((r.verdict === "late" || r.verdict === "expired") && proc === "suit") {
+      L.push("- Section 3: the court must dismiss a late suit even if the defendant does not object. Section 5 (condonation of delay) does not apply to suits.");
+      L.push("- Ask about facts that could extend time and are not recorded here: a written, signed acknowledgment (s.18) or a part payment recorded in writing (s.19) before the last day, time spent in good faith in a court without jurisdiction (s.14), or a legal disability such as minority (s.6).");
+    } else if (r.verdict === "late" || r.verdict === "expired") {
+      L.push(`- File together with an application under Section 5 for condonation of delay, showing sufficient cause for the whole delay of ${-m} days.`);
+      L.push("- Keep a day-by-day account of why the delay happened; courts look at whether the cause covers the entire period.");
+    }
+    if (r.flags.includes("near_boundary")) L.push("- The margin is 7 days or less. Treat this as urgent and check the court's own holiday calendar.");
+    if (r.flags.includes("covid")) L.push("- The period touches 15.03.2020 to 28.02.2022, covered by the Supreme Court's order of 10.01.2022 (Suo Motu WP(C) 3 of 2020). Courts have read that order in more than one way; check which reading your court follows.");
+  }
+  L.push("", "Computed by the PARISIMA Reckoner from the facts above. A lawyer must check the facts and the law before relying on it. Not legal advice.");
+  return L.join("\n");
 }
 function drawTL(r) {
   const svg = $("tl"), W = svg.clientWidth || 600, H = 150, pad = 18, cs = getComputedStyle(document.body), ink = cs.color, red = cs.getPropertyValue("--red").trim() || "#c8261b";
@@ -344,6 +389,11 @@ function save() { try { localStorage.setItem("parisima-demo", JSON.stringify({ p
 function touched() { edited = true; run(); save(); }
 $("preset").addEventListener("change", (e) => load(+e.target.value));
 $("reset").addEventListener("click", () => load(+$("preset").value));
+$("copyNote").addEventListener("click", async () => {
+  const t = $("note").textContent;
+  try { await navigator.clipboard.writeText(t); $("copied").textContent = "Copied."; }
+  catch (e) { const rg = document.createRange(); rg.selectNodeContents($("note")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(rg); $("copied").textContent = "Selected: press Ctrl+C or Cmd+C."; }
+});
 $("art").addEventListener("change", (e) => { state.article = e.target.value; fillTrig(); touched(); });
 $("trig").addEventListener("change", (e) => { state.trig = e.target.value; $("startL").firstChild.textContent = TRIG[state.trig]; touched(); });
 $("start").addEventListener("change", (e) => { state.start = e.target.value; touched(); });
