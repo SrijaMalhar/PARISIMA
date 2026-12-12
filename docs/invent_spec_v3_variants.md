@@ -10,4 +10,6 @@ All five multilingual Invent jobs start from `invent_spec_v3.md` (ten languages 
 | `parisima_indic_ask_d` | 5,000 | in 60% of rows a needed date is vague ("sometime in March 2021", "after Diwali") or missing, and must be null and named in missing_facts; a partial date is never turned into a full date; 40% give every date, so the model also learns not to ask needlessly | asking instead of guessing |
 | `parisima_indic_documents_e` | 4,850 | each prompt is a document (WhatsApp export with timestamps, email thread, legal notice, intake form, decree extract, receipt summary) with distractor dates that must not reach the JSON | real-world inputs and irrelevant dates |
 
+| `parisima_indic_preference_p` | 4,890 pairs | preference pairs: the chosen file is correct; the rejected file differs by exactly one dangerous mistake (116(a)/(b) swapped, oral promise recorded as signed, a vague date guessed, a distractor date used as the trigger, a fixed-date loan as Article 19, excluded time dropped, day and month swapped) | preference tuning aimed at the errors that cost a client the case |
+
 Every invented row is screened by `tools/verify_invented.py` before it is used for training.
