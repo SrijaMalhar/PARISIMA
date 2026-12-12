@@ -65,7 +65,7 @@ def guard_stats(texts, rows):
 
 
 def main(paths):
-    rows = {r["id"]: r for r in (json.loads(l) for l in open(os.path.join(ROOT, "test_299.jsonl"), encoding="utf-8"))}
+    rows = {r["id"]: r for r in (json.loads(l) for l in open(os.path.join(ROOT, "data", "test_299.jsonl"), encoding="utf-8"))}
     answers, meta = defaultdict(dict), {}
     for p in paths:
         d = json.load(open(p, encoding="utf-8"))

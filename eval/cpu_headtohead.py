@@ -92,7 +92,7 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 
-    rows = sorted((json.loads(l) for l in open(os.path.join(ROOT, "test_299.jsonl"), encoding="utf-8")), key=lambda r: r["id"])
+    rows = sorted((json.loads(l) for l in open(os.path.join(ROOT, "data", "test_299.jsonl"), encoding="utf-8")), key=lambda r: r["id"])
     rows = rows[a.start:a.end]
     instructions = open(os.path.join(ROOT, "prompts.py"), encoding="utf-8").read().split('"""')[1]
     path_out = os.path.join(a.out, f"cpu_{a.model}_{a.start}_{a.end}.json")
