@@ -51,7 +51,7 @@ def s_title(cx, t):
     p = prog(t, 1.6, 1.2)
     cx.set_source_rgba(*rgb(OX)); cx.rectangle(80, 590, 560 * p, 10); cx.fill()
     rise(cx, t, 2.2, 80, 700, "PARISIMA  ·  limitation deadlines for Indian civil cases", 34, False, STONE)
-    rise(cx, t, 2.6, 80, 750, "10 Indian languages  ·  Limitation Act, 1963", 34, False, STONE)
+    rise(cx, t, 2.6, 80, 750, "7 Indian languages, 10 in training  ·  Limitation Act, 1963", 34, False, STONE)
 
 def s_problem(cx, t):
     bg(cx, MIST); kicker(cx, t, "The problem")
@@ -62,7 +62,7 @@ def s_problem(cx, t):
     rise(cx, t, 3.3, 80, 660, "must dismiss the case.", 46, True)
     rise(cx, t, 3.8, 80, 740, "Section 3, Limitation Act. Even if no one objects.", 32, False, SLATE)
 
-STEPS = [("Client's account", "10 Indian languages"), ("4B reader", "trained with Adaption AutoScientist"),
+STEPS = [("Client's account", "7 Indian languages today, 10 in training"), ("4B reader", "trained with Adaption AutoScientist"),
          ("Grounding guard", "every date checked against the account"), ("Reckoner", "counts the days the way the Act does"),
          ("Limitation note", "last day, every step, what to do next")]
 def s_pipeline(cx, t):
@@ -184,7 +184,7 @@ def s_end(cx, t):
 SCENES = [
     (5.0, s_title, [(0.0, "In India, a civil case filed even one day late is dismissed.")]),
     (8.5, s_problem, [(0.0, "Nearly 5 crore cases are pending, and every one must first clear the Limitation Act."), (4.6, "Getting the last day right is the first job in every new matter.")]),
-    (15.0, s_pipeline, [(0.0, "A client describes the dispute in any of 10 Indian languages."), (3.2, "A 4 billion parameter model, trained with Adaption, reads it into a case file."), (7.0, "A guard checks every date against the client's own words."),
+    (15.0, s_pipeline, [(0.0, "A client describes the dispute in any of 7 Indian languages, with 10 in the next version."), (3.2, "A 4 billion parameter model, trained with Adaption, reads it into a case file."), (7.0, "A guard checks every date against the client's own words."),
                         (10.2, "Then a rule engine counts the days the way the Act does,"), (12.8, "and writes the note a lawyer keeps on file.")]),
     (8.0, s_danger, [(0.0, "When AI models do the date arithmetic themselves, they make 201 dangerous errors."), (4.6, "When they only read, and the engine counts: 33.")]),
     (5.0, s_proof, [(0.0, "The engine matches 11 of 11 real Supreme Court and High Court verdicts.")]),
