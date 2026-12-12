@@ -14,7 +14,7 @@ import sys
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path[:0] = [ROOT]
+sys.path[:0] = [ROOT, os.path.join(ROOT, "eval")]
 from analyze import analyse            # noqa: E402
 from guard import check                # noqa: E402
 from reckoner import reckon            # noqa: E402
