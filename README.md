@@ -133,6 +133,16 @@ Almost every dangerous error was the same mistake: an appeal to a district court
 - **Every date moved.** `eval/make_shifted.py` moves every date in all 299 accounts by the same 400 to 2,400 days, writes them back in the same format and digits, and recomputes the gold answer with the Reckoner (260 of 261 last days change). A model that reads copies the new dates; one that leans on training patterns drifts. The notebook runs it on 15 accounts per language.
 - **Knows when it does not know.** The notebook samples 4 more answers per case from the best model. If the Reckoner's outcomes disagree, the system asks instead of answering, and the notebook reports coverage against accuracy at each level of agreement.
 
+## Live: the trained model on a free CPU
+
+`release/live_space/` is a Hugging Face Docker Space. It builds llama.cpp (pinned to the tested commit), downloads the 4-bit GGUF made by the offline notebook, and serves the demo page with one extra panel: paste any client account in any of the 7 languages and the real 4B reader writes the case file on the CPU, the grounding guard checks it, the Reckoner counts, and the limitation note appears. No GPU, one request at a time, nothing stored. If the model is not available, the page still works without it.
+
+Tested without the 4B model (`offline/tests/test_live_space.py`): with a stand-in model the app returns the gold result and a note for 8 of 8 accounts, stops an invented date with no deadline given, talks to a real llama.cpp server correctly, and the panel works in a headless browser. The Docker image itself has not been built here.
+
+## Court scale
+
+The deterministic half of PARISIMA is fast enough for the whole system (`python eval/scale_bench.py`, one CPU core): the Reckoner computes about 97,000 case files a second, the grounding guard checks about 2,600 account and case-file pairs a second, and the limitation note writes about 46,000 a second. Together that is 0.4 ms a case, or about 6 hours on one core for all of the roughly 5 crore cases pending in Indian courts. The model's reading is the slow part: about a minute an account on a free 2-core CPU.
+
 ## Offline: the reader on a laptop, nothing leaves the machine
 
 A client's account is privileged. `offline/` turns the reader into one GGUF file for llama.cpp or Ollama, and `offline/parisima_offline.py` (standard library only) sends the exact training prompt to the local model and runs the Reckoner. `offline/parisima_offline_gguf_kaggle.ipynb` merges, converts, quantizes to Q8_0 and Q4_K_M, and measures accuracy and CPU speed of the quantized files against the full-precision model.
@@ -184,7 +194,7 @@ Both are LoRA adapters (r 64) on `Qwen/Qwen3.5-4B`, trained on `Qwen3_5ForCondit
 | `results/` | Baseline scores, Visualize findings, figures |
 | `docs/` | Invent spec, the legal checks behind it, and the judging analysis (`docs/judging_analysis.md`) |
 | `offline/` | GGUF build notebook, offline CLI, Ollama recipe, pipeline tests |
-| `release/` | Ready-to-upload folders: the Hugging Face Space (`space/`) and PARISIMA-Bench for Hugging Face and Kaggle (`bench/`) |
+| `release/` | Ready-to-upload folders: the live Docker Space with the real model (`live_space/`), a static Space (`space/`), and PARISIMA-Bench for Hugging Face and Kaggle (`bench/`) |
 
 ## Reproduce
 
@@ -193,6 +203,7 @@ python test_reckoner.py                      # engine checks
 python test_properties.py                    # 12 legal properties on 4,000 random cases
 python test_guard_note.py                    # grounding guard and limitation note
 python eval/guard_eval.py                    # the guard on 2,691 hosted-model answers
+python eval/scale_bench.py                   # throughput of the Reckoner, guard and note
 node eval/crosscheck_js_py.js                # Python vs JavaScript engines
 python eval/analyze.py                       # dangerous errors, error causes, per language
 python gen_cases.py 100 --seed 7 --out /tmp/cases.jsonl
