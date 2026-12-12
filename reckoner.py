@@ -158,7 +158,7 @@ def reckon(case: dict, holidays: set[date] | None = None) -> Result:
     art = str(case.get("article", "")).strip()
     if art not in ARTICLES:
         r.status = "invalid"
-        r.reasons.append(f"Article {art!r} is outside the 15 articles PARISIMA covers.")
+        r.reasons.append(f"Article {art!r} is outside the 16 articles PARISIMA covers.")
         return r
     unit, n, triggers, proc = ARTICLES[art]
     se = case.get("start_event") or {}
