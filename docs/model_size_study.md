@@ -24,7 +24,7 @@ The same verified 1,390 rows were also translated by Adaption's Expand job into 
 
 Asked to break down `parisima_invent_scale_a` (5,000 invented rows) by Schedule article, Visualize reported Article 19 in about 35% of rows and inconsistent trigger events in about 64% of the Article 55 rows. This is why PARISIMA trains on verified rows and checks every invented row with the Reckoner rather than trusting generated labels.
 
-## Where the referral credits went (12 Dec 2026, 7,250 credited in all, from 27 friends' sign-ups and the sign-up grant)
+## Where the referral credits went (12 to 13 Dec 2026, 8,750 credited in all, from 33 friends' sign-ups and the sign-up grant)
 
 | Job | Adaption feature | Rows | Credits |
 |---|---|---|---|
@@ -49,7 +49,11 @@ Asked to break down `parisima_invent_scale_a` (5,000 invented rows) by Schedule 
 | Metamorphic (date-shifted) PARISIMA-Bench translated into Gujarati, Punjabi and Urdu | Expand: Translate | +897 | 12 |
 | `parisima_scheduled_ask_d13`: ask-don't-guess in Malayalam, Odia, Assamese and the ten other scheduled languages | Invent (spec v3) | 5,000 | 500 |
 | `parisima_scheduled_documents_e13`: real-world documents with distractor dates in the same thirteen languages | Invent (spec v3) | 5,000 | 500 |
-| Reserved for Forge on the Limitation Act and checklist verification of the finished sets | | | 538 |
+| Limitation Act, 1963 PDF read into 38 sections (Forge) | Improve Data Quality: File | 38 sections | 38 |
+| `indian_limitation_act_qa`: statute-grounded questions and answers from the Act's own text, with a Blueprint (cite the section or article, state periods exactly, say when the text does not answer), reasoning traces, hallucination mitigation and checklist verification | Adaptive Data on the PDF, Expand | 38 → 20,000 | 202 |
+| Verified 1,390 rows: more examples of the same task, related legal tasks, and other-domain data so the reader keeps its general skills | Expand | 1,390 → 19,999 | 189 |
+
+Invent labels were audited after six sets (`results/invented_label_audit.md`): only 34% of the appeals set passes the checker and the other five pass 0%. From that point no credit went to new Invent jobs; the rest went to Expand on verified rows and to Forge on the Act itself. Balance at 00:40 IST on 13 Dec: 1,609 credits, kept for checklist verification of the finished sets and for new sign-ups.
 
 Translated rows keep their verified case files. Every invented row is screened by `tools/verify_invented.py` (schema, article and trigger, event rules, the grounding guard and the Reckoner) before it is used; the share kept is reported per job and per script.
 
