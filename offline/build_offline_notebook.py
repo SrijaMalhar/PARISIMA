@@ -257,7 +257,7 @@ Everything runs on your own computer, so a client's privileged account never lea
 |---|---|---|
 {files_md}
 
-## Accuracy and speed on {len(rows)} fixed test cases (7 per language)
+## Accuracy and speed on {len(rows)} fixed test cases ({N_PER_LANG} per language)
 
 | Model | Exact last day | Dangerous errors | Same outcome as full precision (%) | Seconds per case |
 |---|---|---|---|---|
