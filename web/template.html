@@ -89,7 +89,7 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:7
     </form>
     <div class="res" aria-live="polite">
       <div><div class="mute" id="lbl">Last day to file</div><div class="big" id="last"></div><div class="row" style="margin-top:8px"><span class="pill" id="verdict"></span><span class="mute" id="margin"></span></div></div>
-      <svg id="tl" height="150" role="img" aria-label="Timeline of the case"></svg>
+      <svg id="tl" height="190" role="img" aria-label="Timeline of the case"></svg>
       <div><div style="font-weight:700;margin-bottom:6px">How the engine got there</div><ol class="steps" id="steps"></ol></div>
       <div class="court" id="court" hidden></div>
       <details class="note" id="noteBox"><summary>Limitation note for the file</summary>
@@ -275,23 +275,38 @@ function noteText(c, r) {
   L.push("", "Computed by the PARISIMA Reckoner from the facts above. A lawyer must check the facts and the law before relying on it. Not legal advice.");
   return L.join("\n");
 }
+const SHORT = { prior_proceeding_wrong_court: "In the wrong court", certified_copy_applied: "Copy applied for", acknowledgment_signed: "Signed acknowledgment", acknowledgment_unsigned_or_oral: "Oral promise", part_payment_with_written_record: "Part payment", part_payment_without_written_record: "Part payment, no record", legal_disability: "Disability" };
 function drawTL(r) {
-  const svg = $("tl"), W = svg.clientWidth || 600, H = 150, pad = 18, cs = getComputedStyle(document.body), ink = cs.color, red = cs.getPropertyValue("--red").trim() || "#c8261b";
+  const svg = $("tl"), W = svg.clientWidth || 600, H = 190, pad = 18, cs = getComputedStyle(document.body), ink = cs.color, red = cs.getPropertyValue("--red").trim() || "#c8261b";
   const k = caseFile(), pts = [];
   if (k.start_event.date) pts.push({ d: PE.toD(k.start_event.date), t: "Clock starts", c: ink });
-  k.events.forEach((e) => { if (e.date) pts.push({ d: PE.toD(e.date), t: (EVN[e.type] || "").replace(/ \(.*\)/, ""), c: ink, small: 1 }); if (e.end_date) pts.push({ d: PE.toD(e.end_date), t: "ends", c: ink, small: 1 }); });
+  k.events.forEach((e) => { if (e.date) pts.push({ d: PE.toD(e.date), t: (SHORT[e.type] || (EVN[e.type] || "").replace(/ \(.*\)/, "")), c: ink, small: 1 }); if (e.end_date) pts.push({ d: PE.toD(e.end_date), t: "ends", c: ink, small: 1 }); });
   if (r.last_day) pts.push({ d: PE.toD(r.last_day), t: "Last day", c: red, big: 1 });
   if (k.filing_date) pts.push({ d: PE.toD(k.filing_date), t: "Filed", c: ink, big: 1 }); else if (k.as_of_date) pts.push({ d: PE.toD(k.as_of_date), t: "Today", c: ink, big: 1 });
   if (!pts.length) { svg.innerHTML = ""; return; }
   let lo = Math.min(...pts.map((p) => p.d)), hi = Math.max(...pts.map((p) => p.d)); const span = Math.max(hi - lo, 30); lo -= span * 0.04; hi += span * 0.04;
-  const x = (d) => pad + (W - 2 * pad) * (d - lo) / (hi - lo), y = 78;
+  const x = (d) => pad + (W - 2 * pad) * (d - lo) / (hi - lo), y = 92;
+  // Labels go in lanes above and below the line; each label takes the first lane where it overlaps nothing.
+  const lanes = [-1, 1, -2, 2], used = { "-1": [], "1": [], "-2": [], "2": [] };
+  const wOf = (a, b) => Math.max(a.length, b.length) * 7 + 14;
+  const span2 = (X, w) => { let a = X - w / 2; a = Math.max(pad, Math.min(a, W - pad - w)); return [a, a + w]; };
+  const free = (ln, iv) => used[ln].every(([a, b]) => iv[1] + 6 < a || iv[0] > b + 6);
   let s = "";
-  if (PE.CT >= lo && PE.CF <= hi) { const a = x(Math.max(PE.CF, lo)), b = x(Math.min(PE.CT, hi)); s += `<rect x="${a}" y="${y - 22}" width="${Math.max(b - a, 2)}" height="44" fill="${red}" opacity=".14"/><text x="${(a + b) / 2}" y="${y + 38}" text-anchor="middle" font-size="12" fill="${ink}">COVID-19 period</text>`; }
+  if (PE.CT >= lo && PE.CF <= hi) {
+    const a = x(Math.max(PE.CF, lo)), b = x(Math.min(PE.CT, hi)), lab = "COVID-19 period", iv = span2((a + b) / 2, lab.length * 6.6 + 10);
+    used["2"].push(iv);
+    s += `<rect x="${a}" y="${y - 22}" width="${Math.max(b - a, 2)}" height="44" fill="${red}" opacity=".14"/><text x="${(iv[0] + iv[1]) / 2}" y="${y + 66}" text-anchor="middle" font-size="12" fill="${ink}">${lab}</text>`;
+  }
   s += `<line x1="${pad}" x2="${W - pad}" y1="${y}" y2="${y}" stroke="${ink}" stroke-width="2"/>`;
-  pts.sort((a, b) => a.d - b.d).forEach((p, i) => {
-    const X = x(p.d), up = i % 2 === 0, ty = up ? y - 30 : y + 26 + (p.big ? 14 : 0) * 0, anchor = X < W * 0.15 ? "start" : X > W * 0.85 ? "end" : "middle";
+  pts.sort((a, b) => a.d - b.d).forEach((p) => {
+    const X = x(p.d), d = PE.dmy(p.d), iv0 = span2(X, wOf(p.t, d));
+    const ln = lanes.find((l) => free(l, iv0)) ?? lanes[0];
+    used[ln].push(iv0);
+    const cx = (iv0[0] + iv0[1]) / 2, up = ln < 0, off = Math.abs(ln) === 1 ? 0 : 30;
+    const t1 = up ? y - 42 - off : y + 30 + off, t2 = t1 + 14;
     s += p.big ? `<path d="M${X} ${y - 18}V${y + 18}" stroke="${p.c}" stroke-width="3"/>` : `<circle cx="${X}" cy="${y}" r="${p.small ? 5 : 7}" fill="${p.c}"/>`;
-    s += `<text x="${X}" y="${up ? ty - 12 : ty + 2}" text-anchor="${anchor}" font-size="12" font-weight="${p.big ? 700 : 500}" fill="${p.c}">${esc(p.t)}</text><text x="${X}" y="${up ? ty + 2 : ty + 16}" text-anchor="${anchor}" font-size="12" fill="${ink}" opacity=".75">${esc(PE.dmy(p.d))}</text>`;
+    if (off) s += `<path d="M${X} ${up ? y - 20 : y + 20}V${up ? t2 + 4 : t1 - 12}" stroke="${ink}" stroke-width="1" opacity=".35"/>`;
+    s += `<text x="${cx}" y="${t1}" text-anchor="middle" font-size="12" font-weight="${p.big ? 700 : 500}" fill="${p.c}">${esc(p.t)}</text><text x="${cx}" y="${t2}" text-anchor="middle" font-size="12" fill="${ink}" opacity=".75">${esc(d)}</text>`;
   });
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
 }
