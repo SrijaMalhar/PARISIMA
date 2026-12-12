@@ -101,7 +101,15 @@ Win rate = (wins + ties/2) / n. Gemini 3.1 Pro judged each model against the bas
 
 ### Head-to-head on the 299 test cases
 
-`eval/parisima_headtohead_kaggle.ipynb` runs the base Qwen3.5-4B and both trained models on the same 299 cases, with the same scorer as the baseline, on a free Kaggle T4 GPU. It also scores them on the exact 273 cases DeepSeek V4 Flash answered, so the comparison with the best hosted model is like for like. Results will be added here when the run finishes.
+`eval/parisima_headtohead_kaggle.ipynb` runs the base Qwen3.5-4B and both trained models on the same 299 cases, with the same scorer as the baseline, on a free Kaggle T4 GPU. It also scores them on the exact 273 cases DeepSeek V4 Flash answered, so the comparison with the best hosted model is like for like. Results will be added here when the run finishes. If the Adaptive Data ablation is attached as a Kaggle input, the notebook also runs it and tests it against the verified model on the same cases (see below).
+
+The whole notebook was run end to end on a CPU with a stand-in model (`eval/tests/smoke_headtohead.py`) before spending GPU time. That run found and fixed a crash in the real-cases cell.
+
+## Offline: the reader on a laptop, nothing leaves the machine
+
+A client's account is privileged. `offline/` turns the reader into one GGUF file for llama.cpp or Ollama, and `offline/parisima_offline.py` (standard library only) sends the exact training prompt to the local model and runs the Reckoner. `offline/parisima_offline_gguf_kaggle.ipynb` merges, converts, quantizes to Q8_0 and Q4_K_M, and measures accuracy and CPU speed of the quantized files against the full-precision model.
+
+Checked before any GPU time, on a tiny random model with the exact Qwen3.5 architecture: merged weights reproduce the LoRA (max logit difference 5.6e-6), llama.cpp's float32 GGUF gives the same greedy tokens as transformers (12 of 12), the whole offline notebook runs end to end, and the CLI returns the gold verdict and last day in 14 of 14 stand-in runs. Details: `offline/README.md`.
 
 ## What I found about the platform
 
@@ -141,7 +149,9 @@ Both are LoRA adapters (r 64) on `Qwen/Qwen3.5-4B`, trained on `Qwen3_5ForCondit
 | `web/` | The live demo: the engine in the browser, with every step explained |
 | `test_properties.py` | Property tests: 12 legal rules on 4,000 random case files |
 | `results/` | Baseline scores, Visualize findings, figures |
-| `docs/` | Invent spec and the legal checks behind it |
+| `docs/` | Invent spec, the legal checks behind it, and the judging analysis (`docs/judging_analysis.md`) |
+| `offline/` | GGUF build notebook, offline CLI, Ollama recipe, pipeline tests |
+| `release/` | Ready-to-upload folders: the Hugging Face Space (`space/`) and PARISIMA-Bench for Hugging Face and Kaggle (`bench/`) |
 
 ## Reproduce
 
