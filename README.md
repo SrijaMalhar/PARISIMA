@@ -105,6 +105,34 @@ Win rate = (wins + ties/2) / n. Gemini 3.1 Pro judged each model against the bas
 
 The whole notebook was run end to end on a CPU with a stand-in model (`eval/tests/smoke_headtohead.py`) before spending GPU time. That run found and fixed a crash in the real-cases cell.
 
+## Grounding guard: no deadline unless the facts match the client's words
+
+A wrong date or a wrong article silently produces a wrong last day. Before any deadline is given, `guard.py` checks the case file against the account, with no model involved:
+
+- **G1** every date in the case file appears in the account (7 scripts, numeric, ISO and month-name forms, Indic digits)
+- **G2** the dates are in a possible order (nothing after today, filing not before the start)
+- **G3** the Reckoner accepts the article and the trigger
+- **G4** the appeal court matches: Article 116(a) (90 days) only when the account names the High Court, 116(b) (30 days) only when it does not
+
+If a check fails, PARISIMA gives no deadline and asks the lawyer to confirm the named fact. Measured on all 2,691 reader answers from the 9 hosted models (`python eval/guard_eval.py`, `results/guard_eval.json`):
+
+| | Before the guard | After |
+|---|---|---|
+| Wrong deadlines a client would have been given | 36 | 5 |
+| Dangerous ones (more time than the law gives) | 33 | 3 |
+| Correct gold case files flagged | | 0 of 299 |
+
+Almost every dangerous error was the same mistake: an appeal to a district court (30 days) read as an appeal to a High Court (90 days). G4 catches it. The guard also held back 9 answers whose last day was right only by coincidence: each used the wrong article or a wrong date, rescued in 8 cases by the COVID-19 order pulling both readings to the same day. Dates were never the hosted models' problem; the check exists for the small 4B reader, and the Kaggle notebook measures it there.
+
+## Limitation note: what a lawyer keeps on file
+
+`note.py` turns the case file and the Reckoner's result into a note: the article and its Schedule description, when time started, the last day, every step of the count, the events considered, the assumptions to check, and what to do next. A late appeal or application gets the Section 5 route (condonation of delay, with sufficient cause for the whole delay); a late suit is told plainly that Section 3 bars it, that Section 5 does not apply, and which facts could still extend time (s.6, s.14, s.18, s.19). `python test_guard_note.py` checks this on all 74 late suits and 38 late appeals and applications in the test set. The offline CLI prints it with `--note`, and the demo shows it under the result.
+
+## Robustness: metamorphic date shift and self-consistency
+
+- **Every date moved.** `eval/make_shifted.py` moves every date in all 299 accounts by the same 400 to 2,400 days, writes them back in the same format and digits, and recomputes the gold answer with the Reckoner (260 of 261 last days change). A model that reads copies the new dates; one that leans on training patterns drifts. The notebook runs it on 15 accounts per language.
+- **Knows when it does not know.** The notebook samples 4 more answers per case from the best model. If the Reckoner's outcomes disagree, the system asks instead of answering, and the notebook reports coverage against accuracy at each level of agreement.
+
 ## Offline: the reader on a laptop, nothing leaves the machine
 
 A client's account is privileged. `offline/` turns the reader into one GGUF file for llama.cpp or Ollama, and `offline/parisima_offline.py` (standard library only) sends the exact training prompt to the local model and runs the Reckoner. `offline/parisima_offline_gguf_kaggle.ipynb` merges, converts, quantizes to Q8_0 and Q4_K_M, and measures accuracy and CPU speed of the quantized files against the full-precision model.
@@ -137,12 +165,17 @@ Both are LoRA adapters (r 64) on `Qwen/Qwen3.5-4B`, trained on `Qwen3_5ForCondit
 | Path | What it is |
 |---|---|
 | `reckoner.py` | The rule engine. `reckon(case)` returns status, last day, verdict, margin and reasons |
+| `guard.py` | The grounding guard (G1 to G4); `test_guard_note.py` tests it |
+| `note.py` | The limitation note |
 | `test_reckoner.py` | Legal checks for the engine (`python test_reckoner.py`) |
 | `gen_cases.py` | Gold case generator (structure first) |
 | `prompts.py` | Story writer, reader and direct prompts; builds inference jobs |
 | `check_rows.py` | Grades generated rows; a row is kept only if it fails no check |
 | `pipeline/` | The same pipeline in JavaScript (Reckoner, generator, scorer, Adaption API runner) |
 | `eval/score.py` | The scorer used for every number in this README |
+| `eval/guard_eval.py` | Measures the guard on all hosted-model answers |
+| `eval/make_shifted.py` | Builds the metamorphic test set (`data/test_shifted.jsonl`) |
+| `eval/tests/` | End-to-end smoke test of the Kaggle notebook with a stand-in model |
 | `eval/build_notebook.py` | Builds the self-contained Kaggle head-to-head notebook |
 | `data/` | 3,000 gold case files, the 299 test cases and 11 real judgments |
 | `benchmark/` | PARISIMA-Bench release: the 299 cases, the real judgments, all hosted-model answers, dataset card |
@@ -158,6 +191,8 @@ Both are LoRA adapters (r 64) on `Qwen/Qwen3.5-4B`, trained on `Qwen3_5ForCondit
 ```bash
 python test_reckoner.py                      # engine checks
 python test_properties.py                    # 12 legal properties on 4,000 random cases
+python test_guard_note.py                    # grounding guard and limitation note
+python eval/guard_eval.py                    # the guard on 2,691 hosted-model answers
 node eval/crosscheck_js_py.js                # Python vs JavaScript engines
 python eval/analyze.py                       # dangerous errors, error causes, per language
 python gen_cases.py 100 --seed 7 --out /tmp/cases.jsonl
