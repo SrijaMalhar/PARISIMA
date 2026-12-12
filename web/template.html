@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARISIMA deadline engine</title>
+<meta name="claude:search" content="An interactive limitation-deadline calculator for Indian civil cases under the Limitation Act, 1963. Pick one of eleven real Supreme Court and High Court cases or edit the facts, and the engine shows the last day to file, whether the case is in time, a timeline and every legal step. Below it, charts compare nine hosted AI models on 299 test cases and show how letting a rule engine do the date arithmetic cuts dangerous errors.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#141414,#ececec);--mute:light-dark(#5b5b5b,#a7a7a7);--line:light-dark(#e3e3e3,#2c2d31);--panel:light-dark(#f4f4f2,#1a1b1e);--red:light-dark(#c8261b,#ff6b5e);--band:light-dark(#141414,#000000);--bandink:#f2f2f2;--ok:light-dark(#156b3a,#5fd38d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.05;margin:0 0 12px}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+p{max-width:70ch}a{color:inherit}.mute{color:var(--mute)}.scroll{overflow-x:auto}
+button,select,input{font:inherit;font-size:16px;color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.mark{font-family:Newsreader,Georgia,serif;font-size:22px;font-weight:600;letter-spacing:.02em}.mark span{color:var(--red)}
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,40px);margin-top:22px}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+.form{background:var(--panel);border-radius:14px;padding:18px;display:grid;gap:14px;align-content:start}
+label{display:grid;gap:5px;font-size:14px;font-weight:600}
+select,input[type=date]{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.ev .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--ink);background:transparent;cursor:pointer;font-weight:600}
+.btn.solid{background:var(--ink);color:var(--bg)}.x{min-width:44px;border:0;background:transparent;font-size:22px;cursor:pointer;color:var(--mute)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{flex:1;min-height:44px;border:0;background:var(--bg);cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.res{display:grid;gap:16px;align-content:start}
+.big{font-family:Newsreader,Georgia,serif;font-size:clamp(34px,5.4vw,56px);line-height:1.02}
+.pill{display:inline-block;padding:6px 12px;border-radius:999px;font-weight:700;font-size:15px}
+.pill.in{background:light-dark(#dff3e6,#163322);color:var(--ok)}.pill.out{background:light-dark(#fbe1de,#3a1714);color:var(--red)}.pill.ask{background:var(--panel);color:var(--ink)}
+svg{display:block;width:100%}
+ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:75ch}
+.court{border:2px solid var(--ink);border-radius:14px;padding:14px 16px;display:grid;gap:6px}
+.court b.ok{color:var(--ok)}.court b.no{color:var(--red)}
+</style>
+<section class="band"><div class="wrap">
+  <div class="top"><div class="mark">PARISIMA <span>परिसीमा</span></div><div class="mute">Limitation Act, 1963 · 16 articles · ss. 3, 4, 6, 8, 12, 14, 18, 19 · COVID-19 order</div></div>
+  <h1>Is it too late to go to court?</h1>
+  <p>Pick a real case, or change the facts. The engine counts the days the way the Act does and shows every step. In PARISIMA a small model reads the client's story; this engine does the counting.</p>
+  <div class="tool">
+    <form class="form" id="f" autocomplete="off">
+      <label for="preset">Start from
+        <select id="preset"></select></label>
+      <label for="art">Kind of case
+        <select id="art"></select></label>
+      <label for="trig" id="trigL">What starts the clock
+        <select id="trig"></select></label>
+      <label for="start" id="startL">Date
+        <input type="date" id="start"></label>
+      <div><div style="font-size:14px;font-weight:600;margin-bottom:6px">Events that pause or restart the clock</div>
+        <div id="evs" style="display:grid;gap:8px"></div>
+        <div class="row" style="margin-top:8px"><select id="newev" aria-label="Event to add" style="flex:1"></select><button type="button" class="btn" id="addev">Add</button></div></div>
+      <div><div style="font-size:14px;font-weight:600;margin-bottom:6px">Has it been filed?</div>
+        <div class="seg" role="group" aria-label="Filed or not"><button type="button" id="filedY" aria-pressed="true">Filed on</button><button type="button" id="filedN" aria-pressed="false">Not yet, today is</button></div>
+        <input type="date" id="when" aria-label="Filing date or today's date" style="margin-top:8px"></div>
+      <div class="row"><button type="button" class="btn" id="reset">Reset to the case</button></div>
+    </form>
+    <div class="res" aria-live="polite">
+      <div><div class="mute" id="lbl">Last day to file</div><div class="big" id="last"></div><div class="row" style="margin-top:8px"><span class="pill" id="verdict"></span><span class="mute" id="margin"></span></div></div>
+      <svg id="tl" height="150" role="img" aria-label="Timeline of the case"></svg>
+      <div><div style="font-weight:700;margin-bottom:6px">How the engine got there</div><ol class="steps" id="steps"></ol></div>
+      <div class="court" id="court" hidden></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.dark{background:var(--band);color:var(--bandink)}.dark .mute{color:#b9b9b9}
+.pair{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 14px;align-items:center;margin-top:18px}
+.bars{display:grid;gap:4px}.bar{height:16px;border-radius:4px;display:flex;align-items:center}
+.bar span{font-size:13px;font-weight:700;padding-left:6px;white-space:nowrap}
+.b1{background:#ff6b5e;color:#1a0503}.b2{background:#f2f2f2;color:#111}
+.key{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.figs{display:flex;gap:clamp(18px,5vw,64px);flex-wrap:wrap;margin:10px 0 4px}.fig b{display:block;font-family:Newsreader,Georgia,serif;font-size:clamp(40px,7vw,72px);line-height:1}
+</style>
+<section class="band dark"><div class="wrap">
+  <h2>Letting the engine count cut dangerous errors from 201 to 33</h2>
+  <p class="mute">Same nine hosted models, same 299 test cases in seven languages. A dangerous error gives the client more time than the law does: a later last day, or "in time" when the case is already late. The only change is who does the arithmetic.</p>
+  <div class="figs"><div class="fig"><b>201</b>when the model computes the deadline itself</div><div class="fig"><b style="color:#ff6b5e">−84%</b>when it only reads and the engine counts</div><div class="fig"><b>33</b>dangerous errors left</div></div>
+  <div class="key"><span><i style="background:#ff6b5e"></i>Model computes the deadline</span><span><i style="background:#f2f2f2"></i>Model reads, engine counts</span></div>
+  <div class="pair" id="danger"></div>
+</div></section>
+
+<style>
+.lb{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px 14px;align-items:center;margin-top:18px}
+.lb .bar{background:var(--ink);height:22px}.lb .bar span{color:var(--bg)}.lb .bar.top{background:var(--red)}
+</style>
+<section class="band"><div class="wrap">
+  <h2>The best hosted model gets the exact last day right 58% of the time</h2>
+  <p class="mute">Exact last day on 299 cases, best of two modes per model. A failed or unparseable answer counts as wrong. Even with the right article, the models that computed the date themselves got the last day wrong in 14% to 78% of cases.</p>
+  <div class="lb" id="lb"></div>
+  <p class="mute" style="margin-top:14px">PARISIMA's own 4B models are being run on the same 299 cases; their scores will be added here.</p>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:600}
+.ok{color:var(--ok);font-weight:700}
+</style>
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>Eleven real judgments, eleven matches</h2>
+  <p class="mute">Six Supreme Court and five Delhi High Court cases, entered with the dates in each judgment. The engine reached the court's verdict every time, and the exact last day in all six judgments that state one, including a COVID-19 extension to 11.10.2023.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Case</th><th>Court and year</th><th>Court held</th><th>Engine</th><th>Last day</th></tr></thead><tbody id="real"></tbody></table></div>
+</div></section>
+
+<style>
+.stackbar{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:16px 0 8px}.stackbar div{display:flex;align-items:center;padding-left:10px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden}
+.chg{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:6px 14px;align-items:center;margin-top:16px}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Adaption's Adaptive Data changed the legal article in 34% of rows</h2>
+  <p class="mute">On the 1,390 verified training rows, the "enhanced" answers changed or erased the article in 473 rows (Adaption Visualize). The engine knows the right answer for every row, so these are measurable errors. PARISIMA trains on the original answers; a free ablation run on the rewritten answers is in progress.</p>
+  <div class="stackbar" role="img" aria-label="917 unchanged, 353 changed, 120 erased">
+    <div style="flex:917;background:var(--ink);color:var(--bg)">917 unchanged</div><div style="flex:353;background:var(--red);color:#fff">353 changed</div><div style="flex:120;background:light-dark(#f2a49c,#7a2a23);color:var(--ink)">120 erased</div>
+  </div>
+  <div class="chg" id="chg"></div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line)}footer a{overflow-wrap:anywhere}footer ul{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+</style>
+<footer class="band"><div class="wrap">
+  <div style="font-weight:700">What this engine does not do</div>
+  <ul class="mute">
+    <li>It covers 16 of the Schedule's 137 articles. Court holidays are modelled as Sundays only; check the court's own calendar.</li>
+    <li>It reads the COVID-19 order as the Delhi High Court did in Anupam Gupta (2026): the unused balance restarts on 01.03.2022. Some courts have read it as a flat 90 days.</li>
+    <li>It is a research prototype, not legal advice. A lawyer must confirm any deadline.</li>
+  </ul>
+  <p class="mute" style="margin-top:14px">Built by Srija Malhar for the Adaptive Intelligence Challenge by Adaption, hosted on HackCulture. Models: <a href="https://huggingface.co/Srija9632/adaption_indian_civil_case_extraction">huggingface.co/Srija9632/adaption_indian_civil_case_extraction</a> and <a href="https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract">huggingface.co/Srija9632/adaption_indian_civil_dispute_extract</a>.</p>
+</div></footer>
+
+<script>
+__ENGINE__
+</script>
+<script>
+{
+const D = __DATA__;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ART = { "14": "Price of goods delivered, no credit period (3 years)", "15": "Price of goods sold on a fixed credit period (3 years)", "18": "Price of work done (3 years)", "19": "Money lent, no repayment date (3 years)", "21": "Money lent, payable on demand (3 years)", "22": "Money deposited, payable on demand (3 years)", "52": "Arrears of rent (3 years)", "54": "Specific performance of a contract (3 years)", "55": "Compensation for breach of contract (3 years)", "59": "Cancelling a deed or instrument (3 years)", "65": "Possession of property (12 years)", "113": "Any other suit (3 years)", "116(a)": "Appeal to a High Court (90 days)", "116(b)": "Appeal to another court (30 days)", "123": "Setting aside an ex parte decree (30 days)", "137": "Any other application (3 years)" };
+const TRIG = { goods_delivered: "Goods delivered on", credit_period_expired: "Credit period ended on", work_done: "Work done on", loan_made: "Loan made on", demand_made: "Demand made on", rent_became_due: "Rent fell due on", date_fixed_for_performance: "Date fixed for performance", refusal_noticed: "Refusal became known on", contract_broken: "Contract broken on", facts_first_known: "Facts first known on", possession_became_adverse: "Possession became adverse on", right_to_sue_accrued: "Right to sue accrued on", decree_date: "Decree passed on", knowledge_of_decree: "Decree first known on", right_to_apply_accrued: "Right to apply accrued on" };
+const EVN = { acknowledgment_signed: "Signed written acknowledgment (s.18)", acknowledgment_unsigned_or_oral: "Oral or unsigned promise", part_payment_with_written_record: "Part payment with a signed record (s.19)", part_payment_without_written_record: "Part payment, nothing in writing", prior_proceeding_wrong_court: "Case pending in a court without jurisdiction (s.14)", certified_copy_applied: "Certified copy applied for (s.12(2))", legal_disability: "Plaintiff was a minor (s.6)" };
+const SPAN = new Set(["prior_proceeding_wrong_court", "certified_copy_applied", "legal_disability"]);
+const PRE = D.real.map((c) => ({ id: c.id, label: c.name + " (" + c.court.replace(" of India", "").replace(" (3 judges)", "") + ", " + c.decided.slice(0, 4) + ")", c })).concat(D.examples);
+let state = null, preset = null, edited = false;
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+$("preset").innerHTML = PRE.map((p, i) => `<option value="${i}">${esc(p.label)}</option>`).join("");
+$("art").innerHTML = Object.entries(ART).map(([k, v]) => `<option value="${esc(k)}">Art. ${esc(k)}: ${esc(v)}</option>`).join("");
+$("newev").innerHTML = Object.entries(EVN).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
+function load(i) {
+  preset = PRE[i]; edited = false;
+  const k = clone(preset.c.case);
+  state = { article: k.article, proceeding: k.proceeding, trig: k.start_event.type, start: k.start_event.date, events: k.events.map((e) => ({ type: e.type, date: e.date, end_date: e.end_date })), filed: !!k.filing_date, when: k.filing_date || k.as_of_date };
+  paint(); save();
+}
+function fillTrig() {
+  const trigs = PE.A[state.article][2];
+  if (!trigs.includes(state.trig)) state.trig = trigs[0];
+  $("trig").innerHTML = trigs.map((t) => `<option value="${t}">${esc(TRIG[t].replace(/ on$/, ""))}</option>`).join("");
+  $("trig").value = state.trig;
+  $("trigL").hidden = trigs.length < 2;
+  $("startL").firstChild.textContent = TRIG[state.trig];
+}
+function paint() {
+  $("art").value = state.article; fillTrig();
+  $("start").value = state.start || "";
+  $("evs").innerHTML = state.events.map((e, i) => `<div class="ev"><div style="display:grid;gap:6px"><div style="font-weight:600;font-size:14px">${esc(EVN[e.type])}</div><div class="two"><input type="date" data-i="${i}" data-k="date" value="${esc(e.date || "")}" aria-label="Date">${SPAN.has(e.type) ? `<input type="date" data-i="${i}" data-k="end_date" value="${esc(e.end_date || "")}" aria-label="Ended on">` : ""}</div></div><button type="button" class="x" data-del="${i}" aria-label="Remove event">×</button></div>`).join("") || `<div class="mute" style="font-size:14px">None</div>`;
+  $("filedY").setAttribute("aria-pressed", state.filed); $("filedN").setAttribute("aria-pressed", !state.filed);
+  $("when").value = state.when || "";
+  run();
+}
+function caseFile() {
+  return { proceeding: PE.A[state.article][3], article: state.article, claim: "", start_event: { type: state.trig, date: state.start || null },
+    events: state.events.map((e) => ({ type: e.type, date: e.date || null, end_date: SPAN.has(e.type) ? (e.end_date || null) : null, note: "" })),
+    filing_date: state.filed ? (state.when || null) : null, as_of_date: state.when || today(), missing_facts: [] };
+}
+const long = (iso) => { const d = new Date(iso + "T00:00:00Z"); return d.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); };
+function run() {
+  const r = PE.reckon(caseFile());
+  const V = { in_time: ["In time", "in"], open: ["Still open", "in"], late: ["Too late", "out"], expired: ["Time has run out", "out"] };
+  if (r.status === "decided") {
+    $("lbl").textContent = "Last day to file"; $("last").textContent = long(r.last_day);
+    const v = V[r.verdict] || ["", "ask"]; $("verdict").textContent = v[0]; $("verdict").className = "pill " + v[1];
+    $("margin").textContent = r.margin_days == null ? "" : r.margin_days >= 0 ? `${r.margin_days} day${r.margin_days === 1 ? "" : "s"} to spare` : `${-r.margin_days} day${r.margin_days === -1 ? "" : "s"} late`;
+  } else {
+    $("lbl").textContent = r.status === "ask" ? "The engine needs one more fact" : "These facts do not fit"; $("last").textContent = r.status === "ask" ? "It asks, it does not guess" : "Check the kind of case";
+    $("verdict").textContent = r.status === "ask" ? "Missing fact" : "Not counted"; $("verdict").className = "pill ask"; $("margin").textContent = "";
+  }
+  $("steps").innerHTML = (r.status === "ask" ? r.questions : r.reasons).map((s) => `<li>${esc(s)}</li>`).join("");
+  drawTL(r);
+  const c = preset.c, ct = $("court");
+  if (preset.real) {
+    ct.hidden = false;
+    const match = !edited && r.verdict === c.court_verdict && (!c.court_last_day || r.last_day === c.court_last_day);
+    const held = { in_time: "in time", late: "too late" }[c.court_verdict];
+    ct.innerHTML = `<div style="font-weight:700">${esc(c.name)}</div><div class="mute">${esc(c.court)}, decided ${esc(PE.dmy(PE.toD(c.decided)))} · ${esc(c.cite)}</div><div>${esc(c.facts)}</div><div>The court held the case <b>${held}</b>${c.court_last_day ? `, with the last day on ${esc(PE.dmy(PE.toD(c.court_last_day)))}` : ""}. ${edited ? `<b>You changed the facts, so this comparison no longer applies.</b>` : match ? `<b class="ok">The engine agrees.</b>` : `<b class="no">The engine differs.</b>`}</div><div><a href="${esc(c.source)}">Read the judgment or a report of it</a></div>`;
+  } else {
+    ct.hidden = false; ct.innerHTML = `<div style="font-weight:700">${esc(preset.label)}</div><div class="mute">Made-up example to show this rule.</div>`;
+  }
+}
+function drawTL(r) {
+  const svg = $("tl"), W = svg.clientWidth || 600, H = 150, pad = 18, cs = getComputedStyle(document.body), ink = cs.color, red = cs.getPropertyValue("--red").trim() || "#c8261b";
+  const k = caseFile(), pts = [];
+  if (k.start_event.date) pts.push({ d: PE.toD(k.start_event.date), t: "Clock starts", c: ink });
+  k.events.forEach((e) => { if (e.date) pts.push({ d: PE.toD(e.date), t: (EVN[e.type] || "").replace(/ \(.*\)/, ""), c: ink, small: 1 }); if (e.end_date) pts.push({ d: PE.toD(e.end_date), t: "ends", c: ink, small: 1 }); });
+  if (r.last_day) pts.push({ d: PE.toD(r.last_day), t: "Last day", c: red, big: 1 });
+  if (k.filing_date) pts.push({ d: PE.toD(k.filing_date), t: "Filed", c: ink, big: 1 }); else if (k.as_of_date) pts.push({ d: PE.toD(k.as_of_date), t: "Today", c: ink, big: 1 });
+  if (!pts.length) { svg.innerHTML = ""; return; }
+  let lo = Math.min(...pts.map((p) => p.d)), hi = Math.max(...pts.map((p) => p.d)); const span = Math.max(hi - lo, 30); lo -= span * 0.04; hi += span * 0.04;
+  const x = (d) => pad + (W - 2 * pad) * (d - lo) / (hi - lo), y = 78;
+  let s = "";
+  if (PE.CT >= lo && PE.CF <= hi) { const a = x(Math.max(PE.CF, lo)), b = x(Math.min(PE.CT, hi)); s += `<rect x="${a}" y="${y - 22}" width="${Math.max(b - a, 2)}" height="44" fill="${red}" opacity=".14"/><text x="${(a + b) / 2}" y="${y + 38}" text-anchor="middle" font-size="12" fill="${ink}">COVID-19 period</text>`; }
+  s += `<line x1="${pad}" x2="${W - pad}" y1="${y}" y2="${y}" stroke="${ink}" stroke-width="2"/>`;
+  pts.sort((a, b) => a.d - b.d).forEach((p, i) => {
+    const X = x(p.d), up = i % 2 === 0, ty = up ? y - 30 : y + 26 + (p.big ? 14 : 0) * 0, anchor = X < W * 0.15 ? "start" : X > W * 0.85 ? "end" : "middle";
+    s += p.big ? `<path d="M${X} ${y - 18}V${y + 18}" stroke="${p.c}" stroke-width="3"/>` : `<circle cx="${X}" cy="${y}" r="${p.small ? 5 : 7}" fill="${p.c}"/>`;
+    s += `<text x="${X}" y="${up ? ty - 12 : ty + 2}" text-anchor="${anchor}" font-size="12" font-weight="${p.big ? 700 : 500}" fill="${p.c}">${esc(p.t)}</text><text x="${X}" y="${up ? ty + 2 : ty + 16}" text-anchor="${anchor}" font-size="12" fill="${ink}" opacity=".75">${esc(PE.dmy(p.d))}</text>`;
+  });
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
+}
+function save() { try { localStorage.setItem("parisima-demo", JSON.stringify({ p: $("preset").value, state, edited })); } catch (e) {} }
+function touched() { edited = true; run(); save(); }
+$("preset").addEventListener("change", (e) => load(+e.target.value));
+$("reset").addEventListener("click", () => load(+$("preset").value));
+$("art").addEventListener("change", (e) => { state.article = e.target.value; fillTrig(); touched(); });
+$("trig").addEventListener("change", (e) => { state.trig = e.target.value; $("startL").firstChild.textContent = TRIG[state.trig]; touched(); });
+$("start").addEventListener("change", (e) => { state.start = e.target.value; touched(); });
+$("when").addEventListener("change", (e) => { state.when = e.target.value; touched(); });
+$("filedY").addEventListener("click", () => { state.filed = true; paint(); touched(); });
+$("filedN").addEventListener("click", () => { state.filed = false; paint(); touched(); });
+$("addev").addEventListener("click", () => { state.events.push({ type: $("newev").value, date: state.start || "", end_date: "" }); paint(); touched(); });
+$("evs").addEventListener("change", (e) => { const t = e.target; if (t.dataset.i != null) { state.events[+t.dataset.i][t.dataset.k] = t.value; touched(); } });
+$("evs").addEventListener("click", (e) => { const t = e.target.closest("[data-del]"); if (t) { state.events.splice(+t.dataset.del, 1); paint(); touched(); } });
+$("f").addEventListener("submit", (e) => e.preventDefault());
+const tlObs = new ResizeObserver(() => run()); tlObs.observe($("tl"));
+let boot = 9;
+try { const s = JSON.parse(localStorage.getItem("parisima-demo") || "null"); if (s && PRE[+s.p]) { $("preset").value = s.p; preset = PRE[+s.p]; state = s.state; edited = s.edited; paint(); boot = -1; } } catch (e) {}
+if (boot >= 0) { $("preset").value = boot; load(boot); }
+$("danger").innerHTML = D.danger.map((m) => { const mx = 96; return `<div>${esc(m.name)}</div><div class="bars"><div class="bar b1" style="width:${Math.max(m.direct / mx * 100, 1)}%"><span>${m.direct}</span></div><div class="bar b2" style="width:${Math.max(m.reader / mx * 100, 1)}%"><span>${m.reader}</span></div></div>`; }).join("");
+$("lb").innerHTML = D.board.map((m, i) => `<div>${esc(m.name)} <span class="mute" style="font-size:13px">${esc(m.mode)}</span></div><div class="bar ${i ? "" : "top"}" style="width:${m.v}%"><span>${m.v}%</span></div>`).join("");
+$("real").innerHTML = D.real.map((c) => `<tr><td><a href="${esc(c.source)}">${esc(c.name)}</a></td><td>${esc(c.court.replace(" (3 judges)", ""))}, ${esc(c.decided.slice(0, 4))}</td><td>${c.court_verdict === "in_time" ? "In time" : "Too late"}</td><td class="ok">${c.reckoner.verdict === c.court_verdict ? "Same ✓" : "Differs"}</td><td>${esc(PE.dmy(PE.toD(c.reckoner.last_day)))}${c.court_last_day ? (c.court_last_day === c.reckoner.last_day ? " <span class=ok>(court: same)</span>" : " (court: " + esc(PE.dmy(PE.toD(c.court_last_day))) + ")") : ""}</td></tr>`).join("");
+$("chg").innerHTML = D.changes.map((c) => `<div>Art. ${esc(c.from)} → ${esc(c.to)}</div><div class="bar" style="background:var(--red);width:${c.n / 53 * 100}%;height:20px"><span style="color:#fff">${c.n} rows</span></div>`).join("");
+}
+</script>
+</body>
+</html>
