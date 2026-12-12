@@ -24,7 +24,7 @@ The same verified 1,390 rows were also translated by Adaption's Expand job into 
 
 Asked to break down `parisima_invent_scale_a` (5,000 invented rows) by Schedule article, Visualize reported Article 19 in about 35% of rows and inconsistent trigger events in about 64% of the Article 55 rows. This is why PARISIMA trains on verified rows and checks every invented row with the Reckoner rather than trusting generated labels.
 
-## Where the referral credits went (12 Dec 2026, 5,500 credited in all, from 19 friends' sign-ups and the sign-up grant)
+## Where the referral credits went (12 Dec 2026, 7,250 credited in all, from 27 friends' sign-ups and the sign-up grant)
 
 | Job | Adaption feature | Rows | Credits |
 |---|---|---|---|
@@ -45,6 +45,11 @@ Asked to break down `parisima_invent_scale_a` (5,000 invented rows) by Schedule 
 | `parisima_indic_ml_or_as_m`: accounts written natively in Malayalam, Odia and Assamese (languages 11 to 13) | Invent (spec v3) | 2,500 | 250 |
 | `parisima_scheduled22_a`: the other ten scheduled languages (Bodo, Dogri, Kashmiri, Konkani, Maithili, Manipuri, Nepali, Sanskrit, Santali, Sindhi), so all 22 languages of the Eighth Schedule are covered | Invent (spec v3) | 5,000 | 500 |
 | `parisima_scheduled22_hard_b`: hard cases (appeals, vague dates, restarts, near-boundary) in the same ten languages | Invent (spec v3, hard mix) | 5,000 | 500 |
+| `parisima_scheduled_preference_p2`: preference pairs in the scheduled languages | Invent (preference pairs) | 2,000 | 200 |
+| Metamorphic (date-shifted) PARISIMA-Bench translated into Gujarati, Punjabi and Urdu | Expand: Translate | +897 | 12 |
+| `parisima_scheduled_ask_d13`: ask-don't-guess in Malayalam, Odia, Assamese and the ten other scheduled languages | Invent (spec v3) | 5,000 | 500 |
+| `parisima_scheduled_documents_e13`: real-world documents with distractor dates in the same thirteen languages | Invent (spec v3) | 5,000 | 500 |
+| Reserved for Forge on the Limitation Act and checklist verification of the finished sets | | | 538 |
 
 Translated rows keep their verified case files. Every invented row is screened by `tools/verify_invented.py` (schema, article and trigger, event rules, the grounding guard and the Reckoner) before it is used; the share kept is reported per job and per script.
 
