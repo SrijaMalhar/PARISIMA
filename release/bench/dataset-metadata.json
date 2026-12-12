@@ -1,0 +1,7 @@
+{
+  "title": "PARISIMA-Bench: Indian limitation deadlines",
+  "id": "srijamalhar/parisima-bench",
+  "subtitle": "299 civil-case accounts in 7 Indian languages with exact last days to file",
+  "licenses": [{"name": "CC-BY-4.0"}],
+  "keywords": ["law", "india", "nlp", "multilingual", "benchmark"]
+}
