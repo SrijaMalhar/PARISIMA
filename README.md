@@ -38,7 +38,7 @@ PARISIMA (परिसीमा, the Act's Hindi title) answers it from the clie
 
 | | |
 |---|---|
-| **Accuracy, offline** | The 4B reader, 4-bit on a 4-thread CPU, got the **exact last day in 95.9%** of 49 accounts (7 per language). The best of 9 large hosted models got **59.2%** on the same 49. |
+| **Accuracy, offline pilot** | The 4B reader, 4-bit on a 4-thread CPU, got the **exact last day in 47 of 49** pilot accounts (95.9%); the best of 9 large hosted models got 59.2% on the same 49. The pilot is the first 7 accounts per language, so it is light on "ask" cases (2 of 49, against 38 of 299) and has no Article 137 case: read it as a pilot. The full 299-case base-vs-trained run is below. |
 | **Safety** | **0 dangerous errors** offline (a deadline later than the law allows). With the guard: 46 of 46 answers correct, 3 held for a lawyer. |
 | **Why the split matters** | Same 9 hosted models, 299 cases: **201 dangerous errors** when they computed the date, **33** when they only read and the engine counted (**−84%**). |
 | **The engine** | Agrees with **11 of 11** real court verdicts and **6 of 6** exact last days; 12 of 12 legal properties hold on 4,000 random case files; Python and JavaScript engines agree on 3,011 of 3,011. |
@@ -50,7 +50,7 @@ PARISIMA (परिसीमा, the Act's Hindi title) answers it from the clie
 <img src="assets/offline_vs_hosted.png" alt="Bar chart, exact last day on the same 49 accounts: PARISIMA 4B offline on a CPU 95.9%, DeepSeek V4 Flash 59.2%, Nemotron SEA-LION 120B 40.8%, Qwen3.5 397B 38.8%, GLM 5.3 Flash 32.7%, GLM 5.2 30.6%, Gemma 4 31B 30.6%, Qwen SEA-LION v5 397B 28.6%, Gemma 4 26B 10.2%, Qwen3.8 27B 2.0%" width="88%" />
 </div>
 
-> 49 accounts is a small sample, so read 95.9% as strong early evidence, not a final number. The full 299-case head-to-head (base vs trained, with McNemar's test) runs in the Kaggle notebook and its numbers will be added here.
+> The pilot was chosen as the first 7 case ids per language, not at random, and it under-represents the cases where the right answer is to ask (2 of 49). It is evidence, not the headline. The headline is the full 299-case base-vs-trained comparison with an exact McNemar test, running now in four public Kaggle CPU notebooks ([`eval/cpu_headtohead.py`](eval/cpu_headtohead.py)).
 
 ## For judges: the five criteria, and where to check each
 
@@ -170,7 +170,7 @@ Almost every dangerous error was the same mistake: an appeal to a district court
 
 ## Limitation note: what a lawyer keeps on file
 
-`note.py` turns the case file and the Reckoner's result into a note: the article and its Schedule description, when time started, the last day, every step of the count, the events considered, the assumptions to check, and what to do next. A late appeal or application gets the Section 5 route (condonation of delay, with sufficient cause for the whole delay); a late suit is told plainly that Section 3 bars it, that Section 5 does not apply, and which facts could still extend time (s.6, s.14, s.18, s.19). `python test_guard_note.py` checks this on all 74 late suits and 38 late appeals and applications in the test set. The offline CLI prints it with `--note`, and the demo shows it under the result.
+`note.py` turns the case file and the Reckoner's result into a note: the article and its Schedule description, when time started, the last day, every step of the count, the events considered, the assumptions to check, and what to do next. A late appeal or application gets the Section 5 route (condonation of delay, with sufficient cause for the whole delay); a late suit is told plainly that Section 3 bars it, that Section 5 does not apply, and which facts could still extend time (s.6, s.14, s.18, s.19). When the count relies on time in the wrong court, a signed acknowledgment or a part payment, the note also lists what Sections 14, 18 and 19 require before that event can be relied on (due diligence and good faith in the same matter; a written acknowledgment signed by the party liable before time ran out; a payment by the person liable, acknowledged in their own writing), because a case file records that an event happened, not that it meets the Act. `python test_guard_note.py` checks this on all 74 late suits, 38 late appeals and applications and 45 cases that rely on these sections. The offline CLI prints it with `--note`, and the demo shows it under the result.
 
 ## Robustness: metamorphic date shift and self-consistency
 
@@ -208,7 +208,7 @@ I reported both issues to the Adaption team with dataset ids and row-level examp
 | Feature | What it did in PARISIMA | Evidence |
 |---|---|---|
 | **Hosted inference** | Wrote the multilingual accounts from verified case files, and ran the 9-model baseline (2,691 reader answers, 5,382 answers in all) | `results/baseline_bench299.json` |
-| **AutoScientist** | 7 training runs: the released reader (1,390 rows, win rate 11 → 89), the 1,927-row reader, a 10-language reader on 13,475 translated rows (25 → 75), the Adaptive Data ablation, and a 2B, 20B, 70B and 120B size study on the same verified rows | `docs/model_size_study.md` |
+| **AutoScientist** | 7 training runs: the released reader (1,390 rows; judged win rate 68.6% with ties as half, shown by Adaption as 11% base vs 89% adapted-or-tied), the 1,927-row reader, a 10-language reader on 13,475 translated rows (25 → 75), the Adaptive Data ablation, and a 2B, 20B, 70B and 120B size study on the same verified rows | `docs/model_size_study.md` |
 | **Adaptive Data** | The ablation that showed the rewrites change the law, and a preference-pair job with a Blueprint, reasoning traces, hallucination mitigation and checklist verification on the verified set | `docs/blueprint_policy.md`, `results/visualize_findings.md` |
 | **Visualize** | Found the rewrites changed or erased the article in 34% of rows, and that Article 55 triggers were inconsistent in 64% of one invented set | `results/visualize_findings.md` |
 | **Expand** | Translated the verified rows and the benchmark into 10 languages, and is growing the verified set to 20,000 rows (same task, related legal tasks, other domains to prevent forgetting; running, every new row screened before use) | `docs/model_size_study.md` |

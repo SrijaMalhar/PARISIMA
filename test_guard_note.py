@@ -61,4 +61,8 @@ t("a flagged case file gives no deadline, only the facts to confirm",
   "Last day" not in limitation_note(bad, r0["story"]) and "Facts to confirm" in limitation_note(bad, r0["story"]))
 ask = next(r for r in rows if r["label"]["status"] == "ask")
 t("a case with a missing date gives questions, not a deadline", "A fact is missing" in limitation_note(ask["case"]) and "Last day" not in limitation_note(ask["case"]))
+ext = [r for r in rows if r["label"]["status"] != "ask" and any(e["type"] in ("prior_proceeding_wrong_court", "acknowledgment_signed", "part_payment_with_written_record") for e in r["case"]["events"])]
+t(f"every note that relies on s.14, s.18 or s.19 lists that section's conditions ({len(ext)} cases)",
+  all(all(("**" + {"prior_proceeding_wrong_court": "Section 14", "acknowledgment_signed": "Section 18", "part_payment_with_written_record": "Section 19"}[e["type"]] + "**") in limitation_note(r["case"])
+          for e in r["case"]["events"] if e["type"] in ("prior_proceeding_wrong_court", "acknowledgment_signed", "part_payment_with_written_record")) for r in ext))
 print(f"{ok} guard and note checks passed")

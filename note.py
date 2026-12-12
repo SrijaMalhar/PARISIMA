@@ -43,6 +43,35 @@ def _d(s):
         return str(s)
 
 
+# What the Act requires before each clock-changing event may be relied on (paraphrased from the Limitation Act, 1963).
+# The case file records that an event happened and when; these conditions are facts the lawyer must still confirm.
+CONDITIONS = {
+    "prior_proceeding_wrong_court": ("Section 14", [
+        "the earlier proceeding was a civil proceeding about the same matter in issue, between the same parties (or their predecessors)",
+        "it was prosecuted with due diligence and in good faith",
+        "it failed because the court lacked jurisdiction or for another cause of a like nature",
+    ]),
+    "acknowledgment_signed": ("Section 18", [
+        "the acknowledgment is in writing and was made before the period expired",
+        "it was signed by the party against whom the right is claimed, by someone through whom that party derives title or liability, or by an agent duly authorised",
+        "it acknowledges liability for the same property or right; oral evidence of its contents is not admissible",
+    ]),
+    "part_payment_with_written_record": ("Section 19", [
+        "the payment was on account of the debt (or of interest on a legacy) and was made before the period expired",
+        "it was made by the person liable or by an agent duly authorised",
+        "the payment is acknowledged in the handwriting of, or in a writing signed by, the person who made it",
+    ]),
+    "certified_copy_applied": ("Section 12(2)", [
+        "only the time actually needed to obtain a copy of the decree or order appealed from is excluded",
+        "time that passed before the copy was applied for is not excluded",
+    ]),
+    "legal_disability": ("Sections 6 and 8", [
+        "the person was a minor, insane or an idiot at the time from which the period would otherwise run",
+        "the extension ends 3 years after the disability ceases at the latest",
+    ]),
+}
+
+
 def limitation_note(case, account=None, holidays=None):
     r = reckon(case, holidays).to_dict()
     art = str(case.get("article", ""))
@@ -88,6 +117,14 @@ def limitation_note(case, account=None, holidays=None):
             for e in case["events"]:
                 span = f"{_d(e['date'])}" + (f" to {_d(e['end_date'])}" if e.get("end_date") else "")
                 out.append(f"- {span}: {EVENT_NAMES.get(e.get('type'), e.get('type'))}" + (f" ({e['note']})" if e.get("note") else ""))
+        used = [e.get("type") for e in case.get("events") or [] if e.get("type") in CONDITIONS]
+        if used:
+            out += ["", "## Legal conditions this result relies on", "",
+                    "The count above treats these events as valid. The Act sets conditions the case file cannot prove; confirm each one with the client and the documents:", ""]
+            for t in dict.fromkeys(used):
+                sec, conds = CONDITIONS[t]
+                out.append(f"- **{sec}** ({EVENT_NAMES.get(t, t)}):")
+                out += [f"  - {c}" for c in conds]
         out += ["", "## What to do", ""]
         if v == "open":
             out.append(f"- File on or before {_d(r['last_day'])}. Do not plan to file on the last day: Section 4 helps only if the court is closed that day.")
