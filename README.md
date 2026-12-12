@@ -64,6 +64,30 @@ Headline metric: **exact last day**. A right verdict can come from a wrong date,
 
 Label mix: 88 in_time, 61 late, 61 open, 51 expired, 38 ask. Always guessing the most common verdict scores 29.4%. Full numbers are in `results/baseline_bench299.json` and the method is in `results/README_baseline.txt`. The baseline cost about $25 of Adaption inference.
 
+### Letting the engine count makes errors safer
+
+`eval/analyze.py` looks past accuracy at the errors that hurt a client. A **dangerous error** gives more time than the law does: a later last day, or "in time" when the case is already late. Same nine models, same 299 cases:
+
+| | Model computes the deadline | Model reads, engine counts |
+|---|---|---|
+| Dangerous errors, all 9 models | 201 | **33** (−84%) |
+
+Even when a hosted model picked the right article, computing the date itself gave the wrong last day in 14% (Nemotron) to 78% (Gemma-4-26B) of cases; Qwen3.5-397B was wrong in 34% and DeepSeek V4 Flash in 27%. When the model only reads, the main error left is choosing the wrong article, which is what the trained 4B reader is for. Full breakdown, including error causes and per-language accuracy: `results/analysis_hosted.json`.
+
+### Eleven real judgments
+
+`data/real_cases_v1.json` holds 6 Supreme Court and 5 Delhi High Court cases entered with the dates in each judgment. The Reckoner reaches the court's verdict in **11 of 11** and the court's exact last day in **6 of 6** judgments that state one, including a COVID-19 extension to 11.10.2023 (Anupam Gupta v. Hershit Kumar Gupta, Delhi HC, 2026). Eight cases have client accounts written only from the judgments' facts; the Kaggle notebook tests the models on them.
+
+### How the engine is checked
+
+| Check | Result |
+|---|---|
+| `test_reckoner.py`, hand-worked legal cases | all pass |
+| `test_properties.py`, 12 legal rules on 4,000 random case files (filing on the last day is in time, an oral promise never helps, a missing date makes it ask, and so on) | 12 of 12 hold |
+| Python engine vs the JavaScript engine used to make the data, 3,011 cases | 3,011 of 3,011 agree |
+| Python engine vs the browser demo's engine, including every reason word for word | 3,011 of 3,011 agree |
+| Real judgments | 11 of 11 verdicts, 6 of 6 last days |
+
 ### AutoScientist training
 
 | Training data | Rows | Best win rate vs base Qwen3.5-4B |
@@ -112,7 +136,10 @@ Both are LoRA adapters (r 64) on `Qwen/Qwen3.5-4B`, trained on `Qwen3_5ForCondit
 | `pipeline/` | The same pipeline in JavaScript (Reckoner, generator, scorer, Adaption API runner) |
 | `eval/score.py` | The scorer used for every number in this README |
 | `eval/build_notebook.py` | Builds the self-contained Kaggle head-to-head notebook |
-| `data/` | 3,000 gold case files and the 299 test ids |
+| `data/` | 3,000 gold case files, the 299 test cases and 11 real judgments |
+| `benchmark/` | PARISIMA-Bench release: the 299 cases, the real judgments, all hosted-model answers, dataset card |
+| `web/` | The live demo: the engine in the browser, with every step explained |
+| `test_properties.py` | Property tests: 12 legal rules on 4,000 random case files |
 | `results/` | Baseline scores, Visualize findings, figures |
 | `docs/` | Invent spec and the legal checks behind it |
 
@@ -120,6 +147,9 @@ Both are LoRA adapters (r 64) on `Qwen/Qwen3.5-4B`, trained on `Qwen3_5ForCondit
 
 ```bash
 python test_reckoner.py                      # engine checks
+python test_properties.py                    # 12 legal properties on 4,000 random cases
+node eval/crosscheck_js_py.js                # Python vs JavaScript engines
+python eval/analyze.py                       # dangerous errors, error causes, per language
 python gen_cases.py 100 --seed 7 --out /tmp/cases.jsonl
 python -c "import json,sys; sys.path[:0]=['.','eval']; from score import *; \
 rows=[json.loads(l) for l in open('data/gold_cases_3000.jsonl')]; \
