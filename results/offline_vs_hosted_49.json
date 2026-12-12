@@ -1,0 +1,49 @@
+{
+ "n": 49,
+ "offline_q4_exact_last_day_pct": 95.9,
+ "article_pct": 91.8,
+ "dangerous_errors": 0,
+ "with_guard": {
+  "answered": 46,
+  "answered_correct": 46,
+  "held_for_confirmation": 3,
+  "wrong_deadlines_shown": 0,
+  "held": [
+   [
+    "pj00105",
+    "bn",
+    "the account names the High Court, so the appeal is under Article 116(a), not 116(b)"
+   ],
+   [
+    "pj00186",
+    "hi",
+    "the account names the High Court, so the appeal is under Article 116(a), not 116(b)"
+   ],
+   [
+    "pj00114",
+    "te",
+    "the account names the High Court, so the appeal is under Article 116(a), not 116(b)"
+   ]
+  ]
+ },
+ "hosted_same_49_exact_last_day_pct": {
+  "deepseek-v4-flash|reader": 59.2,
+  "deepseek-v4-flash|direct": 44.9,
+  "nemotron-SEA-LION-v4.8-120b-a12b|direct": 40.8,
+  "qwen3.5-397b|direct": 38.8,
+  "qwen3.5-397b|reader": 36.7,
+  "glm-5.3-flash|reader": 32.7,
+  "glm-5.3-flash|direct": 32.7,
+  "glm-5.2|direct": 30.6,
+  "gemma-4-31b-it|direct": 30.6,
+  "qwen-SEA-LION-v5-397b-a17b-plus|reader": 28.6,
+  "glm-5.2|reader": 26.5,
+  "qwen-SEA-LION-v5-397b-a17b-plus|direct": 24.5,
+  "gemma-4-31b-it|reader": 16.3,
+  "gemma-4-26b-a4b-it|direct": 10.2,
+  "nemotron-SEA-LION-v4.8-120b-a12b|reader": 8.2,
+  "qwen3.8-27b|direct": 2.0,
+  "gemma-4-26b-a4b-it|reader": 2.0,
+  "qwen3.8-27b|reader": 0.0
+ }
+}
