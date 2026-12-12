@@ -64,3 +64,11 @@ The accounts are synthetic, written by a model from verified facts; real account
 ## Citation
 
 Srija Malhar, *PARISIMA-Bench: limitation deadlines for Indian civil cases*, 2026. Built for the Adaptive Intelligence Challenge by Adaption, hosted on HackCulture.
+
+## Real judgments as model inputs
+
+`real_accounts.jsonl` holds 8 client accounts written only from the facts of real Supreme Court and Delhi High Court judgments, with the court's verdict and, where the court stated it, the court's last day. The PARISIMA Reckoner reaches the court's verdict in 11 of 11 judgments and the court's last day in 6 of 6; these 8 accounts test the reader on the same cases.
+
+## Leakage
+
+All 3,317 rows of the two PARISIMA training sets were checked against these 299 accounts: 0 identical accounts and no training account with more than 20% of its word 8-grams in the benchmark ([audit](https://github.com/SrijaMalhar/PARISIMA/blob/main/results/decontamination_audit.md)).
