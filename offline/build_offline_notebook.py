@@ -40,7 +40,7 @@ BASE = "Qwen/Qwen3.5-4B"
 QUANTS = ["Q4_K_M", "Q8_0"]          # Q4_K_M is the laptop file; Q8_0 is the near-lossless one
 EVAL_QUANTS = ["Q4_K_M"]             # quantized files to score on the CPU (add "Q8_0" if you have time)
 N_PER_LANG = 7                       # 7 cases per language x 7 languages = 49 cases, stratified and fixed
-UPLOAD_TO_HF = False                 # True: upload the bundle to HF_REPO using the Kaggle secret HF_TOKEN
+UPLOAD_TO_HF = True                  # uploads the bundle to HF_REPO if the Kaggle secret HF_TOKEN exists; skipped otherwise
 HF_REPO = "Srija9632/parisima-reader-4b-GGUF"
 NAME = "parisima-reader-4b\"""")
 
@@ -292,10 +292,16 @@ The output is a computation for a lawyer to check, not legal advice.
 \"\"\"
 open(f"{bundle}/README.md", "w").write(card)
 print(card[:3000])
+token = None
 if UPLOAD_TO_HF:
-    from kaggle_secrets import UserSecretsClient
+    try:
+        from kaggle_secrets import UserSecretsClient
+        token = UserSecretsClient().get_secret("HF_TOKEN")
+    except Exception:
+        print("No HF_TOKEN secret attached, so nothing was uploaded. The bundle is in this notebook's Output.")
+if token:
     from huggingface_hub import HfApi
-    api = HfApi(token=UserSecretsClient().get_secret("HF_TOKEN"))
+    api = HfApi(token=token)
     api.create_repo(HF_REPO, exist_ok=True)
     api.upload_folder(folder_path=bundle, repo_id=HF_REPO, commit_message="PARISIMA reader GGUF build with offline results")
     print("uploaded to https://huggingface.co/" + HF_REPO)""")
