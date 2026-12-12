@@ -1,0 +1,189 @@
+"""Builds parisima_headtohead_kaggle.ipynb: one self-contained notebook (code + 299 test cases embedded)."""
+import base64, gzip, json, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+stories_path = Path(sys.argv[1])
+gold = {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / "data/gold_cases_3000.jsonl", encoding="utf-8")}
+rows = []
+for l in open(stories_path, encoding="utf-8"):
+    s = json.loads(l)
+    g = gold[s["id"]]
+    rows.append({"id": s["id"], "lang": g["lang"], "story": s["story"], "case": g["case"], "label": g["label"]})
+assert len(rows) == 299, len(rows)
+test_jsonl = "\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n"
+(ROOT / "data/test_299.jsonl").write_text(test_jsonl, encoding="utf-8")
+B64 = base64.b64encode(gzip.compress(test_jsonl.encode("utf-8"), 9)).decode()
+
+READER = open(ROOT / "prompts.py").read().split('READER_INSTRUCTIONS = """')[1].split('"""')[0]
+reckoner_src = (ROOT / "reckoner.py").read_text()
+score_src = (ROOT / "eval/score.py").read_text()
+baseline = json.load(open(ROOT / "results/baseline_bench299.json"))
+NAMES = {"deepseek-v4-flash": "DeepSeek V4 Flash", "qwen3.5-397b": "Qwen3.5-397B", "nemotron-SEA-LION-v4.8-120b-a12b": "Nemotron SEA-LION 120B",
+         "gemma-4-31b-it": "Gemma-4-31B", "glm-5.3-flash": "GLM-5.3-flash", "qwen-SEA-LION-v5-397b-a17b-plus": "Qwen SEA-LION v5 397B",
+         "glm-5.2": "GLM-5.2", "gemma-4-26b-a4b-it": "Gemma-4-26B", "qwen3.8-27b": "Qwen3.8-27B"}
+best = {}
+for r in baseline:
+    m = NAMES.get(r["model"], r["model"])
+    if r["last_day"] > best.get(m, (-1,))[0]:
+        best[m] = (r["last_day"], r["kind"], r["article"], r["json"], r["last_day_of_completed"], r["done"])
+
+cells = []
+def md(s): cells.append({"cell_type": "markdown", "metadata": {}, "source": s})
+def code(s): cells.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": s})
+
+md("""# PARISIMA head-to-head: can a 4B model trained on verified data beat 9 large hosted models?
+
+**The task.** A client describes an Indian civil dispute in English, Hindi, Marathi, Tamil, Telugu, Kannada or Bengali. The model writes a case-file JSON; the PARISIMA Reckoner (a deterministic rule engine for the Limitation Act, 1963) computes the last day to file and the verdict.
+
+**This notebook** runs three Qwen3.5-4B models on the same 299 test cases the 9 hosted models faced:
+1. the untrained base model,
+2. PARISIMA trained on 1,390 verified rows,
+3. PARISIMA trained on 1,927 verified rows,
+
+and scores them with exactly the same rules as the 9-model baseline. **Headline metric: exact last day.** Every percentage is over all 299 cases; an unparseable answer counts as wrong.
+
+Everything needed is inside this notebook: the Reckoner, the scorer and the 299 test cases. Turn on a GPU (T4 is enough) and run all cells. Decoding is greedy, so results are reproducible.""")
+code("!pip -q install -U transformers peft accelerate")
+code("%%writefile reckoner.py\n" + reckoner_src)
+code("%%writefile score.py\n" + score_src)
+code("import base64, gzip\nB64 = " + json.dumps(B64) + "\nopen('test_299.jsonl', 'wb').write(gzip.decompress(base64.b64decode(B64)))\nprint('test cases written')")
+code("""import json, time, torch
+from collections import defaultdict, Counter
+from score import score_reader, summarise
+rows = [json.loads(l) for l in open("test_299.jsonl", encoding="utf-8")]
+print(len(rows), "cases |", dict(Counter(r["lang"] for r in rows)), "|", dict(Counter(r["label"]["status"] if r["label"]["status"] == "ask" else r["label"]["verdict"] for r in rows)))
+
+# Sanity check: the gold case files must score 100% through the Reckoner.
+assert summarise([score_reader(json.dumps(r["case"]), r["case"], r["label"]) for r in rows])["last_day"] == 100.0
+print("Reckoner self-check passed")
+
+BASE = "Qwen/Qwen3.5-4B"
+ADAPTERS = {
+    "PARISIMA 4B, verified 1,390": "Srija9632/adaption_indian_civil_case_extraction",
+    "PARISIMA 4B, verified 1,927": "Srija9632/adaption_indian_civil_dispute_extract",
+}
+MAX_NEW, BATCH = 512, 8""")
+code("READER_INSTRUCTIONS = " + json.dumps(READER) + "\n\ndef prompt_of(story):\n    return READER_INSTRUCTIONS + \"\\n\\nClient's account:\\n\" + story")
+code("""import transformers
+from transformers import AutoTokenizer
+from peft import PeftModel
+# The adapters were trained on Qwen3_5ForConditionalGeneration (see their config.json), so load that exact class:
+# a different class names the layers differently and PEFT would silently skip the LoRA weights.
+ModelCls = getattr(transformers, "Qwen3_5ForConditionalGeneration", None) or transformers.AutoModelForImageTextToText
+tok = AutoTokenizer.from_pretrained(BASE)
+tok.padding_side = "left"
+if tok.pad_token is None:
+    tok.pad_token = tok.eos_token
+
+def load_base(dtype):
+    m = ModelCls.from_pretrained(BASE, dtype=dtype, device_map="auto")
+    m.eval()
+    return m
+
+dtype = torch.bfloat16 if torch.cuda.is_available() and torch.cuda.is_bf16_supported() else torch.float16
+base = load_base(dtype)
+print("loaded", type(base).__name__, dtype, "on", torch.cuda.device_count(), "GPU(s)")
+
+def chat(p):
+    msgs = [{"role": "user", "content": p}]
+    try:
+        return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
+    except TypeError:
+        return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+
+@torch.no_grad()
+def generate_for(model, idx_list):
+    texts = {}
+    order = sorted(idx_list, key=lambda i: len(rows[i]["story"]))   # length-sorted batches waste less padding
+    for k in range(0, len(order), BATCH):
+        idx = order[k:k + BATCH]
+        enc = tok([chat(prompt_of(rows[i]["story"])) for i in idx], return_tensors="pt", padding=True).to(model.device)
+        gen = model.generate(**enc, max_new_tokens=MAX_NEW, do_sample=False, pad_token_id=tok.pad_token_id)
+        for i, t in zip(idx, tok.batch_decode(gen[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)):
+            texts[i] = t
+    return texts
+
+def generate_all(model):
+    t = generate_for(model, list(range(len(rows))))
+    return [t[i] for i in range(len(rows))]
+
+# fp16 guard: T4 GPUs have no bfloat16, and fp16 can overflow into empty or "!!!!" output. Smoke-test 4 cases first.
+smoke = generate_for(base, list(range(4)))
+if dtype == torch.float16 and sum(1 for v in smoke.values() if "{" in v) == 0:
+    print("fp16 output looks broken, reloading in float32 across all GPUs")
+    del base; torch.cuda.empty_cache()
+    dtype = torch.float32
+    base = load_base(dtype)
+    smoke = generate_for(base, list(range(4)))
+print("smoke test:", [v[:80] for v in smoke.values()])
+
+def evaluate(name, texts):
+    res = [score_reader(t, r["case"], r["label"]) for t, r in zip(texts, rows)]
+    s = summarise(res)
+    by_lang = defaultdict(list)
+    for r, x in zip(rows, res):
+        by_lang[r["lang"]].append(x["last_day"])
+    s["last_day_by_lang"] = {k: round(100 * sum(v) / len(v), 1) for k, v in sorted(by_lang.items())}
+    print(f"{name:30s} json {s['json']:5.1f} | article {s['article']:5.1f} | verdict {s['verdict']:5.1f} | EXACT LAST DAY {s['last_day']:5.1f}")
+    print("   exact last day by language:", s["last_day_by_lang"])
+    return s""")
+code("""results, raw = {}, {}
+t = time.time()
+raw["Qwen3.5-4B base (untrained)"] = generate_all(base)
+results["Qwen3.5-4B base (untrained)"] = evaluate("Qwen3.5-4B base (untrained)", raw["Qwen3.5-4B base (untrained)"])
+print(f"{(time.time() - t) / 60:.1f} min")""")
+code("""for name, repo in ADAPTERS.items():
+    t = time.time()
+    model = PeftModel.from_pretrained(base, repo)
+    model.eval()
+    # Proof the adapter really loaded: LoRA B matrices start at zero, so trained ones must be non-zero.
+    lora_b = [p for n, p in model.named_parameters() if "lora_B" in n]
+    norm = sum(float(p.detach().float().abs().sum()) for p in lora_b)
+    assert lora_b and norm > 0, f"{repo}: LoRA weights did not load"
+    print(f"{name}: {len(lora_b)} LoRA matrices loaded, |B| = {norm:.1f}")
+    raw[name] = generate_all(model)
+    results[name] = evaluate(name, raw[name])
+    base = model.unload()
+    print(f"{(time.time() - t) / 60:.1f} min")""")
+code("# The 9 hosted models on the same 299 cases, same scoring (best of their two modes: direct, or reader + Reckoner)\nBASELINE = " + json.dumps({m: {"last_day": v[0], "mode": v[1], "article": v[2], "json": v[3], "last_day_of_completed": v[4], "completed": v[5]} for m, v in sorted(best.items(), key=lambda x: -x[1][0])}, indent=1) + """
+board = [(k, v["last_day"], "PARISIMA" in k or "base" in k) for k, v in results.items()] + [(k, v["last_day"], False) for k, v in BASELINE.items()]
+board.sort(key=lambda x: -x[1])
+print("EXACT LAST DAY, 299 cases, 7 languages (a failed or unparseable answer counts as wrong)")
+for rank, (k, v, ours) in enumerate(board, 1):
+    extra = f"   (hosted API finished {BASELINE[k]['completed']}/299; {BASELINE[k]['last_day_of_completed']:.1f}% of those)" if k in BASELINE else "   <-- 4B, runs locally, answers all 299"
+    print(f"{rank:2d}. {v:5.1f}%  {k}{extra}")""")
+code("""# Paired check against the best hosted model. DeepSeek V4 Flash (reader + Reckoner) returned an answer for 273 of the
+# 299 cases and got the exact last day on 63.7% of those 273. Score our models on exactly the same 273 cases.
+DEEPSEEK_UNFINISHED = {f"pj{i:05d}" for i in [63, 81, 135, 165, 231, 246, 324, 327, 351, 360, 393, 417, 453, 489, 546, 579, 606,
+                                                696, 717, 720, 723, 756, 774, 858, 870, 873]}
+subset = [i for i, r in enumerate(rows) if r["id"] not in DEEPSEEK_UNFINISHED]
+assert len(subset) == 273, len(subset)
+for name, texts in raw.items():
+    hits = sum(score_reader(texts[i], rows[i]["case"], rows[i]["label"])["last_day"] for i in subset)
+    results[name]["last_day_on_deepseek_273"] = round(100 * hits / len(subset), 1)
+    print(f"{name:30s} exact last day on DeepSeek's 273 finished cases: {100 * hits / len(subset):5.1f}%   (DeepSeek: 63.7%)")""")
+code("""import matplotlib.pyplot as plt
+names = [b[0] for b in board][::-1]; vals = [b[1] for b in board][::-1]
+colors = ["#f47230" if "PARISIMA" in n else ("#9c9c9c" if "base" in n else "#257de0") for n in names]
+fig, ax = plt.subplots(figsize=(10, 6.5))
+ax.barh(names, vals, color=colors, edgecolor="white", linewidth=2)
+for i, v in enumerate(vals):
+    ax.text(v + 1, i, f"{v:.1f}%", va="center")
+ax.set_xlim(0, 100); ax.set_xlabel("Exact last day correct (%)")
+ax.set_title("PARISIMA 4B vs 9 large hosted models, 299 cases in 7 languages")
+for s in ["top", "right"]: ax.spines[s].set_visible(False)
+plt.tight_layout(); plt.savefig("headtohead.png", dpi=150); plt.show()
+
+json.dump({"results": results, "baseline": BASELINE}, open("headtohead_results.json", "w"), indent=2)
+with open("headtohead_outputs.jsonl", "w", encoding="utf-8") as f:
+    for i, r in enumerate(rows):
+        f.write(json.dumps({"id": r["id"], "lang": r["lang"], **{k: v[i] for k, v in raw.items()}}, ensure_ascii=False) + "\\n")
+print("saved headtohead_results.json, headtohead_outputs.jsonl, headtohead.png")""")
+
+nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+      "language_info": {"name": "python"}, "kaggle": {"accelerator": "nvidiaTeslaT4", "isGpuEnabled": True, "isInternetEnabled": True}},
+      "nbformat": 4, "nbformat_minor": 5}
+out = ROOT / "eval/parisima_headtohead_kaggle.ipynb"
+json.dump(nb, open(out, "w"), indent=1, ensure_ascii=False)
+print("wrote", out, round(out.stat().st_size / 1024), "KB;", len(rows), "cases")
