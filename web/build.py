@@ -33,7 +33,13 @@ for r in realD:
     r["c"] = r
 changes = [{"from": "116(b)", "to": "116", "n": 53}, {"from": "21", "to": "19", "n": 40}, {"from": "54", "to": "55", "n": 32}, {"from": "14", "to": "15", "n": 30},
            {"from": "116(a)", "to": "116", "n": 25}, {"from": "113", "to": "19", "n": 21}, {"from": "22", "to": "19", "n": 15}, {"from": "123", "to": "164", "n": 12}]
-data = {"real": [{kk: v for kk, v in r.items() if kk != "c"} for r in realD], "examples": examples, "board": board, "danger": danger, "changes": changes}
+tests = [json.loads(l) for l in open(R / "data/test_299.jsonl", encoding="utf-8")]
+samples = []
+for lang in ("en", "hi", "mr", "ta", "te", "kn", "bn"):
+    pick = next(t for t in tests if t["lang"] == lang and t["label"]["status"] != "ask")
+    samples.append({"lang": lang, "story": pick["story"]})
+data = {"real": [{kk: v for kk, v in r.items() if kk != "c"} for r in realD], "examples": examples, "board": board, "danger": danger, "changes": changes,
+        "samples": samples}
 G = json.load(open(R / "results/guard_eval.json"))["total"]
 assert G["dangerous"] == 33 and G["silent_wrong"] == 36
 html = (R / "web/template.html").read_text()
@@ -46,4 +52,6 @@ html = html.replace("const PRE = D.real.map((c) => ({ id: c.id, label:", "const 
 html = html.replace("label: c.name + \" (\" + c.court.replace(\" of India\", \"\").replace(\" (3 judges)\", \"\") + \", \" + c.decided.slice(0, 4) + \")\", c }))",
                     "label: c.name + \" (\" + c.court.replace(\" of India\", \"\").replace(\" (3 judges)\", \"\") + \", \" + c.decided.slice(0, 4) + \")\", c: c }))")
 (R / "web/index.html").write_text(html)
+(R / "release/live_space/index.html").write_text(html)
+(R / "release/space/index.html").write_text(html)
 print("wrote web/index.html", len(html) // 1024, "KB")
