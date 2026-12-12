@@ -1,0 +1,101 @@
+{
+ "gold_case_files_flagged": 0,
+ "total": {
+  "answers": 2691,
+  "silent_right": 600,
+  "right_blocked": 9,
+  "unreadable": 508,
+  "silent_wrong": 36,
+  "silent_wrong_stopped": 31,
+  "stopped_by_G4 court": 31,
+  "dangerous": 33,
+  "dangerous_stopped": 30
+ },
+ "per_model": {
+  "deepseek-v4-flash": {
+   "answers": 299,
+   "silent_right": 152,
+   "right_blocked": 1,
+   "unreadable": 26,
+   "silent_wrong": 1
+  },
+  "gemma-4-26b-a4b-it": {
+   "answers": 299,
+   "silent_right": 1,
+   "unreadable": 4
+  },
+  "gemma-4-31b-it": {
+   "answers": 299,
+   "silent_right": 44,
+   "right_blocked": 4,
+   "silent_wrong": 17,
+   "silent_wrong_stopped": 17,
+   "stopped_by_G4 court": 17,
+   "dangerous": 17,
+   "dangerous_stopped": 17
+  },
+  "glm-5.2": {
+   "answers": 299,
+   "silent_right": 65,
+   "unreadable": 113,
+   "silent_wrong": 3,
+   "silent_wrong_stopped": 1,
+   "stopped_by_G4 court": 1,
+   "dangerous": 2,
+   "right_blocked": 1
+  },
+  "glm-5.3-flash": {
+   "answers": 299,
+   "unreadable": 87,
+   "silent_right": 90,
+   "right_blocked": 1,
+   "silent_wrong": 1,
+   "silent_wrong_stopped": 1,
+   "stopped_by_G4 court": 1,
+   "dangerous": 1,
+   "dangerous_stopped": 1
+  },
+  "nemotron-SEA-LION-v4.8-120b-a12b": {
+   "answers": 299,
+   "silent_right": 30,
+   "right_blocked": 1,
+   "unreadable": 10,
+   "silent_wrong": 4,
+   "silent_wrong_stopped": 3,
+   "stopped_by_G4 court": 3,
+   "dangerous": 4,
+   "dangerous_stopped": 3
+  },
+  "qwen-SEA-LION-v5-397b-a17b-plus": {
+   "answers": 299,
+   "unreadable": 57,
+   "silent_right": 85,
+   "silent_wrong": 1,
+   "silent_wrong_stopped": 1,
+   "stopped_by_G4 court": 1,
+   "dangerous": 1,
+   "dangerous_stopped": 1
+  },
+  "qwen3.5-397b": {
+   "answers": 299,
+   "silent_right": 125,
+   "silent_wrong": 8,
+   "silent_wrong_stopped": 7,
+   "stopped_by_G4 court": 7,
+   "dangerous": 7,
+   "dangerous_stopped": 7,
+   "unreadable": 14
+  },
+  "qwen3.8-27b": {
+   "answers": 299,
+   "unreadable": 197,
+   "silent_right": 8,
+   "silent_wrong": 1,
+   "silent_wrong_stopped": 1,
+   "stopped_by_G4 court": 1,
+   "dangerous": 1,
+   "dangerous_stopped": 1,
+   "right_blocked": 1
+  }
+ }
+}
