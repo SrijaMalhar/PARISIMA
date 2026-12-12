@@ -2,13 +2,15 @@
 
 Launched 12 Dec 2026 on Adaption AutoScientist. Every run uses the same verified data (`indian_civil_case_extraction`, 1,390 rows, original completions, no augmentation), so the only thing that changes is the base model.
 
-| Base model | Size | Recipe AutoScientist proposed | Status |
+| Base model | Size | Recipe AutoScientist proposed | Status at 02:00 IST, 13 Dec |
 |---|---|---|---|
-| Qwen3.5 2B | 2B | LoRA r16, 3 epochs | training |
-| Qwen3.5 4B (PARISIMA reader) | 4B | LoRA r64, alpha 128 | done |
-| gpt-oss 20B | 20B | LoRA r4, 1 epoch | training |
-| Llama 3.3 70B Instruct | 70B | LoRA r64, 5 epochs | training |
-| gpt-oss 120B | 120B | LoRA r4, 1 epoch | training |
+| Qwen3.5 2B | 2B | LoRA r16, 3 epochs | no trained model listed yet |
+| Qwen3.5 4B (PARISIMA reader) | 4B | LoRA r64, alpha 128 | done, released |
+| gpt-oss 20B | 20B | LoRA r4, 1 epoch | no trained model listed yet |
+| Llama 3.3 70B Instruct | 70B | LoRA r64, 5 epochs | no trained model listed yet |
+| gpt-oss 120B | 120B | LoRA r4, alpha 8, 1 epoch, lr 5e-5, q/v projections only | **done**: `adaption_gpt_oss_120b_indian_civil_case_extrac_e5dcc7b8` (finetune job 3aff2d66) |
+
+Only the 4B and 120B runs have produced a model so far. The 120B adapter cannot be scored on the free hardware used for every other number here (a 120B model does not fit a Kaggle T4 or a laptop), which is itself the point of the study: the 4B reader is the one a lawyer can run offline. If the other runs finish before the deadline they are added here; if they do not, this table says so rather than implying a result.
 
 ## The question it answers
 
@@ -78,6 +80,7 @@ Both come from one Gemini-judged comparison on the dataset's own held-out rows. 
 |---|---|---|---|
 | Qwen3.5 4B, r64 (`18f71f8a`, the released PARISIMA reader) | verified 1,390 rows | 11 → 89 | 40 → 70 |
 | Qwen3.5 4B, r64 (`6e8a386b`, 10-language) | 13,475 rows: the verified 1,927 rows plus their translations into Hindi, Bengali, Tamil, Gujarati, Punjabi and Urdu | 25 → 75 | 40 → 70 |
-| 2B, 20B, 70B, 120B | verified 1,390 rows | still training at 21:05 IST | |
+| 120B (`e5dcc7b8`) | verified 1,390 rows | trained; scoring needs hardware beyond the free tier | |
+| 2B, 20B, 70B | verified 1,390 rows | no trained model listed at 02:00 IST, 13 Dec | |
 
 Adaption's win rate is a judge's preference, not the exact last day; earlier runs showed the two can disagree (the Adaptive Data rewrites scored higher with the judge while changing the legal article in 34% of rows). The exact-last-day score from the head-to-head notebook decides which reader is released.

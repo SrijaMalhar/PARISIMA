@@ -216,7 +216,7 @@ I reported both issues to the Adaption team with dataset ids and row-level examp
 | **Forge on the Act** | The Limitation Act, 1963 PDF read into 38 sections, and a 20,000-row job (running) that writes statute-grounded answers under a Blueprint: cite the section or article, state periods exactly, say when the text does not answer | `docs/model_size_study.md` |
 | **Self-improving stack** | `stack/deepseek-v4-flash-1` deployed live (its first test returned the right 116(a)); its job is to relabel invented accounts, with every label kept only if the guard and the Reckoner accept it | `docs/adaption_stack.md` |
 
-Every referral credit is accounted for, job by job, in [`docs/model_size_study.md`](docs/model_size_study.md).
+Every feature with the Adaption id to look it up: [`docs/adaption_evidence.md`](docs/adaption_evidence.md). Every referral credit, job by job: [`docs/model_size_study.md`](docs/model_size_study.md).
 
 ## Released openly
 
