@@ -1,5 +1,6 @@
 """Runs the offline GGUF notebook end to end on CPU with the tiny random Qwen3.5 model instead of the 4B model."""
 import json, os, re, subprocess, sys
+sys.path.insert(0, os.getcwd())
 from IPython.core.inputtransformer2 import TransformerManager
 TINY = os.environ.get("TINY_DIR", os.path.dirname(os.path.abspath(__file__)))
 nb = json.load(open(sys.argv[1]))
