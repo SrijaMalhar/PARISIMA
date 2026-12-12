@@ -19,6 +19,8 @@ READER = open(ROOT / "prompts.py").read().split('READER_INSTRUCTIONS = """')[1].
 reckoner_src = (ROOT / "reckoner.py").read_text()
 score_src = (ROOT / "eval/score.py").read_text()
 analyze_src = (ROOT / "eval/analyze.py").read_text()
+guard_src = (ROOT / "guard.py").read_text()
+SHIFT_B64 = base64.b64encode(gzip.compress((ROOT / "data/test_shifted.jsonl").read_bytes(), 9)).decode()
 baseline = json.load(open(ROOT / "results/baseline_bench299.json"))
 PERCASE = json.load(open(ROOT / "results/baseline_percase_lastday.json"))
 REAL = [c for c in json.load(open(ROOT / "data/real_cases_v1.json")) if c["in_model_test"]]
@@ -51,6 +53,7 @@ code("!pip -q install -U transformers peft accelerate")
 code("%%writefile reckoner.py\n" + reckoner_src)
 code("%%writefile score.py\n" + score_src)
 code("%%writefile analyze.py\n" + analyze_src)
+code("%%writefile guard.py\n" + guard_src)
 code("import base64, gzip\nB64 = " + json.dumps(B64) + "\nopen('test_299.jsonl', 'wb').write(gzip.decompress(base64.b64decode(B64)))\nprint('test cases written')")
 code("""import json, time, torch
 from collections import defaultdict, Counter
@@ -81,7 +84,9 @@ for k, d in enumerate(found):
 if ABLATION_HF:
     ADAPTERS["Ablation: Adaptive Data rewrites (HF)"] = ABLATION_HF
 print("models to run:", json.dumps(ADAPTERS, indent=1))
-MAX_NEW, BATCH = 512, 8""")
+MAX_NEW, BATCH = 512, 8
+# Extra sections. Each costs GPU time; the base-model pass below prints an estimate so you can switch them off.
+RUN_DISTRACTOR, RUN_METAMORPHIC, RUN_CONSISTENCY = True, True, True""")
 code("READER_INSTRUCTIONS = " + json.dumps(READER) + "\n\ndef prompt_of(story):\n    return READER_INSTRUCTIONS + \"\\n\\nClient's account:\\n\" + story")
 code("""import transformers
 from transformers import AutoTokenizer
@@ -136,6 +141,37 @@ if dtype == torch.float16 and sum(1 for v in smoke.values() if "{" in v) == 0:
     smoke = generate_for(base, list(range(4)))
 print("smoke test:", [v[:80] for v in smoke.values()])
 
+from guard import check
+from reckoner import reckon
+
+def guard_stats(texts, rows_):
+    # What would a client actually be told? Count the deadlines the system gives, before and after the grounding guard.
+    c = Counter()
+    for t, r in zip(texts, rows_):
+        o = parse_json(t)
+        if o is None:
+            c["unreadable"] += 1; continue
+        try:
+            rk = reckon(o).to_dict()
+        except Exception:
+            rk = {"status": "invalid"}
+        lab = r["label"]
+        if rk["status"] != "decided":
+            continue
+        ok = check(o, r["story"])["ok"]
+        right = lab["status"] != "ask" and rk["last_day"] == lab["last_day"]
+        dang = lab["status"] != "ask" and (rk["last_day"] > lab["last_day"] or (lab["verdict"] in ("late", "expired") and rk["verdict"] in ("in_time", "open")))
+        c["deadlines"] += 1; c["deadlines_right"] += right; c["dangerous"] += dang
+        if ok:
+            c["deadlines_after_guard"] += 1; c["right_after_guard"] += right; c["dangerous_after_guard"] += dang
+        elif right:
+            c["right_blocked"] += 1
+    c["wrong_deadlines"] = c["deadlines"] - c["deadlines_right"]
+    c["wrong_deadlines_after_guard"] = c["deadlines_after_guard"] - c["right_after_guard"]
+    c["deadline_right_%"] = round(100 * c["deadlines_right"] / max(1, c["deadlines"]), 1)
+    c["deadline_right_after_guard_%"] = round(100 * c["right_after_guard"] / max(1, c["deadlines_after_guard"]), 1)
+    return dict(c)
+
 def evaluate(name, texts):
     res = [score_reader(t, r["case"], r["label"]) for t, r in zip(texts, rows)]
     s = summarise(res)
@@ -148,13 +184,20 @@ def evaluate(name, texts):
     print(f"   dangerous errors (more time than the law gives): {a['dangerous_errors']} | invented a deadline on {a['invented_deadline_on_ask_cases']} of {a['ask_cases']} missing-date cases | error causes: {a['error_causes']}")
     print(f"{name:30s} json {s['json']:5.1f} | article {s['article']:5.1f} | verdict {s['verdict']:5.1f} | EXACT LAST DAY {s['last_day']:5.1f}")
     print("   exact last day by language:", s["last_day_by_lang"])
+    g = s["guard"] = guard_stats(texts, rows)
+    print(f"   grounding guard: wrong deadlines {g['wrong_deadlines']} -> {g['wrong_deadlines_after_guard']}, dangerous {g['dangerous']} -> {g['dangerous_after_guard']}, "
+          f"correct deadlines held back {g.get('right_blocked', 0)} | a deadline given is right {g['deadline_right_%']}% -> {g['deadline_right_after_guard_%']}%")
     return s""")
 code("""results, raw = {}, {}
 t = time.time()
 raw["Qwen3.5-4B base (untrained)"] = generate_all(base)
 results["Qwen3.5-4B base (untrained)"] = evaluate("Qwen3.5-4B base (untrained)", raw["Qwen3.5-4B base (untrained)"])
 results["Qwen3.5-4B base (untrained)"]["seconds_per_case_T4"] = round((time.time() - t) / len(rows), 2)
-print(f"{(time.time() - t) / 60:.1f} min")""")
+spc = (time.time() - t) / len(rows); n_m = len(ADAPTERS) + 1
+print(f"{(time.time() - t) / 60:.1f} min for the base model ({spc:.2f} s per case)")
+print(f"Estimated time still to go: trained models {spc * 299 * (n_m - 1) / 60:.0f} min"
+      f" | distractor {spc * 129 * n_m / 60:.0f} | metamorphic {spc * 105 * n_m / 60:.0f} | self-consistency about {spc * 299 * 2 / 60:.0f} min."
+      " Set RUN_DISTRACTOR / RUN_METAMORPHIC / RUN_CONSISTENCY to False in the settings cell to skip one.")""")
 code("""for name, repo in ADAPTERS.items():
     t = time.time()
     model = PeftModel.from_pretrained(base, repo)
@@ -236,6 +279,52 @@ for name in raw:
               f" | only verified right {x}, only rewrites right {y}, McNemar p = {pv:.2g}")
         results[name]["judge_win_rate"] = 89.1
         results[name]["mcnemar_vs_verified_1390"] = {"only_verified_right": x, "only_ablation_right": y, "p": pv}""")
+md("""## Does it know when it does not know?
+The best trained model answers each case 4 more times with sampling (temperature 0.7). The Reckoner turns every answer into an outcome. If the answers disagree, the system asks a lawyer instead of giving a deadline. The table shows how many deadlines it still gives (coverage) and how often they are right, at each level of agreement. The last row uses the grounding guard alone.""")
+code("""K = 4
+def outcome(t):
+    o = parse_json(t)
+    if o is None:
+        return ("unreadable", None)
+    try:
+        rk = reckon(o).to_dict()
+    except Exception:
+        return ("invalid", None)
+    return (rk["status"], rk.get("last_day"))
+if RUN_CONSISTENCY:
+    best = max([n for n in raw if n in ADAPTERS], key=lambda n: results[n]["last_day"])
+    m = PeftModel.from_pretrained(base, ADAPTERS[best]); m.eval()
+    torch.manual_seed(0)
+    samples = {}
+    order = sorted(range(len(rows)), key=lambda i: len(rows[i]["story"]))
+    t0 = time.time()
+    with torch.no_grad():
+        for k in range(0, len(order), 4):
+            b = order[k:k + 4]
+            enc = tok([chat(prompt_of(rows[i]["story"])) for i in b], return_tensors="pt", padding=True).to(m.device)
+            g = m.generate(**enc, max_new_tokens=MAX_NEW, do_sample=True, temperature=0.7, top_p=0.95,
+                           num_return_sequences=K, pad_token_id=tok.pad_token_id)
+            dec = tok.batch_decode(g[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)
+            for j, i in enumerate(b):
+                samples[i] = dec[j * K:(j + 1) * K]
+    base = m.unload()
+    print(f"{best}: {K} samples per case in {(time.time() - t0) / 60:.1f} min")
+    curve = []
+    for need in (K + 1, K, K - 1, 0):
+        given = right = dang = 0
+        for i, r in enumerate(rows):
+            g0 = outcome(raw[best][i])
+            agree = 1 + sum(outcome(t) == g0 for t in samples[i])
+            o = parse_json(raw[best][i])
+            if g0[0] == "decided" and o is not None and check(o, r["story"])["ok"] and agree >= need:
+                lab = r["label"]
+                given += 1
+                right += lab["status"] != "ask" and g0[1] == lab["last_day"]
+                dang += lab["status"] != "ask" and g0[1] > lab["last_day"]
+        row = {"rule": f"{need} of {K + 1} answers agree" if need else "grounding guard only", "deadlines_given": given,
+               "coverage_%": round(100 * given / len(rows), 1), "right_when_given_%": round(100 * right / max(1, given), 1), "later_than_the_law": dang}
+        curve.append(row); print(row)
+    results[best]["self_consistency"] = curve""")
 code("""# Robustness: add one irrelevant dated sentence to every English account (a wedding, an office move).
 # A good reader ignores it; a weak one may take it as the start date or the filing date.
 import random, re
@@ -274,7 +363,7 @@ def gen_stories(model, idx, stories):
     return out
 
 robust = {}
-for name, repo in {"Qwen3.5-4B base (untrained)": None, **ADAPTERS}.items():
+for name, repo in ({"Qwen3.5-4B base (untrained)": None, **ADAPTERS} if RUN_DISTRACTOR else {}).items():
     m = base if repo is None else PeftModel.from_pretrained(base, repo)
     m.eval()
     outs = gen_stories(m, eng, distracted)
@@ -285,6 +374,28 @@ for name, repo in {"Qwen3.5-4B base (untrained)": None, **ADAPTERS}.items():
     if repo is not None:
         base = m.unload()
 results["robustness_distractor"] = robust""")
+md("""## Metamorphic test: move every date
+The same accounts with every date moved by the same number of days (400 to 2,400), written back in the same format and the same digits. The Reckoner recomputes the gold answer, so it stays exact. A model that reads copies the new dates; one that leans on patterns from training drifts. 15 accounts per language, fixed.""")
+code("""SHIFT_B64 = """ + json.dumps(SHIFT_B64) + """
+shifted = [json.loads(l) for l in gzip.decompress(base64.b64decode(SHIFT_B64)).decode("utf-8").splitlines()]
+by_l = defaultdict(list)
+for x in shifted:
+    by_l[x["lang"]].append(x)
+sub = [x for lang in sorted(by_l) for x in sorted(by_l[lang], key=lambda x: x["id"])[:15]]
+pos = {r["id"]: i for i, r in enumerate(rows)}
+meta = {}
+for name, repo in ({"Qwen3.5-4B base (untrained)": None, **ADAPTERS} if RUN_METAMORPHIC else {}).items():
+    m = base if repo is None else PeftModel.from_pretrained(base, repo)
+    m.eval()
+    stories = {k: x["story"] for k, x in enumerate(sub)}
+    outs = gen_stories(m, list(stories), stories)
+    before = sum(score_reader(raw[name][pos[x["id"][:-1]]], rows[pos[x["id"][:-1]]]["case"], rows[pos[x["id"][:-1]]]["label"])["last_day"] for x in sub)
+    after = sum(score_reader(outs[k], x["case"], x["label"])["last_day"] for k, x in enumerate(sub))
+    meta[name] = {"original_dates_%": round(100 * before / len(sub), 1), "shifted_dates_%": round(100 * after / len(sub), 1), "n": len(sub)}
+    print(f"{name:30s} exact last day on {len(sub)} accounts: original dates {meta[name]['original_dates_%']}%  ->  every date shifted {meta[name]['shifted_dates_%']}%")
+    if repo is not None:
+        base = m.unload()
+results["metamorphic_date_shift"] = meta""")
 code("""# Real court cases: 8 client accounts written from the facts of reported judgments (Supreme Court and Delhi High Court).
 # Gold = what the court decided. The model reads the account, the Reckoner computes, and we compare with the court.
 REAL = json.loads(""" + json.dumps(json.dumps([{k: c[k] for k in ("id", "name", "court", "decided", "cite", "source", "account", "court_verdict", "court_last_day")} for c in REAL], ensure_ascii=False), ensure_ascii=False) + """)
@@ -301,7 +412,7 @@ for name, repo in models.items():
         with torch.no_grad():
             g = m.generate(**enc, max_new_tokens=MAX_NEW, do_sample=False, pad_token_id=tok.pad_token_id)
         texts.append(tok.decode(g[0, enc["input_ids"].shape[1]:], skip_special_tokens=True))
-    hits = []
+    hits, asks = [], []
     for c, t in zip(REAL, texts):
         o = parse_json(t)
         try:
@@ -309,13 +420,15 @@ for name, repo in models.items():
         except Exception:
             rk = {"status": "invalid"}
         ok = rk.get("verdict") == c["court_verdict"]
-        hits.append(ok)
-        print(f"  {name[:28]:28s} {c['id']} {c['name'][:40]:40s} court {c['court_verdict']:7s} model+Reckoner {str(rk.get('verdict')):7s} {'agrees' if ok else 'DIFFERS'}")
-    real_results[name] = {"agree": sum(hits), "n": len(hits), "outputs": texts}
+        guarded = o is not None and check(o, c["account"])["ok"]
+        hits.append(ok); asks.append(not guarded)
+        print(f"  {name[:28]:28s} {c['id']} {c['name'][:40]:40s} court {c['court_verdict']:7s} model+Reckoner {str(rk.get('verdict')):7s} {'agrees' if ok else 'DIFFERS'}{'' if guarded else '  (guard: asks to confirm)'}")
+    real_results[name] = {"agree": sum(hits), "n": len(hits), "guard_asks": sum(asks),
+                          "wrong_and_not_caught": sum(1 for h, a in zip(hits, asks) if not h and not a), "outputs": texts}
     print(f"{name}: agrees with the court in {sum(hits)} of {len(hits)} real cases\\n")
     if repo is not None:
         base = m.unload()
-results["real_cases"] = {k: {"agree": v["agree"], "n": v["n"]} for k, v in real_results.items()}""")
+results["real_cases"] = {k: {x: v[x] for x in ("agree", "n", "guard_asks", "wrong_and_not_caught")} for k, v in real_results.items()}""")
 code("""import matplotlib.pyplot as plt
 names = [b[0] for b in board][::-1]; vals = [b[1] for b in board][::-1]
 colors = ["#f47230" if "PARISIMA" in n else ("#9c9c9c" if "base" in n else "#257de0") for n in names]
