@@ -64,8 +64,9 @@ Honest limit: nobody can promise a one-sided win. The decisive unknown is C1, th
 5. **A grounding guard that stops wrong deadlines before a client sees them.** No model involved: every date in the case file must appear in the client's words (7 scripts), the dates must be in a possible order, the engine must accept the article, and the appeal court must match the account. On all 2,691 reader answers from the 9 hosted models it cut wrong deadlines from 36 to 5 and dangerous ones from 33 to 3, while flagging 0 of the 299 correct case files.
 6. **A lawyer-ready limitation note** with what to do next under Sections 3 and 5 (condonation for late appeals and applications, never for suits), checked on every late case in the test set.
 7. **A metamorphic test**: the same 299 accounts with every date moved by 400 to 2,400 days and the gold answer recomputed by the engine, so robustness is measured exactly, not guessed.
-8. **Offline and private.** A GGUF build that runs on a laptop, so a client's privileged account never leaves the lawyer's machine, with the cost of quantization measured on real cases. The pipeline is already proven end to end on a tiny model of the same architecture.
-9. **Seven Indian languages** (English, Hindi, Marathi, Tamil, Telugu, Kannada, Bengali) and a problem with scale: about 5 crore cases are pending in Indian courts, and limitation is the first bar every civil case must clear.
+8. **A live model judges can try.** The real 4B reader runs on a free CPU Space behind the guard and the engine, and the deterministic half handles about 2,600 cases a second on one core (about 6 hours for all ~5 crore pending cases in India).
+9. **Offline and private.** A GGUF build that runs on a laptop, so a client's privileged account never leaves the lawyer's machine, with the cost of quantization measured on real cases. The pipeline is already proven end to end on a tiny model of the same architecture.
+10. **Seven Indian languages** (English, Hindi, Marathi, Tamil, Telugu, Kannada, Bengali) and a problem with scale: about 5 crore cases are pending in Indian courts, and limitation is the first bar every civil case must clear.
 
 ## 6. The plan, in order of points per hour
 
@@ -75,7 +76,7 @@ Honest limit: nobody can promise a one-sided win. The decisive unknown is C1, th
 | 2 | Export the ablation model to Kaggle from Adaption (AutoScientist tab, Kaggle, Public), attach it to the notebook before step 1 | C1, C4 | Srija | 10 s plus a few minutes | Notebook prints the ABLATION line |
 | 3 | Export both training datasets from Adaption's Share tab to Hugging Face and Kaggle (Public) | C2, C5 | Srija | 5 min | Dataset pages exist; Adaption adds its quality cards |
 | 4 | Upload `release/bench/` to Hugging Face and Kaggle as PARISIMA-Bench | C1, C2, C5 | Srija | 10 min | Dataset pages exist |
-| 5 | Create a static Hugging Face Space from `release/space/` | C3, C5 | Srija | 5 min | Public demo link |
+| 5 | Create a Docker Space from `release/live_space/` (after step 7 uploads the GGUF; before that it runs without the model). It runs the real 4B model on a free CPU: judges can type their own case | C1, C3, C5 | Srija | 10 min plus about 15 min of build | Public live demo link |
 | 6 | Push the repo to GitHub | C5 | Srija | 5 min | Repo link |
 | 7 | Run `offline/parisima_offline_gguf_kaggle.ipynb`; upload the GGUF bundle | C3, C5 | Srija | 60 to 90 min | GGUF repo and offline results |
 | 8 | Fill results into the model cards, README, demo and benchmark card; paste the cards on HF and Kaggle | C1, C5 | Claude writes, Srija pastes | 1 h | Cards show real numbers |
