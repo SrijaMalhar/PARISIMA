@@ -24,7 +24,7 @@ The same verified 1,390 rows were also translated by Adaption's Expand job into 
 
 Asked to break down `parisima_invent_scale_a` (5,000 invented rows) by Schedule article, Visualize reported Article 19 in about 35% of rows and inconsistent trigger events in about 64% of the Article 55 rows. This is why PARISIMA trains on verified rows and checks every invented row with the Reckoner rather than trusting generated labels.
 
-## Where the 1,500 referral credits went (12 Dec 2026)
+## Where the referral credits went (12 Dec 2026, 3,750 credited in all)
 
 | Job | Adaption feature | Rows | Credits |
 |---|---|---|---|
@@ -35,5 +35,10 @@ Asked to break down `parisima_invent_scale_a` (5,000 invented rows) by Schedule 
 | `parisima_indic_hard_b`: clock-pausing events and dates near a boundary | Invent (spec v3, hard mix) | 5,000 | 500 |
 | `parisima_indic_appeals_c`: 116(a) vs 116(b), ex parte decrees, certified copies | Invent (spec v3, appeals) | 2,720 | 272 |
 | 2B, 20B, 70B and 120B training runs | AutoScientist | | 0 (voucher) |
+| Preference pairs with Blueprint, reasoning traces, hallucination mitigation and checklist verification on the verified set | Adaptive Data | 1,326 | 14 |
+| `parisima_indic_ask_d`: vague and missing dates, answer null and ask | Invent (spec v3) | 5,000 | 500 |
+| `parisima_indic_documents_e`: WhatsApp exports, notices, emails, intake forms with distractor dates | Invent (spec v3) | 4,850 | 485 |
+| 10-language 4B (Qwen3.5 4B, r64, alpha 128) on the 13,475 translated rows | AutoScientist | | 0 (voucher) |
+| Self-improving stack `stack/deepseek-v4-flash-1` | Deploy | | per token |
 
 Translated rows keep their verified case files. Every invented row is screened by `tools/verify_invented.py` (schema, article and trigger, event rules, the grounding guard and the Reckoner) before it is used; the share kept is reported per job and per script.
