@@ -1,36 +1,80 @@
-# PARISIMA (परिसीमा)
+<div align="center">
 
-**A small model that can tell when it is too late to go to court.**
+<img src="assets/banner.png" alt="PARISIMA, with Avadhi the hourglass advocate: is it too late to go to court? A client tells their story in their own language, a 4B model reads the facts, and the Limitation Act, 1963 does the counting." width="100%" />
 
-PARISIMA is the Hindi title of the Limitation Act, 1963. Under Section 3 of that Act, a court must dismiss a suit filed after its deadline, even if the other side never raises the point, and for suits there is no power to forgive the delay. So the first question in any Indian civil matter is whether the clock is still running.
+### The model reads. The law counts.
 
-The clock is not simple to count. The Schedule has 137 articles. Most give three years, but there are periods from 10 days to 30 years, and the starting point changes with the facts. Signed acknowledgments and part payments restart the clock (sections 18 and 19), time spent in the wrong court is excluded (section 14), and so is the Supreme Court's COVID-19 period (15.03.2020 to 28.02.2022).
+[![CI](https://github.com/SrijaMalhar/PARISIMA/actions/workflows/ci.yml/badge.svg)](https://github.com/SrijaMalhar/PARISIMA/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-14213D.svg)](LICENSE)
+![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
+![Qwen3.5-4B LoRA](https://img.shields.io/badge/model-Qwen3.5--4B%20LoRA-E9A23B)
+![Runs offline](https://img.shields.io/badge/runs-offline%20on%20a%20CPU-2e7d32)
+<br />
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-model%20%C2%B7%20GGUF%20%C2%B7%20bench-ffcc4d)](https://huggingface.co/Srija9632/adaption_indian_civil_case_extraction)
+[![Kaggle](https://img.shields.io/badge/Kaggle-model%20%C2%B7%20notebooks%20%C2%B7%20bench-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/models/srijamalhar/adaption_indi-36806449-5877-4204-b51b-3f47031b568e)
+![Built with Adaption](https://img.shields.io/badge/built%20with-Adaption-6B4FBB)
+![Languages](https://img.shields.io/badge/accounts%20in-EN%20%C2%B7%20HI%20%C2%B7%20MR%20%C2%B7%20TA%20%C2%B7%20TE%20%C2%B7%20KN%20%C2%B7%20BN-555)
 
-PARISIMA takes a client's account of a dispute in English, Hindi, Marathi, Tamil, Telugu, Kannada or Bengali, and returns the last day to file and whether the case is in time.
+**[Open the live demo](https://srijamalhar.github.io/PARISIMA/)** &nbsp;·&nbsp; [Model](https://huggingface.co/Srija9632/adaption_indian_civil_case_extraction) &nbsp;·&nbsp; [Offline GGUF](https://huggingface.co/Srija9632/parisima-reader-4b-GGUF) &nbsp;·&nbsp; [PARISIMA-Bench](https://huggingface.co/datasets/Srija9632/parisima-bench) &nbsp;·&nbsp; [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) &nbsp;·&nbsp; [For judges](#for-judges-the-five-criteria-and-where-to-check-each)
 
-Built by Srija Malhar for the **Adaptive Intelligence Challenge** by Adaption, hosted on HackCulture.
+</div>
 
-![PARISIMA results card](results/figures/results_card.png)
+---
 
-## How it works: the model reads, the engine counts
+Every civil case in India must first clear the **Limitation Act, 1963**. File one day late and Section 3 makes the court dismiss the case, even if the other side never objects, and for a suit no court can forgive the delay. About 5 crore cases are pending in Indian courts, and the first question in each new one is the same: **is the clock still running?**
 
+PARISIMA (परिसीमा, the Act's Hindi title) answers it from the client's own words. A small model reads the account and writes down the facts. A deterministic engine, the **Reckoner**, counts the days the way the Act does. A **grounding guard** refuses to give any deadline unless every date and the court named are really in the client's words. The lawyer gets the last day, every step of the count, and a note for the file.
+
+<div align="center">
+<img src="assets/demo.gif" alt="The PARISIMA demo stepping through real and example cases: a COVID-19 extension, certified-copy time, time spent in the wrong court, a signed acknowledgment, an oral promise that does not help, and a missing date where it asks instead of guessing" width="92%" />
+<br /><sub>The demo runs the real Reckoner in your browser: 11 Supreme Court and Delhi High Court cases, every step explained.</sub>
+</div>
+
+## At a glance
+
+| | |
+|---|---|
+| **Accuracy, offline** | The 4B reader, 4-bit on a 4-thread CPU, got the **exact last day in 95.9%** of 49 accounts (7 per language). The best of 9 large hosted models got **59.2%** on the same 49. |
+| **Safety** | **0 dangerous errors** offline (a deadline later than the law allows). With the guard: 46 of 46 answers correct, 3 held for a lawyer. |
+| **Why the split matters** | Same 9 hosted models, 299 cases: **201 dangerous errors** when they computed the date, **33** when they only read and the engine counted (**−84%**). |
+| **The engine** | Agrees with **11 of 11** real court verdicts and **6 of 6** exact last days; 12 of 12 legal properties hold on 4,000 random case files; Python and JavaScript engines agree on 3,011 of 3,011. |
+| **The guard** | On 2,691 hosted-model answers: wrong deadlines **36 → 5**, dangerous ones **33 → 3**, correct files flagged **0 of 299**. |
+| **Privacy** | One 2.74 GB file. The client's privileged account never leaves the lawyer's laptop. |
+| **Scale** | Engine, guard and note together: **0.4 ms a case**, about 6 hours on one core for every pending case in India. |
+
+<div align="center">
+<img src="assets/offline_vs_hosted.png" alt="Bar chart, exact last day on the same 49 accounts: PARISIMA 4B offline on a CPU 95.9%, DeepSeek V4 Flash 59.2%, Nemotron SEA-LION 120B 40.8%, Qwen3.5 397B 38.8%, GLM 5.3 Flash 32.7%, GLM 5.2 30.6%, Gemma 4 31B 30.6%, Qwen SEA-LION v5 397B 28.6%, Gemma 4 26B 10.2%, Qwen3.8 27B 2.0%" width="88%" />
+</div>
+
+> 49 accounts is a small sample, so read 95.9% as strong early evidence, not a final number. The full 299-case head-to-head (base vs trained, with McNemar's test) runs in the Kaggle notebook and its numbers will be added here.
+
+## For judges: the five criteria, and where to check each
+
+No account, key or install is needed for the demo, the engine or the tests.
+
+| Criterion | What PARISIMA does | Where to check it |
+|---|---|---|
+| **Measurable improvement over baseline** | Exact last day, scored the same way for every system on fixed held-out cases. 9 hosted models measured on 299 cases; trained 4B measured offline on 49; base vs trained on all 299 in one notebook. | [Results](#results), [`results/offline_vs_hosted.md`](results/offline_vs_hosted.md), [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) |
+| **Quality and originality of the dataset** | Built backwards from a correct answer: the Reckoner labels every case file, then the account is written from it, and every date must appear in it character for character. Invented rows are audited, not trusted. | [Data](#data-structure-first-story-second), [`tools/verify_invented.py`](tools/verify_invented.py), [`results/invented_label_audit.md`](results/invented_label_audit.md) |
+| **Real-world impact** | The first question in every Indian civil matter, in the client's language, checked against 11 real judgments, with a note a lawyer can keep and an offline mode for privileged accounts. | [Live demo](https://srijamalhar.github.io/PARISIMA/), [Eleven real judgments](#eleven-real-judgments), [Offline](#offline-the-reader-on-a-laptop-nothing-leaves-the-machine) |
+| **Use of Adaptive Data, AutoScientist and Visualize** | Every Adaption tool used for a reason, and measured: Visualize caught Adaptive Data changing the legal article in 34% of rows; AutoScientist trained 7 runs including a 2B to 120B size study; Forge reads the Act itself into training data. | [Adaption, used for real](#adaption-used-for-real), [`docs/model_size_study.md`](docs/model_size_study.md) |
+| **Open release and reproducibility** | Weights on Hugging Face and Kaggle, a 4-bit GGUF, both training sets, PARISIMA-Bench with every hosted-model answer, model cards, CI on every push, and one command per number. | [Released openly](#released-openly), [Reproduce](#reproduce), [CI](https://github.com/SrijaMalhar/PARISIMA/actions) |
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["Client's account<br/>EN · HI · MR · TA · TE · KN · BN"] --> R["Reader<br/>Qwen3.5-4B + LoRA<br/>(trained with AutoScientist)"]
+    R --> C["Case file (JSON)<br/>article · start event · events<br/>filing date · missing facts"]
+    C --> G{"Grounding guard<br/>G1 dates in the account<br/>G2 possible order<br/>G3 engine accepts<br/>G4 116(a) vs 116(b)"}
+    G -- "fails" --> Q["No deadline.<br/>Ask the lawyer to confirm<br/>the named fact"]
+    G -- "passes" --> K["Reckoner<br/>16 articles, ss. 3 to 19,<br/>COVID-19 order<br/>(deterministic, no ML)"]
+    K --> N["Last day · verdict · every step<br/>+ limitation note for the file"]
 ```
-client's account (7 languages)
-        │
-        ▼
- Qwen3.5-4B reader (LoRA, trained with Adaption AutoScientist)
-        │   case-file JSON: proceeding, article, start event, events that
-        │   pause or restart the clock, filing date, as-of date, missing facts
-        ▼
- Reckoner (reckoner.py, deterministic, no ML)
-        │
-        ▼
- last day to file + verdict (in_time / late / open / expired / ask)
-```
 
-Language models are good at reading messy text and bad at date arithmetic. So the model only extracts facts. The Reckoner, a plain Python rule engine for 16 Schedule articles and sections 3, 4, 6/8, 12, 14, 18 and 19, does every calculation. If a needed date is missing, it answers `ask` and names the missing fact instead of guessing.
+Language models are good at reading messy text and bad at date arithmetic. So the model only extracts facts, and the Reckoner, a plain Python rule engine for 16 Schedule articles and sections 3, 4, 6/8, 12, 14, 18 and 19 (plus the Supreme Court's COVID-19 order), does every calculation. If a needed date is missing, it answers `ask` and names the fact instead of guessing. The same hosted model, DeepSeek V4 Flash, got the exact last day right **58.2%** of the time as a reader feeding the Reckoner, against **47.5%** when it computed the deadline itself.
 
-The baseline below shows why this split matters. The same hosted model, DeepSeek V4 Flash, got the exact last day right **58.2%** of the time as a reader feeding the Reckoner, against **47.5%** when it computed the deadline itself.
+**Why this is hard.** The Schedule has 137 articles with periods from 10 days to 30 years, and the starting point changes with the facts. Signed acknowledgments and part payments restart the clock (ss. 18, 19), time in the wrong court is excluded (s. 14), time to get a certified copy is excluded for appeals (s. 12), and 15.03.2020 to 28.02.2022 is excluded by the Supreme Court. One wrong digit is a dismissed case.
 
 ## Data: structure first, story second
 
@@ -42,7 +86,9 @@ Every training and test case is built backwards from a correct answer:
 
 `data/gold_cases_3000.jsonl` holds 3,000 gold case files with labels. The fixed test set is 299 of them (`data/test_ids_299.json`). The training sets (1,390 and 1,927 rows) were built from cases outside the test set.
 
-**Leakage check.** I matched 200 training rows (the first 100 of each training set) back to their source cases by story text. All 200 matched, and none was a test case.
+**Leakage check.** 200 training rows (the first 100 of each training set) were matched back to their source cases by story text. All 200 matched, and none was a test case.
+
+**Translated, never relabelled.** The verified rows were translated by Adaption Expand into Hindi, Bengali, Tamil, Marathi, Telugu, Gujarati, Punjabi and Urdu (22,631 new rows). A translation changes the words, not the facts, so each row keeps its verified case file; the guard reads all the new scripts, and in the translated benchmark 100 of 100 sampled rows kept every date ([`results/bench10_translation_check.md`](results/bench10_translation_check.md)).
 
 ## Results
 
@@ -101,15 +147,15 @@ Win rate = (wins + ties/2) / n. Gemini 3.1 Pro judged each model against the bas
 
 ### Head-to-head on the 299 test cases
 
-`eval/parisima_headtohead_kaggle.ipynb` runs the base Qwen3.5-4B and both trained models on the same 299 cases, with the same scorer as the baseline, on a free Kaggle T4 GPU. It also scores them on the exact 273 cases DeepSeek V4 Flash answered, so the comparison with the best hosted model is like for like. Results will be added here when the run finishes. If the Adaptive Data ablation is attached as a Kaggle input, the notebook also runs it and tests it against the verified model on the same cases (see below).
+[`eval/parisima_headtohead_kaggle.ipynb`](eval/parisima_headtohead_kaggle.ipynb) runs the base Qwen3.5-4B and both trained readers on the same 299 cases, with the same scorer as the baseline, on a free Kaggle T4 GPU, then adds McNemar's test, the guard, a distractor-date test, the date-shifted split and self-consistency. It also scores the exact 273 cases DeepSeek V4 Flash answered, so the comparison with the best hosted model is like for like. It saves its results after every model, and the numbers go here when the run finishes.
 
-The whole notebook was run end to end on a CPU with a stand-in model (`eval/tests/smoke_headtohead.py`) before spending GPU time. That run found and fixed a crash in the real-cases cell.
+The whole notebook was run end to end on a CPU with a stand-in model (`eval/tests/smoke_headtohead.py`) before any GPU time. That run found and fixed a crash in the real-cases cell.
 
 ## Grounding guard: no deadline unless the facts match the client's words
 
 A wrong date or a wrong article silently produces a wrong last day. Before any deadline is given, `guard.py` checks the case file against the account, with no model involved:
 
-- **G1** every date in the case file appears in the account (7 scripts, numeric, ISO and month-name forms, Indic digits)
+- **G1** every date in the case file appears in the account (13 scripts: Latin, Devanagari, Bengali-Assamese, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam, Urdu, Ol Chiki and Meitei Mayek; numeric, ISO and month-name forms; native digits and ordinal endings)
 - **G2** the dates are in a possible order (nothing after today, filing not before the start)
 - **G3** the Reckoner accepts the article and the trigger
 - **G4** the appeal court matches: Article 116(a) (90 days) only when the account names the High Court, 116(b) (30 days) only when it does not
@@ -122,7 +168,7 @@ If a check fails, PARISIMA gives no deadline and asks the lawyer to confirm the 
 | Dangerous ones (more time than the law gives) | 33 | 3 |
 | Correct gold case files flagged | | 0 of 299 |
 
-Almost every dangerous error was the same mistake: an appeal to a district court (30 days) read as an appeal to a High Court (90 days). G4 catches it. The guard also held back 9 answers whose last day was right only by coincidence: each used the wrong article or a wrong date, rescued in 8 cases by the COVID-19 order pulling both readings to the same day. Dates were never the hosted models' problem; the check exists for the small 4B reader, and the Kaggle notebook measures it there.
+Almost every dangerous error was the same mistake: an appeal to a district court (30 days) read as an appeal to a High Court (90 days). G4 catches it. The guard also held back 9 answers whose last day was right only by coincidence: each used the wrong article or a wrong date, rescued in 8 cases by the COVID-19 order pulling both readings to the same day. On the trained 4B reader running offline, the guard held back exactly 3 of 49 answers, all of them the same 116(a)/(b) slip, and let 46 correct deadlines through: 0 wrong deadlines reached the lawyer.
 
 ## Limitation note: what a lawyer keeps on file
 
@@ -132,6 +178,14 @@ Almost every dangerous error was the same mistake: an appeal to a district court
 
 - **Every date moved.** `eval/make_shifted.py` moves every date in all 299 accounts by the same 400 to 2,400 days, writes them back in the same format and digits, and recomputes the gold answer with the Reckoner (260 of 261 last days change). A model that reads copies the new dates; one that leans on training patterns drifts. The notebook runs it on 15 accounts per language.
 - **Knows when it does not know.** The notebook samples 4 more answers per case from the best model. If the Reckoner's outcomes disagree, the system asks instead of answering, and the notebook reports coverage against accuracy at each level of agreement.
+
+## Offline: the reader on a laptop, nothing leaves the machine
+
+A client's account is privileged. `offline/` turns the reader into one GGUF file for llama.cpp or Ollama, and `offline/parisima_offline.py` (standard library only) sends the exact training prompt to the local model and runs the Reckoner.
+
+**Measured.** The Q4_K_M build (2.74 GB) on 4 CPU threads, no GPU, no network, over 49 accounts (7 per language): exact last day **95.9%**, article **91.8%**, valid JSON **100%**, dangerous errors **0**, about 45 seconds an account. With the guard: 46 answered, all correct; 3 held, each an appeal where the account names the High Court but the model chose 116(b). Every hosted model was scored on the same 49 case ids ([`results/offline_vs_hosted.md`](results/offline_vs_hosted.md)).
+
+Checked before any GPU time, on a tiny random model with the exact Qwen3.5 architecture: merged weights reproduce the LoRA (max logit difference 5.6e-6), llama.cpp's float32 GGUF gives the same greedy tokens as transformers (12 of 12), and the CLI returns the gold verdict and last day in 14 of 14 stand-in runs. Details: `offline/README.md`.
 
 ## Live: the trained model on a free CPU
 
@@ -143,39 +197,49 @@ Tested without the 4B model (`offline/tests/test_live_space.py`): with a stand-i
 
 The deterministic half of PARISIMA is fast enough for the whole system (`python eval/scale_bench.py`, one CPU core): the Reckoner computes about 97,000 case files a second, the grounding guard checks about 2,600 account and case-file pairs a second, and the limitation note writes about 46,000 a second. Together that is 0.4 ms a case, or about 6 hours on one core for all of the roughly 5 crore cases pending in Indian courts. The model's reading is the slow part: about a minute an account on a free 2-core CPU.
 
-## Offline: the reader on a laptop, nothing leaves the machine
-
-A client's account is privileged. `offline/` turns the reader into one GGUF file for llama.cpp or Ollama, and `offline/parisima_offline.py` (standard library only) sends the exact training prompt to the local model and runs the Reckoner. `offline/parisima_offline_gguf_kaggle.ipynb` merges, converts, quantizes to Q8_0 and Q4_K_M, and measures accuracy and CPU speed of the quantized files against the full-precision model.
-
-Checked before any GPU time, on a tiny random model with the exact Qwen3.5 architecture: merged weights reproduce the LoRA (max logit difference 5.6e-6), llama.cpp's float32 GGUF gives the same greedy tokens as transformers (12 of 12), the whole offline notebook runs end to end, and the CLI returns the gold verdict and last day in 14 of 14 stand-in runs. Details: `offline/README.md`.
-
-## What I found about the platform
+## What I found about the platform, with evidence
 
 - **Adaptive Data changed correct labels.** On the 1,390-row set, Adaption Visualize showed the "enhanced" completions changed or erased the legal article in **473 rows (34.0%)**. 353 got a different article, 114 got null and 6 got blank. 78 rows got "116", which is not a valid answer here: it has to be 116(a), 90 days to a High Court, or 116(b), 30 days to another court. Because the Reckoner knows the right answer for every row, these are measurable errors, not differences of style. I trained on the original completions. Details: `results/visualize_findings.md`.
-- **Invent ignored the controlled vocabulary at scale.** Same spec (`docs/invent_spec_v2.md`), five jobs, 11,580 rows in total. In the 5,000-row and 3,000-row sets, 0 of 100 sampled rows used the required start-event types. In the 5,000-row set, 0 of 100 gave the article in the required form.
+- **Invent ignored the controlled vocabulary at scale.** With the v2 spec (`docs/invent_spec_v2.md`, five jobs, 11,580 rows), 0 of 100 sampled rows used the required start-event types. The v3 spec named every allowed article and trigger, and six multilingual sets were audited row by row with the same checker used for training data: 34 of 100 rows pass in the appeals set and 0 of 100 in each of the other five (`results/invented_label_audit.md`). Generated labels are therefore never trusted; only rows that pass every check are eligible.
 - **Quality beat quantity.** About 1,400 verified rows reached a 68.6% win rate. 2,000 Invent rows reached 1.9%, and 5,000 reached 48.9%.
 
 I reported both issues to the Adaption team with dataset ids and row-level examples.
 
-## Adaption features used
+## Adaption, used for real
 
-Invent (5 jobs, 11,580 rows), Adaptive Data (2 datasets), Visualize (label-change analysis), AutoScientist (4 training runs, 2 models published), and hosted inference (the 9-model baseline and the story writer).
-
-## Published models
-
-| Model | Hugging Face | Kaggle |
+| Feature | What it did in PARISIMA | Evidence |
 |---|---|---|
-| Reader, 1,390 verified rows | [Srija9632/adaption_indian_civil_case_extraction](https://huggingface.co/Srija9632/adaption_indian_civil_case_extraction) | [kaggle.com/models/srijamalhar/…36806449](https://www.kaggle.com/models/srijamalhar/adaption_indi-36806449-5877-4204-b51b-3f47031b568e) |
-| Reader, 1,927 verified rows | [Srija9632/adaption_indian_civil_dispute_extract](https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract) | [kaggle.com/models/srijamalhar/…6edc8fe5](https://www.kaggle.com/models/srijamalhar/adaption_indi-6edc8fe5-4afb-4da4-b7f3-2f0db8abbb3a) |
+| **Hosted inference** | Wrote the multilingual accounts from verified case files, and ran the 9-model baseline (2,691 reader answers, 5,382 answers in all) | `results/baseline_bench299.json` |
+| **AutoScientist** | 7 training runs: the released reader (1,390 rows, win rate 11 → 89), the 1,927-row reader, a 10-language reader on 13,475 translated rows (25 → 75), the Adaptive Data ablation, and a 2B, 20B, 70B and 120B size study on the same verified rows | `docs/model_size_study.md` |
+| **Adaptive Data** | The ablation that showed the rewrites change the law, and a preference-pair job with a Blueprint, reasoning traces, hallucination mitigation and checklist verification on the verified set | `docs/blueprint_policy.md`, `results/visualize_findings.md` |
+| **Visualize** | Found the rewrites changed or erased the article in 34% of rows, and that Article 55 triggers were inconsistent in 64% of one invented set | `results/visualize_findings.md` |
+| **Expand** | Translated the verified rows and the benchmark into 10 languages, and is growing the verified set to 20,000 rows (same task, related legal tasks, other domains to prevent forgetting; running, every new row screened before use) | `docs/model_size_study.md` |
+| **Invent** | Multilingual sets in all 22 scheduled languages, each audited row by row; labels that fail are never used | `results/invented_label_audit.md` |
+| **Forge on the Act** | The Limitation Act, 1963 PDF read into 38 sections, and a 20,000-row job (running) that writes statute-grounded answers under a Blueprint: cite the section or article, state periods exactly, say when the text does not answer | `docs/model_size_study.md` |
+| **Self-improving stack** | `stack/deepseek-v4-flash-1` deployed live (its first test returned the right 116(a)); its job is to relabel invented accounts, with every label kept only if the guard and the Reckoner accept it | `docs/adaption_stack.md` |
 
-Both are LoRA adapters (r 64) on `Qwen/Qwen3.5-4B`, trained on `Qwen3_5ForConditionalGeneration`. Model cards: `model_cards/`.
+Every referral credit is accounted for, job by job, in [`docs/model_size_study.md`](docs/model_size_study.md).
+
+## Released openly
+
+| What | Hugging Face | Kaggle |
+|---|---|---|
+| Reader, 1,390 verified rows (released) | [Srija9632/adaption_indian_civil_case_extraction](https://huggingface.co/Srija9632/adaption_indian_civil_case_extraction) | [model](https://www.kaggle.com/models/srijamalhar/adaption_indi-36806449-5877-4204-b51b-3f47031b568e) |
+| Reader, 1,927 verified rows | [Srija9632/adaption_indian_civil_dispute_extract](https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract) | [model](https://www.kaggle.com/models/srijamalhar/adaption_indi-6edc8fe5-4afb-4da4-b7f3-2f0db8abbb3a) |
+| Offline GGUF (4-bit, 2.74 GB) | [Srija9632/parisima-reader-4b-GGUF](https://huggingface.co/Srija9632/parisima-reader-4b-GGUF) | [offline notebook](https://www.kaggle.com/code/srijamalhar/parisima-offline-gguf) |
+| PARISIMA-Bench (299 cases, date-shifted split, 11 judgments, every hosted answer) | [Srija9632/parisima-bench](https://huggingface.co/datasets/Srija9632/parisima-bench) | [dataset](https://www.kaggle.com/datasets/srijamalhar/parisima-bench-indian-limitation-deadlines) |
+| Training data, 1,390 and 1,927 rows | [1,390](https://huggingface.co/datasets/Srija9632/adaption-indian-civil-case-extraction) · [1,927](https://huggingface.co/datasets/Srija9632/adaption-indian-civil-dispute-extraction) | [1,390](https://www.kaggle.com/datasets/srijamalhar/adaption-indian-civil-case-extraction) · [1,927](https://www.kaggle.com/datasets/srijamalhar/adaption-indian-civil-dispute-extraction) |
+| Head-to-head notebook | | [notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) |
+
+Both readers are LoRA adapters (r 64, alpha 128) on `Qwen/Qwen3.5-4B`. Model cards: [`model_cards/`](model_cards/).
 
 ## Repository map
 
 | Path | What it is |
 |---|---|
 | `reckoner.py` | The rule engine. `reckon(case)` returns status, last day, verdict, margin and reasons |
-| `guard.py` | The grounding guard (G1 to G4); `test_guard_note.py` tests it |
+| `guard.py` | The grounding guard (G1 to G4) in 13 scripts; `test_guard_note.py` tests it |
+| `tools/verify_invented.py` | Checks every generated row (V1 to V6) before it can be used; `tools/tests/` proves it keeps 299 of 299 gold rows and rejects 299 of 299 corrupted ones |
 | `note.py` | The limitation note |
 | `test_reckoner.py` | Legal checks for the engine (`python test_reckoner.py`) |
 | `gen_cases.py` | Gold case generator (structure first) |
@@ -194,6 +258,8 @@ Both are LoRA adapters (r 64) on `Qwen/Qwen3.5-4B`, trained on `Qwen3_5ForCondit
 | `results/` | Baseline scores, Visualize findings, figures |
 | `docs/` | Invent spec, the legal checks behind it, and the judging analysis (`docs/judging_analysis.md`) |
 | `offline/` | GGUF build notebook, offline CLI, Ollama recipe, pipeline tests |
+| `assets/` | Avadhi the mascot, the banner, the offline chart and the demo recording (sources in `assets/src/`) |
+| `.github/workflows/` | CI on every push (engine, properties, guard, checker, JS vs Python) and the GitHub Pages deploy of the demo |
 | `release/` | Ready-to-upload folders: the live Docker Space with the real model (`live_space/`), a static Space (`space/`), and PARISIMA-Bench for Hugging Face and Kaggle (`bench/`) |
 
 ## Reproduce
@@ -202,6 +268,7 @@ Both are LoRA adapters (r 64) on `Qwen/Qwen3.5-4B`, trained on `Qwen3_5ForCondit
 python test_reckoner.py                      # engine checks
 python test_properties.py                    # 12 legal properties on 4,000 random cases
 python test_guard_note.py                    # grounding guard and limitation note
+python tools/tests/test_verify_invented.py   # the checker for generated rows
 python eval/guard_eval.py                    # the guard on 2,691 hosted-model answers
 python eval/scale_bench.py                   # throughput of the Reckoner, guard and note
 node eval/crosscheck_js_py.js                # Python vs JavaScript engines
@@ -217,6 +284,10 @@ print(summarise([score_reader(json.dumps(r['case']), r['case'], r['label']) for 
 
 PARISIMA covers 16 Schedule articles, not all 137. The accounts are synthetic and checked for dates, so real accounts will be messier. The Reckoner follows mainstream readings (for example, fixed-date loans under Article 113, as in the Delhi High Court line of cases), and courts can differ. This is a research prototype, not legal advice. A lawyer must confirm any deadline.
 
+## Acknowledgements
+
+Built by **Srija Malhar** for the Adaptive Intelligence Challenge by Adaption, hosted on HackCulture. The case law comes from the published judgments of the Supreme Court of India and the Delhi High Court; the statute is the Limitation Act, 1963. Avadhi (अवधि, "a set period of time") is PARISIMA's mascot.
+
 ## License
 
-MIT, see `LICENSE`.
+MIT, see [`LICENSE`](LICENSE).

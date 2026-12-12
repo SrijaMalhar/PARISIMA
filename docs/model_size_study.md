@@ -18,7 +18,7 @@ Each adapter will be scored with the same head-to-head notebook (`eval/parisima_
 
 ## Ten languages
 
-The same verified 1,390 rows were also translated by Adaption's Expand job into Gujarati, Punjabi and Urdu (4,170 new rows, 42 credits). A translation changes the words of the account, not the facts, so each translated row keeps its verified case file. The grounding guard now reads dates and High Court names in all three new scripts; every translated row will be checked by the guard before it is used.
+The same verified 1,390 rows were also translated by Adaption's Expand job into Gujarati, Punjabi and Urdu (4,163 new rows, 42 credits). A translation changes the words of the account, not the facts, so each translated row keeps its verified case file. The grounding guard now reads dates and High Court names in all three new scripts; every translated row will be checked by the guard before it is used.
 
 ## A finding from Visualize
 
@@ -28,9 +28,9 @@ Asked to break down `parisima_invent_scale_a` (5,000 invented rows) by Schedule 
 
 | Job | Adaption feature | Rows | Credits |
 |---|---|---|---|
-| Verified 1,390 rows into Gujarati, Punjabi, Urdu | Expand: Translate | +4,170 | 42 |
-| Verified 1,927 rows into Hindi, Bengali, Tamil, Gujarati, Punjabi, Urdu | Expand: Translate | +11,562 | 116 |
-| Verified 1,390 rows into Hindi, Bengali, Marathi, Tamil, Telugu | Expand: Translate | +6,950 | 70 |
+| Verified 1,390 rows into Gujarati, Punjabi, Urdu | Expand: Translate | +4,163 | 42 |
+| Verified 1,927 rows into Hindi, Bengali, Tamil, Gujarati, Punjabi, Urdu | Expand: Translate | +11,548 | 116 |
+| Verified 1,390 rows into Hindi, Bengali, Marathi, Tamil, Telugu | Expand: Translate | +6,920 | 70 |
 | `parisima_indic_native_a`: accounts written natively in 10 languages and code-mixed speech | Invent (spec v3) | 5,000 | 500 |
 | `parisima_indic_hard_b`: clock-pausing events and dates near a boundary | Invent (spec v3, hard mix) | 5,000 | 500 |
 | `parisima_indic_appeals_c`: 116(a) vs 116(b), ex parte decrees, certified copies | Invent (spec v3, appeals) | 2,720 | 272 |
