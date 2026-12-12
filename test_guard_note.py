@@ -40,6 +40,9 @@ t("Gujarati, Punjabi and Urdu dates and digits are recognised",
 t("Malayalam, Odia and Assamese dates and digits are recognised",
   {"2023-08-12"} <= account_dates("൧൨ ഓഗസ്റ്റ് ൨൦൨൩") and {"2021-03-05"} <= account_dates("5 മാർച്ച് 2021")
   and {"2023-08-12"} <= account_dates("୧୨ ଅଗଷ୍ଟ ୨୦୨୩") and {"2024-11-03"} <= account_dates("৩ নৱেম্বৰ ২০২৪"))
+t("Santali, Manipuri, Nepali and Sindhi digits and months are recognised",
+  {"2023-08-12"} <= account_dates("᱑᱒-᱐᱘-᱒᱐᱒᱓") and {"2023-08-12"} <= account_dates("꯱꯲/꯰꯸/꯲꯰꯲꯳")
+  and {"2022-12-04"} <= account_dates("४ डिसेम्बर २०२२") and {"2021-08-15"} <= account_dates("15 آگسٽ 2021"))
 t("the High Court is recognised in Malayalam, Odia and Assamese",
   all(names_high_court(x) for x in ("ഹൈക്കോടതിയിൽ അപ്പീൽ", "ହାଇକୋର୍ଟରେ ଅପିଲ", "হাইকোৰ্টত আপীল")))
 t("the High Court is recognised in Gujarati, Punjabi and Urdu",
