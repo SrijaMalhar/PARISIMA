@@ -1,6 +1,6 @@
 """Tests for the grounding guard (guard.py) and the limitation note (note.py)."""
 import json
-from guard import check, account_dates
+from guard import check, account_dates, names_high_court
 from note import limitation_note
 
 rows = [json.loads(l) for l in open("data/test_299.jsonl", encoding="utf-8")]
@@ -34,6 +34,11 @@ deva = mr["story"].translate(str.maketrans("0123456789", "०१२३४५६�
 t("dates written in Devanagari digits are still recognised", check(mr["case"], deva)["ok"])
 t("month-name dates are recognised", {"2017-03-29", "2017-02-11"} <= account_dates("today, 29th March 2017 ... on 11 February 2017"))
 t("Indic month names are recognised", "2021-03-12" in account_dates("12 मार्च 2021") and "2021-03-12" in account_dates("12 மார்ச் 2021"))
+t("Gujarati, Punjabi and Urdu dates and digits are recognised",
+  {"2023-08-12"} <= account_dates("૧૨ ઓગસ્ટ ૨૦૨૩") and {"2025-12-03"} <= account_dates("3 ਦਸੰਬਰ 2025")
+  and {"2024-07-15"} <= account_dates("۱۵ جولائی ۲۰۲۴"))
+t("the High Court is recognised in Gujarati, Punjabi and Urdu",
+  all(names_high_court(x) for x in ("હાઈકોર્ટમાં અપીલ", "ਹਾਈ ਕੋਰਟ ਵਿੱਚ", "ہائی کورٹ میں")))
 
 late_suits = [r for r in rows if r["case"]["proceeding"] == "suit" and r["label"].get("verdict") in ("late", "expired")]
 late_other = [r for r in rows if r["case"]["proceeding"] != "suit" and r["label"].get("verdict") in ("late", "expired")]
