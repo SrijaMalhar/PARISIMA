@@ -31,7 +31,8 @@ KEYS = {"proceeding", "article", "claim", "start_event", "events", "filing_date"
 GIVEAWAY = re.compile(r"time[- ]?barred|within limitation|limitation act|\barticle\s*\d|\bsection\s*\d", re.I)
 SCRIPTS = [("devanagari", 0x0900, 0x097F), ("bengali", 0x0980, 0x09FF), ("gurmukhi", 0x0A00, 0x0A7F),
            ("gujarati", 0x0A80, 0x0AFF), ("tamil", 0x0B80, 0x0BFF), ("telugu", 0x0C00, 0x0C7F),
-           ("kannada", 0x0C80, 0x0CFF), ("urdu", 0x0600, 0x06FF)]
+           ("kannada", 0x0C80, 0x0CFF), ("malayalam", 0x0D00, 0x0D7F),
+           ("odia", 0x0B00, 0x0B7F), ("urdu", 0x0600, 0x06FF)]
 
 
 def script_of(text):

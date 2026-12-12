@@ -37,6 +37,11 @@ t("Indic month names are recognised", "2021-03-12" in account_dates("12 मा�
 t("Gujarati, Punjabi and Urdu dates and digits are recognised",
   {"2023-08-12"} <= account_dates("૧૨ ઓગસ્ટ ૨૦૨૩") and {"2025-12-03"} <= account_dates("3 ਦਸੰਬਰ 2025")
   and {"2024-07-15"} <= account_dates("۱۵ جولائی ۲۰۲۴"))
+t("Malayalam, Odia and Assamese dates and digits are recognised",
+  {"2023-08-12"} <= account_dates("൧൨ ഓഗസ്റ്റ് ൨൦൨൩") and {"2021-03-05"} <= account_dates("5 മാർച്ച് 2021")
+  and {"2023-08-12"} <= account_dates("୧୨ ଅଗଷ୍ଟ ୨୦୨୩") and {"2024-11-03"} <= account_dates("৩ নৱেম্বৰ ২০২৪"))
+t("the High Court is recognised in Malayalam, Odia and Assamese",
+  all(names_high_court(x) for x in ("ഹൈക്കോടതിയിൽ അപ്പീൽ", "ହାଇକୋର୍ଟରେ ଅପିଲ", "হাইকোৰ্টত আপীল")))
 t("the High Court is recognised in Gujarati, Punjabi and Urdu",
   all(names_high_court(x) for x in ("હાઈકોર્ટમાં અપીલ", "ਹਾਈ ਕੋਰਟ ਵਿੱਚ", "ہائی کورٹ میں")))
 
