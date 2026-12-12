@@ -34,7 +34,12 @@ for r in realD:
 changes = [{"from": "116(b)", "to": "116", "n": 53}, {"from": "21", "to": "19", "n": 40}, {"from": "54", "to": "55", "n": 32}, {"from": "14", "to": "15", "n": 30},
            {"from": "116(a)", "to": "116", "n": 25}, {"from": "113", "to": "19", "n": 21}, {"from": "22", "to": "19", "n": 15}, {"from": "123", "to": "164", "n": 12}]
 data = {"real": [{kk: v for kk, v in r.items() if kk != "c"} for r in realD], "examples": examples, "board": board, "danger": danger, "changes": changes}
+G = json.load(open(R / "results/guard_eval.json"))["total"]
+assert G["dangerous"] == 33 and G["silent_wrong"] == 36
 html = (R / "web/template.html").read_text()
+for k, v in {"__GD_STOP__": G["dangerous_stopped"], "__GD_ALL__": G["dangerous"], "__GD_LEFT__": G["dangerous"] - G["dangerous_stopped"],
+             "__GW_ALL__": G["silent_wrong"], "__GW_LEFT__": G["silent_wrong"] - G["silent_wrong_stopped"], "__GB__": G["right_blocked"]}.items():
+    html = html.replace(k, str(v))
 html = html.replace("__ENGINE__", (R / "web/engine.js").read_text().replace("if (typeof module !== \"undefined\") module.exports = PE;", ""))
 html = html.replace("__DATA__", json.dumps(data, ensure_ascii=False))
 html = html.replace("const PRE = D.real.map((c) => ({ id: c.id, label:", "const PRE = D.real.map((c) => ({ real: true, id: c.id, label:")
