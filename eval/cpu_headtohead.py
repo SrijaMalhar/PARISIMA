@@ -10,6 +10,7 @@ same Reckoner, scorer and grounding guard used for the 9 hosted models.
 Usage (a Kaggle CPU notebook with Internet on; about 45 s a case on 4 threads):
   python eval/cpu_headtohead.py --model trained                    # all 299 cases
   python eval/cpu_headtohead.py --model base --start 0 --end 150   # a shard, so two notebooks can share the work
+  python eval/cpu_headtohead.py --model trained --cases data/real_accounts.jsonl   # accounts written from real judgments
 Results are saved after every case to <out>/cpu_<model>_<start>_<end>.json, and a rerun resumes where it stopped.
 `python eval/cpu_merge.py <files...>` combines shards and computes the paired statistics.
 """
@@ -89,13 +90,15 @@ def main():
     ap.add_argument("--end", type=int, default=299)
     ap.add_argument("--out", default="/kaggle/working" if os.path.isdir("/kaggle/working") else "out")
     ap.add_argument("--port", type=int, default=8080)
+    ap.add_argument("--cases", default="data/test_299.jsonl", help="JSONL with id, lang, story, case, label (default: the 299 test cases)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 
-    rows = sorted((json.loads(l) for l in open(os.path.join(ROOT, "data", "test_299.jsonl"), encoding="utf-8")), key=lambda r: r["id"])
+    rows = sorted((json.loads(l) for l in open(os.path.join(ROOT, a.cases), encoding="utf-8")), key=lambda r: r["id"])
     rows = rows[a.start:a.end]
     instructions = open(os.path.join(ROOT, "prompts.py"), encoding="utf-8").read().split('"""')[1]
-    path_out = os.path.join(a.out, f"cpu_{a.model}_{a.start}_{a.end}.json")
+    tag = "" if a.cases == "data/test_299.jsonl" else os.path.splitext(os.path.basename(a.cases))[0] + "_"
+    path_out = os.path.join(a.out, f"cpu_{tag}{a.model}_{a.start}_{a.end}.json")
     done = json.load(open(path_out)) if os.path.exists(path_out) else {"answers": {}}
 
     repo, name = MODELS[a.model]
