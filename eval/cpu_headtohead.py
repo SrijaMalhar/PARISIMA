@@ -96,7 +96,8 @@ def main():
 
     rows = sorted((json.loads(l) for l in open(os.path.join(ROOT, a.cases), encoding="utf-8")), key=lambda r: r["id"])
     rows = rows[a.start:a.end]
-    instructions = open(os.path.join(ROOT, "prompts.py"), encoding="utf-8").read().split('"""')[1]
+    from prompts import READER_INSTRUCTIONS as instructions   # the exact reader prompt used in training
+    assert instructions.startswith("Read the client's account"), "wrong prompt"
     tag = "" if a.cases == "data/test_299.jsonl" else os.path.splitext(os.path.basename(a.cases))[0] + "_"
     path_out = os.path.join(a.out, f"cpu_{tag}{a.model}_{a.start}_{a.end}.json")
     done = json.load(open(path_out)) if os.path.exists(path_out) else {"answers": {}}

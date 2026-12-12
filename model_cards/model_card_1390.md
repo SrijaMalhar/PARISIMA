@@ -59,7 +59,7 @@ Cls = getattr(transformers, "Qwen3_5ForConditionalGeneration", None) or transfor
 model = Cls.from_pretrained(base, dtype=torch.bfloat16, device_map="auto")   # the class the adapter was trained on
 model = PeftModel.from_pretrained(model, "Srija9632/adaption_indian_civil_case_extraction").eval()
 
-instructions = open("prompts.py").read().split('"""')[1]          # from the GitHub repo
+from prompts import READER_INSTRUCTIONS as instructions            # prompts.py from the GitHub repo
 text = tok.apply_chat_template([{"role": "user", "content": instructions + "\n\nClient's account:\n" + account}],
                                tokenize=False, add_generation_prompt=True, enable_thinking=False)
 out = model.generate(**tok(text, return_tensors="pt").to(model.device), max_new_tokens=512, do_sample=False)
