@@ -1,8 +1,12 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="PARISIMA, with Avadhi the hourglass advocate: is it too late to go to court? A client tells their story in their own language, a 4B model reads the facts, and the Limitation Act, 1963 does the counting." width="100%" />
+<img src="assets/avadhi.svg" alt="Avadhi, the PARISIMA mascot: a small hourglass advocate in a black coat and white court bands, holding the Limitation Act" width="150" />
 
-### The model reads. The law counts.
+# PARISIMA <sub><sup>परिसीमा</sup></sub>
+
+**Is it too late to go to court? An open 4B model that answers from the client's own words, in seven Indian languages.**
+
+The model reads. The law counts. No deadline without the facts.
 
 [![CI](https://github.com/SrijaMalhar/PARISIMA/actions/workflows/ci.yml/badge.svg)](https://github.com/SrijaMalhar/PARISIMA/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-14213D.svg)](LICENSE)
