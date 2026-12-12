@@ -13,6 +13,11 @@ Then:
   python offline/parisima_offline.py --text "On 12-03-2021 I lent Ravi Rs 2 lakh ... Today is 05-11-2024."
   python offline/parisima_offline.py --file account.txt --backend ollama --model parisima
   python offline/parisima_offline.py --file account.txt --holidays court_holidays.txt --json
+  python offline/parisima_offline.py --file account.txt --note            (a limitation note to keep on file)
+
+Before any deadline is computed, the grounding guard (guard.py) checks the model's case file against the client's
+own words: every date must appear in the account, the dates must be in a possible order, and the appeal court must
+match. If a check fails, no deadline is given and the lawyer is asked to confirm the facts.
 
 The output is a computation, not legal advice. A lawyer must check the case file before relying on it.
 """
@@ -23,6 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from reckoner import reckon  # noqa: E402
+from guard import check  # noqa: E402
+from note import limitation_note  # noqa: E402
 
 READER_INSTRUCTIONS = (ROOT / "prompts.py").read_text(encoding="utf-8").split('READER_INSTRUCTIONS = """')[1].split('"""')[0]
 
@@ -79,6 +86,8 @@ def main():
     ap.add_argument("--model", default="parisima", help="Ollama model name")
     ap.add_argument("--holidays", help="file with court holidays, one YYYY-MM-DD per line (Section 4)")
     ap.add_argument("--json", action="store_true", help="print one JSON object instead of a report")
+    ap.add_argument("--note", action="store_true", help="print a lawyer-ready limitation note (Markdown)")
+    ap.add_argument("--no-guard", action="store_true", help="skip the grounding guard (not recommended)")
     a = ap.parse_args()
 
     story = Path(a.file).read_text(encoding="utf-8") if a.file else a.text
@@ -97,11 +106,20 @@ def main():
     if case is None:
         result = {"status": "unreadable", "reasons": ["The model did not return a readable case file. Nothing was computed."]}
     else:
-        try:
-            result = reckon(case, holidays).to_dict()
-        except Exception as e:
-            result = {"status": "invalid", "reasons": [f"The case file could not be computed: {e}"]}
+        g = {"ok": True, "problems": []} if a.no_guard else check(case, story)
+        if not g["ok"]:
+            # The model's case file does not match the client's words: give no deadline, ask the lawyer to confirm.
+            result = {"status": "needs_confirmation", "reasons": g["problems"]}
+        else:
+            try:
+                result = reckon(case, holidays).to_dict()
+            except Exception as e:
+                result = {"status": "invalid", "reasons": [f"The case file could not be computed: {e}"]}
 
+    if a.note and case is not None:
+        print(limitation_note(case, None if a.no_guard else story, holidays))
+        print(f"\n(computed offline in {seconds} s)")
+        return
     if a.json:
         print(json.dumps({"case_file": case, "result": result, "seconds": seconds, "timings": timings}, ensure_ascii=False, indent=1))
         return
@@ -111,6 +129,8 @@ def main():
     st = result.get("status")
     if st == "decided":
         print(f"  Verdict: {result['verdict']}   Last day to file: {result['last_day']}   Margin: {result['margin_days']} days")
+    elif st == "needs_confirmation":
+        print("  No deadline given: the case file does not match the client's account. Confirm these facts first:")
     elif st == "ask":
         print("  Not enough facts to compute a deadline. Ask the client:")
         for q in result.get("questions", []):
