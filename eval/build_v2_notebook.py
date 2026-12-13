@@ -2,7 +2,7 @@
 
   1. PARISIMA-Bench (299 held-out accounts, 7 languages)            data/test_299.jsonl
   2. PARISIMA-Bench Hard (300 held-out accounts with distractor dates) data/hard_test_300.jsonl
-  3. Client accounts written from 15 real judgments                    data/real_accounts.jsonl
+  3. Client accounts written from 23 client accounts written from 26 real judgments                    data/real_accounts.jsonl
 
 Every answer goes through the grounding guard and the Reckoner, and is scored on the exact last day (an "ask" case is
 right only if the reader leaves the start date empty). Exact McNemar tests compare each model with the first one.
@@ -19,8 +19,13 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "eval/parisima_v2_eval_kaggle.ipynb"
 MODELS = dict(a.split("=", 1) for a in sys.argv[1:])
 READER = (ROOT / "prompts.py").read_text().split('READER_INSTRUCTIONS = """')[1].split('"""')[0]
-SETS = {"bench299": "data/test_299.jsonl", "hard300": "data/hard_test_300.jsonl", "real15": "data/real_accounts.jsonl"}
-B64 = {k: base64.b64encode(gzip.compress((ROOT / v).read_bytes(), 9)).decode() for k, v in SETS.items()}
+SETS = {"bench299": "data/test_299.jsonl", "hard300": "data/hard_test_300.jsonl", "real23": "data/real_accounts.jsonl"}
+import os
+# Sets that are not in this repo are downloaded in the notebook from Hugging Face and checked against a pinned sha256.
+REMOTE = {}
+if os.environ.get("HARD300_URL"):
+    REMOTE["hard300"] = (os.environ["HARD300_URL"], os.environ["HARD300_SHA256"])
+B64 = {k: base64.b64encode(gzip.compress((ROOT / v).read_bytes(), 9)).decode() for k, v in SETS.items() if k not in REMOTE}
 SRC = {n: (ROOT / n).read_text() for n in ("reckoner.py", "guard.py")}
 
 cells = []
@@ -30,12 +35,12 @@ def code(s): cells.append({"cell_type": "code", "metadata": {}, "execution_count
 md("""# PARISIMA v2: three test sets, one scorer
 
 Scores each reader on PARISIMA-Bench (299), PARISIMA-Bench Hard (300 accounts with distractor dates, never trained on)
-and the client accounts written from 15 real judgments. Exact last day after the Reckoner; the grounding guard is
+and the client accounts written from 23 client accounts written from 26 real judgments. Exact last day after the Reckoner; the grounding guard is
 reported separately. Greedy decoding. GPU T4, Internet on.""")
 code("!pip -q install -U transformers peft accelerate")
 for n, s in SRC.items():
     code(f"%%writefile {n}\n" + s)
-code("import base64, gzip, json\nB64 = " + json.dumps(B64) + "\nDATA = {k: [json.loads(l) for l in gzip.decompress(base64.b64decode(v)).decode().splitlines() if l.strip()] for k, v in B64.items()}\nprint({k: len(v) for k, v in DATA.items()})")
+code("import base64, gzip, json, hashlib, urllib.request\nB64 = " + json.dumps(B64) + "\nREMOTE = " + json.dumps(REMOTE) + "\nDATA = {k: [json.loads(l) for l in gzip.decompress(base64.b64decode(v)).decode().splitlines() if l.strip()] for k, v in B64.items()}\nfor k, (url, sha) in REMOTE.items():\n    raw = urllib.request.urlopen(url).read()\n    assert hashlib.sha256(raw).hexdigest() == sha, k + ' does not match its pinned sha256'\n    DATA[k] = [json.loads(l) for l in raw.decode().splitlines() if l.strip()]\nprint({k: len(v) for k, v in DATA.items()})")
 code("READER_INSTRUCTIONS = " + json.dumps(READER) + "\nMODELS = " + json.dumps(MODELS, indent=1) + "\n\ndef prompt_of(story):\n    return READER_INSTRUCTIONS + \"\\n\\nClient's account:\\n\" + story")
 code(r'''import re, time, math, torch, transformers
 from transformers import AutoTokenizer
@@ -120,7 +125,7 @@ for set_name, rows in DATA.items():
     for name in MODELS:
         preds = [parse_json(t) for t in ANSWERS[name][set_name]]
         gold = [r.get("label") or {"status": "decided", "last_day": None} for r in rows]
-        if set_name == "real15":
+        if set_name == "real23":
             ok = [p is not None and outcome(p)[1] == r["court_verdict"] for p, r in zip(preds, rows)]
         else:
             ok = [right(p, g) for p, g in zip(preds, gold)]
@@ -136,7 +141,7 @@ for set_name, rows in DATA.items():
             x, y, p = mcnemar(ok, flags[first])
             RESULTS[set_name][name]["mcnemar_vs_" + first] = {"only_this_right": x, "only_other_right": y, "p": p}
         print(f"{set_name:9s} {name:34s} {k:3d}/{n} = {100*k/n:5.1f}%  guard passed {sum(guard_ok)}  wrong after guard {wrong_given}")
-    if set_name == "real15":
+    if set_name == "real23":
         for i, r in enumerate(rows):
             print("   ", r["id"], r["court_verdict"], {nm: outcome(parse_json(ANSWERS[nm][set_name][i]))[1] for nm in MODELS})
 json.dump(RESULTS, open("v2_results.json", "w"), indent=1)
