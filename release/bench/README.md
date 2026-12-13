@@ -16,7 +16,7 @@ It has two parts.
 | File | What it is |
 |---|---|
 | `parisima_bench_299.jsonl` | 299 client accounts in 7 languages, each with a gold case file and a gold label (last day and verdict) |
-| `parisima_real_cases_11.json` | 11 real judgments (6 Supreme Court, 5 Delhi High Court) with the court's holding, dates and source; 8 have a client account written only from the judgment's facts |
+| `parisima_real_cases_18.json` | 18 real judgments (10 Supreme Court, 8 Delhi High Court) with the court's holding, dates and source; 15 have a client account written only from the judgment's facts |
 | `parisima_bench_shifted_299.jsonl` | Metamorphic split: the same 299 accounts with every date moved by 400 to 2,400 days, written back in the same format and digits, gold recomputed by the engine (260 of 261 last days change) |
 | `hosted_model_answers.jsonl` | The raw answers of 9 hosted models in two modes (5,382 answers), so every leaderboard number can be re-scored |
 
@@ -55,7 +55,7 @@ Across the nine models, moving the date arithmetic from the model to the engine 
 
 ## Real judgments
 
-The Reckoner reaches the court's verdict in all 11 real cases, and the court's exact last day in all 6 judgments that state one. The cases are listed with their citations and a link to each judgment or a report of it.
+The Reckoner reaches the court's verdict in all 18 real cases, and the court's exact last day in 6 of the 7 judgments that state one (R.K. Goel v. MCD: the court's own count gives 28.10.2023, the Reckoner 30.10.2023; same verdict). The cases are listed with their citations and a link to each judgment or a report of it.
 
 ## Limits
 
@@ -67,7 +67,7 @@ Srija Malhar, *PARISIMA-Bench: limitation deadlines for Indian civil cases*, 202
 
 ## Real judgments as model inputs
 
-`real_accounts.jsonl` holds 10 client accounts written only from the facts of real Supreme Court and Delhi High Court judgments, with the court's verdict and, where the court stated it, the court's last day. The PARISIMA Reckoner reaches the court's verdict in 13 of 13 judgments and the court's last day in 6 of 6; these 10 accounts test the reader on the same cases.
+`real_accounts.jsonl` holds 15 client accounts written only from the facts of real Supreme Court and Delhi High Court judgments, with the court's verdict and, where the court stated it, the court's last day. The PARISIMA Reckoner reaches the court's verdict in 13 of 13 judgments and the court's last day in 6 of 6; these 10 accounts test the reader on the same cases.
 
 ## Leakage
 

@@ -373,5 +373,236 @@
   "account": null,
   "in_model_test": false,
   "why_not_in_model_test": "The judgment gives only the year of filing or too few facts to write a faithful account; kept for the engine check only."
+ },
+ {
+  "id": "R12",
+  "name": "Babulal Vardharji Gurjar v. Veer Gurjar Aluminium Industries Pvt. Ltd.",
+  "court": "Supreme Court of India (3 judges)",
+  "decided": "2020-08-14",
+  "cite": "2020 INSC 490, Civil Appeal No. 6347 of 2019",
+  "source": "https://www.ndl.gov.in/lw_document/supreme_court_india/supreme_court/28201",
+  "facts": "Section 7 IBC application by the assignee of the loan; date of default stated in the application as 08.07.2011 (NPA); application filed in March 2018 (21.03.2018 as reported). Article 137: three years from default.",
+  "court_verdict": "late",
+  "court_last_day": null,
+  "case": {
+   "proceeding": "application",
+   "article": "137",
+   "claim": "",
+   "start_event": {
+    "type": "right_to_apply_accrued",
+    "date": "2011-07-08"
+   },
+   "events": [],
+   "filing_date": "2018-03-21",
+   "as_of_date": "2018-03-21",
+   "missing_facts": []
+  },
+  "account": "A company took loans from a bank, and the bank declared the account a non-performing asset on 08.07.2011, which is the date of default given in the application. The loan was later assigned to an asset reconstruction company. That company filed an application against the company before the NCLT under Section 7 of the Insolvency and Bankruptcy Code on 21.03.2018. The application gives only the date of default; it does not rely on any acknowledgment of the debt. I am asking on 21.03.2018: is this application within time?",
+  "in_model_test": true,
+  "reckoner": {
+   "status": "decided",
+   "verdict": "late",
+   "last_day": "2014-07-08"
+  },
+  "agrees_with_court": true
+ },
+ {
+  "id": "R13",
+  "name": "Punjab National Bank v. Vijay Sitaram Dandnaik",
+  "court": "Supreme Court of India",
+  "decided": "2022-08-30",
+  "cite": "Civil Appeal No. 2277 of 2021",
+  "source": "https://api.sci.gov.in/supremecourt/2021/10112/10112_2021_4_20_37811_Judgement_30-Aug-2022.pdf",
+  "facts": "Account NPA 31.03.2013; the Court counted the right to apply from the DRT, Pune order dated 01.11.2016 and held the Section 7 application filed 10.10.2019 'clearly within three years' under Article 137, setting aside the NCLAT.",
+  "court_verdict": "in_time",
+  "court_last_day": null,
+  "case": {
+   "proceeding": "application",
+   "article": "137",
+   "claim": "",
+   "start_event": {
+    "type": "right_to_apply_accrued",
+    "date": "2016-11-01"
+   },
+   "events": [],
+   "filing_date": "2019-10-10",
+   "as_of_date": "2019-10-10",
+   "missing_facts": []
+  },
+  "account": "Punjab National Bank lent money to a company, and the account became a non-performing asset on 31.03.2013. The bank went to the Debts Recovery Tribunal, Pune, which passed its order in the bank's favour on 01.11.2016. On 10.10.2019 the bank filed an application against the company under Section 7 of the Insolvency and Bankruptcy Code. The right to apply is taken as arising on the date of the DRT order. I am asking on 10.10.2019 whether the bank's application is within time.",
+  "in_model_test": true,
+  "reckoner": {
+   "status": "decided",
+   "verdict": "in_time",
+   "last_day": "2019-11-01"
+  },
+  "agrees_with_court": true
+ },
+ {
+  "id": "R14",
+  "name": "Gaurav Hargovindbhai Dave v. Asset Reconstruction Company (India) Ltd.",
+  "court": "Supreme Court of India",
+  "decided": "2019-09-18",
+  "cite": "Civil Appeal No. 4952 of 2019, (2019) 10 SCC 572",
+  "source": "https://main.sci.gov.in/supremecourt/2019/17706/17706_2019_5_3_16855_Judgement_18-Sep-2019.pdf",
+  "facts": "Borrower's account declared NPA on 21.07.2011; SBI's DRT cases in 2012; debt assigned 28.03.2014; DRT held the O.As not maintainable on 10.06.2016; IBC in force 01.12.2016; Section 7 application filed 03.10.2017. Held: Article 137 runs from 21.07.2011, application time-barred.",
+  "court_verdict": "late",
+  "court_last_day": null,
+  "case": {
+   "proceeding": "application",
+   "article": "137",
+   "claim": "",
+   "start_event": {
+    "type": "right_to_apply_accrued",
+    "date": "2011-07-21"
+   },
+   "events": [],
+   "filing_date": "2017-10-03",
+   "as_of_date": "2017-10-03",
+   "missing_facts": []
+  },
+  "reckoner": {
+   "status": "decided",
+   "verdict": "late",
+   "last_day": "2014-07-21"
+  },
+  "agrees_with_court": true,
+  "account": "We are an asset reconstruction company. A company borrowed heavily from State Bank of India and stopped paying; the bank declared its loan account a non-performing asset on 21.07.2011. In 2012 SBI went to the Debts Recovery Tribunal to recover about 50 crore rupees. SBI then assigned the whole debt to us by an assignment deed dated 28.03.2014. The tribunal held on 10.06.2016 that those recovery cases could not go on. The Insolvency and Bankruptcy Code came into force on 01.12.2016, and our lawyers say our right to start insolvency only arose then. We filed our application under Section 7 to start the insolvency process on 03.10.2017, and I am writing to you on the same day. The company's promoter says we are years too late. Are we?",
+  "in_model_test": true
+ },
+ {
+  "id": "R15",
+  "name": "Vashdeo R. Bhojwani v. Abhyudaya Co-operative Bank Ltd.",
+  "court": "Supreme Court of India",
+  "decided": "2019-09-02",
+  "cite": "Civil Appeal No. 11020 of 2018, (2019) 9 SCC 158",
+  "source": "https://future.indiankanoon.org/doc/60704497",
+  "facts": "Borrower declared NPA on 23.12.1999; Recovery Certificate issued 24.12.2001; Section 7 petition filed 21.07.2017, admitted 05.03.2018. Held: time-barred under Article 137; the default was in 1999.",
+  "court_verdict": "late",
+  "court_last_day": null,
+  "case": {
+   "proceeding": "application",
+   "article": "137",
+   "claim": "",
+   "start_event": {
+    "type": "right_to_apply_accrued",
+    "date": "1999-12-23"
+   },
+   "events": [],
+   "filing_date": "2017-07-21",
+   "as_of_date": "2017-07-21",
+   "missing_facts": []
+  },
+  "reckoner": {
+   "status": "decided",
+   "verdict": "late",
+   "last_day": "2002-12-23"
+  },
+  "agrees_with_court": true,
+  "account": "I am the legal officer of a co-operative bank. A borrower company owed us about 6.7 crore rupees, and we declared its account a non-performing asset on 23.12.1999. We then got a Recovery Certificate for the amount, dated 24.12.2001, but we could never actually recover the money. In 2006 our bank merged with another co-operative bank, and the claim came with it. After the new insolvency law came in, we filed a petition under Section 7 before the NCLT on 21.07.2017 to start insolvency against the company. I am writing on that same day. The director of the company says the claim is far too old. Can our petition succeed?",
+  "in_model_test": true
+ },
+ {
+  "id": "R16",
+  "name": "M/s R.K. Goel Abhey Kumar Jain v. Municipal Corporation of Delhi",
+  "court": "High Court of Delhi",
+  "decided": "2025-07-14",
+  "cite": "RFA(COMM) 424/2024",
+  "source": "https://delhihighcourt.nic.in/app/showFileJudgment/68714072025RFAC4242024_173555.pdf",
+  "facts": "Work order 26.08.2013; work done 20.09.2013; final bill prepared, certified and accepted 12.11.2018; letter seeking dues 26.09.2022; suit filed 14.03.2023. Held: limitation runs from the final bill, 12.11.2018; with the COVID-19 exclusion the last day was 28.10.2023; suit in time.",
+  "court_verdict": "in_time",
+  "court_last_day": "2023-10-28",
+  "case": {
+   "proceeding": "suit",
+   "article": "113",
+   "claim": "",
+   "start_event": {
+    "type": "right_to_sue_accrued",
+    "date": "2018-11-12"
+   },
+   "events": [],
+   "filing_date": "2023-03-14",
+   "as_of_date": "2023-03-14",
+   "missing_facts": []
+  },
+  "reckoner": {
+   "status": "decided",
+   "verdict": "in_time",
+   "last_day": "2023-10-30"
+  },
+  "agrees_with_court": true,
+  "account": "We are a contractor firm. The Municipal Corporation gave us a work order on 26.08.2013 for road repair work worth about 14.5 lakh rupees. We started on 11.09.2013 and finished the work on 20.09.2013, and the measurements were recorded the same day. The defect liability period ran till 20.09.2018. Only after that did the Corporation prepare, certify and accept our final bill, on 12.11.2018, but they never paid it. On 26.09.2022 we wrote to the Executive Engineer asking for our money with interest; mediation was tried, but nobody from the Corporation came. We filed our suit for recovery on 14.03.2023, and I am writing to you the same day. The Corporation says the claim died in 2016, three years after the work was done. Is that right?",
+  "in_model_test": true
+ },
+ {
+  "id": "R17",
+  "name": "Satish Kumar v. Reena Bhoumik",
+  "court": "High Court of Delhi",
+  "decided": "2012-04-18",
+  "cite": "RFA No. 684/2006",
+  "source": "https://future.indiankanoon.org/doc/145603186",
+  "facts": "Loan of Rs 2 lakh advanced on 15.11.1999 under an undertaking to repay within five years; suit filed 06.10.2005. Held: Article 113 applies, time runs from 15.11.2004, the end of the five-year term; suit not barred.",
+  "court_verdict": "in_time",
+  "court_last_day": null,
+  "case": {
+   "proceeding": "suit",
+   "article": "113",
+   "claim": "",
+   "start_event": {
+    "type": "right_to_sue_accrued",
+    "date": "2004-11-15"
+   },
+   "events": [],
+   "filing_date": "2005-10-06",
+   "as_of_date": "2005-10-06",
+   "missing_facts": []
+  },
+  "reckoner": {
+   "status": "decided",
+   "verdict": "in_time",
+   "last_day": "2007-11-15"
+  },
+  "agrees_with_court": true,
+  "account": "I lent Rs 2,00,000 to Reena on 15.11.1999. She gave me a written undertaking that she would return the full amount within five years, that is by 15.11.2004. That day came and went and she paid nothing, though I kept reminding her. I filed a suit for recovery on 06.10.2005 and I am writing to you on the same day. Her lawyer says the money was lent in 1999, so my suit is far too late. Is she right?",
+  "in_model_test": true
+ },
+ {
+  "id": "R18",
+  "name": "Harcharan Singh v. Sunil Sarin",
+  "court": "High Court of Delhi",
+  "decided": "2013-11-18",
+  "cite": "RFA No. 152/2005",
+  "source": "https://future.indiankanoon.org/doc/28471204/",
+  "facts": "Loan of Rs 5 lakh by cheque on 10.12.1994 for one year; interest cheque of Rs 60,000 dated at the latest 04.01.1996, credited 06.01.1996; legal notice 17.12.1998; suit filed 06.01.1999. Held: barred, even giving the interest payment the benefit of Section 19.",
+  "court_verdict": "late",
+  "court_last_day": null,
+  "case": {
+   "proceeding": "suit",
+   "article": "113",
+   "claim": "",
+   "start_event": {
+    "type": "right_to_sue_accrued",
+    "date": "1995-12-10"
+   },
+   "events": [
+    {
+     "type": "part_payment_with_written_record",
+     "date": "1996-01-04",
+     "end_date": null,
+     "note": "interest paid by cheque"
+    }
+   ],
+   "filing_date": "1999-01-06",
+   "as_of_date": "1999-01-06",
+   "missing_facts": []
+  },
+  "reckoner": {
+   "status": "decided",
+   "verdict": "late",
+   "last_day": "1999-01-04"
+  },
+  "agrees_with_court": true,
+  "account": "On 10.12.1994 I gave Sunil a loan of Rs 5 lakh by cheque, for one year at 12% interest, so he had to return it by 10.12.1995. He did not return the principal. Instead he gave me a cheque of Rs 60,000 for one year's interest, dated 04.01.1996, and it was credited to my account on 06.01.1996. After that nothing came. My lawyer sent him a legal notice on 17.12.1998 demanding the money. I filed my suit for recovery on 06.01.1999, and I am writing to you the same day. Am I in time?",
+  "in_model_test": true
  }
 ]
