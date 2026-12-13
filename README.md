@@ -38,8 +38,9 @@ PARISIMA (परिसीमा, the Act's Hindi title) answers it from the clie
 
 | | |
 |---|---|
-| **Accuracy, offline pilot** | The 4B reader, 4-bit on a 4-thread CPU, got the **exact last day in 47 of 49** pilot accounts (95.9%); the best of 9 large hosted models got 59.2% on the same 49. The pilot is the first 7 accounts per language, so it is light on "ask" cases (2 of 49, against 38 of 299) and has no Article 137 case: read it as a pilot. The full 299-case base-vs-trained run is below. |
-| **Safety** | **0 dangerous errors** offline (a deadline later than the law allows). With the guard: 46 of 46 answers correct, 3 held for a lawyer. |
+| **Accuracy, all 299 test cases** | Base Qwen3.5-4B: **0.0%** exact last day. PARISIMA 4B: **99.7%** (1,927 verified rows) and **94.3%** (1,390 verified rows). The trained model fixed 298 cases and broke 0 (exact McNemar p = 3.9e-90). Best of 9 large hosted models on the same 299: 58.2%. All 38 "ask" cases answered by asking, in every language. |
+| **Accuracy, offline pilot** | The same reader, 4-bit on a 4-thread CPU with no GPU, got the exact last day in 47 of 49 pilot accounts (95.9%). |
+| **Safety** | **0 dangerous errors** on all 299 (a deadline later than the law allows). With the guard: 258 of 258 deadlines correct, 2 held for a lawyer, 0 wrong deadlines reach the lawyer. |
 | **Why the split matters** | Same 9 hosted models, 299 cases: **201 dangerous errors** when they computed the date, **33** when they only read and the engine counted (**−84%**). |
 | **The engine** | Agrees with **13 of 13** real court verdicts and **6 of 6** exact last days; 12 of 12 legal properties hold on 4,000 random case files; Python and JavaScript engines agree on 3,011 of 3,011. |
 | **The guard** | On 2,691 hosted-model answers: wrong deadlines **36 → 5**, dangerous ones **33 → 3**, correct files flagged **0 of 299**. |
@@ -50,7 +51,7 @@ PARISIMA (परिसीमा, the Act's Hindi title) answers it from the clie
 <img src="assets/offline_vs_hosted.png" alt="Bar chart, exact last day on the same 49 accounts: PARISIMA 4B offline on a CPU 95.9%, DeepSeek V4 Flash 59.2%, Nemotron SEA-LION 120B 40.8%, Qwen3.5 397B 38.8%, GLM 5.3 Flash 32.7%, GLM 5.2 30.6%, Gemma 4 31B 30.6%, Qwen SEA-LION v5 397B 28.6%, Gemma 4 26B 10.2%, Qwen3.8 27B 2.0%" width="88%" />
 </div>
 
-> The pilot was chosen as the first 7 case ids per language, not at random, and it under-represents the cases where the right answer is to ask (2 of 49). It is evidence, not the headline. The headline is the full 299-case base-vs-trained comparison with an exact McNemar test, running now in four public Kaggle CPU notebooks ([`eval/cpu_headtohead.py`](eval/cpu_headtohead.py)).
+> The pilot was chosen as the first 7 case ids per language, not at random, and it under-represents the cases where the right answer is to ask (2 of 49). It is evidence, not the headline. The headline is the full 299-case base-vs-trained comparison with an exact McNemar test, run in the public [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark): see [Head-to-head](#results) and [`results/headtohead_summary.md`](results/headtohead_summary.md).
 
 ## For judges: the five criteria, and where to check each
 
@@ -58,7 +59,7 @@ No account, key or install is needed for the demo, the engine or the tests.
 
 | Criterion | What PARISIMA does | Where to check it |
 |---|---|---|
-| **Measurable improvement over baseline** | Exact last day, scored the same way for every system on fixed held-out cases. 9 hosted models measured on 299 cases; trained 4B measured offline on 49; base vs trained on all 299 in one notebook. | [Results](#results), [`results/offline_vs_hosted.md`](results/offline_vs_hosted.md), [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) |
+| **Measurable improvement over baseline** | Exact last day, scored the same way for every system on fixed held-out cases. Base 0.0% → trained 99.7% on all 299 held-out cases (298 fixed, 0 broken, p = 3.9e-90); 9 hosted models on the same 299, best 58.2%. | [Results](#results), [`results/offline_vs_hosted.md`](results/offline_vs_hosted.md), [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) |
 | **Quality and originality of the dataset** | Built backwards from a correct answer: the Reckoner labels every case file, then the account is written from it, and every date must appear in it character for character. Invented rows are audited, not trusted. | [Data](#data-structure-first-story-second), [`tools/verify_invented.py`](tools/verify_invented.py), [`results/invented_label_audit.md`](results/invented_label_audit.md) |
 | **Real-world impact** | The first question in every Indian civil matter, in the client's language, checked against 11 real judgments, with a note a lawyer can keep and an offline mode for privileged accounts. | [Live demo](https://srijamalhar.github.io/PARISIMA/), [Thirteen real judgments](#thirteen-real-judgments), [Offline](#offline-the-reader-on-a-laptop-nothing-leaves-the-machine) |
 | **Use of Adaptive Data, AutoScientist and Visualize** | Every Adaption tool used for a reason, and measured: Visualize caught Adaptive Data changing the legal article in 34% of rows; AutoScientist trained 7 runs including a 2B to 120B size study; Forge reads the Act itself into training data. | [Adaption, used for real](#adaption-used-for-real), [`docs/model_size_study.md`](docs/model_size_study.md) |
@@ -286,6 +287,109 @@ PARISIMA covers 16 Schedule articles, not all 137. The accounts are synthetic an
 
 Built by **Srija Malhar** for the Adaptive Intelligence Challenge by Adaption, hosted on HackCulture. The case law comes from the published judgments of the Supreme Court of India and the Delhi High Court; the statute is the Limitation Act, 1963. Avadhi (अवधि, "a set period of time") is PARISIMA's mascot.
 
+## Head-to-head results
+
+<!-- HEADTOHEAD:START -->
+### PARISIMA 4B on the 299-case benchmark (Kaggle T4, greedy decoding)
+
+| Model | Exact last day | 95% interval | Valid JSON | Right article | Dangerous errors | Seconds per case |
+|---|---|---|---|---|---|---|
+| Qwen3.5-4B base (untrained) | **0.0%** | 0.0 to 1.3 | 96.7% | 1.7% | 0 | 12.53 |
+| PARISIMA 4B, verified 1,390 | **94.3%** | 91.1 to 96.4 | 100.0% | 93.3% | 0 | 7.15 |
+| PARISIMA 4B, verified 1,927 | **99.7%** | 98.2 to 100.0 | 100.0% | 99.3% | 0 | 7.11 |
+| Ablation: Adaptive Data rewrites | **50.2%** | 44.6 to 55.8 | 100.0% | 50.5% | 1 | 11.03 |
+
+Exact last day counts every case; an unparseable answer is wrong. Dangerous error: a later last day than the law gives, or "in time" when the case is late.
+
+### Against the 9 hosted models (same 299 cases, same scorer)
+
+| Rank | Model | Exact last day |
+|---|---|---|
+| 1 | PARISIMA 4B, verified 1,927 (4B, runs on a laptop) | 99.7% |
+| 2 | PARISIMA 4B, verified 1,390 (4B, runs on a laptop) | 94.3% |
+| 3 | DeepSeek V4 Flash (hosted API) | 58.2% |
+| 4 | Ablation: Adaptive Data rewrites (4B, runs on a laptop) | 50.2% |
+| 5 | Qwen3.5-397B (hosted API) | 49.8% |
+| 6 | Nemotron SEA-LION 120B (hosted API) | 44.1% |
+| 7 | Gemma-4-31B (hosted API) | 39.1% |
+| 8 | GLM-5.3-flash (hosted API) | 38.1% |
+| 9 | Qwen SEA-LION v5 397B (hosted API) | 36.8% |
+| 10 | GLM-5.2 (hosted API) | 26.8% |
+| 11 | Gemma-4-26B (hosted API) | 18.1% |
+| 12 | Qwen3.8-27B (hosted API) | 5.7% |
+| 13 | Qwen3.5-4B base (untrained) (4B, runs on a laptop) | 0.0% |
+
+### Significance (exact McNemar test on the same cases)
+
+| Comparison | Only the first right | Only the second right | p |
+|---|---|---|---|
+| PARISIMA 4B, verified 1,390 vs Qwen3.5-4B base (untrained) | 282 | 0 | 2.6e-85 |
+| PARISIMA 4B, verified 1,390 vs DeepSeek V4 Flash (reader) | 113 | 5 | 1.1e-27 |
+| PARISIMA 4B, verified 1,390 vs Qwen3.5-397B (direct) | 146 | 13 | 1.2e-29 |
+| PARISIMA 4B, verified 1,927 vs Qwen3.5-4B base (untrained) | 298 | 0 | 3.9e-90 |
+| PARISIMA 4B, verified 1,927 vs DeepSeek V4 Flash (reader) | 124 | 0 | 9.4e-38 |
+| PARISIMA 4B, verified 1,927 vs Qwen3.5-397B (direct) | 150 | 1 | 1.1e-43 |
+| Ablation: Adaptive Data rewrites vs Qwen3.5-4B base (untrained) | 150 | 0 | 1.4e-45 |
+| Ablation: Adaptive Data rewrites vs DeepSeek V4 Flash (reader) | 52 | 76 | 0.042 |
+| Ablation: Adaptive Data rewrites vs Qwen3.5-397B (direct) | 76 | 75 | 1.000 |
+| PARISIMA 4B, verified 1,390 vs Ablation: Adaptive Data rewrites | 132 | 0 | 3.7e-40 |
+
+### PARISIMA 4B, verified 1,927: exact last day by language
+
+| Bengali | English | Hindi | Kannada | Marathi | Tamil | Telugu |
+|---|---|---|---|---|---|---|
+| 100.0% | 100.0% | 100.0% | 96.0% | 100.0% | 100.0% | 100.0% |
+
+### Grounding guard on the trained models
+
+| Model | Wrong deadlines (before -> after) | Dangerous (before -> after) | A given deadline is right | Correct deadlines held back |
+|---|---|---|---|---|
+| Qwen3.5-4B base (untrained) | 0 -> 0 | 0 -> 0 | 0.0% -> 0.0% | 0 |
+| PARISIMA 4B, verified 1,390 | 15 -> 0 | 0 -> 0 | 94.2% -> 100.0% | 2 |
+| PARISIMA 4B, verified 1,927 | 0 -> 0 | 0 -> 0 | 100.0% -> 100.0% | 2 |
+| Ablation: Adaptive Data rewrites | 2 -> 2 | 1 -> 1 | 98.5% -> 98.5% | 1 |
+
+### PARISIMA 4B, verified 1,927: answer only when it is sure (4 extra samples per case)
+
+| Rule | Deadlines given | Coverage | Right when given | Later than the law |
+|---|---|---|---|---|
+| 5 of 5 answers agree | 235 | 78.6% | 100.0% | 0 |
+| 4 of 5 answers agree | 248 | 82.9% | 100.0% | 0 |
+| 3 of 5 answers agree | 257 | 86.0% | 100.0% | 0 |
+| grounding guard only | 258 | 86.3% | 100.0% | 0 |
+
+### Robustness: one irrelevant dated sentence added (129 English accounts)
+
+| Model | Before | After |
+|---|---|---|
+| Qwen3.5-4B base (untrained) | 0.0% | 0.0% |
+| PARISIMA 4B, verified 1,390 | 93.0% | 93.0% |
+| PARISIMA 4B, verified 1,927 | 100.0% | 100.0% |
+| Ablation: Adaptive Data rewrites | 48.1% | 54.3% |
+
+### Metamorphic test: every date moved (15 accounts per language)
+
+| Model | Before | After |
+|---|---|---|
+| Qwen3.5-4B base (untrained) | 0.0% | 0.0% |
+| PARISIMA 4B, verified 1,390 | 94.3% | 94.3% |
+| PARISIMA 4B, verified 1,927 | 99.0% | 98.1% |
+| Ablation: Adaptive Data rewrites | 47.6% | 49.5% |
+
+### Real judgments (8 accounts written from Supreme Court and Delhi High Court cases)
+
+| Model | Agrees with the court | Guard asked to confirm | Wrong and not caught |
+|---|---|---|---|
+| Qwen3.5-4B base (untrained) | 0 of 8 | 8 | 0 |
+| PARISIMA 4B, verified 1,390 | 1 of 8 | 6 | 1 |
+| PARISIMA 4B, verified 1,927 | 2 of 8 | 7 | 0 |
+| Ablation: Adaptive Data rewrites | 3 of 8 | 7 | 0 |
+
+<!-- HEADTOHEAD:END -->
+
+> **Read the real-judgment row honestly.** These 8 accounts are written in a lawyer's style from the judgments, unlike anything in training. The trained reader got 2 of 8 exactly; on 7 the guard stopped the answer and asked the lawyer to confirm, and **0 wrong deadlines got through**. The engine itself agrees with all 13 judgments when given the court's facts. Reading real lawyer prose is the next thing to train on; the guard is what makes the gap safe today.
+
 ## License
 
 MIT, see [`LICENSE`](LICENSE).
+

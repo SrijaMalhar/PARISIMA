@@ -1,0 +1,455 @@
+{
+  "results": {
+    "Qwen3.5-4B base (untrained)": {
+      "json": 96.7,
+      "article": 1.7,
+      "verdict": 0.0,
+      "last_day": 0.0,
+      "n": 299,
+      "last_day_by_lang": {
+        "bn": 0.0,
+        "en": 0.0,
+        "hi": 0.0,
+        "kn": 0.0,
+        "mr": 0.0,
+        "ta": 0.0,
+        "te": 0.0
+      },
+      "analysis": {
+        "arith_or_extraction_wrong_given_right_article": 5,
+        "right_article_decided": 5,
+        "exact_last_day": 0.0,
+        "dangerous_errors": 0,
+        "dangerous_pct_of_decided": 0.0,
+        "invented_deadline_on_ask_cases": 0,
+        "asked_correctly": 0,
+        "ask_cases": 38,
+        "no_answer": 0,
+        "error_causes": {
+          "wrong article": 284,
+          "unparseable": 10,
+          "missed or extra pause/restart event": 5
+        },
+        "exact_last_day_by_lang": {
+          "bn": 0.0,
+          "en": 0.0,
+          "hi": 0.0,
+          "kn": 0.0,
+          "mr": 0.0,
+          "ta": 0.0,
+          "te": 0.0
+        }
+      },
+      "guard": {
+        "unreadable": 10,
+        "deadlines": 0,
+        "deadlines_right": 0,
+        "dangerous": 0,
+        "deadlines_after_guard": 0,
+        "right_after_guard": 0,
+        "dangerous_after_guard": 0,
+        "right_blocked": 0,
+        "wrong_deadlines": 0,
+        "wrong_deadlines_after_guard": 0,
+        "deadline_right_%": 0.0,
+        "deadline_right_after_guard_%": 0.0
+      },
+      "seconds_per_case_T4": 12.53,
+      "last_day_on_deepseek_273": 0.0
+    },
+    "PARISIMA 4B, verified 1,390": {
+      "json": 100.0,
+      "article": 93.3,
+      "verdict": 95.7,
+      "last_day": 94.3,
+      "n": 299,
+      "last_day_by_lang": {
+        "bn": 96.4,
+        "en": 93.0,
+        "hi": 95.0,
+        "kn": 96.0,
+        "mr": 87.5,
+        "ta": 100.0,
+        "te": 96.0
+      },
+      "analysis": {
+        "arith_or_extraction_wrong_given_right_article": 1,
+        "right_article_decided": 245,
+        "exact_last_day": 94.3,
+        "dangerous_errors": 0,
+        "dangerous_pct_of_decided": 0.0,
+        "invented_deadline_on_ask_cases": 0,
+        "asked_correctly": 38,
+        "ask_cases": 38,
+        "no_answer": 0,
+        "error_causes": {
+          "wrong article": 16,
+          "other": 1
+        },
+        "exact_last_day_by_lang": {
+          "bn": 96.4,
+          "en": 93.0,
+          "hi": 95.0,
+          "kn": 96.0,
+          "mr": 87.5,
+          "ta": 100.0,
+          "te": 96.0
+        }
+      },
+      "guard": {
+        "unreadable": 0,
+        "deadlines": 259,
+        "deadlines_right": 244,
+        "dangerous": 0,
+        "deadlines_after_guard": 242,
+        "right_after_guard": 242,
+        "dangerous_after_guard": 0,
+        "right_blocked": 2,
+        "wrong_deadlines": 15,
+        "wrong_deadlines_after_guard": 0,
+        "deadline_right_%": 94.2,
+        "deadline_right_after_guard_%": 100.0
+      },
+      "seconds_per_case_T4": 7.15,
+      "last_day_on_deepseek_273": 93.8,
+      "mcnemar_vs_Qwen3.5-4B base (untrained)": {
+        "only_this_right": 282,
+        "only_other_right": 0,
+        "p": 2.5737787947340145E-85
+      },
+      "mcnemar_vs_DeepSeek V4 Flash (reader)": {
+        "only_this_right": 113,
+        "only_other_right": 5,
+        "p": 1.1008568075907249E-27
+      },
+      "mcnemar_vs_Qwen3.5-397B (direct)": {
+        "only_this_right": 146,
+        "only_other_right": 13,
+        "p": 1.2082554638692603E-29
+      }
+    },
+    "PARISIMA 4B, verified 1,927": {
+      "json": 100.0,
+      "article": 99.3,
+      "verdict": 99.0,
+      "last_day": 99.7,
+      "n": 299,
+      "last_day_by_lang": {
+        "bn": 100.0,
+        "en": 100.0,
+        "hi": 100.0,
+        "kn": 96.0,
+        "mr": 100.0,
+        "ta": 100.0,
+        "te": 100.0
+      },
+      "analysis": {
+        "arith_or_extraction_wrong_given_right_article": 1,
+        "right_article_decided": 261,
+        "exact_last_day": 99.7,
+        "dangerous_errors": 0,
+        "dangerous_pct_of_decided": 0.0,
+        "invented_deadline_on_ask_cases": 0,
+        "asked_correctly": 38,
+        "ask_cases": 38,
+        "no_answer": 0,
+        "error_causes": {
+          "other": 1
+        },
+        "exact_last_day_by_lang": {
+          "bn": 100.0,
+          "en": 100.0,
+          "hi": 100.0,
+          "kn": 96.0,
+          "mr": 100.0,
+          "ta": 100.0,
+          "te": 100.0
+        }
+      },
+      "guard": {
+        "unreadable": 0,
+        "deadlines": 260,
+        "deadlines_right": 260,
+        "dangerous": 0,
+        "deadlines_after_guard": 258,
+        "right_after_guard": 258,
+        "dangerous_after_guard": 0,
+        "right_blocked": 2,
+        "wrong_deadlines": 0,
+        "wrong_deadlines_after_guard": 0,
+        "deadline_right_%": 100.0,
+        "deadline_right_after_guard_%": 100.0
+      },
+      "seconds_per_case_T4": 7.11,
+      "last_day_on_deepseek_273": 99.6,
+      "mcnemar_vs_Qwen3.5-4B base (untrained)": {
+        "only_this_right": 298,
+        "only_other_right": 0,
+        "p": 3.9272747722381812E-90
+      },
+      "mcnemar_vs_DeepSeek V4 Flash (reader)": {
+        "only_this_right": 124,
+        "only_other_right": 0,
+        "p": 9.4039548065783E-38
+      },
+      "mcnemar_vs_Qwen3.5-397B (direct)": {
+        "only_this_right": 150,
+        "only_other_right": 1,
+        "p": 1.064986832886861E-43
+      },
+      "self_consistency": [
+        {
+          "rule": "5 of 5 answers agree",
+          "deadlines_given": 235,
+          "coverage_%": 78.6,
+          "right_when_given_%": 100.0,
+          "later_than_the_law": 0
+        },
+        {
+          "rule": "4 of 5 answers agree",
+          "deadlines_given": 248,
+          "coverage_%": 82.9,
+          "right_when_given_%": 100.0,
+          "later_than_the_law": 0
+        },
+        {
+          "rule": "3 of 5 answers agree",
+          "deadlines_given": 257,
+          "coverage_%": 86.0,
+          "right_when_given_%": 100.0,
+          "later_than_the_law": 0
+        },
+        {
+          "rule": "grounding guard only",
+          "deadlines_given": 258,
+          "coverage_%": 86.3,
+          "right_when_given_%": 100.0,
+          "later_than_the_law": 0
+        }
+      ]
+    },
+    "Ablation: Adaptive Data rewrites": {
+      "json": 100.0,
+      "article": 50.5,
+      "verdict": 49.8,
+      "last_day": 50.2,
+      "n": 299,
+      "last_day_by_lang": {
+        "bn": 50.0,
+        "en": 48.1,
+        "hi": 52.5,
+        "kn": 72.0,
+        "mr": 33.3,
+        "ta": 57.1,
+        "te": 44.0
+      },
+      "analysis": {
+        "arith_or_extraction_wrong_given_right_article": 11,
+        "right_article_decided": 141,
+        "exact_last_day": 50.2,
+        "dangerous_errors": 1,
+        "dangerous_pct_of_decided": 0.4,
+        "invented_deadline_on_ask_cases": 0,
+        "asked_correctly": 20,
+        "ask_cases": 38,
+        "no_answer": 0,
+        "error_causes": {
+          "wrong article": 135,
+          "other": 8,
+          "missed or extra pause/restart event": 3,
+          "wrong start date": 3
+        },
+        "exact_last_day_by_lang": {
+          "bn": 50.0,
+          "en": 48.1,
+          "hi": 52.5,
+          "kn": 72.0,
+          "mr": 33.3,
+          "ta": 57.1,
+          "te": 44.0
+        }
+      },
+      "guard": {
+        "unreadable": 0,
+        "deadlines": 132,
+        "deadlines_right": 130,
+        "dangerous": 1,
+        "deadlines_after_guard": 131,
+        "right_after_guard": 129,
+        "dangerous_after_guard": 1,
+        "right_blocked": 1,
+        "wrong_deadlines": 2,
+        "wrong_deadlines_after_guard": 2,
+        "deadline_right_%": 98.5,
+        "deadline_right_after_guard_%": 98.5
+      },
+      "seconds_per_case_T4": 11.03,
+      "last_day_on_deepseek_273": 52.0,
+      "mcnemar_vs_Qwen3.5-4B base (untrained)": {
+        "only_this_right": 150,
+        "only_other_right": 0,
+        "p": 1.401298464324817E-45
+      },
+      "mcnemar_vs_DeepSeek V4 Flash (reader)": {
+        "only_this_right": 52,
+        "only_other_right": 76,
+        "p": 0.0416382838395027
+      },
+      "mcnemar_vs_Qwen3.5-397B (direct)": {
+        "only_this_right": 76,
+        "only_other_right": 75,
+        "p": 1.0
+      },
+      "judge_win_rate": 89.1,
+      "mcnemar_vs_verified_1390": {
+        "only_verified_right": 132,
+        "only_ablation_right": 0,
+        "p": 3.6734198463196485E-40
+      }
+    },
+    "robustness_distractor": {
+      "Qwen3.5-4B base (untrained)": {
+        "clean": 0.0,
+        "with_distractor": 0.0,
+        "n": 129
+      },
+      "PARISIMA 4B, verified 1,390": {
+        "clean": 93.0,
+        "with_distractor": 93.0,
+        "n": 129
+      },
+      "PARISIMA 4B, verified 1,927": {
+        "clean": 100.0,
+        "with_distractor": 100.0,
+        "n": 129
+      },
+      "Ablation: Adaptive Data rewrites": {
+        "clean": 48.1,
+        "with_distractor": 54.3,
+        "n": 129
+      }
+    },
+    "metamorphic_date_shift": {
+      "Qwen3.5-4B base (untrained)": {
+        "original_dates_%": 0.0,
+        "shifted_dates_%": 0.0,
+        "n": 105
+      },
+      "PARISIMA 4B, verified 1,390": {
+        "original_dates_%": 94.3,
+        "shifted_dates_%": 94.3,
+        "n": 105
+      },
+      "PARISIMA 4B, verified 1,927": {
+        "original_dates_%": 99.0,
+        "shifted_dates_%": 98.1,
+        "n": 105
+      },
+      "Ablation: Adaptive Data rewrites": {
+        "original_dates_%": 47.6,
+        "shifted_dates_%": 49.5,
+        "n": 105
+      }
+    },
+    "real_cases": {
+      "Qwen3.5-4B base (untrained)": {
+        "agree": 0,
+        "n": 8,
+        "guard_asks": 8,
+        "wrong_and_not_caught": 0
+      },
+      "PARISIMA 4B, verified 1,390": {
+        "agree": 1,
+        "n": 8,
+        "guard_asks": 6,
+        "wrong_and_not_caught": 1
+      },
+      "PARISIMA 4B, verified 1,927": {
+        "agree": 2,
+        "n": 8,
+        "guard_asks": 7,
+        "wrong_and_not_caught": 0
+      },
+      "Ablation: Adaptive Data rewrites": {
+        "agree": 3,
+        "n": 8,
+        "guard_asks": 7,
+        "wrong_and_not_caught": 0
+      }
+    }
+  },
+  "baseline": {
+    "DeepSeek V4 Flash": {
+      "last_day": 58.2,
+      "mode": "reader",
+      "article": 63.5,
+      "json": 91.3,
+      "last_day_of_completed": 63.7,
+      "completed": 273
+    },
+    "Qwen3.5-397B": {
+      "last_day": 49.8,
+      "mode": "direct",
+      "article": 47.5,
+      "json": 84.9,
+      "last_day_of_completed": 58.7,
+      "completed": 254
+    },
+    "Nemotron SEA-LION 120B": {
+      "last_day": 44.1,
+      "mode": "direct",
+      "article": 21.4,
+      "json": 69.9,
+      "last_day_of_completed": 63.2,
+      "completed": 209
+    },
+    "Gemma-4-31B": {
+      "last_day": 39.1,
+      "mode": "direct",
+      "article": 37.8,
+      "json": 100,
+      "last_day_of_completed": 39.1,
+      "completed": 299
+    },
+    "GLM-5.3-flash": {
+      "last_day": 38.1,
+      "mode": "direct",
+      "article": 31.1,
+      "json": 51.2,
+      "last_day_of_completed": 74.5,
+      "completed": 153
+    },
+    "Qwen SEA-LION v5 397B": {
+      "last_day": 36.8,
+      "mode": "direct",
+      "article": 40.8,
+      "json": 59.9,
+      "last_day_of_completed": 61.5,
+      "completed": 179
+    },
+    "GLM-5.2": {
+      "last_day": 26.8,
+      "mode": "reader",
+      "article": 28.1,
+      "json": 62.2,
+      "last_day_of_completed": 43,
+      "completed": 186
+    },
+    "Gemma-4-26B": {
+      "last_day": 18.1,
+      "mode": "direct",
+      "article": 33.1,
+      "json": 99.3,
+      "last_day_of_completed": 18.1,
+      "completed": 299
+    },
+    "Qwen3.8-27B": {
+      "last_day": 5.7,
+      "mode": "direct",
+      "article": 6.4,
+      "json": 7.7,
+      "last_day_of_completed": 73.9,
+      "completed": 23
+    }
+  }
+}
