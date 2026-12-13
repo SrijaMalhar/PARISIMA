@@ -7,7 +7,7 @@ const EVAL_MODELS = ["qwen3.5-397b", "deepseek-v4-flash", "glm-5.2", "gemma-4-31
 const P = window.PAR = window.PAR || { queue: [], inflight: 0, conc: 12, stop: false, running: false,
   stats: { calls: 0, fails: 0, retries: 0, inTok: 0, outTok: 0, reasonTok: 0, cost: 0, byModel: {} }, errs: [] };
 P.writerModel = "qwen3.5-397b";
-function idb() { return new Promise((res, rej) => { const r = indexedDB.open("parisima", 1);
+function idb() { return new Promise((res, rej) => { const r = indexedDB.open("PARISIMA", 1);
   r.onupgradeneeded = () => { r.result.createObjectStore("results", { keyPath: "id" }); };
   r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
 P.put = async (rec) => { const db = await idb(); return new Promise((res, rej) => { const tx = db.transaction("results", "readwrite");

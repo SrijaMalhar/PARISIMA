@@ -310,7 +310,7 @@ function drawTL(r) {
   });
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
 }
-function save() { try { localStorage.setItem("parisima-demo", JSON.stringify({ p: $("preset").value, state, edited })); } catch (e) {} }
+function save() { try { localStorage.setItem("PARISIMA-demo", JSON.stringify({ p: $("preset").value, state, edited })); } catch (e) {} }
 function touched() { edited = true; run(); save(); }
 $("preset").addEventListener("change", (e) => load(+e.target.value));
 $("reset").addEventListener("click", () => load(+$("preset").value));
@@ -366,7 +366,7 @@ $("evs").addEventListener("click", (e) => { const t = e.target.closest("[data-de
 $("f").addEventListener("submit", (e) => e.preventDefault());
 const tlObs = new ResizeObserver(() => run()); tlObs.observe($("tl"));
 let boot = 9;
-try { const s = JSON.parse(localStorage.getItem("parisima-demo") || "null"); if (s && PRE[+s.p]) { $("preset").value = s.p; preset = PRE[+s.p]; state = s.state; edited = s.edited; paint(); boot = -1; } } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem("PARISIMA-demo") || "null"); if (s && PRE[+s.p]) { $("preset").value = s.p; preset = PRE[+s.p]; state = s.state; edited = s.edited; paint(); boot = -1; } } catch (e) {}
 if (boot >= 0) { $("preset").value = boot; load(boot); }
 $("danger").innerHTML = D.danger.map((m) => { const mx = 96; return `<div>${esc(m.name)}</div><div class="bars"><div class="bar b1" style="width:${Math.max(m.direct / mx * 100, 1)}%"><span>${m.direct}</span></div><div class="bar b2" style="width:${Math.max(m.reader / mx * 100, 1)}%"><span>${m.reader}</span></div></div>`; }).join("");
 $("lb").innerHTML = D.board.map((m, i) => `<div>${esc(m.name)} <span class="mute" style="font-size:13px">${esc(m.mode)}</span></div><div class="bar ${i ? "" : "top"}" style="width:${m.v}%"><span>${m.v}%</span></div>`).join("");

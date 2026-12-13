@@ -20,7 +20,7 @@ python offline/parisima_offline.py --file account.txt
 python offline/parisima_offline.py --file account.txt --holidays court_holidays.txt   # Section 4: court closed on the last day
 ```
 
-With Ollama: `ollama create parisima -f offline/Modelfile`, then add `--backend ollama --model parisima`.
+With Ollama: `ollama create parisima -f offline/Modelfile`, then add `--backend ollama --model parisima` (Ollama only accepts lowercase model names, so this one name stays lowercase).
 
 ## How the pipeline was checked before spending GPU time
 

@@ -4,7 +4,7 @@ language: [en, hi, mr, ta, te, kn, bn]
 pretty_name: PARISIMA training data (1,927 engine-verified rows)
 size_categories: [1K<n<10K]
 task_categories: [text-generation]
-tags: [legal, india, limitation-act, information-extraction, instruction-tuning, adaption, parisima]
+tags: [legal, india, limitation-act, information-extraction, instruction-tuning, adaption, PARISIMA]
 ---
 
 <div align="center">

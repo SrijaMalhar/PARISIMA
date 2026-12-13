@@ -159,7 +159,7 @@ def s_offline(cx, t):
     rrect(cx, -205, -125, 410, 240, 8, (0x12, 0x10, 0x0F), p)
     rrect(cx, -290, 140, 580, 26, 10, (0x4A, 0x44, 0x3F), p)
     if t > 1.2:
-        lines = ["$ parisima --file account.txt", "reading on CPU ...", "Last day to file: 04.04.2016", "Verdict: in time"]
+        lines = ["$ PARISIMA --file account.txt", "reading on CPU ...", "Last day to file: 04.04.2016", "Verdict: in time"]
         shown = int((t - 1.2) * 14)
         k = 0
         for i, ln in enumerate(lines):

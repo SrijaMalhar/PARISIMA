@@ -3,7 +3,7 @@ license: apache-2.0
 base_model: Qwen/Qwen3.5-4B
 library_name: peft
 language: [en, hi, mr, ta, te, kn, bn]
-tags: [legal, india, limitation-act, information-extraction, lora, peft, adaption, autoscientist, parisima]
+tags: [legal, india, limitation-act, information-extraction, lora, peft, adaption, autoscientist, PARISIMA]
 datasets: [Srija9632/adaption-indian-civil-dispute-extraction, Srija9632/parisima-bench]
 ---
 
