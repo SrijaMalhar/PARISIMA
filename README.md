@@ -14,12 +14,12 @@ The model reads. The law counts. No deadline without the facts.
 ![Qwen3.5-4B LoRA](https://img.shields.io/badge/model-Qwen3.5--4B%20LoRA-E9A23B)
 ![Runs offline](https://img.shields.io/badge/runs-offline%20on%20a%20CPU-2e7d32)
 <br />
-[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-model%20%C2%B7%20GGUF%20%C2%B7%20bench-ffcc4d)](https://huggingface.co/Srija9632/adaption_indian_civil_case_extraction)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-model%20%C2%B7%20GGUF%20%C2%B7%20bench-ffcc4d)](https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract)
 [![Kaggle](https://img.shields.io/badge/Kaggle-model%20%C2%B7%20notebooks%20%C2%B7%20bench-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/models/srijamalhar/adaption_indi-36806449-5877-4204-b51b-3f47031b568e)
 ![Built with Adaption](https://img.shields.io/badge/built%20with-Adaption-6B4FBB)
 ![Languages](https://img.shields.io/badge/accounts%20in-EN%20%C2%B7%20HI%20%C2%B7%20MR%20%C2%B7%20TA%20%C2%B7%20TE%20%C2%B7%20KN%20%C2%B7%20BN-555)
 
-**[Open the live demo](https://srijamalhar.github.io/PARISIMA/)** &nbsp;·&nbsp; [Model](https://huggingface.co/Srija9632/adaption_indian_civil_case_extraction) &nbsp;·&nbsp; [Offline GGUF](https://huggingface.co/Srija9632/parisima-reader-4b-GGUF) &nbsp;·&nbsp; [PARISIMA-Bench](https://huggingface.co/datasets/Srija9632/parisima-bench) &nbsp;·&nbsp; [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) &nbsp;·&nbsp; [For judges](#for-judges-the-five-criteria-and-where-to-check-each)
+**[Open the live demo](https://srijamalhar.github.io/PARISIMA/)** &nbsp;·&nbsp; [Model](https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract) &nbsp;·&nbsp; [Offline GGUF](https://huggingface.co/Srija9632/parisima-reader-4b-GGUF) &nbsp;·&nbsp; [PARISIMA-Bench](https://huggingface.co/datasets/Srija9632/parisima-bench) &nbsp;·&nbsp; [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) &nbsp;·&nbsp; [For judges](#for-judges-the-five-criteria-and-where-to-check-each)
 
 </div>
 
@@ -223,14 +223,14 @@ Every feature with the Adaption id to look it up: [`docs/adaption_evidence.md`](
 
 | What | Hugging Face | Kaggle |
 |---|---|---|
-| Reader, 1,390 verified rows (released) | [Srija9632/adaption_indian_civil_case_extraction](https://huggingface.co/Srija9632/adaption_indian_civil_case_extraction) | [model](https://www.kaggle.com/models/srijamalhar/adaption_indi-36806449-5877-4204-b51b-3f47031b568e) |
-| Reader, 1,927 verified rows | [Srija9632/adaption_indian_civil_dispute_extract](https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract) | [model](https://www.kaggle.com/models/srijamalhar/adaption_indi-6edc8fe5-4afb-4da4-b7f3-2f0db8abbb3a) |
+| Reader, 1,390 verified rows (first release) | [Srija9632/adaption_indian_civil_case_extraction](https://huggingface.co/Srija9632/adaption_indian_civil_case_extraction) | [model](https://www.kaggle.com/models/srijamalhar/adaption_indi-36806449-5877-4204-b51b-3f47031b568e) |
+| **Reader, 1,927 verified rows (recommended, 99.7%)** | [Srija9632/adaption_indian_civil_dispute_extract](https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract) | [model](https://www.kaggle.com/models/srijamalhar/adaption_indi-6edc8fe5-4afb-4da4-b7f3-2f0db8abbb3a) |
 | Offline GGUF (4-bit, 2.74 GB) | [Srija9632/parisima-reader-4b-GGUF](https://huggingface.co/Srija9632/parisima-reader-4b-GGUF) | [offline notebook](https://www.kaggle.com/code/srijamalhar/parisima-offline-gguf) |
 | PARISIMA-Bench (299 cases, date-shifted split, 11 judgments, every hosted answer) | [Srija9632/parisima-bench](https://huggingface.co/datasets/Srija9632/parisima-bench) | [dataset](https://www.kaggle.com/datasets/srijamalhar/parisima-bench-indian-limitation-deadlines) |
 | Training data, 1,390 and 1,927 rows | [1,390](https://huggingface.co/datasets/Srija9632/adaption-indian-civil-case-extraction) · [1,927](https://huggingface.co/datasets/Srija9632/adaption-indian-civil-dispute-extraction) | [1,390](https://www.kaggle.com/datasets/srijamalhar/adaption-indian-civil-case-extraction) · [1,927](https://www.kaggle.com/datasets/srijamalhar/adaption-indian-civil-dispute-extraction) |
 | Head-to-head notebook | | [notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) |
 
-Both readers are LoRA adapters (r 64, alpha 128) on `Qwen/Qwen3.5-4B`. Model cards: [`model_cards/`](model_cards/).
+Both readers are LoRA adapters (r 64, alpha 128) on `Qwen/Qwen3.5-4B`. Use the 1,927-row reader: it is the better one on every measure (99.7% against 94.3% exact last day on 299 cases, 0 wrong deadlines after the guard). The offline GGUF below was built from the first reader; its 49-case CPU pilot is reported as such. Model cards: [`model_cards/`](model_cards/).
 
 ## Repository map
 
