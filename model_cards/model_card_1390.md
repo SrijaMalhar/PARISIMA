@@ -18,6 +18,9 @@ pipeline_tag: text-generation
 [Live demo](https://srijamalhar.github.io/PARISIMA/) · [GitHub](https://github.com/SrijaMalhar/PARISIMA) · [Offline GGUF](https://huggingface.co/Srija9632/parisima-reader-4b-GGUF) · [PARISIMA-Bench](https://huggingface.co/datasets/Srija9632/parisima-bench) · [Training data](https://huggingface.co/datasets/Srija9632/adaption-indian-civil-case-extraction)
 </div>
 
+
+> **Newer and better:** the [1,927-row PARISIMA reader](https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract) gets 99.7% exact last day on all 299 held-out cases, against 94.3% for this one. Use that one.
+
 ## What it does
 
 A client describes an Indian civil dispute in their own words, in English, Hindi, Marathi, Tamil, Telugu, Kannada or Bengali. This LoRA adapter on Qwen3.5-4B reads the account and writes a **case file** (JSON): proceeding, Schedule article, the event that starts time running, events that pause or restart the clock (signed acknowledgments, part payments, time in the wrong court, certified-copy time, legal disability), filing date, as-of date and missing facts.
