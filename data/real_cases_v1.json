@@ -803,5 +803,76 @@
   "agrees_with_court": true,
   "account": "Under an MoU signed on 25.04.2011 for the year ending 31.03.2012, I booked 38,600 tonnes of cold rolled coils from Steel Authority of India, and the MoU promised an incentive after the period ended. SAIL refused to pay, relying on internal guidelines it never published. I asked for them under RTI on 3.12.2014; the information officer refused on 30.12.2014. The Information Commission ordered disclosure on 27.04.2016, but SAIL went to court. Only on 23.01.2020 did I finally receive the internal guidelines, and that is when I learnt why my incentive had been denied. I sent a legal notice on 13.07.2020 and filed my suit for the incentive on 15.03.2021. I am writing to you on 15.03.2021. Is my suit in time?",
   "in_model_test": true
+ },
+ {
+  "id": "R25",
+  "name": "Shree Lakshmi Venkatesh Cargo Movers v. Ambuja Cement Rajasthan Ltd.",
+  "court": "High Court of Delhi",
+  "decided": "2011-02-22",
+  "cite": "RFA, decided 22.02.2011 (Valmiki J. Mehta, J.)",
+  "source": "https://www.courtkutchehry.com/Judgement/Search/t/830998-shree-lakshmi-venkatesh-cargo-movers",
+  "facts": "C&F agency agreement 21.1.1997 for two years with a Rs 6 lakh security deposit; no business after 31.3.1998; the agreement ended 21.1.1999; balance-confirmation letter dated 7.3.2001; demand for the deposit 29.11.2002; suit filed 15.9.2003. Held: a deposit with no fixed repayment date is repayable on demand; Article 22 applies and time runs from the demand of 29.11.2002; suit within time.",
+  "court_verdict": "in_time",
+  "court_last_day": null,
+  "case": {
+   "proceeding": "suit",
+   "article": "22",
+   "claim": "",
+   "start_event": {
+    "type": "demand_made",
+    "date": "2002-11-29"
+   },
+   "events": [],
+   "filing_date": "2003-09-15",
+   "as_of_date": "2003-09-15",
+   "missing_facts": []
+  },
+  "reckoner": {
+   "status": "decided",
+   "verdict": "in_time",
+   "last_day": "2005-11-29"
+  },
+  "agrees_with_court": true,
+  "account": "We were appointed C&F agents for Ambuja Cement under an agreement dated 21.1.1997 for two years, and we kept a security deposit of Rs 6 lakh with them. The agreement said nothing about when the deposit would be returned. No business was done after 31.3.1998, and the agreement period ended on 21.1.1999. On 7.3.2001 they sent us a letter confirming the deposit balance in their books. We demanded the return of our deposit by notice on 29.11.2002, but they did not pay. We filed our suit for the deposit on 15.9.2003, and I am writing to you the same day. Their lawyer says the money became due in 1999, so we are too late. Is that right?",
+  "in_model_test": true
+ },
+ {
+  "id": "R26",
+  "name": "Babu Lal v. Kishan Lal",
+  "court": "High Court of Delhi",
+  "decided": "2010-07-02",
+  "cite": "RSA No. 265/2006",
+  "source": "https://future.indiankanoon.org/doc/1623594/",
+  "facts": "First appellate judgment and decree 23.03.2006; the 90 days expired on 21/22.06.2006; certified copy applied for on 07.07.2006, after expiry, and ready 14.07.2006; second appeal filed 08.08.2006. Held: no s.12(2) benefit because the copy was applied for after the period expired; delay not condoned; appeal barred.",
+  "court_verdict": "late",
+  "court_last_day": "2006-06-21",
+  "case": {
+   "proceeding": "appeal",
+   "article": "116(a)",
+   "claim": "",
+   "start_event": {
+    "type": "decree_date",
+    "date": "2006-03-23"
+   },
+   "events": [
+    {
+     "type": "certified_copy_applied",
+     "date": "2006-07-07",
+     "end_date": "2006-07-14",
+     "note": "applied after the 90 days ended"
+    }
+   ],
+   "filing_date": "2006-08-08",
+   "as_of_date": "2006-08-08",
+   "missing_facts": []
+  },
+  "reckoner": {
+   "status": "decided",
+   "verdict": "late",
+   "last_day": "2006-06-21"
+  },
+  "agrees_with_court": true,
+  "account": "I lost my first appeal: the District Judge passed the judgment and decree against me on 23.03.2006. I want to file a second appeal in the High Court. My earlier lawyer did nothing for months, and the file was damaged by termites. I applied for the certified copy of the decree on 07.07.2006 and it was ready on 14.07.2006. I filed my second appeal in the High Court on 08.08.2006, and I am writing to you the same day. Is my appeal in time?",
+  "in_model_test": true
  }
 ]
