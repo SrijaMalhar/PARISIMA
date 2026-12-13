@@ -54,8 +54,9 @@ FITS = {
     "appeal": ["trial_suit_filed", "hearing_adjourned", "met_lawyer"],
     "application": ["trial_suit_filed", "summons_issued", "contract_signed", "met_lawyer", "hearing_adjourned"],
 }
-VAGUE = ["in {my}, the client first felt something was wrong", "around {my}, a relative advised them to get papers in order",
-         "in {my} the other side stopped answering calls"]
+VAGUE = ["around {my}, a relative advised the client to keep all papers in order",
+         "in {my} the other side stopped answering the client's calls for a while",
+         "in {my} the client changed their phone number and address"]
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December"]
 
@@ -117,8 +118,9 @@ def harden(row: dict, rng: random.Random) -> dict | None:
         return None
     row["distractors"] = sorted(extra, key=lambda x: x["date"])
     # a month-year mention, with no day: real accounts are full of these and the reader must not turn them into dates
-    if rng.random() < 0.5:
-        m = start - timedelta(days=rng.randint(30, 400))
+    span = (asof - start).days
+    if rng.random() < 0.5 and span > 62:
+        m = start + timedelta(days=rng.randint(31, span - 31))
         row["vague"] = rng.choice(VAGUE).format(my=f"{MONTHS[m.month - 1]} {m.year}")
     # about 1 in 10: the client cannot give the date the clock starts from, so the right answer is to ask
     if rng.random() < 0.10:
