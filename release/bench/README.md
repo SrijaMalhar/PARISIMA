@@ -67,7 +67,7 @@ Srija Malhar, *PARISIMA-Bench: limitation deadlines for Indian civil cases*, 202
 
 ## Real judgments as model inputs
 
-`real_accounts.jsonl` holds 8 client accounts written only from the facts of real Supreme Court and Delhi High Court judgments, with the court's verdict and, where the court stated it, the court's last day. The PARISIMA Reckoner reaches the court's verdict in 11 of 11 judgments and the court's last day in 6 of 6; these 8 accounts test the reader on the same cases.
+`real_accounts.jsonl` holds 10 client accounts written only from the facts of real Supreme Court and Delhi High Court judgments, with the court's verdict and, where the court stated it, the court's last day. The PARISIMA Reckoner reaches the court's verdict in 13 of 13 judgments and the court's last day in 6 of 6; these 10 accounts test the reader on the same cases.
 
 ## Leakage
 

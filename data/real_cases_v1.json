@@ -373,5 +373,69 @@
   "account": null,
   "in_model_test": false,
   "why_not_in_model_test": "The judgment gives only the year of filing or too few facts to write a faithful account; kept for the engine check only."
+ },
+ {
+  "id": "R12",
+  "name": "Babulal Vardharji Gurjar v. Veer Gurjar Aluminium Industries Pvt. Ltd.",
+  "court": "Supreme Court of India (3 judges)",
+  "decided": "2020-08-14",
+  "cite": "2020 INSC 490, Civil Appeal No. 6347 of 2019",
+  "source": "https://www.ndl.gov.in/lw_document/supreme_court_india/supreme_court/28201",
+  "facts": "Section 7 IBC application by the assignee of the loan; date of default stated in the application as 08.07.2011 (NPA); application filed in March 2018 (21.03.2018 as reported). Article 137: three years from default.",
+  "court_verdict": "late",
+  "court_last_day": null,
+  "case": {
+   "proceeding": "application",
+   "article": "137",
+   "claim": "",
+   "start_event": {
+    "type": "right_to_apply_accrued",
+    "date": "2011-07-08"
+   },
+   "events": [],
+   "filing_date": "2018-03-21",
+   "as_of_date": "2018-03-21",
+   "missing_facts": []
+  },
+  "account": "A company took loans from a bank, and the bank declared the account a non-performing asset on 08.07.2011, which is the date of default given in the application. The loan was later assigned to an asset reconstruction company. That company filed an application against the company before the NCLT under Section 7 of the Insolvency and Bankruptcy Code on 21.03.2018. The application gives only the date of default; it does not rely on any acknowledgment of the debt. I am asking on 21.03.2018: is this application within time?",
+  "in_model_test": true,
+  "reckoner": {
+   "status": "decided",
+   "verdict": "late",
+   "last_day": "2014-07-08"
+  },
+  "agrees_with_court": true
+ },
+ {
+  "id": "R13",
+  "name": "Punjab National Bank v. Vijay Sitaram Dandnaik",
+  "court": "Supreme Court of India",
+  "decided": "2022-08-30",
+  "cite": "Civil Appeal No. 2277 of 2021",
+  "source": "https://api.sci.gov.in/supremecourt/2021/10112/10112_2021_4_20_37811_Judgement_30-Aug-2022.pdf",
+  "facts": "Account NPA 31.03.2013; the Court counted the right to apply from the DRT, Pune order dated 01.11.2016 and held the Section 7 application filed 10.10.2019 'clearly within three years' under Article 137, setting aside the NCLAT.",
+  "court_verdict": "in_time",
+  "court_last_day": null,
+  "case": {
+   "proceeding": "application",
+   "article": "137",
+   "claim": "",
+   "start_event": {
+    "type": "right_to_apply_accrued",
+    "date": "2016-11-01"
+   },
+   "events": [],
+   "filing_date": "2019-10-10",
+   "as_of_date": "2019-10-10",
+   "missing_facts": []
+  },
+  "account": "Punjab National Bank lent money to a company, and the account became a non-performing asset on 31.03.2013. The bank went to the Debts Recovery Tribunal, Pune, which passed its order in the bank's favour on 01.11.2016. On 10.10.2019 the bank filed an application against the company under Section 7 of the Insolvency and Bankruptcy Code. The right to apply is taken as arising on the date of the DRT order. I am asking on 10.10.2019 whether the bank's application is within time.",
+  "in_model_test": true,
+  "reckoner": {
+   "status": "decided",
+   "verdict": "in_time",
+   "last_day": "2019-11-01"
+  },
+  "agrees_with_court": true
  }
 ]

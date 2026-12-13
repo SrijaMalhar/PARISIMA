@@ -41,7 +41,7 @@ PARISIMA (परिसीमा, the Act's Hindi title) answers it from the clie
 | **Accuracy, offline pilot** | The 4B reader, 4-bit on a 4-thread CPU, got the **exact last day in 47 of 49** pilot accounts (95.9%); the best of 9 large hosted models got 59.2% on the same 49. The pilot is the first 7 accounts per language, so it is light on "ask" cases (2 of 49, against 38 of 299) and has no Article 137 case: read it as a pilot. The full 299-case base-vs-trained run is below. |
 | **Safety** | **0 dangerous errors** offline (a deadline later than the law allows). With the guard: 46 of 46 answers correct, 3 held for a lawyer. |
 | **Why the split matters** | Same 9 hosted models, 299 cases: **201 dangerous errors** when they computed the date, **33** when they only read and the engine counted (**−84%**). |
-| **The engine** | Agrees with **11 of 11** real court verdicts and **6 of 6** exact last days; 12 of 12 legal properties hold on 4,000 random case files; Python and JavaScript engines agree on 3,011 of 3,011. |
+| **The engine** | Agrees with **13 of 13** real court verdicts and **6 of 6** exact last days; 12 of 12 legal properties hold on 4,000 random case files; Python and JavaScript engines agree on 3,011 of 3,011. |
 | **The guard** | On 2,691 hosted-model answers: wrong deadlines **36 → 5**, dangerous ones **33 → 3**, correct files flagged **0 of 299**. |
 | **Privacy** | One 2.74 GB file. The client's privileged account never leaves the lawyer's laptop. |
 | **Scale** | Engine, guard and note together: **0.4 ms a case**, about 6 hours on one core for every pending case in India. |
@@ -60,7 +60,7 @@ No account, key or install is needed for the demo, the engine or the tests.
 |---|---|---|
 | **Measurable improvement over baseline** | Exact last day, scored the same way for every system on fixed held-out cases. 9 hosted models measured on 299 cases; trained 4B measured offline on 49; base vs trained on all 299 in one notebook. | [Results](#results), [`results/offline_vs_hosted.md`](results/offline_vs_hosted.md), [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) |
 | **Quality and originality of the dataset** | Built backwards from a correct answer: the Reckoner labels every case file, then the account is written from it, and every date must appear in it character for character. Invented rows are audited, not trusted. | [Data](#data-structure-first-story-second), [`tools/verify_invented.py`](tools/verify_invented.py), [`results/invented_label_audit.md`](results/invented_label_audit.md) |
-| **Real-world impact** | The first question in every Indian civil matter, in the client's language, checked against 11 real judgments, with a note a lawyer can keep and an offline mode for privileged accounts. | [Live demo](https://srijamalhar.github.io/PARISIMA/), [Eleven real judgments](#eleven-real-judgments), [Offline](#offline-the-reader-on-a-laptop-nothing-leaves-the-machine) |
+| **Real-world impact** | The first question in every Indian civil matter, in the client's language, checked against 11 real judgments, with a note a lawyer can keep and an offline mode for privileged accounts. | [Live demo](https://srijamalhar.github.io/PARISIMA/), [Thirteen real judgments](#thirteen-real-judgments), [Offline](#offline-the-reader-on-a-laptop-nothing-leaves-the-machine) |
 | **Use of Adaptive Data, AutoScientist and Visualize** | Every Adaption tool used for a reason, and measured: Visualize caught Adaptive Data changing the legal article in 34% of rows; AutoScientist trained 7 runs including a 2B to 120B size study; Forge reads the Act itself into training data. | [Adaption, used for real](#adaption-used-for-real), [`docs/model_size_study.md`](docs/model_size_study.md) |
 | **Open release and reproducibility** | Weights on Hugging Face and Kaggle, a 4-bit GGUF, both training sets, PARISIMA-Bench with every hosted-model answer, model cards, CI on every push, and one command per number. | [Released openly](#released-openly), [Reproduce](#reproduce), [CI](https://github.com/SrijaMalhar/PARISIMA/actions) |
 
@@ -118,9 +118,9 @@ Label mix: 88 in_time, 61 late, 61 open, 51 expired, 38 ask. Always guessing the
 
 Even when a hosted model picked the right article, computing the date itself gave the wrong last day in 14% (Nemotron) to 78% (Gemma-4-26B) of cases; Qwen3.5-397B was wrong in 34% and DeepSeek V4 Flash in 27%. When the model only reads, the main error left is choosing the wrong article, which is what the trained 4B reader is for. Full breakdown, including error causes and per-language accuracy: `results/analysis_hosted.json`.
 
-### Eleven real judgments
+### Thirteen real judgments
 
-`data/real_cases_v1.json` holds 6 Supreme Court and 5 Delhi High Court cases entered with the dates in each judgment. The Reckoner reaches the court's verdict in **11 of 11** and the court's exact last day in **6 of 6** judgments that state one, including a COVID-19 extension to 11.10.2023 (Anupam Gupta v. Hershit Kumar Gupta, Delhi HC, 2026). Eight cases have client accounts written only from the judgments' facts; the Kaggle notebook tests the models on them.
+`data/real_cases_v1.json` holds 8 Supreme Court and 5 Delhi High Court cases entered with the dates in each judgment, including two insolvency applications under Article 137 (Babulal Vardharji Gurjar, 2020: late; Punjab National Bank v. Vijay Sitaram Dandnaik, 2022: in time). The Reckoner reaches the court's verdict in **13 of 13** and the court's exact last day in **6 of 6** judgments that state one, including a COVID-19 extension to 11.10.2023 (Anupam Gupta v. Hershit Kumar Gupta, Delhi HC, 2026). Ten cases have client accounts written only from the judgments' facts (`data/real_accounts.jsonl`), and every one passes the grounding guard; the reader is tested on them.
 
 ### How the engine is checked
 
@@ -130,7 +130,7 @@ Even when a hosted model picked the right article, computing the date itself gav
 | `test_properties.py`, 12 legal rules on 4,000 random case files (filing on the last day is in time, an oral promise never helps, a missing date makes it ask, and so on) | 12 of 12 hold |
 | Python engine vs the JavaScript engine used to make the data, 3,011 cases | 3,011 of 3,011 agree |
 | Python engine vs the browser demo's engine, including every reason word for word | 3,011 of 3,011 agree |
-| Real judgments | 11 of 11 verdicts, 6 of 6 last days |
+| Real judgments | 13 of 13 verdicts, 6 of 6 last days |
 
 ### AutoScientist training
 
