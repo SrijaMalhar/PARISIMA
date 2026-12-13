@@ -7,7 +7,8 @@
 Every answer goes through the grounding guard and the Reckoner, and is scored on the exact last day (an "ask" case is
 right only if the reader leaves the start date empty). Exact McNemar tests compare each model with the first one.
 Usage: python3 eval/build_v2_notebook.py "name=hf_repo" ["name=hf_repo" ...]
-       a name starting with "base" loads the untrained base model; repos ending in -2B use Qwen/Qwen3.5-2B.
+       "repo@revision" loads a branch; a name starting with "base" loads that repo as an untrained base model;
+       otherwise the base model is read from the adapter's own config.
 """
 import base64
 import gzip
@@ -76,12 +77,18 @@ def right(pred, gold_label):
     return st == "decided" and ld == gold_label["last_day"]
 
 def run_model(name, repo):
-    base_id = "Qwen/Qwen3.5-2B" if repo.endswith("-2B") or "2b" in repo.lower().split("/")[-1] else "Qwen/Qwen3.5-4B"
+    repo, _, rev = repo.partition("@")
+    rev = rev or None
+    if name.startswith("base"):
+        base_id = repo
+    else:
+        from peft import PeftConfig
+        base_id = PeftConfig.from_pretrained(repo, revision=rev).base_model_name_or_path
     tok = AutoTokenizer.from_pretrained(base_id); tok.padding_side = "left"
     if tok.pad_token is None: tok.pad_token = tok.eos_token
     m = ModelCls.from_pretrained(base_id, dtype=dtype, device_map="auto")
     if not name.startswith("base"):
-        m = PeftModel.from_pretrained(m, repo)
+        m = PeftModel.from_pretrained(m, repo, revision=rev)
     m.eval()
     def chat(p):
         msgs = [{"role": "user", "content": p}]
