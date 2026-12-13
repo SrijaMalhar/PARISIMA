@@ -16,7 +16,7 @@ It has two parts.
 | File | What it is |
 |---|---|
 | `parisima_bench_299.jsonl` | 299 client accounts in 7 languages, each with a gold case file and a gold label (last day and verdict) |
-| `parisima_real_cases_26.json` | 26 real judgments (12 Supreme Court, 12 Delhi High Court, 2 Delhi trial courts) with the court's holding, dates and source; 23 have a client account written only from the judgment's facts |
+| `parisima_real_cases_26.json` | 26 real judgments (12 Supreme Court, 13 Delhi High Court, 1 Delhi trial court) with the court's holding, dates and source; 23 have a client account written only from the judgment's facts |
 | `parisima_bench_shifted_299.jsonl` | Metamorphic split: the same 299 accounts with every date moved by 400 to 2,400 days, written back in the same format and digits, gold recomputed by the engine (260 of 261 last days change) |
 | `hosted_model_answers.jsonl` | The raw answers of 9 hosted models in two modes (5,382 answers), so every leaderboard number can be re-scored |
 
