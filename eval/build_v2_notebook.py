@@ -18,7 +18,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "eval/parisima_v2_eval_kaggle.ipynb"
-MODELS = dict(a.split("=", 1) for a in sys.argv[1:])
+MODELS = dict(a.split("=", 1) for a in sys.argv[1:] if "=" in a)
+# Model sets already scored elsewhere, e.g. "base-4B:bench299" (the base model scored 0.0% there in results/headtohead_results.json).
+SKIP = {}
+for a in sys.argv[1:]:
+    if a.startswith("skip:"):
+        n, st = a[5:].split(":"); SKIP.setdefault(n, []).append(st)
 READER = (ROOT / "prompts.py").read_text().split('READER_INSTRUCTIONS = """')[1].split('"""')[0]
 SETS = {"bench299": "data/test_299.jsonl", "hard300": "data/hard_test_300.jsonl", "real23": "data/real_accounts.jsonl"}
 import os
@@ -42,8 +47,8 @@ code("!pip -q install -U transformers peft accelerate")
 for n, s in SRC.items():
     code(f"%%writefile {n}\n" + s)
 code("import base64, gzip, json, hashlib, urllib.request\nB64 = " + json.dumps(B64) + "\nREMOTE = " + json.dumps(REMOTE) + "\nDATA = {k: [json.loads(l) for l in gzip.decompress(base64.b64decode(v)).decode().splitlines() if l.strip()] for k, v in B64.items()}\nfor k, (url, sha) in REMOTE.items():\n    raw = urllib.request.urlopen(url).read()\n    assert hashlib.sha256(raw).hexdigest() == sha, k + ' does not match its pinned sha256'\n    DATA[k] = [json.loads(l) for l in raw.decode().splitlines() if l.strip()]\nprint({k: len(v) for k, v in DATA.items()})")
-code("READER_INSTRUCTIONS = " + json.dumps(READER) + "\nMODELS = " + json.dumps(MODELS, indent=1) + "\n\ndef prompt_of(story):\n    return READER_INSTRUCTIONS + \"\\n\\nClient's account:\\n\" + story")
-code(r'''import re, time, math, torch, transformers
+code("READER_INSTRUCTIONS = " + json.dumps(READER) + "\nSKIP = " + json.dumps(SKIP) + "\nMODELS = " + json.dumps(MODELS, indent=1) + "\n\ndef prompt_of(story):\n    return READER_INSTRUCTIONS + \"\\n\\nClient's account:\\n\" + story")
+code(r'''import re, os, time, math, torch, transformers
 from transformers import AutoTokenizer
 from peft import PeftModel
 from reckoner import reckon
@@ -99,14 +104,30 @@ def run_model(name, repo):
         order = sorted(range(len(rows)), key=lambda i: len(rows[i]["story"]))
         texts = {}
         t0 = time.time()
+        if set_name in SKIP.get(name, []):
+            print(f"{name}: {set_name} skipped (measured in an earlier run)"); continue
+        cache = f"answers_{name}_{set_name}.json"
+        if os.path.exists(cache):
+            out[set_name] = json.load(open(cache)); print(f"{name}: {set_name} loaded from {cache}"); continue
+        def gen(idx):
+            # Generate for a batch; on a GPU out-of-memory error, split the batch in half and try again.
+            try:
+                enc = tok([chat(prompt_of(rows[i]["story"])) for i in idx], return_tensors="pt", padding=True).to(m.device)
+                with torch.no_grad():
+                    g = m.generate(**enc, max_new_tokens=512, do_sample=False, pad_token_id=tok.pad_token_id)
+                for i, t in zip(idx, tok.batch_decode(g[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)):
+                    texts[i] = t
+                del enc, g
+            except torch.OutOfMemoryError:
+                torch.cuda.empty_cache()
+                if len(idx) == 1:
+                    texts[idx[0]] = ""; print("   out of memory on one account; answer left empty:", rows[idx[0]]["id"]); return
+                h = len(idx) // 2; gen(idx[:h]); gen(idx[h:])
         for k in range(0, len(order), 8):
-            idx = order[k:k + 8]
-            enc = tok([chat(prompt_of(rows[i]["story"])) for i in idx], return_tensors="pt", padding=True).to(m.device)
-            with torch.no_grad():
-                g = m.generate(**enc, max_new_tokens=512, do_sample=False, pad_token_id=tok.pad_token_id)
-            for i, t in zip(idx, tok.batch_decode(g[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)):
-                texts[i] = t
+            gen(order[k:k + 8])
+            torch.cuda.empty_cache()
         out[set_name] = [texts[i] for i in range(len(rows))]
+        json.dump(out[set_name], open(cache, "w"), ensure_ascii=False)
         print(f"{name}: {set_name} done in {time.time() - t0:.0f}s")
     del m; torch.cuda.empty_cache()
     return out
@@ -129,7 +150,9 @@ first = list(MODELS)[0]
 for set_name, rows in DATA.items():
     RESULTS[set_name] = {}
     flags = {}
-    for name in MODELS:
+    names = [n for n in MODELS if set_name in ANSWERS[n]]
+    first = names[0]
+    for name in names:
         preds = [parse_json(t) for t in ANSWERS[name][set_name]]
         gold = [r.get("label") or {"status": "decided", "last_day": None} for r in rows]
         if set_name == "real23":
@@ -150,7 +173,7 @@ for set_name, rows in DATA.items():
         print(f"{set_name:9s} {name:34s} {k:3d}/{n} = {100*k/n:5.1f}%  guard passed {sum(guard_ok)}  wrong after guard {wrong_given}")
     if set_name == "real23":
         for i, r in enumerate(rows):
-            print("   ", r["id"], r["court_verdict"], {nm: outcome(parse_json(ANSWERS[nm][set_name][i]))[1] for nm in MODELS})
+            print("   ", r["id"], r["court_verdict"], {nm: outcome(parse_json(ANSWERS[nm][set_name][i]))[1] for nm in names})
 json.dump(RESULTS, open("v2_results.json", "w"), indent=1)
 print(json.dumps(RESULTS, indent=1))''')
 
