@@ -604,5 +604,204 @@
   "agrees_with_court": true,
   "account": "On 10.12.1994 I gave Sunil a loan of Rs 5 lakh by cheque, for one year at 12% interest, so he had to return it by 10.12.1995. He did not return the principal. Instead he gave me a cheque of Rs 60,000 for one year's interest, dated 04.01.1996, and it was credited to my account on 06.01.1996. After that nothing came. My lawyer sent him a legal notice on 17.12.1998 demanding the money. I filed my suit for recovery on 06.01.1999, and I am writing to you the same day. Am I in time?",
   "in_model_test": true
+ },
+ {
+  "id": "R19",
+  "name": "Jagat Ram v. Varinder Prakash",
+  "court": "Supreme Court of India",
+  "decided": "2006-03-22",
+  "cite": "Civil Appeal No. 1558 of 1999",
+  "source": "https://future.indiankanoon.org/doc/1731349/",
+  "facts": "Gift deed 23.6.1920; Sunder died 17.9.1941; compromise 3.8.1945 giving widow Kirpi a life interest; Kirpi's adoption and gift deeds 23.8.1958; Manshan's suit 27.5.1959 decreed 16.1.1960; LPA dismissed 18.11.1981; Kirpi died 5.9.1967; suit for possession filed 14.12.1982. Held: under Article 65 the 12 years ran from Kirpi's death; suit barred.",
+  "court_verdict": "late",
+  "court_last_day": null,
+  "case": {
+   "proceeding": "suit",
+   "article": "65",
+   "claim": "",
+   "start_event": {
+    "type": "possession_became_adverse",
+    "date": "1967-09-05"
+   },
+   "events": [],
+   "filing_date": "1982-12-14",
+   "as_of_date": "1982-12-14",
+   "missing_facts": []
+  },
+  "reckoner": {
+   "status": "decided",
+   "verdict": "late",
+   "last_day": "1979-09-05"
+  },
+  "agrees_with_court": true,
+  "account": "My father Sunder gifted me his land by a gift deed dated 23.6.1920. He died on 17.9.1941. My mother Kirpi then sued me, and by a compromise of 3.8.1945 she was allowed to enjoy the land for her life, after which it would come to me. On 23.8.1958 she made an adoption deed and a gift deed in favour of Varinder Prakash. I challenged them by a suit on 27.5.1959, which the court decreed on 16.1.1960, and the appeals finally ended in my favour on 18.11.1981. My mother died on 5.9.1967, and Varinder Prakash has held the land ever since. I filed my suit for possession of the land on 14.12.1982, and I am writing to you the same day. Am I in time?",
+  "in_model_test": true
+ },
+ {
+  "id": "R20",
+  "name": "Micrographics India v. Govt. of NCT of Delhi",
+  "court": "High Court of Delhi",
+  "decided": "2018-04-17",
+  "cite": "RFA No. 320/2018",
+  "source": "https://future.indiankanoon.org/doc/86962661/",
+  "facts": "Micro-filming invoices from 11.08.1995 to 24.01.1997; upgradation work last done 25.6.1997; a letter of 22.1.1999 limited payment and denied the rest of the claim; Section 80 CPC notice 09.01.2002; suit filed 8.5.2002. Held: barred whichever of Articles 14, 15, 18 or 113 applies; even from the last work on 25.6.1997 the period ended on 25.6.2000; the 1999 letter denies liability and is not an acknowledgment.",
+  "court_verdict": "late",
+  "court_last_day": null,
+  "case": {
+   "proceeding": "suit",
+   "article": "18",
+   "claim": "",
+   "start_event": {
+    "type": "work_done",
+    "date": "1997-06-25"
+   },
+   "events": [],
+   "filing_date": "2002-05-08",
+   "as_of_date": "2002-05-08",
+   "missing_facts": []
+  },
+  "reckoner": {
+   "status": "decided",
+   "verdict": "late",
+   "last_day": "2000-06-26"
+  },
+  "agrees_with_court": true,
+  "account": "Our firm did micro-filming work for the Transport Department and raised invoices on 11.08.1995, 08.09.1995, 22.09.1995 and 24.01.1997. We also upgraded their identograph units, and the last upgradation work was done on 25.6.1997. No time for payment was ever fixed, and they paid nothing. We kept writing to them from 01.11.1995 onwards. On 22.1.1999 their Deputy Director wrote back saying they would pay only for 92,055 exposures and refused the rest of our claim. We sent a notice under Section 80 CPC on 09.01.2002 and filed our suit for recovery on 8.5.2002. I am writing to you on 8.5.2002. Can we recover our dues?",
+  "in_model_test": true
+ },
+ {
+  "id": "R21",
+  "name": "Anil Duggal v. National Building Construction Corporation Ltd.",
+  "court": "Additional District Judge-01, New Delhi District, Patiala House Courts",
+  "decided": "2023-01-31",
+  "cite": "CS No. 56945/2016",
+  "source": "https://future.indiankanoon.org/doc/58930175/",
+  "facts": "Work orders 22.12.2001 and 31.01.2002; final bill 27.04.2003; work completed 13.06.2003; Rs 3,00,000 paid 18.06.2003; reminders, legal notice 04.05.2007; RTI reply 30.05.2009; company petition 05.05.2008 to 05.01.2012; suit filed 28.09.2012. Held: Article 18 applies, period from completion on 13.06.2003 expired 12.06.2006; later acknowledgments came too late; suit barred. The judgment does not say whether the 18.06.2003 payment was acknowledged in writing, so it is not entered as a s.19 event.",
+  "court_verdict": "late",
+  "court_last_day": "2006-06-12",
+  "case": {
+   "proceeding": "suit",
+   "article": "18",
+   "claim": "",
+   "start_event": {
+    "type": "work_done",
+    "date": "2003-06-13"
+   },
+   "events": [],
+   "filing_date": "2012-09-28",
+   "as_of_date": "2012-09-28",
+   "missing_facts": []
+  },
+  "reckoner": {
+   "status": "decided",
+   "verdict": "late",
+   "last_day": "2006-06-13"
+  },
+  "agrees_with_court": true,
+  "account": "I am a contractor. NBCC gave me work orders on 22.12.2001 and 31.01.2002. I submitted my final bill on 27.04.2003 and completed the work on 13.06.2003, when the sites were handed over after a joint inspection. On 18.06.2003 they paid me Rs 3,00,000 against the bill, and nothing after that. I sent many reminders and a legal notice on 04.05.2007. In an RTI reply dated 30.05.2009 they admitted that Rs 27,600 was still outstanding. I also filed a company petition, which I withdrew on 05.01.2012. I filed my suit for the balance on 28.09.2012 and I am writing to you the same day. Is my claim still alive?",
+  "in_model_test": true
+ },
+ {
+  "id": "R22",
+  "name": "Ashok Kumar v. Kartar Singh",
+  "court": "High Court of Delhi",
+  "decided": "2017-07-11",
+  "cite": "RSA No. 172/2017",
+  "source": "https://future.indiankanoon.org/doc/57393620/",
+  "facts": "Interest-free loan of Rs 1,40,000 on 23.9.2010, repayable after five months (23.2.2011); further Rs 60,000 on 27.9.2010; cheque for Rs 1.50 lakh dated 2.12.2013, dishonoured; legal notice 31.8.2015; suit filed 3.10.2015. Held: Article 113 from 23.2.2011, not Article 19; the cheque is an acknowledgment under s.18; suit within time.",
+  "court_verdict": "in_time",
+  "court_last_day": null,
+  "case": {
+   "proceeding": "suit",
+   "article": "113",
+   "claim": "",
+   "start_event": {
+    "type": "right_to_sue_accrued",
+    "date": "2011-02-23"
+   },
+   "events": [
+    {
+     "type": "acknowledgment_signed",
+     "date": "2013-12-02",
+     "end_date": null,
+     "note": "signed cheque for Rs 1.50 lakh"
+    }
+   ],
+   "filing_date": "2015-10-03",
+   "as_of_date": "2015-10-03",
+   "missing_facts": []
+  },
+  "reckoner": {
+   "status": "decided",
+   "verdict": "in_time",
+   "last_day": "2016-12-02"
+  },
+  "agrees_with_court": true,
+  "account": "On 23.9.2010 I gave Kartar Singh Rs 1,40,000 as an interest-free loan, and he signed a paper the same day promising to repay it after five months, that is by 23.2.2011. On 27.9.2010 I gave him another Rs 60,000. He did not repay. On 2.12.2013 he gave me a signed cheque for Rs 1.50 lakh, but it bounced. I sent him a legal notice on 31.8.2015 and filed my suit for recovery on 3.10.2015. I am writing to you on 3.10.2015. His lawyer says the loan was given in 2010, so it is too late. Is that right?",
+  "in_model_test": true
+ },
+ {
+  "id": "R23",
+  "name": "Sundaram Finance Ltd. v. Noorjahan Beevi",
+  "court": "Supreme Court of India",
+  "decided": "2016-06-29",
+  "cite": "Civil Appeal No. 7245 of 2008",
+  "source": "https://api.sci.gov.in/jonew/judis/43719.pdf",
+  "facts": "Hire-purchase agreement 20.09.1983 (36 monthly instalments); first default 20.05.1984; vehicle seized 09.02.1985; demand letter 12.02.1985; vehicle sold 30.05.1985; notice 22.07.1985, reply 30.07.1985; last instalment date 20.9.1986; suit filed 25.5.1988. Held: Article 55 applies and time ran from the breach on 20.05.1984; neither the sale nor the last-instalment date postpones it; suit barred.",
+  "court_verdict": "late",
+  "court_last_day": null,
+  "case": {
+   "proceeding": "suit",
+   "article": "55",
+   "claim": "",
+   "start_event": {
+    "type": "contract_broken",
+    "date": "1984-05-20"
+   },
+   "events": [],
+   "filing_date": "1988-05-25",
+   "as_of_date": "1988-05-25",
+   "missing_facts": []
+  },
+  "reckoner": {
+   "status": "decided",
+   "verdict": "late",
+   "last_day": "1987-05-20"
+  },
+  "agrees_with_court": true,
+  "account": "We are a finance company. Under a hire-purchase agreement dated 20.09.1983 we financed Rs 1,47,000 for a vehicle, repayable in 36 monthly instalments, the last one falling on 20.9.1986. The hirers first defaulted on the instalment due on 20.05.1984 and kept defaulting. We seized the vehicle on 09.02.1985, wrote to them on 12.02.1985 asking them to pay within 10 days, and sold the vehicle on 30.05.1985, leaving Rs 40,138 still due. We sent a notice on 22.07.1985 and they replied on 30.07.1985. We filed our suit for the balance on 25.5.1988, and I am writing to you the same day. Are we in time?",
+  "in_model_test": true
+ },
+ {
+  "id": "R24",
+  "name": "O.P. Khandelwal v. Steel Authority of India",
+  "court": "High Court of Delhi",
+  "decided": "2024-09-24",
+  "cite": "RFA(COMM) 253/2024",
+  "source": "https://future.indiankanoon.org/doc/51598247/",
+  "facts": "MoU 25.04.2011 for 1.4.2011 to 31.03.2012; RTI 3.12.2014, refused 30.12.2014; CIC ordered disclosure 27.04.2016; the internal guidelines reached the appellant on 23.01.2020; legal notice 13.07.2020; suit filed 15.03.2021. Held (on the plaint, before trial): Article 113 applies and the right to sue accrued on 23.01.2020, so the suit is within time; the Commercial Court's dismissal as time-barred was set aside and the case remanded.",
+  "court_verdict": "in_time",
+  "court_last_day": null,
+  "case": {
+   "proceeding": "suit",
+   "article": "113",
+   "claim": "",
+   "start_event": {
+    "type": "right_to_sue_accrued",
+    "date": "2020-01-23"
+   },
+   "events": [],
+   "filing_date": "2021-03-15",
+   "as_of_date": "2021-03-15",
+   "missing_facts": []
+  },
+  "reckoner": {
+   "status": "decided",
+   "verdict": "in_time",
+   "last_day": "2025-01-08"
+  },
+  "agrees_with_court": true,
+  "account": "Under an MoU signed on 25.04.2011 for the year ending 31.03.2012, I booked 38,600 tonnes of cold rolled coils from Steel Authority of India, and the MoU promised an incentive after the period ended. SAIL refused to pay, relying on internal guidelines it never published. I asked for them under RTI on 3.12.2014; the information officer refused on 30.12.2014. The Information Commission ordered disclosure on 27.04.2016, but SAIL went to court. Only on 23.01.2020 did I finally receive the internal guidelines, and that is when I learnt why my incentive had been denied. I sent a legal notice on 13.07.2020 and filed my suit for the incentive on 15.03.2021. I am writing to you on 15.03.2021. Is my suit in time?",
+  "in_model_test": true
  }
 ]
