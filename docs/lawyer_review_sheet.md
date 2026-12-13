@@ -78,6 +78,14 @@ Filed in time, with 11 days to spare.
 
 - 08.10.2021 to 30.11.2021: application for a certified copy of the decree (s.12(2)) (applied for certified copy of decree)
 
+## Legal conditions this result relies on
+
+The count above treats these events as valid. The Act sets conditions the case file cannot prove; confirm each one with the client and the documents:
+
+- **Section 12(2)** (application for a certified copy of the decree (s.12(2))):
+  - only the time actually needed to obtain a copy of the decree or order appealed from is excluded
+  - time that passed before the copy was applied for is not excluded
+
 ## What to do
 
 - The period touches 15.03.2020 to 28.02.2022, covered by the Supreme Court's order of 10.01.2022 (Suo Motu WP(C) 3 of 2020). Courts have read that order in more than one way; this note uses the reading in assumption A6 below.
@@ -303,6 +311,14 @@ Filed in time, with 328 days to spare.
 
 - 09.02.2010 to 06.01.2011: legal disability such as minority (s.6) (plaintiff was a minor)
 
+## Legal conditions this result relies on
+
+The count above treats these events as valid. The Act sets conditions the case file cannot prove; confirm each one with the client and the documents:
+
+- **Sections 6 and 8** (legal disability such as minority (s.6)):
+  - the person was a minor, insane or an idiot at the time from which the period would otherwise run
+  - the extension ends 3 years after the disability ceases at the latest
+
 ## What to do
 
 - The period touches 15.03.2020 to 28.02.2022, covered by the Supreme Court's order of 10.01.2022 (Suo Motu WP(C) 3 of 2020). Courts have read that order in more than one way; this note uses the reading in assumption A6 below.
@@ -350,6 +366,15 @@ Filed in time, with 726 days to spare.
 ## Events considered
 
 - 06.12.2025: written, signed acknowledgment of liability (s.18) (signed letter admitting the claim)
+
+## Legal conditions this result relies on
+
+The count above treats these events as valid. The Act sets conditions the case file cannot prove; confirm each one with the client and the documents:
+
+- **Section 18** (written, signed acknowledgment of liability (s.18)):
+  - the acknowledgment is in writing and was made before the period expired
+  - it was signed by the party against whom the right is claimed, by someone through whom that party derives title or liability, or by an agent duly authorised
+  - it acknowledges liability for the same property or right; oral evidence of its contents is not admissible
 
 ## What to do
 
@@ -570,6 +595,15 @@ Not yet filed: time ran out 175 days ago.
 
 - 20.01.2018 to 26.12.2018: earlier proceeding in a court without jurisdiction (s.14) (case returned for want of jurisdiction)
 
+## Legal conditions this result relies on
+
+The count above treats these events as valid. The Act sets conditions the case file cannot prove; confirm each one with the client and the documents:
+
+- **Section 14** (earlier proceeding in a court without jurisdiction (s.14)):
+  - the earlier proceeding was a civil proceeding about the same matter in issue, between the same parties (or their predecessors)
+  - it was prosecuted with due diligence and in good faith
+  - it failed because the court lacked jurisdiction or for another cause of a like nature
+
 ## What to do
 
 - Section 3: the court must dismiss a late suit even if the defendant does not object. Section 5 (condonation of delay) does not apply to suits.
@@ -616,6 +650,14 @@ Filed 13 days late.
 ## Events considered
 
 - 21.11.2023 to 07.01.2024: application for a certified copy of the decree (s.12(2)) (applied for certified copy of decree)
+
+## Legal conditions this result relies on
+
+The count above treats these events as valid. The Act sets conditions the case file cannot prove; confirm each one with the client and the documents:
+
+- **Section 12(2)** (application for a certified copy of the decree (s.12(2))):
+  - only the time actually needed to obtain a copy of the decree or order appealed from is excluded
+  - time that passed before the copy was applied for is not excluded
 
 ## What to do
 
@@ -665,6 +707,14 @@ Not yet filed: time ran out 6 days ago.
 ## Events considered
 
 - 08.10.2017 to 13.02.2020: legal disability such as minority (s.6) (plaintiff was a minor)
+
+## Legal conditions this result relies on
+
+The count above treats these events as valid. The Act sets conditions the case file cannot prove; confirm each one with the client and the documents:
+
+- **Sections 6 and 8** (legal disability such as minority (s.6)):
+  - the person was a minor, insane or an idiot at the time from which the period would otherwise run
+  - the extension ends 3 years after the disability ceases at the latest
 
 ## What to do
 
