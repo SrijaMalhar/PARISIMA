@@ -187,7 +187,7 @@ SCENES = [
     (15.0, s_pipeline, [(0.0, "A client describes the dispute in any of 7 Indian languages, with 10 in the next version."), (3.2, "A 4 billion parameter model, trained with Adaption, reads it into a case file."), (7.0, "A guard checks every date against the client's own words."),
                         (10.2, "Then a rule engine counts the days the way the Act does,"), (12.8, "and writes the note a lawyer keeps on file.")]),
     (8.0, s_danger, [(0.0, "When AI models do the date arithmetic themselves, they make 201 dangerous errors."), (4.6, "When they only read, and the engine counts: 33.")]),
-    (5.0, s_proof, [(0.0, "The engine matches 11 of 11 real Supreme Court and High Court verdicts.")]),
+    (5.0, s_proof, [(0.0, "The engine matches 26 of 26 real Supreme Court and High Court verdicts.")]),
     (10.0, s_board, [(0.0, "And running offline on an ordinary laptop processor, PARISIMA got the exact last day in 96% of test cases."), (6.4, "The best large hosted model got 59.")]),
     (8.0, s_adaption, [(0.0, "Built end to end on Adaption: Invent, Expand, Visualize and AutoScientist,"), (4.2, "with training data in all 22 official languages of India.")]),
     (5.0, s_offline, [(0.0, "A client's account never leaves the lawyer's machine.")]),

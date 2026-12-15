@@ -57,7 +57,7 @@ Honest limit: nobody can promise a one-sided win. The decisive unknown is C1, th
 
 ## 5. What no other entry has
 
-1. **The answer is computed by law, not guessed by a model.** The Reckoner agrees with 11 of 11 real Supreme Court and Delhi High Court verdicts (6 of 6 last days where the court stated one), holds 12 of 12 legal properties on 4,000 random cases, and its Python and JavaScript versions agree on 3,011 of 3,011 cases.
+1. **The answer is computed by law, not guessed by a model.** The Reckoner agrees with 26 of 26 real Supreme Court and Delhi court verdicts (7 of 9 last days where the court stated one; the two misses are explained in the README), holds 12 of 12 legal properties on 4,000 random cases, and its Python and JavaScript versions agree on 3,011 of 3,011 cases.
 2. **A head-to-head against 9 large hosted models in 2 modes (18 configurations)** on the same 299 cases, with per-case answers published and significance tests. The best entries compare against 1 or 2 models.
 3. **A safety metric, not only accuracy.** "Dangerous errors" (telling a client they have more time than the law gives): 201 when hosted models compute dates themselves, 33 when they only read and the Reckoner computes (down 84%).
 4. **The judge-versus-truth ablation.** Adaption's own AutoScientist judge gave the model trained on Adaptive Data rewrites an 89.1% win rate, against 68.6% for the verified data, although Visualize showed those rewrites changed or erased the legal article in 473 of 1,390 rows (34%). The head-to-head notebook now tests both models on exact last days. Either outcome is a finding Adaption will care about.
