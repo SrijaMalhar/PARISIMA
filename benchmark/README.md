@@ -11,13 +11,15 @@ size_categories: [n<1K]
 
 PARISIMA-Bench asks one question a lawyer must answer first in every civil matter: given a client's account, what is the last day to file under the Limitation Act, 1963, and is the case in time?
 
-It has two parts.
+It has three parts: 299 synthetic accounts in 7 languages, a harder held-out set with distractor dates (`hard/`), and accounts written from 26 real judgments.
 
 | File | What it is |
 |---|---|
 | `parisima_bench_299.jsonl` | 299 client accounts in 7 languages, each with a gold case file and a gold label (last day and verdict) |
 | `parisima_real_cases_26.json` | 26 real judgments (12 Supreme Court, 13 Delhi High Court, 1 Delhi trial court) with the court's holding, dates and source; 23 have a client account written only from the judgment's facts |
+| `real_accounts.jsonl` | Those 23 client accounts, with gold case files and the court's verdict |
 | `parisima_bench_shifted_299.jsonl` | Metamorphic split: the same 299 accounts with every date moved by 400 to 2,400 days, written back in the same format and digits, gold recomputed by the engine (260 of 261 last days change) |
+| `hard/hard_test_300.jsonl` | PARISIMA-Bench Hard: 300 held-out accounts written like real ones, with 2 to 4 legally inert distractor dates, month-only mentions and missing start dates (see `hard/README.md`). Never trained on by the released readers |
 | `hosted_model_answers.jsonl` | The raw answers of 9 hosted models in two modes (5,382 answers), so every leaderboard number can be re-scored |
 
 ## How the 299 cases were made
@@ -39,17 +41,22 @@ The headline metric is **exact last day** over all 299 cases. A failed or unpars
 
 ## Leaderboard (exact last day, best of two modes)
 
-| Model | Mode | Exact last day | Dangerous errors |
-|---|---|---|---|
-| DeepSeek V4 Flash | reads, engine counts | 58.2% | 0 |
-| Qwen3.5-397B | computes itself | 49.8% | 12 |
-| Nemotron SEA-LION 120B | computes itself | 44.1% | 26 |
-| Gemma-4-31B | computes itself | 39.1% | 96 |
-| GLM-5.3-flash | computes itself | 38.1% | 6 |
-| Qwen SEA-LION v5 397B | computes itself | 36.8% | 17 |
-| GLM-5.2 | reads, engine counts | 26.8% | 2 |
-| Gemma-4-26B | computes itself | 18.1% | 30 |
-| Qwen3.8-27B | computes itself | 5.7% | 5 |
+| Model | Mode | Exact last day | 95% interval | Dangerous errors |
+|---|---|---|---|---|
+| PARISIMA 4B, verified 1,927 (open, runs on a laptop) | reads, engine counts | **99.7%** | 98.2 to 100.0 | 0 |
+| PARISIMA 4B, verified 1,390 (open, runs on a laptop) | reads, engine counts | 94.3% | 91.1 to 96.4 | 0 |
+| DeepSeek V4 Flash | reads, engine counts | 58.2% | 52.5 to 63.6 | 0 |
+| Qwen3.5-397B | computes itself | 49.8% | 44.2 to 55.5 | 12 |
+| Nemotron SEA-LION 120B | computes itself | 44.1% | 38.6 to 49.8 | 26 |
+| Gemma-4-31B | computes itself | 39.1% | 33.8 to 44.8 | 96 |
+| GLM-5.3-flash | computes itself | 38.1% | 32.8 to 43.8 | 6 |
+| Qwen SEA-LION v5 397B | computes itself | 36.8% | 31.5 to 42.4 | 17 |
+| GLM-5.2 | reads, engine counts | 26.8% | 22.1 to 32.0 | 2 |
+| Gemma-4-26B | computes itself | 18.1% | 14.1 to 22.8 | 30 |
+| Qwen3.8-27B | computes itself | 5.7% | 3.6 to 8.9 | 5 |
+| Qwen3.5-4B base (untrained) | reads, engine counts | 0.0% | 0.0 to 1.3 | 0 |
+
+Wilson 95% intervals over all 299 cases. The PARISIMA readers are trained on rows from the same engine-plus-writer pipeline (0 shared accounts), so their real-world test is the real-judgment set below.
 
 Across the nine models, moving the date arithmetic from the model to the engine cut dangerous errors from 201 to 33.
 
@@ -67,7 +74,7 @@ Srija Malhar, *PARISIMA-Bench: limitation deadlines for Indian civil cases*, 202
 
 ## Real judgments as model inputs
 
-`real_accounts.jsonl` holds 23 client accounts written only from the facts of real Supreme Court and Delhi High Court judgments, with the court's verdict and, where the court stated it, the court's last day. The PARISIMA Reckoner reaches the court's verdict in 13 of 13 judgments and the court's last day in 6 of 6; these 10 accounts test the reader on the same cases.
+`real_accounts.jsonl` holds 23 client accounts (10 Supreme Court, 12 Delhi High Court, 1 Delhi trial court) written only from the facts of the judgments, in plain English, with dates that do not matter mixed in. Each carries the court's verdict, the gold case file and, where the court stated it, the court's last day. With the gold case file, every account passes the grounding guard and reaches the court's verdict. None is in either PARISIMA training set. The 1,927-row reader agrees with the court in 8 of 23 and gives the exact last day in 4 of 23 ([results](https://github.com/SrijaMalhar/PARISIMA/blob/main/results/real_judgments.md)): this is the harder, out-of-distribution half of the benchmark.
 
 ## Leakage
 
