@@ -1,0 +1,20 @@
+{
+ "name": "parisima-1927-q4",
+ "set": "hard300",
+ "n": 300,
+ "exact_last_day": 219,
+ "pct": 73.0,
+ "ci95": [
+  67.7,
+  77.7
+ ],
+ "dangerous_errors": 10,
+ "guard": {
+  "deadlines_given": 194,
+  "right": 182,
+  "wrong": 12,
+  "dangerous": 6,
+  "correct_deadlines_held_back": 13
+ },
+ "seconds_per_case": 18.1
+}
