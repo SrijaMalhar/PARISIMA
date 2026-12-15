@@ -206,7 +206,9 @@ Checked before any GPU time, on a tiny random model with the exact Qwen3.5 archi
 
 `release/live_space/` is a Hugging Face Docker Space. It builds llama.cpp (pinned to the tested commit), downloads the 4-bit GGUF made by the offline notebook, and serves the demo page with one extra panel: paste any client account in any of the 7 languages and the real 4B reader writes the case file on the CPU, the grounding guard checks it, the Reckoner counts, and the limitation note appears. No GPU, one request at a time, nothing stored. If the model is not available, the page still works without it.
 
-Tested without the 4B model (`offline/tests/test_live_space.py`): with a stand-in model the app returns the gold result and a note for 8 of 8 accounts, stops an invented date with no deadline given, talks to a real llama.cpp server correctly, and the panel works in a headless browser. The Docker image itself has not been built here.
+Tested with the real model: the app, served with the 4-bit GGUF of the 1,927-row reader on a 4-core CPU, read the Harcharan Singh v. Sunil Sarin account below in 36 seconds, the guard passed it, and the Reckoner gave the court's answer (suit late, last day 04.01.1999, after the s.19 part payment). It also gave the court's exact answer for Babu Lal v. Kishan Lal (appeal 48 days late). Without the model (`offline/tests/test_live_space.py`) it returns the gold result for 8 of 8 accounts with a stand-in model and stops an invented date with no deadline given.
+
+<div align="center"><img src="docs/screenshots/live_model_panel.png" alt="The live panel: a client's account of a loan, the last day Monday 4 January 1999, Too late, the guard's check passed, and the limitation note counting from 10.12.1995 with the part payment of 04.01.1996 restarting the period" width="70%" /></div>
 
 ## Court scale
 
