@@ -26,11 +26,14 @@ Built from the released adapter with `offline/merge_adapter.py` (LoRA attached t
 <!-- GGUF:START -->
 | Test | Q4_K_M on a CPU | Full-precision model |
 |---|---|---|
+| PARISIMA-Bench, 299 held-out accounts in 7 languages: exact last day | **95.7%** (286 of 299, 95% interval 92.7 to 97.4) | 99.7% (298 of 299) |
+| Same 299 with the grounding guard: deadlines given, and how many right | 245 given, **all 245 right**, 0 later than the law | 258 given, all 258 right |
+| Same 299: answers with a later last day than the law (before the guard) | 7, all held back by the guard | 0 |
 | 23 accounts written from real Supreme Court and Delhi court judgments: verdict agrees with the court | 10 of 23 | 8 of 23 |
 | Same 23: exact last day | 8 of 23 | 4 of 23 |
-| Seconds per account | about 17 with nothing else running | |
+| Seconds per account, 4 CPU threads | about 16 | |
 
-On 23 accounts the two differ by a few cases either way; that is within the noise of so few accounts, not a sign that 4 bits are better.
+Quantizing to 4 bits costs about 4 points on the benchmark, and the guard keeps every one of those errors from reaching a lawyer. On the 23 real accounts the two differ by a few cases either way, within the noise of so few accounts, not a sign that 4 bits are better. Every answer: [results/gguf](https://github.com/SrijaMalhar/PARISIMA/tree/main/results/gguf) and [results/real_judgments.md](https://github.com/SrijaMalhar/PARISIMA/blob/main/results/real_judgments.md).
 <!-- GGUF:END -->
 
 Every answer and the scorer: [`results/real_judgments.md`](https://github.com/SrijaMalhar/PARISIMA/blob/main/results/real_judgments.md), [`eval/gguf_eval.py`](https://github.com/SrijaMalhar/PARISIMA/blob/main/eval/gguf_eval.py).
