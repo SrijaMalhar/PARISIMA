@@ -4,12 +4,12 @@
 
 # PARISIMA <sub><sup>परिसीमा</sup></sub>
 
-**Is it too late to go to court? An open 4B model that answers from the client's own words, in seven Indian languages.**
+**Is it too late to go to court? An open 4B model that answers from the client's own words, in seven languages of India.**
 
 The model reads. The law counts. No deadline without the facts.
 
 [![CI](https://github.com/SrijaMalhar/PARISIMA/actions/workflows/ci.yml/badge.svg)](https://github.com/SrijaMalhar/PARISIMA/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-14213D.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-14213D.svg)](LICENSE)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![Qwen3.5-4B LoRA](https://img.shields.io/badge/model-Qwen3.5--4B%20LoRA-E9A23B)
 ![Runs offline](https://img.shields.io/badge/runs-offline%20on%20a%20CPU-2e7d32)
@@ -31,14 +31,15 @@ PARISIMA (परिसीमा, the Act's Hindi title) answers it from the clie
 
 <div align="center">
 <img src="assets/demo.gif" alt="The PARISIMA demo stepping through real and example cases: a COVID-19 extension, certified-copy time, time spent in the wrong court, a signed acknowledgment, an oral promise that does not help, and a missing date where it asks instead of guessing" width="92%" />
-<br /><sub>The demo runs the real Reckoner in your browser: 11 Supreme Court and Delhi High Court cases, every step explained.</sub>
+<br /><sub>The demo runs the real Reckoner in your browser: 26 real Supreme Court and Delhi court cases, every step explained.</sub>
 </div>
 
 ## At a glance
 
 | | |
 |---|---|
-| **Accuracy, all 299 test cases** | Base Qwen3.5-4B: **0.0%** exact last day. PARISIMA 4B: **99.7%** (1,927 verified rows) and **94.3%** (1,390 verified rows). The trained model fixed 298 cases and broke 0 (exact McNemar p = 3.9e-90). Best of 9 large hosted models on the same 299: 58.2%. All 38 "ask" cases answered by asking, in every language. |
+| **Accuracy, all 299 test cases** (synthetic, held out) | Base Qwen3.5-4B: **0.0%** exact last day. PARISIMA 4B: **99.7%** (1,927 verified rows) and **94.3%** (1,390 verified rows). The trained model fixed 298 cases and broke 0 (exact McNemar p = 3.9e-90). Best of 9 large hosted models on the same 299: 58.2% (95% CI 52.5 to 63.6). All 38 "ask" cases answered by asking, in every language. |
+| **Real judgments** (out of distribution) | On 23 accounts written from real court cases and never trained on, the same model agrees with the court's verdict in **8 of 23** and gives the exact last day in 4 of 23. It still reads the dates (filing date right in 22 of 23); what fails on real prose is choosing the article. The guard held 14 of 23 back for a lawyer. [Details](#twenty-six-real-judgments). |
 | **Accuracy, offline pilot** | The same reader, 4-bit on a 4-thread CPU with no GPU, got the exact last day in 47 of 49 pilot accounts (95.9%). |
 | **Safety** | **0 dangerous errors** on all 299 (a deadline later than the law allows). With the guard: 258 of 258 deadlines correct, 2 held for a lawyer, 0 wrong deadlines reach the lawyer. |
 | **Why the split matters** | Same 9 hosted models, 299 cases: **201 dangerous errors** when they computed the date, **33** when they only read and the engine counted (**−84%**). |
@@ -59,10 +60,10 @@ No account, key or install is needed for the demo, the engine or the tests.
 
 | Criterion | What PARISIMA does | Where to check it |
 |---|---|---|
-| **Measurable improvement over baseline** | Exact last day, scored the same way for every system on fixed held-out cases. Base 0.0% → trained 99.7% on all 299 held-out cases (298 fixed, 0 broken, p = 3.9e-90); 9 hosted models on the same 299, best 58.2%. | [Results](#results), [`results/offline_vs_hosted.md`](results/offline_vs_hosted.md), [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) |
+| **Measurable improvement over baseline** | Exact last day, scored the same way for every system on fixed held-out cases. Base 0.0% → trained 99.7% on all 299 held-out cases (298 fixed, 0 broken, p = 3.9e-90); 9 hosted models on the same 299, best 58.2%, every score with a 95% interval. Out of distribution, on 23 accounts from real judgments: 8 of 23 verdicts, reported in full. | [Results](#results), [`results/real_judgments.md`](results/real_judgments.md), [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) |
 | **Quality and originality of the dataset** | Built backwards from a correct answer: the Reckoner labels every case file, then the account is written from it, and every date must appear in it character for character. Invented rows are audited, not trusted. | [Data](#data-structure-first-story-second), [`tools/verify_invented.py`](tools/verify_invented.py), [`results/invented_label_audit.md`](results/invented_label_audit.md) |
-| **Real-world impact** | The first question in every Indian civil matter, in the client's language, checked against 26 real judgments, with a note a lawyer can keep and an offline mode for privileged accounts. | [Live demo](https://srijamalhar.github.io/PARISIMA/), [Thirteen real judgments](#thirteen-real-judgments), [Offline](#offline-the-reader-on-a-laptop-nothing-leaves-the-machine) |
-| **Use of Adaptive Data, AutoScientist and Visualize** | Every Adaption tool used for a reason, and measured: Visualize caught Adaptive Data changing the legal article in 34% of rows; AutoScientist trained 7 runs including a 2B to 120B size study; Forge reads the Act itself into training data. | [Adaption, used for real](#adaption-used-for-real), [`docs/model_size_study.md`](docs/model_size_study.md) |
+| **Real-world impact** | The first question in every Indian civil matter, in the client's language, checked against 26 real judgments, with a note a lawyer can keep and an offline mode for privileged accounts. | [Live demo](https://srijamalhar.github.io/PARISIMA/), [Twenty-six real judgments](#twenty-six-real-judgments), [Offline](#offline-the-reader-on-a-laptop-nothing-leaves-the-machine) |
+| **Use of Adaptive Data, AutoScientist and Visualize** | Every Adaption tool used for a reason, and measured: an AI judge preferred the Adaptive Data model (89.1% vs 68.6%), and the Reckoner showed why that was the wrong call (rewrites changed the legal outcome in 35.8% of rows; 50.2% vs 94.3% exact); AutoScientist trained 7 runs including a 2B to 120B size study; Forge reads the Act itself into training data. | [Adaptive Data](#adaptive-data-what-the-judge-missed-and-the-engine-caught), [Adaption, used for real](#adaption-used-for-real), [`docs/model_size_study.md`](docs/model_size_study.md) |
 | **Open release and reproducibility** | Weights on Hugging Face and Kaggle, a 4-bit GGUF, both training sets, PARISIMA-Bench with every hosted-model answer, model cards, CI on every push, and one command per number. | [Released openly](#released-openly), [Reproduce](#reproduce), [CI](https://github.com/SrijaMalhar/PARISIMA/actions) |
 
 ## How it works
