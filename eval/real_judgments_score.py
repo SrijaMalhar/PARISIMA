@@ -28,7 +28,7 @@ def wilson(k, n, z=1.96):
     if n == 0:
         return (0.0, 0.0)
     p = k / n; d = 1 + z * z / n; c = p + z * z / (2 * n); h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
-    return round(100 * (c - h) / d, 1), round(100 * (c + h) / d, 1)
+    return max(0.0, round(100 * (c - h) / d, 1)), min(100.0, round(100 * (c + h) / d, 1))
 
 
 def outcome(case):
@@ -106,6 +106,12 @@ def main():
         L.append(f"| {NAMES[name]} | **{s['verdict']} of {n}** ({100*s['verdict']/n:.1f}%, 95% CI {s['verdict_ci95'][0]} to {s['verdict_ci95'][1]}) "
                  f"| {s['last_day']} of {n} ({100*s['last_day']/n:.1f}%, CI {s['last_day_ci95'][0]} to {s['last_day_ci95'][1]}) "
                  f"| {s['article']} of {n} | {s['deadlines_given']} | {s['wrong_given']} | {s['dangerous_given']} |")
+    L += ["", "Where each run was made: the untrained base, the 1,390 reader and the ablation on a Kaggle T4 GPU in "
+          "[the real-judgments notebook](https://www.kaggle.com/code/srijamalhar/parisima-real-judgments-kaggle-models-weights), "
+          "loading the weights from Kaggle Models; the 1,927 reader in bf16 on a 4-core CPU; the 4-bit GGUF with llama.cpp on the "
+          "same CPU (`eval/gguf_eval.py`). The same notebook also ran the 1,927 reader on the T4: its answers match the CPU run on "
+          "22 of 23 accounts and differ only in the article it chose for R23, with the same verdict, so every count above is unchanged "
+          "except the right article (11 of 23 on the T4)."]
     for name, o in out.items():
         L += ["", f"## {NAMES[name]}, account by account", "",
               "| Id | Case | Court's verdict | Model's answer | Gold last day | Model's last day | Article (gold / model) | Guard |", "|---|---|---|---|---|---|---|---|"]
