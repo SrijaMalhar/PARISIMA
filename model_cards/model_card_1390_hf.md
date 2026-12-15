@@ -31,8 +31,8 @@ pipeline_tag: text-generation
 |---|---|---|---|---|---|---|
 | Qwen3.5-4B base (untrained) | **0.0%** | 0.0 to 1.3 | 96.7% | 1.7% | 0 | 12.53 |
 | PARISIMA 4B, verified 1,390 | **94.3%** | 91.1 to 96.4 | 100.0% | 93.3% | 0 | 7.15 |
-| PARISIMA 4B, verified 1,927 | **99.7%** | 98.2 to 100.0 | 100.0% | 99.3% | 0 | 7.11 |
-| Ablation: Adaptive Data rewrites | **50.2%** | 44.6 to 55.8 | 100.0% | 50.5% | 1 | 11.03 |
+| PARISIMA 4B, verified 1,927 | **99.7%** | 98.1 to 99.9 | 100.0% | 99.3% | 0 | 7.11 |
+| Ablation: Adaptive Data rewrites | **50.2%** | 44.5 to 55.8 | 100.0% | 50.5% | 1 | 11.03 |
 
 Exact last day counts every case; an unparseable answer is wrong. Dangerous error: a later last day than the law gives, or "in time" when the case is late.
 

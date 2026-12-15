@@ -52,7 +52,7 @@ model-index:
 
 | Test | This model | For comparison |
 |---|---|---|
-| **PARISIMA-Bench**, 299 held-out synthetic accounts, 7 languages: exact last day | **99.7%** (298 of 299; 95% CI 98.2 to 100.0) | Base Qwen3.5-4B 0.0%. Best of 9 large hosted models: DeepSeek V4 Flash 58.2% (CI 52.5 to 63.6) |
+| **PARISIMA-Bench**, 299 held-out synthetic accounts, 7 languages: exact last day | **99.7%** (298 of 299; 95% CI 98.1 to 99.9) | Base Qwen3.5-4B 0.0%. Best of 9 large hosted models: DeepSeek V4 Flash 58.2% (CI 52.5 to 63.6) |
 | Same 299, paired exact McNemar test | fixed 298 cases, broke 0 (p = 3.9e-90) | vs DeepSeek V4 Flash: 124 only this model right, 0 only DeepSeek (p = 9.4e-38) |
 | With the grounding guard | 258 deadlines given, **all 258 right**, 0 dangerous | |
 | Every date moved by 400 to 2,400 days (105 accounts) | 99.0% before, 98.1% after | |

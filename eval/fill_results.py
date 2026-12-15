@@ -16,7 +16,7 @@ LANGS = {"en": "English", "hi": "Hindi", "mr": "Marathi", "ta": "Tamil", "te": "
 
 
 def wilson(p, n=299, z=1.96):
-    p /= 100
+    p = round(p * n / 100) / n   # back to the exact count, so the interval matches results/hosted_ci.json
     d = 1 + z * z / n
     c = (p + z * z / (2 * n)) / d
     h = z * sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
@@ -42,10 +42,10 @@ def build(d):
     out += ["", "Exact last day counts every case; an unparseable answer is wrong. Dangerous error: a later last day than the law gives, or \"in time\" when the case is late.", ""]
     hosted = sorted(d.get("baseline", {}).items(), key=lambda x: -x[1]["last_day"])
     if hosted:
-        out += ["### Against the 9 hosted models (same 299 cases, same scorer)", "", "| Rank | Model | Exact last day |", "|---|---|---|"]
+        out += ["### Against the 9 hosted models (same 299 cases, same scorer)", "", "| Rank | Model | Exact last day | 95% interval |", "|---|---|---|---|"]
         board = [(m, R[m]["last_day"], "4B, runs on a laptop") for m in models] + [(m, v["last_day"], "hosted API") for m, v in hosted]
         for i, (m, v, k) in enumerate(sorted(board, key=lambda x: -x[1]), 1):
-            out.append(f"| {i} | {m} ({k}) | {v}% |")
+            out.append(f"| {i} | {m} ({k}) | {v}% | {wilson(v)} |")
         out.append("")
     out += ["### Significance (exact McNemar test on the same cases)", "", "| Comparison | Only the first right | Only the second right | p |", "|---|---|---|---|"]
     for m in trained:
@@ -77,7 +77,20 @@ def build(d):
             out += [f"### {title}", "", "| Model | Before | After |", "|---|---|---|"]
             out += [f"| {m} | {v[a]}% | {v[b]}% |" for m, v in R[key].items()]
             out.append("")
-    if R.get("real_cases"):
+    rj = ROOT / "results/real_judgments.json"
+    if rj.exists():
+        names = {"base-4b": BASE, "parisima-1390": "PARISIMA 4B, verified 1,390", "parisima-1927": "PARISIMA 4B, verified 1,927",
+                 "parisima-1927-q4": "PARISIMA 4B, verified 1,927, 4-bit GGUF on a CPU",
+                 "ablation-adaptive-data": "Ablation: Adaptive Data rewrites"}
+        out += ["### Real judgments: 23 accounts written from Supreme Court and Delhi court cases, never trained on",
+                "", "Scored by `eval/real_judgments_score.py`; every answer, account by account, is in [`results/real_judgments.md`](results/real_judgments.md).", "",
+                "| Model | Verdict agrees with the court | Exact last day | Right article | Held back by the guard | Wrong deadlines let through |", "|---|---|---|---|---|---|"]
+        for k, v in json.loads(rj.read_text()).items():
+            t = v["summary"]; n = t["n"]
+            out.append(f"| {names.get(k, k)} | {t['verdict']} of {n} ({t['verdict_ci95'][0]} to {t['verdict_ci95'][1]}) | {t['last_day']} of {n} | "
+                       f"{t['article']} of {n} | {n - t['deadlines_given']} | {t['wrong_given']} |")
+        out.append("")
+    elif R.get("real_cases"):
         out += ["### Real judgments (8 accounts written from Supreme Court and Delhi High Court cases)", "", "| Model | Agrees with the court | Guard asked to confirm | Wrong and not caught |", "|---|---|---|---|"]
         out += [f"| {m} | {v['agree']} of {v['n']} | {v.get('guard_asks', '')} | {v.get('wrong_and_not_caught', '')} |" for m, v in R["real_cases"].items()]
         out.append("")
@@ -86,6 +99,8 @@ def build(d):
 
 def replace_block(path, block):
     s = path.read_text(encoding="utf-8")
+    if path.name.endswith("_hf.md") or (path.name != "README.md" and "<!-- HEADTOHEAD:START -->" not in s):
+        return   # a card written without the full tables keeps its own summary
     marked = "<!-- HEADTOHEAD:START -->\n" + block + "\n<!-- HEADTOHEAD:END -->"
     if "<!-- HEADTOHEAD:START -->" in s:
         s = re.sub(r"<!-- HEADTOHEAD:START -->.*?<!-- HEADTOHEAD:END -->", lambda _: marked, s, flags=re.S)

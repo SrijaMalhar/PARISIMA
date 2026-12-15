@@ -6,28 +6,28 @@
 |---|---|---|---|---|---|---|
 | Qwen3.5-4B base (untrained) | **0.0%** | 0.0 to 1.3 | 96.7% | 1.7% | 0 | 12.53 |
 | PARISIMA 4B, verified 1,390 | **94.3%** | 91.1 to 96.4 | 100.0% | 93.3% | 0 | 7.15 |
-| PARISIMA 4B, verified 1,927 | **99.7%** | 98.2 to 100.0 | 100.0% | 99.3% | 0 | 7.11 |
-| Ablation: Adaptive Data rewrites | **50.2%** | 44.6 to 55.8 | 100.0% | 50.5% | 1 | 11.03 |
+| PARISIMA 4B, verified 1,927 | **99.7%** | 98.1 to 99.9 | 100.0% | 99.3% | 0 | 7.11 |
+| Ablation: Adaptive Data rewrites | **50.2%** | 44.5 to 55.8 | 100.0% | 50.5% | 1 | 11.03 |
 
 Exact last day counts every case; an unparseable answer is wrong. Dangerous error: a later last day than the law gives, or "in time" when the case is late.
 
 ### Against the 9 hosted models (same 299 cases, same scorer)
 
-| Rank | Model | Exact last day |
-|---|---|---|
-| 1 | PARISIMA 4B, verified 1,927 (4B, runs on a laptop) | 99.7% |
-| 2 | PARISIMA 4B, verified 1,390 (4B, runs on a laptop) | 94.3% |
-| 3 | DeepSeek V4 Flash (hosted API) | 58.2% |
-| 4 | Ablation: Adaptive Data rewrites (4B, runs on a laptop) | 50.2% |
-| 5 | Qwen3.5-397B (hosted API) | 49.8% |
-| 6 | Nemotron SEA-LION 120B (hosted API) | 44.1% |
-| 7 | Gemma-4-31B (hosted API) | 39.1% |
-| 8 | GLM-5.3-flash (hosted API) | 38.1% |
-| 9 | Qwen SEA-LION v5 397B (hosted API) | 36.8% |
-| 10 | GLM-5.2 (hosted API) | 26.8% |
-| 11 | Gemma-4-26B (hosted API) | 18.1% |
-| 12 | Qwen3.8-27B (hosted API) | 5.7% |
-| 13 | Qwen3.5-4B base (untrained) (4B, runs on a laptop) | 0.0% |
+| Rank | Model | Exact last day | 95% interval |
+|---|---|---|---|
+| 1 | PARISIMA 4B, verified 1,927 (4B, runs on a laptop) | 99.7% | 98.1 to 99.9 |
+| 2 | PARISIMA 4B, verified 1,390 (4B, runs on a laptop) | 94.3% | 91.1 to 96.4 |
+| 3 | DeepSeek V4 Flash (hosted API) | 58.2% | 52.5 to 63.6 |
+| 4 | Ablation: Adaptive Data rewrites (4B, runs on a laptop) | 50.2% | 44.5 to 55.8 |
+| 5 | Qwen3.5-397B (hosted API) | 49.8% | 44.2 to 55.5 |
+| 6 | Nemotron SEA-LION 120B (hosted API) | 44.1% | 38.6 to 49.8 |
+| 7 | Gemma-4-31B (hosted API) | 39.1% | 33.8 to 44.8 |
+| 8 | GLM-5.3-flash (hosted API) | 38.1% | 32.8 to 43.8 |
+| 9 | Qwen SEA-LION v5 397B (hosted API) | 36.8% | 31.5 to 42.4 |
+| 10 | GLM-5.2 (hosted API) | 26.8% | 22.1 to 32.0 |
+| 11 | Gemma-4-26B (hosted API) | 18.1% | 14.1 to 22.8 |
+| 12 | Qwen3.8-27B (hosted API) | 5.7% | 3.6 to 8.9 |
+| 13 | Qwen3.5-4B base (untrained) (4B, runs on a laptop) | 0.0% | 0.0 to 1.3 |
 
 ### Significance (exact McNemar test on the same cases)
 
@@ -86,12 +86,15 @@ Exact last day counts every case; an unparseable answer is wrong. Dangerous erro
 | PARISIMA 4B, verified 1,927 | 99.0% | 98.1% |
 | Ablation: Adaptive Data rewrites | 47.6% | 49.5% |
 
-### Real judgments (8 accounts written from Supreme Court and Delhi High Court cases)
+### Real judgments: 23 accounts written from Supreme Court and Delhi court cases, never trained on
 
-| Model | Agrees with the court | Guard asked to confirm | Wrong and not caught |
-|---|---|---|---|
-| Qwen3.5-4B base (untrained) | 0 of 8 | 8 | 0 |
-| PARISIMA 4B, verified 1,390 | 1 of 8 | 6 | 1 |
-| PARISIMA 4B, verified 1,927 | 2 of 8 | 7 | 0 |
-| Ablation: Adaptive Data rewrites | 3 of 8 | 7 | 0 |
+Scored by `eval/real_judgments_score.py`; every answer, account by account, is in [`results/real_judgments.md`](results/real_judgments.md).
+
+| Model | Verdict agrees with the court | Exact last day | Right article | Held back by the guard | Wrong deadlines let through |
+|---|---|---|---|---|---|
+| Qwen3.5-4B base (untrained) | 0 of 23 (0.0 to 14.3) | 0 of 23 | 2 of 23 | 23 | 0 |
+| PARISIMA 4B, verified 1,390 | 7 of 23 (15.6 to 50.9) | 5 of 23 | 11 of 23 | 15 | 4 |
+| PARISIMA 4B, verified 1,927 | 8 of 23 (18.8 to 55.1) | 4 of 23 | 12 of 23 | 14 | 5 |
+| PARISIMA 4B, verified 1,927, 4-bit GGUF on a CPU | 10 of 23 (25.6 to 63.2) | 8 of 23 | 9 of 23 | 11 | 4 |
+| Ablation: Adaptive Data rewrites | 5 of 23 (9.7 to 41.9) | 2 of 23 | 9 of 23 | 20 | 2 |
 

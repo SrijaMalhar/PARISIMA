@@ -43,7 +43,7 @@ The headline metric is **exact last day** over all 299 cases. A failed or unpars
 
 | Model | Mode | Exact last day | 95% interval | Dangerous errors |
 |---|---|---|---|---|
-| PARISIMA 4B, verified 1,927 (open, runs on a laptop) | reads, engine counts | **99.7%** | 98.2 to 100.0 | 0 |
+| PARISIMA 4B, verified 1,927 (open, runs on a laptop) | reads, engine counts | **99.7%** | 98.1 to 99.9 | 0 |
 | PARISIMA 4B, verified 1,390 (open, runs on a laptop) | reads, engine counts | 94.3% | 91.1 to 96.4 | 0 |
 | DeepSeek V4 Flash | reads, engine counts | 58.2% | 52.5 to 63.6 | 0 |
 | Qwen3.5-397B | computes itself | 49.8% | 44.2 to 55.5 | 12 |
