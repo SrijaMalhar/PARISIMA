@@ -1,0 +1,101 @@
+---
+license: apache-2.0
+base_model: Qwen/Qwen3.5-4B
+library_name: peft
+language: [en, hi, mr, ta, te, kn, bn]
+tags: [legal, india, limitation-act, information-extraction, lora, adaption, parisima]
+datasets: [Srija9632/adaption-indian-civil-case-extraction, Srija9632/parisima-bench]
+pipeline_tag: text-generation
+---
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/SrijaMalhar/PARISIMA/main/assets/avadhi.svg" width="110" alt="Avadhi, the PARISIMA mascot" />
+
+# PARISIMA Limitation Reader 4B
+
+**Is it too late to go to court? The model reads the client's words. The Limitation Act, 1963 does the counting.**
+
+[Live demo](https://srijamalhar.github.io/PARISIMA/) · [GitHub](https://github.com/SrijaMalhar/PARISIMA) · [Offline GGUF](https://huggingface.co/Srija9632/parisima-reader-4b-GGUF) · [PARISIMA-Bench](https://huggingface.co/datasets/Srija9632/parisima-bench) · [Training data](https://huggingface.co/datasets/Srija9632/adaption-indian-civil-case-extraction)
+</div>
+
+
+
+> **Newer and better:** the [1,927-row PARISIMA reader](https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract) gets 99.7% exact last day on all 299 held-out cases, against 94.3% for this one. Use that one.
+
+## Results on all 299 test cases
+
+<!-- HEADTOHEAD:START -->
+### PARISIMA 4B on the 299-case benchmark (Kaggle T4, greedy decoding)
+
+| Model | Exact last day | 95% interval | Valid JSON | Right article | Dangerous errors | Seconds per case |
+|---|---|---|---|---|---|---|
+| Qwen3.5-4B base (untrained) | **0.0%** | 0.0 to 1.3 | 96.7% | 1.7% | 0 | 12.53 |
+| PARISIMA 4B, verified 1,390 | **94.3%** | 91.1 to 96.4 | 100.0% | 93.3% | 0 | 7.15 |
+| PARISIMA 4B, verified 1,927 | **99.7%** | 98.2 to 100.0 | 100.0% | 99.3% | 0 | 7.11 |
+| Ablation: Adaptive Data rewrites | **50.2%** | 44.6 to 55.8 | 100.0% | 50.5% | 1 | 11.03 |
+
+Exact last day counts every case; an unparseable answer is wrong. Dangerous error: a later last day than the law gives, or "in time" when the case is late.
+
+Base vs trained on the same 299 cases (exact McNemar): 1,927-row model fixed 298 and broke 0 (p = 3.9e-90); 1,390-row model fixed 282 and broke 0 (p = 2.6e-85). Best of 9 large hosted models on the same 299: DeepSeek V4 Flash, 58.2%. With the grounding guard, the 1,927-row model gave 258 deadlines and all 258 were right. Full tables: [results/headtohead_summary.md](https://github.com/SrijaMalhar/PARISIMA/blob/main/results/headtohead_summary.md), run in the public [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark).
+<!-- HEADTOHEAD:END -->
+
+## What it does
+
+A client describes an Indian civil dispute in their own words, in English, Hindi, Marathi, Tamil, Telugu, Kannada or Bengali. This LoRA adapter on Qwen3.5-4B reads the account and writes a **case file** (JSON): proceeding, Schedule article, the event that starts time running, events that pause or restart the clock (signed acknowledgments, part payments, time in the wrong court, certified-copy time, legal disability), filing date, as-of date and missing facts.
+
+It never computes a deadline. The **PARISIMA Reckoner**, a deterministic engine for 16 Schedule articles, sections 3 to 19 and the Supreme Court's COVID-19 order, does that; a **grounding guard** first checks that every date and the appeal court named in the case file are really in the client's words. If a needed date is missing, the system asks instead of guessing.
+
+## Results
+
+| Measure | Result |
+|---|---|
+| Exact last day, 49 accounts (7 per language), 4-bit GGUF of this reader on a 4-thread CPU | **95.9%** (best of 9 large hosted models on the same 49: 59.2%). That GGUF is kept at tag `v1-reader-1390` of the GGUF repo; the current GGUF is built from the 1,927-row reader |
+| Article right / valid JSON (same 49) | 91.8% / 100% |
+| Dangerous errors (a deadline later than the law allows) | **0** |
+| With the grounding guard | 46 of 46 answers correct, 3 held for a lawyer (116(a) vs 116(b)) |
+| AutoScientist win rate against the base model | 68.6% (59 wins, 13 losses, 52 ties on 124 held-out rows) |
+| Base vs trained on all 299 PARISIMA-Bench cases, exact McNemar | fixed 282 cases, broke 0 (p = 2.6e-85) |
+
+How the 9 hosted models did on all 299 cases (58.2% at best), and why letting an engine count cut their dangerous errors from 201 to 33, is in the [GitHub README](https://github.com/SrijaMalhar/PARISIMA#results).
+
+## Training data
+
+1,390 synthetic cases built **structure first**: the Reckoner generated each case file and its label, Qwen3.5-397B on Adaption wrote the client's account from it, and every date in every account was checked against the case file character for character. No real people.
+
+The original verified answers were used. Adaption's Adaptive Data rewrites changed or erased the legal article in 34% of rows (found with Adaption Visualize, 473 of 1,390), so they were left out. A **full decontamination audit** of all 3,317 published training rows against the 299 test accounts found 0 identical accounts and no account with more than 20% of its word 8-grams in the test set ([audit](https://github.com/SrijaMalhar/PARISIMA/blob/main/results/decontamination_audit.md)).
+
+## Training
+
+Adaption AutoScientist, base `Qwen/Qwen3.5-4B` (`Qwen3_5ForConditionalGeneration`), LoRA r 64, alpha 128, instruction tuning; the best round is published.
+
+## How to use
+
+```python
+import torch, transformers
+from peft import PeftModel
+
+base = "Qwen/Qwen3.5-4B"
+tok = transformers.AutoTokenizer.from_pretrained(base)
+Cls = getattr(transformers, "Qwen3_5ForConditionalGeneration", None) or transformers.AutoModelForImageTextToText
+model = Cls.from_pretrained(base, dtype=torch.bfloat16, device_map="auto")   # the class the adapter was trained on
+model = PeftModel.from_pretrained(model, "Srija9632/adaption_indian_civil_case_extraction").eval()
+
+from prompts import READER_INSTRUCTIONS as instructions            # prompts.py from the GitHub repo
+text = tok.apply_chat_template([{"role": "user", "content": instructions + "\n\nClient's account:\n" + account}],
+                               tokenize=False, add_generation_prompt=True, enable_thinking=False)
+out = model.generate(**tok(text, return_tensors="pt").to(model.device), max_new_tokens=512, do_sample=False)
+case_file = tok.decode(out[0], skip_special_tokens=True).split("</think>")[-1]
+# then: guard.check(case, account) and reckoner.reckon(case) from the repo
+```
+
+To run it with no GPU and no internet, use the [GGUF build](https://huggingface.co/Srija9632/parisima-reader-4b-GGUF) (now built from the recommended 1,927-row reader; this reader's build is at tag `v1-reader-1390`) with llama.cpp or Ollama and `offline/parisima_offline.py`.
+
+## Licence
+
+Weights: Apache-2.0, the same as the base model. Code: Apache-2.0. Datasets: CC BY 4.0.
+
+## Limits
+
+Covers 16 of the Schedule's 137 articles. The test accounts are synthetic and checked for dates; real accounts will be messier, which is why the guard holds back any deadline it cannot ground. The Reckoner follows mainstream readings of the Act, and courts can differ. A research prototype, not legal advice: a lawyer must confirm any deadline.
+
+Built by Srija Malhar for the Adaptive Intelligence Challenge by Adaption, hosted on HackCulture.
