@@ -1,0 +1,207 @@
+{
+ "1,390": {
+  "rows": 1390,
+  "prompts_rewritten": 0,
+  "article_changed_or_lost": 473,
+  "article_changed": 353,
+  "article_lost": 120,
+  "legal_outcome_changed": 515,
+  "legal_outcome_kept": 875,
+  "top_article_changes": {
+   "116(b) -> 116": 53,
+   "21 -> 19": 40,
+   "54 -> 55": 32,
+   "14 -> 15": 30,
+   "116(a) -> 116": 25,
+   "113 -> 19": 21,
+   "22 -> 19": 15,
+   "123 -> 164": 12,
+   "123 -> 113": 11,
+   "18 -> 14": 10
+  },
+  "by_article": {
+   "113": {
+    "rows": 79,
+    "outcome_changed": 67,
+    "article_changed": 41
+   },
+   "116(a)": {
+    "rows": 86,
+    "article_changed": 33,
+    "outcome_changed": 33
+   },
+   "116(b)": {
+    "rows": 82,
+    "article_changed": 64,
+    "outcome_changed": 64
+   },
+   "123": {
+    "rows": 99,
+    "article_changed": 45,
+    "outcome_changed": 54
+   },
+   "137": {
+    "rows": 115,
+    "outcome_changed": 34,
+    "article_changed": 16
+   },
+   "14": {
+    "rows": 86,
+    "article_changed": 57,
+    "outcome_changed": 58
+   },
+   "15": {
+    "rows": 74,
+    "outcome_changed": 18,
+    "article_changed": 11
+   },
+   "18": {
+    "rows": 81,
+    "article_changed": 27,
+    "outcome_changed": 28
+   },
+   "19": {
+    "rows": 83,
+    "article_changed": 17,
+    "outcome_changed": 15
+   },
+   "21": {
+    "rows": 82,
+    "article_changed": 48,
+    "outcome_changed": 12
+   },
+   "22": {
+    "rows": 81,
+    "article_changed": 43,
+    "outcome_changed": 47
+   },
+   "52": {
+    "rows": 85,
+    "article_changed": 16,
+    "outcome_changed": 25
+   },
+   "54": {
+    "rows": 91,
+    "article_changed": 43,
+    "outcome_changed": 45
+   },
+   "55": {
+    "rows": 87,
+    "article_changed": 4,
+    "outcome_changed": 4
+   },
+   "59": {
+    "rows": 101,
+    "outcome_changed": 8,
+    "article_changed": 6
+   },
+   "65": {
+    "rows": 78,
+    "article_changed": 2,
+    "outcome_changed": 3
+   }
+  }
+ },
+ "1,927": {
+  "rows": 1927,
+  "prompts_rewritten": 0,
+  "article_changed_or_lost": 633,
+  "article_changed": 604,
+  "article_lost": 29,
+  "legal_outcome_changed": 690,
+  "legal_outcome_kept": 1237,
+  "top_article_changes": {
+   "116(b) -> 116": 84,
+   "21 -> 19": 77,
+   "54 -> 55": 49,
+   "116(a) -> 116": 44,
+   "113 -> 19": 36,
+   "116(b) -> 116(a)": 33,
+   "14 -> 15": 31,
+   "14 -> 18": 28,
+   "22 -> 19": 24,
+   "18 -> 14": 23
+  },
+  "by_article": {
+   "113": {
+    "rows": 112,
+    "article_changed": 52,
+    "outcome_changed": 100
+   },
+   "116(a)": {
+    "rows": 117,
+    "article_changed": 44,
+    "outcome_changed": 45
+   },
+   "116(b)": {
+    "rows": 126,
+    "article_changed": 118,
+    "outcome_changed": 113
+   },
+   "123": {
+    "rows": 132,
+    "article_changed": 29,
+    "outcome_changed": 54
+   },
+   "137": {
+    "rows": 145,
+    "outcome_changed": 28,
+    "article_changed": 9
+   },
+   "14": {
+    "rows": 120,
+    "article_changed": 70,
+    "outcome_changed": 73
+   },
+   "15": {
+    "rows": 107,
+    "outcome_changed": 27,
+    "article_changed": 8
+   },
+   "18": {
+    "rows": 113,
+    "article_changed": 46,
+    "outcome_changed": 54
+   },
+   "19": {
+    "rows": 118,
+    "article_changed": 19,
+    "outcome_changed": 5
+   },
+   "21": {
+    "rows": 117,
+    "article_changed": 85,
+    "outcome_changed": 14
+   },
+   "22": {
+    "rows": 113,
+    "article_changed": 63,
+    "outcome_changed": 68
+   },
+   "52": {
+    "rows": 115,
+    "article_changed": 20,
+    "outcome_changed": 35
+   },
+   "54": {
+    "rows": 131,
+    "article_changed": 63,
+    "outcome_changed": 63
+   },
+   "55": {
+    "rows": 117,
+    "article_changed": 2,
+    "outcome_changed": 4
+   },
+   "59": {
+    "rows": 138,
+    "article_changed": 5,
+    "outcome_changed": 6
+   },
+   "65": {
+    "rows": 106,
+    "outcome_changed": 1
+   }
+  }
+ }
+}
