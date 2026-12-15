@@ -39,7 +39,7 @@ PARISIMA (परिसीमा, the Act's Hindi title) answers it from the clie
 | | |
 |---|---|
 | **Accuracy, all 299 test cases** (synthetic, held out) | Base Qwen3.5-4B: **0.0%** exact last day. PARISIMA 4B: **99.7%** (1,927 verified rows) and **94.3%** (1,390 verified rows). The trained model fixed 298 cases and broke 0 (exact McNemar p = 3.9e-90). Best of 9 large hosted models on the same 299: 58.2% (95% CI 52.5 to 63.6). All 38 "ask" cases answered by asking, in every language. |
-| **Real judgments** (out of distribution) | On 23 accounts written from real court cases and never trained on, the same model agrees with the court's verdict in **8 of 23** and gives the exact last day in 4 of 23. It still reads the dates (filing date right in 22 of 23); what fails on real prose is choosing the article. The guard held 14 of 23 back for a lawyer. [Details](#twenty-six-real-judgments). |
+| **Real judgments** (out of distribution) | On 23 accounts written from real court cases and never trained on, the same model agrees with the court's verdict in **8 of 23** (the untrained base: 0 of 23) and gives the exact last day in 4 of 23. It still reads the dates (filing date right in 22 of 23); what fails on real prose is choosing the article. The guard held 14 of 23 back for a lawyer. [Details](#twenty-six-real-judgments). |
 | **Accuracy, offline pilot** | The same reader, 4-bit on a 4-thread CPU with no GPU, got the exact last day in 47 of 49 pilot accounts (95.9%). |
 | **Safety** | **0 dangerous errors** on all 299 (a deadline later than the law allows). With the guard: 258 of 258 deadlines correct, 2 held for a lawyer, 0 wrong deadlines reach the lawyer. |
 | **Why the split matters** | Same 9 hosted models, 299 cases: **201 dangerous errors** when they computed the date, **33** when they only read and the engine counted (**−84%**). |
@@ -133,6 +133,15 @@ Even when a hosted model picked the right article, computing the date itself gav
 **The reader, given the client's words.** For 23 of the judgments (10 Supreme Court, 12 Delhi High Court, 1 trial court) a client account was written only from the judgment's facts, in plain English, with dates that do not matter mixed in (`data/real_accounts.jsonl`). None of them is in either training set (checked text against all 3,317 rows), and R14 to R26 were added after the readers were trained. With the correct case file every account passes the guard and reaches the court's verdict, so the accounts are sound; the test is whether the reader can write that case file.
 
 <!-- REALJUDGMENTS:START -->
+| Reader (same prompt, greedy) | Verdict agrees with the court | 95% interval | Exact last day | Right article | Filing date read right | Held back by the guard | Wrong deadlines let through (later than the law) |
+|---|---|---|---|---|---|---|---|
+| Qwen3.5-4B base, untrained | 0 of 23 | 0.0 to 14.3 | 0 of 23 | 2 of 23 | 18 of 23 | 23 | 0 (0) |
+| PARISIMA 4B, verified 1,390 | 7 of 23 | 15.6 to 50.9 | 5 of 23 | 11 of 23 | 22 of 23 | 15 | 4 (2) |
+| **PARISIMA 4B, verified 1,927 (released)** | **8 of 23** | 18.8 to 55.1 | 4 of 23 | 12 of 23 | 22 of 23 | 14 | 5 (2) |
+| PARISIMA 4B, 1,927, 4-bit GGUF on a CPU | 10 of 23 | 25.6 to 63.2 | 8 of 23 | 9 of 23 | 22 of 23 | 11 | 4 (2) |
+| Ablation: trained on Adaptive Data rewrites | 5 of 23 | 9.7 to 41.9 | 2 of 23 | 9 of 23 | 22 of 23 | 20 | 2 (0) |
+
+**How to read this.** This is the honest counterweight to the 99.7%: on real legal prose, which no reader was trained on, the released reader agrees with the court in about a third of cases. The untrained base writes no usable case file at all (0 of 23), so the training is what makes the real accounts readable. The readers find the dates (filing date right in 22 of 23) and fail on choosing the article and the event that starts the clock, which real judgments describe in ways the synthetic accounts do not. The intervals of all four trained readers overlap, so the 4-bit build's 10 against 8 is not a real difference. The guard did its job on most of the misses: it held back 14 of the released reader's 23 answers for a lawyer, and of the 9 deadlines it let through, 4 were exact and 5 were wrong. Those 5 are the open problem, and the reason PARISIMA always tells the lawyer to confirm. Every answer, account by account, is in [`results/real_judgments.md`](results/real_judgments.md); the base, 1,390 and ablation rows were run on Kaggle from the weights on Kaggle Models ([notebook](https://www.kaggle.com/code/srijamalhar/parisima-real-judgments-kaggle-models-weights)).
 <!-- REALJUDGMENTS:END -->
 
 ### How the engine is checked
