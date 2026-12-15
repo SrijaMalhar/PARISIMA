@@ -20,7 +20,8 @@ from guard import check
 from score import parse_json
 
 NAMES = {"base-4b": "Qwen3.5-4B base (untrained)", "parisima-1390": "PARISIMA 4B, verified 1,390",
-         "parisima-1927": "PARISIMA 4B, verified 1,927 (recommended)", "parisima-1927-q4": "PARISIMA 4B, 1,927, 4-bit GGUF on CPU"}
+         "parisima-1927": "PARISIMA 4B, verified 1,927 (recommended)", "parisima-1927-q4": "PARISIMA 4B, 1,927, 4-bit GGUF on CPU",
+         "ablation-adaptive-data": "Ablation: trained on Adaptive Data rewrites"}
 
 
 def wilson(k, n, z=1.96):
