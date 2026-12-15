@@ -84,11 +84,13 @@ Every training and test case is built backwards from a correct answer:
 2. A hosted model (Qwen3.5-397B on Adaption) writes the client's account in one of 7 languages from that case file.
 3. Every date in the case file must appear in the account character for character, or the row is thrown away. `check_rows.py` grades rows the same way.
 
+**Languages, counted row by row.** 1,927-row set: English 757, Telugu 216, Hindi 207, Marathi 206, Tamil 195, Kannada 189, Bengali 157. 1,390-row set: English 545, Marathi 158, Telugu 157, Hindi 153, Tamil 137, Kannada 126, Bengali 114. Test set: English 129, Hindi 40, Tamil 28, Bengali 28, Telugu 25, Kannada 25, Marathi 24 (`python tools/language_counts.py`). The released readers, the benchmark and the demo all cover these **7 languages**.
+
 `data/gold_cases_3000.jsonl` holds 3,000 gold case files with labels. The fixed test set is 299 of them (`data/test_ids_299.json`). The training sets (1,390 and 1,927 rows) were built from cases outside the test set.
 
 **Leakage check, every row.** All 3,317 published training rows were compared with the 299 test accounts: 0 identical accounts, no training account with more than 20% of its word 8-grams in the test set (the highest is 15.8%), and the only identical case files are four dateless "ask" skeletons that repeat inside the gold set itself ([`results/decontamination_audit.md`](results/decontamination_audit.md)).
 
-**Translated, never relabelled.** The verified rows were translated by Adaption Expand into Hindi, Bengali, Tamil, Marathi, Telugu, Gujarati, Punjabi and Urdu (22,631 new rows). A translation changes the words, not the facts, so each row keeps its verified case file; the guard reads all the new scripts, and in the translated benchmark 100 of 100 sampled rows kept every date ([`results/bench10_translation_check.md`](results/bench10_translation_check.md)).
+**Experiments beyond the 7 languages.** The verified rows were also translated by Adaption Expand into Hindi, Bengali, Tamil, Marathi, Telugu, Gujarati, Punjabi and Urdu (22,631 new rows), and Adaption Invent wrote sets in all 22 languages of the Eighth Schedule. Neither went into a released reader: readers trained on translations lost to the base model in AutoScientist's judging (17% to 33%, [`results/autoscientist_runs.md`](results/autoscientist_runs.md)), and invented labels failed the row checker (below). A translation changes the words, not the facts, so each row keeps its verified case file; the guard reads all the new scripts, and in the translated benchmark 100 of 100 sampled rows kept every date ([`results/bench10_translation_check.md`](results/bench10_translation_check.md)).
 
 ## Results
 
@@ -96,17 +98,19 @@ Every training and test case is built backwards from a correct answer:
 
 Headline metric: **exact last day**. A right verdict can come from a wrong date, so the date itself is scored. Every percentage is over all 299 cases, and a failed or unparseable answer counts as wrong. Best of two modes per model: *direct* means the model computes the deadline itself, *reader* means it extracts the case file and the Reckoner computes.
 
-| Model | Best mode | Exact last day | Answers returned |
-|---|---|---|---|
-| DeepSeek V4 Flash | reader | **58.2%** | 273 / 299 |
-| Qwen3.5-397B | direct | 49.8% | 254 / 299 |
-| Nemotron SEA-LION 120B | direct | 44.1% | 209 / 299 |
-| Gemma-4-31B | direct | 39.1% | 299 / 299 |
-| GLM-5.3-flash | direct | 38.1% | 153 / 299 |
-| Qwen SEA-LION v5 397B | direct | 36.8% | 179 / 299 |
-| GLM-5.2 | reader | 26.8% | 186 / 299 |
-| Gemma-4-26B | direct | 18.1% | 299 / 299 |
-| Qwen3.8-27B | direct | 5.7% | 23 / 299 |
+| Model | Best mode | Exact last day | 95% interval | Answers returned |
+|---|---|---|---|---|
+| DeepSeek V4 Flash | reader | **58.2%** | 52.5 to 63.6 | 273 / 299 |
+| Qwen3.5-397B | direct | 49.8% | 44.2 to 55.5 | 254 / 299 |
+| Nemotron SEA-LION 120B | direct | 44.1% | 38.6 to 49.8 | 209 / 299 |
+| Gemma-4-31B | direct | 39.1% | 33.8 to 44.8 | 299 / 299 |
+| GLM-5.3-flash | direct | 38.1% | 32.8 to 43.8 | 153 / 299 |
+| Qwen SEA-LION v5 397B | direct | 36.8% | 31.5 to 42.4 | 179 / 299 |
+| GLM-5.2 | reader | 26.8% | 22.1 to 32.0 | 186 / 299 |
+| Gemma-4-26B | direct | 18.1% | 14.1 to 22.8 | 299 / 299 |
+| Qwen3.8-27B | direct | 5.7% | 3.6 to 8.9 | 23 / 299 |
+
+Intervals are Wilson 95% intervals over all 299 cases, the same as for the 4B models, recomputed from the raw answers by `python eval/hosted_ci.py` (which also checks every score above). Even the top of DeepSeek's interval (63.6%) is far below the bottom of the trained reader's (98.2%).
 
 Label mix: 88 in_time, 61 late, 61 open, 51 expired, 38 ask. Always guessing the most common verdict scores 29.4%. Full numbers are in `results/baseline_bench299.json` and the method is in `results/README_baseline.txt`. The baseline cost about $25 of Adaption inference.
 
