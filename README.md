@@ -40,7 +40,7 @@ PARISIMA (परिसीमा, the Act's Hindi title) answers it from the clie
 |---|---|
 | **Accuracy, all 299 test cases** (synthetic, held out) | Base Qwen3.5-4B: **0.0%** exact last day. PARISIMA 4B: **99.7%** (1,927 verified rows) and **94.3%** (1,390 verified rows). The trained model fixed 298 cases and broke 0 (exact McNemar p = 3.9e-90). Best of 9 large hosted models on the same 299: 58.2% (95% CI 52.5 to 63.6). All 38 "ask" cases answered by asking, in every language. |
 | **Real judgments** (out of distribution) | On 23 accounts written from real court cases and never trained on, the same model agrees with the court's verdict in **8 of 23** (the untrained base: 0 of 23) and gives the exact last day in 4 of 23. It still reads the dates (filing date right in 22 of 23); what fails on real prose is choosing the article. The guard held 14 of 23 back for a lawyer. [Details](#twenty-six-real-judgments). |
-| **Accuracy, offline pilot** | The same reader, 4-bit on a 4-thread CPU with no GPU, got the exact last day in 47 of 49 pilot accounts (95.9%). |
+| **Accuracy, offline** | The same reader, 4-bit on a 4-thread CPU with no GPU, got the exact last day in 286 of all 299 accounts (95.7%, against 99.7% at full precision). With the guard it gave 245 deadlines and all 245 were right. |
 | **Safety** | **0 dangerous errors** on all 299 (a deadline later than the law allows). With the guard: 258 of 258 deadlines correct, 2 held for a lawyer, 0 wrong deadlines reach the lawyer. |
 | **Why the split matters** | Same 9 hosted models, 299 cases: **201 dangerous errors** when they computed the date, **33** when they only read and the engine counted (**−84%**). |
 | **The engine** | Agrees with **26 of 26** real court verdicts and **7 of 9** exact last days (the other two differ by 1 and 2 days, from the courts' own day-counting); 12 of 12 legal properties hold on 4,000 random case files; Python and JavaScript engines agree on 3,011 of 3,011. |
@@ -49,10 +49,10 @@ PARISIMA (परिसीमा, the Act's Hindi title) answers it from the clie
 | **Scale** | Engine, guard and note together: **0.4 ms a case**, about 6 hours on one core for every pending case in India. |
 
 <div align="center">
-<img src="assets/offline_vs_hosted.png" alt="Bar chart, exact last day on the same 49 accounts: PARISIMA 4B offline on a CPU 95.9%, DeepSeek V4 Flash 59.2%, Nemotron SEA-LION 120B 40.8%, Qwen3.5 397B 38.8%, GLM 5.3 Flash 32.7%, GLM 5.2 30.6%, Gemma 4 31B 30.6%, Qwen SEA-LION v5 397B 28.6%, Gemma 4 26B 10.2%, Qwen3.8 27B 2.0%" width="88%" />
+<img src="assets/offline_vs_hosted.png" alt="Bar chart, exact last day on all 299 benchmark accounts: PARISIMA 4B offline on a CPU 95.7%, DeepSeek V4 Flash 58.2%, Qwen3.5 397B 49.8%, Nemotron SEA-LION 120B 44.1%, Gemma 4 31B 39.1%, GLM 5.3 Flash 38.1%, Qwen SEA-LION v5 397B 36.8%, GLM 5.2 26.8%, Gemma 4 26B 18.1%, Qwen3.8 27B 5.7%" width="88%" />
 </div>
 
-> The pilot was chosen as the first 7 case ids per language, not at random, and it under-represents the cases where the right answer is to ask (2 of 49). It is evidence, not the headline. The headline is the full 299-case base-vs-trained comparison with an exact McNemar test, run in the public [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark): see [Head-to-head](#results) and [`results/headtohead_summary.md`](results/headtohead_summary.md).
+> The chart is the 4-bit offline build, on all 299 cases. The same reader at full precision gets 99.7% (298 of 299, exact McNemar against the untrained base p = 3.9e-90), run in the public [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark). All 299 accounts are synthetic, written by the same pipeline as the training data; the out-of-distribution check is the [real judgments](#twenty-six-real-judgments).
 
 ## For judges: the five criteria, and where to check each
 
@@ -192,7 +192,7 @@ If a check fails, PARISIMA gives no deadline and asks the lawyer to confirm the 
 | Dangerous ones (more time than the law gives) | 33 | 3 |
 | Correct gold case files flagged | | 0 of 299 |
 
-Almost every dangerous error was the same mistake: an appeal to a district court (30 days) read as an appeal to a High Court (90 days). G4 catches it. The guard also held back 9 answers whose last day was right only by coincidence: each used the wrong article or a wrong date, rescued in 8 cases by the COVID-19 order pulling both readings to the same day. On the trained 4B reader running offline, the guard held back exactly 3 of 49 answers, all of them the same 116(a)/(b) slip, and let 46 correct deadlines through: 0 wrong deadlines reached the lawyer.
+Almost every dangerous error was the same mistake: an appeal to a district court (30 days) read as an appeal to a High Court (90 days). G4 catches it. The guard also held back 9 answers whose last day was right only by coincidence: each used the wrong article or a wrong date, rescued in 8 cases by the COVID-19 order pulling both readings to the same day. On the 1,927-row reader running offline in 4 bits, on all 299 accounts, the guard let 245 deadlines through and all 245 were right: the 7 dangerous answers the 4-bit model wrote were all stopped, at the cost of holding back 4 correct ones.
 
 ## Limitation note: what a lawyer keeps on file
 
@@ -207,7 +207,7 @@ Almost every dangerous error was the same mistake: an appeal to a district court
 
 A client's account is privileged. `offline/` turns the reader into one GGUF file for llama.cpp or Ollama, and `offline/parisima_offline.py` (standard library only) sends the exact training prompt to the local model and runs the Reckoner.
 
-**Measured.** The Q4_K_M build (2.74 GB) on 4 CPU threads, no GPU, no network, over 49 accounts (7 per language): exact last day **95.9%**, article **91.8%**, valid JSON **100%**, dangerous errors **0**, about 45 seconds an account. With the guard: 46 answered, all correct; 3 held, each an appeal where the account names the High Court but the model chose 116(b). Every hosted model was scored on the same 49 case ids ([`results/offline_vs_hosted.md`](results/offline_vs_hosted.md)).
+**Measured.** The Q4_K_M build of the 1,927-row reader (2.74 GB) with llama.cpp on 4 CPU threads, no GPU, no network, on all 299 benchmark accounts: exact last day **95.7%** (286 of 299, 95% interval 92.7 to 97.4), against 99.7% for the same reader at full precision, so quantization costs about 4 points. About 16 seconds an account. With the guard: 245 deadlines given, **all 245 right**, 0 later than the law allows; the 7 dangerous answers were all held back, along with 4 correct ones. On the 23 real-judgment accounts it agrees with the court in 10 (see above). Answers and summaries: [`results/gguf/`](results/gguf/), produced by `eval/gguf_eval.py`. The earlier 49-account pilot of the 1,390 build (95.9%) is kept in [`results/offline_vs_hosted.md`](results/offline_vs_hosted.md); the new build gets 48 of the same 49.
 
 Checked before any GPU time, on a tiny random model with the exact Qwen3.5 architecture: merged weights reproduce the LoRA (max logit difference 5.6e-6), llama.cpp's float32 GGUF gives the same greedy tokens as transformers (12 of 12), and the CLI returns the gold verdict and last day in 14 of 14 stand-in runs. Details: `offline/README.md`.
 
