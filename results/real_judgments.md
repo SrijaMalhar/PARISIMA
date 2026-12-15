@@ -5,6 +5,7 @@ Each account is a client's story written only from the facts of a Supreme Court 
 | Model | Verdict agrees with the court | Exact last day | Right article | Deadlines the guard let through | Wrong ones let through | Dangerous ones let through |
 |---|---|---|---|---|---|---|
 | PARISIMA 4B, verified 1,927 (recommended) | **8 of 23** (34.8%, 95% CI 18.8 to 55.1) | 4 of 23 (17.4%, CI 7.0 to 37.1) | 12 of 23 | 9 | 5 | 2 |
+| PARISIMA 4B, 1,927, 4-bit GGUF on CPU | **10 of 23** (43.5%, 95% CI 25.6 to 63.2) | 8 of 23 (34.8%, CI 18.8 to 55.1) | 9 of 23 | 12 | 4 | 2 |
 
 ## PARISIMA 4B, verified 1,927 (recommended), account by account
 
@@ -32,4 +33,32 @@ Each account is a client's story written only from the facts of a Supreme Court 
 | R23 | Sundaram Finance Ltd. v. Noorjahan Beevi | late | rejected by the engine | 1987-05-20 | - | 55 / 55 | asked the lawyer |
 | R24 | O.P. Khandelwal v. Steel Authority of India | in_time | rejected by the engine | 2025-01-08 | - | 113 / 113 | asked the lawyer |
 | R25 | Shree Lakshmi Venkatesh Cargo Movers v. Ambuja Cement Rajasthan Ltd. | in_time | rejected by the engine | 2005-11-29 | - | 22 / 52 | asked the lawyer |
+| R26 | Babu Lal v. Kishan Lal | late | late | 2006-06-21 | 2006-06-21 | 116(a) / 116(a) | passed |
+
+## PARISIMA 4B, 1,927, 4-bit GGUF on CPU, account by account
+
+| Id | Case | Court's verdict | Model's answer | Gold last day | Model's last day | Article (gold / model) | Guard |
+|---|---|---|---|---|---|---|---|
+| R01 | Dahiben v. Arvindbhai Kalyanji Bhanusali | late | rejected by the engine | 2012-07-02 | - | 59 / 54 | asked the lawyer |
+| R04 | Shakti Bhog Food Industries Ltd. v. Central Bank of India | in_time | rejected by the engine | 2005-05-09 | - | 113 / 22 | asked the lawyer |
+| R05 | Bharat Sanchar Nigam Ltd. v. Nortel Networks India Pvt. Ltd. | late | in_time | 2017-08-04 | 2025-02-28 | 137 / 137 | passed |
+| R06 | Usha Devi v. Ram Kumar Singh | late | late | 1993-01-16 | 1993-01-16 | 54 / 54 | passed |
+| R07 | Rajinder Valecha v. Satpal | late | late | 2012-02-25 | 2006-11-01 | 19 / 21 | asked the lawyer |
+| R08 | Greatech Fashions v. S.K. Industries | late | late | 2024-07-19 | 2024-07-19 | 14 / 14 | passed |
+| R09 | Raj Kumar Tiwari HUF v. Satya Prakash Kansal | late | in_time | 2019-11-18 | 2022-11-04 | 19 / 113 | asked the lawyer |
+| R10 | Anupam Gupta v. Hershit Kumar Gupta | in_time | in_time | 2023-10-11 | 2023-10-11 | 19 / 21 | passed |
+| R12 | Babulal Vardharji Gurjar v. Veer Gurjar Aluminium Industries Pvt. Ltd. | late | rejected by the engine | 2014-07-08 | - | 137 / 7 | asked the lawyer |
+| R13 | Punjab National Bank v. Vijay Sitaram Dandnaik | in_time | rejected by the engine | 2019-11-01 | - | 137 / 113 | asked the lawyer |
+| R14 | Gaurav Hargovindbhai Dave v. Asset Reconstruction Company (India) Ltd. | late | rejected by the engine | 2014-07-21 | - | 137 / 139 | asked the lawyer |
+| R15 | Vashdeo R. Bhojwani v. Abhyudaya Co-operative Bank Ltd. | late | rejected by the engine | 2002-12-23 | - | 137 / 7 | asked the lawyer |
+| R16 | M/s R.K. Goel Abhey Kumar Jain v. Municipal Corporation of Delhi | in_time | late | 2023-10-30 | 2016-09-12 | 113 / 18 | passed |
+| R17 | Satish Kumar v. Reena Bhoumik | in_time | in_time | 2007-11-15 | 2007-11-15 | 113 / 113 | passed |
+| R18 | Harcharan Singh v. Sunil Sarin | late | late | 1999-01-04 | 1999-01-04 | 113 / 113 | passed |
+| R19 | Jagat Ram v. Varinder Prakash | late | rejected by the engine | 1979-09-05 | - | 65 / 59 | asked the lawyer |
+| R20 | Micrographics India v. Govt. of NCT of Delhi | late | late | 2000-06-26 | 2000-06-26 | 18 / 18 | passed |
+| R21 | Anil Duggal v. National Building Construction Corporation Ltd. | late | late | 2006-06-13 | 2006-06-19 | 18 / 18 | passed |
+| R22 | Ashok Kumar v. Kartar Singh | in_time | in_time | 2016-12-02 | 2016-12-02 | 113 / 113 | passed |
+| R23 | Sundaram Finance Ltd. v. Noorjahan Beevi | late | rejected by the engine | 1987-05-20 | - | 55 / 54 | asked the lawyer |
+| R24 | O.P. Khandelwal v. Steel Authority of India | in_time | late | 2025-01-08 | 2015-03-31 | 113 / 55 | passed |
+| R25 | Shree Lakshmi Venkatesh Cargo Movers v. Ambuja Cement Rajasthan Ltd. | in_time | rejected by the engine | 2005-11-29 | - | 22 / 21 | asked the lawyer |
 | R26 | Babu Lal v. Kishan Lal | late | late | 2006-06-21 | 2006-06-21 | 116(a) / 116(a) | passed |
