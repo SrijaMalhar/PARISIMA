@@ -211,9 +211,9 @@ A client's account is privileged. `offline/` turns the reader into one GGUF file
 
 Checked before any GPU time, on a tiny random model with the exact Qwen3.5 architecture: merged weights reproduce the LoRA (max logit difference 5.6e-6), llama.cpp's float32 GGUF gives the same greedy tokens as transformers (12 of 12), and the CLI returns the gold verdict and last day in 14 of 14 stand-in runs. Details: `offline/README.md`.
 
-## Live: the trained model on a free CPU
+## Live: the trained model on a CPU
 
-`release/live_space/` is a Hugging Face Docker Space. It builds llama.cpp (pinned to the tested commit), downloads the 4-bit GGUF made by the offline notebook, and serves the demo page with one extra panel: paste any client account in any of the 7 languages and the real 4B reader writes the case file on the CPU, the grounding guard checks it, the Reckoner counts, and the limitation note appears. No GPU, one request at a time, nothing stored. If the model is not available, the page still works without it.
+`release/live_space/` is a self-contained app, packaged as a Docker Space (`docker build release/live_space`, or `uvicorn app:app` with a llama.cpp server); it is not hosted, because Hugging Face Docker Spaces need a paid plan, and the browser demo above runs without a model. It builds llama.cpp (pinned to the tested commit), downloads the 4-bit GGUF made by the offline notebook, and serves the demo page with one extra panel: paste any client account in any of the 7 languages and the real 4B reader writes the case file on the CPU, the grounding guard checks it, the Reckoner counts, and the limitation note appears. No GPU, one request at a time, nothing stored. If the model is not available, the page still works without it.
 
 Tested with the real model: the app, served with the 4-bit GGUF of the 1,927-row reader on a 4-core CPU, read the Harcharan Singh v. Sunil Sarin account below in 36 seconds, the guard passed it, and the Reckoner gave the court's answer (suit late, last day 04.01.1999, after the s.19 part payment). It also gave the court's exact answer for Babu Lal v. Kishan Lal (appeal 48 days late). Without the model (`offline/tests/test_live_space.py`) it returns the gold result for 8 of 8 accounts with a stand-in model and stops an invented date with no deadline given.
 
