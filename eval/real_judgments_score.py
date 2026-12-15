@@ -111,7 +111,10 @@ def main():
           "loading the weights from Kaggle Models; the 1,927 reader in bf16 on a 4-core CPU; the 4-bit GGUF with llama.cpp on the "
           "same CPU (`eval/gguf_eval.py`). The same notebook also ran the 1,927 reader on the T4: its answers match the CPU run on "
           "22 of 23 accounts and differ only in the article it chose for R23, with the same verdict, so every count above is unchanged "
-          "except the right article (11 of 23 on the T4)."]
+          "except the right article (11 of 23 on the T4). The 4-bit GGUF was also run on Kaggle's CPU in "
+          "[the offline notebook](https://www.kaggle.com/code/srijamalhar/parisima-offline-4-bit-reader-on-a-cpu) with a newer "
+          "llama.cpp (release b13331; answers in `answers_parisima-1927-q4-kaggle-cpu.json`): 5 of 23 answers differ in some field, "
+          "the verdict count is the same (10 of 23), the exact last day is 7 of 23 instead of 8 and the right article 10 instead of 9."]
     for name, o in out.items():
         L += ["", f"## {NAMES[name]}, account by account", "",
               "| Id | Case | Court's verdict | Model's answer | Gold last day | Model's last day | Article (gold / model) | Guard |", "|---|---|---|---|---|---|---|---|"]
