@@ -37,13 +37,14 @@ GGUF = glob.glob('/kaggle/input/**/*.gguf', recursive=True)
 assert GGUF, 'attach the Kaggle model ' + """ + json.dumps(MODEL) + """
 GGUF = GGUF[0]; print(GGUF, round(os.path.getsize(GGUF) / 1e9, 2), 'GB')
 # A prebuilt CPU build of llama.cpp from its GitHub releases.
-rel = json.load(urllib.request.urlopen('https://api.github.com/repos/ggml-org/llama.cpp/releases/latest'))
-names = [a['name'] for a in rel['assets']]
-plain = [a for a in rel['assets'] if 'ubuntu' in a['name'] and 'x64' in a['name']
-         and not any(k in a['name'] for k in ('vulkan', 'cuda', 'rocm', 'sycl', 'openvino', 's390x', 'arm'))
-         and a['name'].endswith(('.zip', '.tar.gz'))]
-assert plain, names
-asset = plain[0]
+# The newest release that has a plain x64 Linux build (some releases, such as nightly tags, carry no binaries).
+def linux_cpu(rel):
+    return [a for a in rel['assets'] if 'ubuntu' in a['name'] and 'x64' in a['name']
+            and not any(k in a['name'] for k in ('vulkan', 'cuda', 'rocm', 'sycl', 'openvino', 's390x', 'arm'))
+            and a['name'].endswith(('.zip', '.tar.gz'))]
+rels = json.load(urllib.request.urlopen('https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=30'))
+rel = next(r for r in rels if linux_cpu(r))
+asset = linux_cpu(rel)[0]
 print('llama.cpp', rel['tag_name'], asset['name'])
 urllib.request.urlretrieve(asset['browser_download_url'], asset['name'])
 if asset['name'].endswith('.zip'):
