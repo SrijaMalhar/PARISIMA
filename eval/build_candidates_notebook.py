@@ -44,6 +44,8 @@ open('data/hard_test_300.jsonl', 'wb').write(raw)""")
 CANDS = """ + json.dumps(cands) + """
 found = {os.path.dirname(c) for c in glob.glob('/kaggle/input/**/adapter_config.json', recursive=True)}
 print(found)
+# The released reader, attached from Kaggle Models, is the control: same hardware, same software, same prompt.
+CANDS = {'parisima-1927': '6edc8fe5', **CANDS}
 for name, folder in CANDS.items():
     path = next(d for d in found if folder in d)
     for tag, accounts in [('real', 'data/real_accounts.jsonl'), ('bench299', 'data/test_299.jsonl'), ('hard300', 'data/hard_test_300.jsonl')]:
