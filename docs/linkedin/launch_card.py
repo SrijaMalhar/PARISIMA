@@ -67,5 +67,5 @@ for k, (big, small) in enumerate(stats):
 
 text(80, H - 40, "Srija Malhar", 20, "Inter", True, INK)
 text(1120, H - 40, "Adaptive Intelligence Challenge  |  Adaption x HackCulture", 18, "Inter", False, SLATE, "right")
-s.write_to_png("/home/claude/parisima/linkedin/parisima_linkedin.png")
+s.write_to_png("docs/linkedin/launch_card.png")
 print("ok", y2 + 96)

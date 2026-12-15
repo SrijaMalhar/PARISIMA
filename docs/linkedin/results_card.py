@@ -47,5 +47,5 @@ fig.text(0.06, 0.095, "Every training label is computed and checked by a rule en
 fig.text(0.06, 0.07, "Win rates are each measured on that model's own held-out split, so they are not a head-to-head.",
          fontsize=11.5, color=INK2)
 fig.text(0.06, 0.035, "Built on Adaption for the Adaptive Intelligence Challenge  |  Srija Malhar", fontsize=12, color=INK2)
-fig.savefig("/home/claude/parisima/linkedin/PARISIMA results card.png", dpi=100, facecolor="white")
+fig.savefig("docs/linkedin/results_card.png", dpi=100, facecolor="white")
 print("ok")

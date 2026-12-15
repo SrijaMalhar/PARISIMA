@@ -79,9 +79,9 @@ Honest limit: nobody can promise a one-sided win. The decisive unknown is C1, th
 | 5 | Create a Docker Space from `release/live_space/` (after step 7 uploads the GGUF; before that it runs without the model). It runs the real 4B model on a free CPU: judges can type their own case | C1, C3, C5 | Srija | 10 min plus about 15 min of build | Public live demo link |
 | 6 | Push the repo to GitHub | C5 | Srija | 5 min | Repo link |
 | 7 | Run `offline/parisima_offline_gguf_kaggle.ipynb`; upload the GGUF bundle | C3, C5 | Srija | 60 to 90 min | GGUF repo and offline results |
-| 8 | Fill results into the model cards, README, demo and benchmark card; paste the cards on HF and Kaggle | C1, C5 | Claude writes, Srija pastes | 1 h | Cards show real numbers |
-| 9 | Full decontamination audit of all 3,317 training rows once the datasets are public | C2 | Claude | 30 min | Audit table in the README |
-| 10 | Write the submission description and a 60 to 90 second demo video script | C3, C5 | Claude | 1 h | Text ready to paste |
+| 8 | Fill results into the model cards, README, demo and benchmark card; paste the cards on HF and Kaggle | C1, C5 | Srija | 1 h | Cards show real numbers |
+| 9 | Full decontamination audit of all 3,317 training rows once the datasets are public | C2 | Srija | 30 min | Audit table in the README |
+| 10 | Write the submission description and a 60 to 90 second demo video script | C3, C5 | Srija | 1 h | Text ready to paste |
 | 11 | Submit once, after everything above is public | all | Srija | 10 min | Before 17 Dec, 11:59 PM IST |
 
 ## 7. Risks
