@@ -252,7 +252,7 @@ Every feature with the Adaption id to look it up: [`docs/adaption_evidence.md`](
 | Training data, 1,390 and 1,927 rows | [1,390](https://huggingface.co/datasets/Srija9632/adaption-indian-civil-case-extraction) · [1,927](https://huggingface.co/datasets/Srija9632/adaption-indian-civil-dispute-extraction) | [1,390](https://www.kaggle.com/datasets/srijamalhar/adaption-indian-civil-case-extraction) · [1,927](https://www.kaggle.com/datasets/srijamalhar/adaption-indian-civil-dispute-extraction) |
 | Head-to-head notebook | | [notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) |
 
-Both readers are LoRA adapters (r 64, alpha 128) on `Qwen/Qwen3.5-4B`. Use the 1,927-row reader: it is the better one on every measure (99.7% against 94.3% exact last day on 299 cases, 0 wrong deadlines after the guard). The offline GGUF below was built from the first reader; its 49-case CPU pilot is reported as such. Model cards: [`model_cards/`](model_cards/).
+Both readers are LoRA adapters on `Qwen/Qwen3.5-4B` (1,927-row reader: r 32, alpha 64; 1,390-row reader: r 64, alpha 128; AutoScientist chose each recipe), released under Apache-2.0 like the base model. Use the 1,927-row reader: it is the better one on every measure (99.7% against 94.3% exact last day on 299 cases, 0 wrong deadlines after the guard). The offline GGUF below was built from the first reader; its 49-case CPU pilot is reported as such. Model cards: [`model_cards/`](model_cards/).
 
 ## Repository map
 
