@@ -13,6 +13,11 @@ for b in base:
     if b["last_day"] > best.get(b["model"], {"last_day": -1})["last_day"]:
         best[b["model"]] = b
 board = [{"name": NAMES[m], "mode": "reads, engine counts" if b["kind"] == "reader" else "computes itself", "v": b["last_day"]} for m, b in sorted(best.items(), key=lambda x: -x[1]["last_day"])]
+# PARISIMA's own 4B readers, measured on the same 299 cases with the same scorer (results/headtohead_results.json)
+H = json.load(open(R / "results/headtohead_results.json"))["results"]
+ours = [("PARISIMA 4B, 1,927 rows", "open, runs on a laptop", H["PARISIMA 4B, verified 1,927"]["last_day"]),
+        ("PARISIMA 4B, 1,390 rows", "open, runs on a laptop", H["PARISIMA 4B, verified 1,390"]["last_day"])]
+board = [{"name": n, "mode": m, "v": v} for n, m, v in ours] + board + [{"name": "Qwen3.5-4B, untrained", "mode": "the base PARISIMA starts from", "v": H["Qwen3.5-4B base (untrained)"]["last_day"]}]
 danger = sorted([{"name": NAMES[m], "direct": an[f"{m}|direct"]["dangerous_errors"], "reader": an[f"{m}|reader"]["dangerous_errors"]} for m in NAMES], key=lambda x: -x["direct"])
 assert sum(d["direct"] for d in danger) == 201 and sum(d["reader"] for d in danger) == 33
 def k(article, trig, start, events=(), filing=None, asof=None):
