@@ -6,12 +6,12 @@ This is a judge's preference, not legal accuracy. The number that decides which 
 
 | Job | Base model | Training data | Held-out rows | Fine-tuned wins | Base wins | Ties | Win rate | Judge |
 |---|---|---|---|---|---|---|---|---|
-| 0847bf0a | Qwen3.5 4B | verified 1,927 rows (released reader) | 182 | 144 | 2 | 36 | **89.0%** | Gemini 3.1 Pro |
+| 0847bf0a | Qwen3.5 4B | verified 1,927 rows (later run, not released) | 182 | 144 | 2 | 36 | **89.0%** | Gemini 3.1 Pro |
 | 40f276ba | Qwen3.5 2B | verified 1,927 rows | 182 | 134 | 1 | 47 | **86.5%** | Gemini 3.1 Pro |
 | 642b7b82 | Gemma 3 4B PT | verified 1,927 rows | 182 | 181 | 0 | 0 | 100% (1 generation failed) | GPT-5.4 |
 | 389e3fd5 | Qwen3 4B Base | verified 1,927 rows | 182 | 61 | 48 | 63 | 53.8% (10 generations failed) | Gemini 3.1 Pro |
 | e67c2d11 | Qwen3.5 4B | earlier 1,927-row run | 182 | 86 | 29 | 67 | 65.7% | Gemini 3.1 Pro |
-| ae4d56db | Qwen3.5 4B | earlier 1,927-row run | 182 | 83 | 25 | 74 | 65.9% | Gemini 3.1 Pro |
+| ae4d56db | Qwen3.5 4B | verified 1,927 rows (**released reader**, 99.7% exact last day) | 182 | 83 | 25 | 74 | 65.9% | Gemini 3.1 Pro |
 | a924cc8c | Qwen3.5 4B | earlier 1,927-row run | 182 | 64 | 42 | 76 | 56.0% | Gemini 3.1 Pro |
 | 5f8e4221 | Qwen3.5 4B | 1,390 verified rows + Hindi, Bengali, Marathi, Tamil, Telugu translations (8,310) | 206 | 25 | 136 | 45 | 23.1% | Gemini 3.1 Pro |
 | 70ddc8f8 | Qwen3.5 4B | same 8,310 rows (AutoScientist's second trial) | 206 | 13 | 129 | 64 | 21.8% | Gemini 3.1 Pro |
