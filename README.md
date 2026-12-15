@@ -236,8 +236,8 @@ The reason is in the data, and only an engine that knows the right answer for ev
 | **AutoScientist** | 7 training runs: the released reader (1,390 rows; judged win rate 68.6% with ties as half, shown by Adaption as 11% base vs 89% adapted-or-tied), the 1,927-row reader, a 10-language reader on 13,475 translated rows (25 → 75), the Adaptive Data ablation, and a 2B, 20B, 70B and 120B size study on the same verified rows | `docs/model_size_study.md` |
 | **Adaptive Data** | The ablation that showed the rewrites change the law, and a preference-pair job with a Blueprint, reasoning traces, hallucination mitigation and checklist verification on the verified set | `docs/blueprint_policy.md`, `results/visualize_findings.md` |
 | **Visualize** | Found the rewrites changed or erased the article in 34% of rows, and that Article 55 triggers were inconsistent in 64% of one invented set | `results/visualize_findings.md` |
-| **Expand** | Translated the verified rows and the benchmark into 10 languages, and is growing the verified set to 20,000 rows (same task, related legal tasks, other domains to prevent forgetting; running, every new row screened before use) | `docs/model_size_study.md` |
-| **Invent** | Multilingual sets in all 22 scheduled languages, each audited row by row; labels that fail are never used | `results/invented_label_audit.md` |
+| **Expand** | Translated the verified rows into 8 languages and the benchmark into Gujarati, Punjabi and Urdu (10 languages counting the original 7; experiments, not in a released reader), and is growing the verified set to 20,000 rows (same task, related legal tasks, other domains to prevent forgetting; running, every new row screened before use) | `docs/model_size_study.md` |
+| **Invent** | Multilingual sets in all 22 scheduled languages, each audited row by row; labels that fail are never used, so none went into a released reader | `results/invented_label_audit.md` |
 | **Forge on the Act** | The Limitation Act, 1963 PDF read into 38 sections, and a 20,000-row job (running) that writes statute-grounded answers under a Blueprint: cite the section or article, state periods exactly, say when the text does not answer | `docs/model_size_study.md` |
 | **Self-improving stack** | `stack/deepseek-v4-flash-1` deployed live (its first test returned the right 116(a)); its job is to relabel invented accounts, with every label kept only if the guard and the Reckoner accept it | `docs/adaption_stack.md` |
 
@@ -275,7 +275,7 @@ Both readers are LoRA adapters on `Qwen/Qwen3.5-4B` (1,927-row reader: r 32, alp
 | `eval/make_shifted.py` | Builds the metamorphic test set (`data/test_shifted.jsonl`) |
 | `eval/tests/` | End-to-end smoke test of the Kaggle notebook with a stand-in model |
 | `eval/build_notebook.py` | Builds the self-contained Kaggle head-to-head notebook |
-| `data/` | 3,000 gold case files, the 299 test cases and 11 real judgments |
+| `data/` | 3,000 gold case files, the 299 test cases, 26 real judgments and the 23 client accounts written from them |
 | `benchmark/` | PARISIMA-Bench release: the 299 cases, the real judgments, all hosted-model answers, dataset card |
 | `web/` | The live demo: the engine in the browser, with every step explained |
 | `test_properties.py` | Property tests: 12 legal rules on 4,000 random case files |
@@ -416,5 +416,5 @@ Exact last day counts every case; an unparseable answer is wrong. Dangerous erro
 
 ## License
 
-Apache-2.0, see [`LICENSE`](LICENSE). The code, datasets, benchmark and released weights all use the same licence; the base model Qwen3.5-4B is Apache-2.0 as well.
+Apache-2.0, see [`LICENSE`](LICENSE). The released weights are Apache-2.0 too, like the base model Qwen3.5-4B. The datasets and PARISIMA-Bench are CC BY 4.0.
 
