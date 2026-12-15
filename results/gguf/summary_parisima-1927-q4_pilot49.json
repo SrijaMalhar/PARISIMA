@@ -1,0 +1,20 @@
+{
+ "name": "parisima-1927-q4",
+ "set": "pilot49",
+ "n": 49,
+ "exact_last_day": 48,
+ "pct": 98.0,
+ "ci95": [
+  89.3,
+  99.6
+ ],
+ "dangerous_errors": 0,
+ "guard": {
+  "deadlines_given": 44,
+  "right": 44,
+  "wrong": 0,
+  "dangerous": 0,
+  "correct_deadlines_held_back": 2
+ },
+ "seconds_per_case": 18.8
+}

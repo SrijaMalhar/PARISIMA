@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "eval"), str(ROOT / "offline")]
 from parisima_offline import read_case
+from guard import check
 
 
 HARD_URL = "https://huggingface.co/datasets/Srija9632/parisima-bench/resolve/main/hard/hard_test_300.jsonl"
@@ -65,8 +66,21 @@ def main():
             {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / "data/gold_cases_3000.jsonl", encoding="utf-8")}
         js = [judge("reader", done[r["id"]]["answer"], gold[r["id"]]) for r in rows]
         k = sum(j["last_day_ok"] for j in js); n = len(js)
+        # The grounding guard: a deadline reaches the lawyer only if the case file passes the guard and the engine gives one.
+        from analyze import parse_json
+        given = right = wrong = danger = held_right = 0
+        for r, j in zip(rows, js):
+            o = parse_json(done[r["id"]]["answer"])
+            ok = o is not None and check(o, r["story"])["ok"]
+            deadline = j["last_day"] is not None and j["verdict"] not in (None, "ask")
+            if ok and deadline:
+                given += 1; right += j["last_day_ok"]; wrong += not j["last_day_ok"]; danger += bool(j.get("dangerous"))
+            elif deadline and j["last_day_ok"]:
+                held_right += 1
         summ = {"name": a.name, "set": a.set, "n": n, "exact_last_day": k, "pct": round(100 * k / n, 1), "ci95": wilson(k, n),
-                "dangerous_errors": sum(j.get("dangerous", False) for j in js),
+                "dangerous_errors": sum(bool(j.get("dangerous")) for j in js),
+                "guard": {"deadlines_given": given, "right": right, "wrong": wrong, "dangerous": danger,
+                          "correct_deadlines_held_back": held_right},
                 "seconds_per_case": round(sum(done[r["id"]]["seconds"] for r in rows) / n, 1)}
         (out.parent / f"summary_{a.name}_{a.set}.json").write_text(json.dumps(summ, indent=1))
         print(json.dumps(summ))
