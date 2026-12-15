@@ -416,5 +416,5 @@ Exact last day counts every case; an unparseable answer is wrong. Dangerous erro
 
 ## License
 
-MIT, see [`LICENSE`](LICENSE).
+Apache-2.0, see [`LICENSE`](LICENSE). The code, datasets, benchmark and released weights all use the same licence; the base model Qwen3.5-4B is Apache-2.0 as well.
 
