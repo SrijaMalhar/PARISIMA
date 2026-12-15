@@ -126,7 +126,14 @@ Even when a hosted model picked the right article, computing the date itself gav
 
 ### Twenty-six real judgments
 
-`data/real_cases_v1.json` holds 12 Supreme Court cases, 13 Delhi High Court cases and 1 Delhi trial-court judgment, covering 11 of the 16 articles entered with the dates in each judgment, including four insolvency applications under Article 137 (Gaurav Hargovindbhai Dave, 2019 and Vashdeo R. Bhojwani, 2019: late; Babulal Vardharji Gurjar, 2020: late; Punjab National Bank v. Vijay Sitaram Dandnaik, 2022: in time). The Reckoner reaches the court's verdict in **26 of 26**. Nine judgments state an exact last day; the Reckoner matches **7 of 9**, including a second appeal where the certified copy was applied for only after the 90 days had run (Babu Lal v. Kishan Lal, Delhi HC, 2010: no s.12(2) exclusion, last day 21.06.2006), including a COVID-19 extension to 11.10.2023 (Anupam Gupta v. Hershit Kumar Gupta, Delhi HC, 2026). The seventh is R.K. Goel v. MCD (Delhi HC, 2025): same verdict (in time), but the court counted 606 days left on 15.03.2020 and reached 28.10.2023, while the Reckoner counts 608 (the SC order excludes 15.03.2020 itself) and moves the Sunday 29.10.2023 to 30.10.2023 under s.4. We report it as a miss rather than adjust either count. The eighth is Anil Duggal v. NBCC (Delhi, 2023): the court ended the period on 12.06.2006, counting the day the work was completed; s.12(1) excludes that day, so the Reckoner gives 13.06.2006. Same verdict. Twenty-three cases have client accounts written only from the judgments' facts (`data/real_accounts.jsonl`), and every one passes the grounding guard with the correct case file; the reader is tested on them. Cases R14 to R26 were added on 13 Dec 2026 as a held-out test and are never used in training; their accounts were written from the judgments' facts, including the dates that do not matter, as a real client would tell them.
+`data/real_cases_v1.json` holds 26 published judgments: 12 of the Supreme Court of India, 13 of the Delhi High Court and 1 of a Delhi trial court, covering 11 of the 16 articles (17 found late, 9 in time), each entered with the dates in the judgment and a link to it. They include four insolvency applications under Article 137 (Gaurav Hargovindbhai Dave, 2019 and Vashdeo R. Bhojwani, 2019: late; Babulal Vardharji Gurjar, 2020: late; Punjab National Bank v. Vijay Sitaram Dandnaik, 2022: in time), a second appeal where the certified copy was applied for only after the 90 days had run (Babu Lal v. Kishan Lal, Delhi HC: no s.12(2) exclusion) and a COVID-19 extension to 11.10.2023 (Anupam Gupta v. Hershit Kumar Gupta, Delhi HC).
+
+**The engine, given the court's facts:** the court's verdict in **26 of 26**. Nine judgments state an exact last day, and the Reckoner matches **7 of 9**. The two it misses are reported, not adjusted: in R.K. Goel v. MCD (Delhi HC, 2025) the court counted 606 days left on 15.03.2020 and reached 28.10.2023, while the Reckoner counts 608 (the Supreme Court's order excludes 15.03.2020 itself) and moves the Sunday 29.10.2023 to 30.10.2023 under s.4; in Anil Duggal v. NBCC (Delhi, 2023) the court ended the period on 12.06.2006, counting the day the work was completed, which s.12(1) excludes, so the Reckoner gives 13.06.2006. Both verdicts are the same as the court's.
+
+**The reader, given the client's words.** For 23 of the judgments (10 Supreme Court, 12 Delhi High Court, 1 trial court) a client account was written only from the judgment's facts, in plain English, with dates that do not matter mixed in (`data/real_accounts.jsonl`). None of them is in either training set (checked text against all 3,317 rows), and R14 to R26 were added after the readers were trained. With the correct case file every account passes the guard and reaches the court's verdict, so the accounts are sound; the test is whether the reader can write that case file.
+
+<!-- REALJUDGMENTS:START -->
+<!-- REALJUDGMENTS:END -->
 
 ### How the engine is checked
 
@@ -138,20 +145,24 @@ Even when a hosted model picked the right article, computing the date itself gav
 | Python engine vs the browser demo's engine, including every reason word for word | 3,011 of 3,011 agree |
 | Real judgments | 26 of 26 verdicts, 7 of 9 last days |
 
-### AutoScientist training
+### AutoScientist training, and what each win rate means
 
-| Training data | Rows | Best win rate vs base Qwen3.5-4B |
+AutoScientist scores a trained model by having an AI judge (Gemini 3.1 Pro) compare its answers with the base model's on held-out rows of the same dataset: win rate = (wins + ties/2) / rows. That is a preference, not legal accuracy, so every win rate that appears anywhere for PARISIMA is listed here once, with what it is:
+
+| Win rate | Model | What it is |
 |---|---|---|
-| Verified (structure first) | 1,390 | **68.6%** (59 wins, 13 losses, 52 ties of 124) |
-| Verified (structure first) | 1,927 | **65.9%** (83 wins, 25 losses, 74 ties of 182) |
-| Adaption Invent, same spec | 5,000 | 48.9% |
-| Adaption Invent, same spec | 2,000 | 1.9% |
+| **65.9%** | 1,927-row reader, **released** (job `ae4d56db`) | 83 wins, 25 losses, 74 ties of 182 held-out rows |
+| **68.6%** | 1,390-row reader, first release (job `1de5fd10`) | 59 wins, 13 losses, 52 ties of 124 held-out rows. Adaption's own chart shows the same result as "89% adapted or tied" |
+| 89.0% | 1,927 rows, a later AutoScientist run (job `0847bf0a`), not released | 144 wins, 2 losses, 36 ties of 182. Not released because it has not yet been scored on the exact last day |
+| 89.1% | Ablation trained on Adaptive Data rewrites | 98 wins, 1 loss, 25 ties of 124. Exact last day only 50.2%: see [Adaptive Data](#adaptive-data-what-the-judge-missed-and-the-engine-caught) |
+| 28% and 22% | 1,927-row and 1,390-row readers | Adaption's broader legal-domain test: general legal prompts these readers were never trained for. Adaption's report on each model page shows only this number, trained on 1,555 and 1,138 rows (what is left after AutoScientist sets aside its own held-out rows) |
+| 48.9% and 1.9% | Readers trained on 5,000 and 2,000 Adaption Invent rows | Quality beat quantity: about 1,400 verified rows beat 5,000 invented ones |
 
-Win rate = (wins + ties/2) / n. Gemini 3.1 Pro judged each model against the base on that dataset's own held-out rows. Because each row of the table has its own held-out split, these numbers show the direction but are not a head-to-head comparison.
+Every finished job, including the runs where more data made the reader worse: [`results/autoscientist_runs.md`](results/autoscientist_runs.md). The number that decides which reader is released is the exact last day on PARISIMA-Bench, scored by the Reckoner.
 
 ### Head-to-head on the 299 test cases
 
-[`eval/parisima_headtohead_kaggle.ipynb`](eval/parisima_headtohead_kaggle.ipynb) runs the base Qwen3.5-4B and both trained readers on the same 299 cases, with the same scorer as the baseline, on a free Kaggle T4 GPU, then adds McNemar's test, the guard, a distractor-date test, the date-shifted split and self-consistency. It also scores the exact 273 cases DeepSeek V4 Flash answered, so the comparison with the best hosted model is like for like. It saves its results after every model, and the numbers go here when the run finishes.
+[`eval/parisima_headtohead_kaggle.ipynb`](eval/parisima_headtohead_kaggle.ipynb) runs the base Qwen3.5-4B and both trained readers on the same 299 cases, with the same scorer as the baseline, on a free Kaggle T4 GPU, then adds McNemar's test, the guard, a distractor-date test, the date-shifted split and self-consistency. It also scores the exact 273 cases DeepSeek V4 Flash answered, so the comparison with the best hosted model is like for like. It ran on 12 and 13 Dec 2026; the full results are in [Head-to-head results](#head-to-head-results) below and in [`results/headtohead_summary.md`](results/headtohead_summary.md).
 
 The whole notebook was run end to end on a CPU with a stand-in model (`eval/tests/smoke_headtohead.py`) before any GPU time. That run found and fixed a crash in the real-cases cell.
 
