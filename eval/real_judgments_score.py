@@ -55,19 +55,21 @@ def score(rows, answers):
         ld_ok = st == "decided" and ld == g["last_day"]
         dangerous = st == "decided" and ((ld or "") > g["last_day"] or (v == "in_time" and r["court_verdict"] == "late"))
         per.append({"id": r["id"], "name": r["name"], "court": r["court"], "court_verdict": r["court_verdict"],
-                     "gold_last_day": g["last_day"], "model_verdict": v, "model_last_day": ld,
+                     "gold_last_day": g["last_day"], "model_status": st, "model_verdict": v, "model_last_day": ld,
                      "model_article": (p or {}).get("article"), "gold_article": r["case"]["article"],
                      "json": p is not None, "verdict_ok": verdict_ok, "last_day_ok": ld_ok,
                      "article_ok": norm((p or {}).get("article")) == norm(r["case"]["article"]),
                      "guard_ok": guard_ok, "given": given, "wrong_given": given and not (verdict_ok and ld_ok),
                      "dangerous": dangerous, "dangerous_given": given and dangerous,
                      "court_stated_last_day": r.get("court_last_day"),
+                     "start_date_ok": ((p or {}).get("start_event") or {}).get("date") == r["case"]["start_event"]["date"],
+                     "filing_date_ok": (p or {}).get("filing_date") == r["case"]["filing_date"],
                      "matches_court_last_day": bool(r.get("court_last_day")) and ld == r.get("court_last_day")})
     n = len(per)
     s = lambda k: sum(1 for x in per if x[k])
     summ = {"n": n, "valid_json": s("json"), "verdict": s("verdict_ok"), "verdict_ci95": wilson(s("verdict_ok"), n),
             "last_day": s("last_day_ok"), "last_day_ci95": wilson(s("last_day_ok"), n), "article": s("article_ok"),
-            "dangerous": s("dangerous"), "guard_passed": s("guard_ok"), "deadlines_given": s("given"),
+            "dangerous": s("dangerous"), "start_date": s("start_date_ok"), "filing_date": s("filing_date_ok"), "guard_passed": s("guard_ok"), "deadlines_given": s("given"),
             "wrong_given": s("wrong_given"), "dangerous_given": s("dangerous_given"),
             "court_stated_last_day_n": sum(1 for x in per if x["court_stated_last_day"]),
             "matches_court_last_day": s("matches_court_last_day")}
@@ -105,9 +107,9 @@ def main():
                  f"| {s['article']} of {n} | {s['deadlines_given']} | {s['wrong_given']} | {s['dangerous_given']} |")
     for name, o in out.items():
         L += ["", f"## {NAMES[name]}, account by account", "",
-              "| Id | Case | Court's verdict | Model's verdict | Gold last day | Model's last day | Article (gold / model) | Guard |", "|---|---|---|---|---|---|---|---|"]
+              "| Id | Case | Court's verdict | Model's answer | Gold last day | Model's last day | Article (gold / model) | Guard |", "|---|---|---|---|---|---|---|---|"]
         for x in o["per_account"]:
-            L.append(f"| {x['id']} | {x['name']} | {x['court_verdict']} | {x['model_verdict'] or 'no answer'} | {x['gold_last_day']} "
+            L.append(f"| {x['id']} | {x['name']} | {x['court_verdict']} | {x['model_verdict'] or ('rejected by the engine' if x['model_status'] == 'invalid' else x['model_status'])} | {x['gold_last_day']} "
                      f"| {x['model_last_day'] or '-'} | {x['gold_article']} / {x['model_article'] or '-'} | {'passed' if x['guard_ok'] else 'asked the lawyer'} |")
     (ROOT / "results/real_judgments.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("wrote results/real_judgments.md")
