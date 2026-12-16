@@ -52,7 +52,7 @@ open('data/hard_test_300.jsonl', 'wb').write(raw)""")
     code("""import glob, os, subprocess, sys
 CANDS = """ + json.dumps(cands) + """
 SETS = """ + json.dumps(sets) + """
-CONTROL = """ + json.dumps(control) + """
+CONTROL = """ + repr(control) + """
 found = {os.path.dirname(c) for c in glob.glob('/kaggle/input/**/adapter_config.json', recursive=True)}
 print(found)
 # The released reader, attached from Kaggle Models, is the control: same hardware, same software, same prompt.
