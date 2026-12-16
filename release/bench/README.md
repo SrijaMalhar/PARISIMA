@@ -60,6 +60,17 @@ Wilson 95% intervals over all 299 cases. The PARISIMA readers are trained on row
 
 Across the nine models, moving the date arithmetic from the model to the engine cut dangerous errors from 201 to 33.
 
+## PARISIMA-Bench Hard (300 accounts)
+
+The Hard set adds 2 to 4 legally inert distractor dates, month-only mentions and missing start dates to accounts written the same way. No released reader was trained on it.
+
+| Reader | Exact last day | 95% interval | With the guard: deadlines given / right |
+|---|---|---|---|
+| PARISIMA 4B, verified 1,927, full precision (Kaggle T4) | **74.7%** (224 of 300) | 69.5 to 79.3 | 205 / 194 |
+| The same reader as a 4-bit GGUF on a CPU | 73.0% (219 of 300) | 67.7 to 77.7 | 194 / 182 |
+
+The drop from 99.7% is the honest cost of messier prose: distractor dates pull the model to the wrong starting event. Answers: [results/candidates](https://github.com/SrijaMalhar/PARISIMA/tree/main/results/candidates) and [results/gguf](https://github.com/SrijaMalhar/PARISIMA/tree/main/results/gguf).
+
 ## Real judgments
 
 The Reckoner reaches the court's verdict in all 26 real cases, and the court's exact last day in 7 of the 9 judgments that state one (the other two differ by 1 and 2 days from the courts' own day-counting; same verdicts). The cases are listed with their citations and a link to each judgment or a report of it.
