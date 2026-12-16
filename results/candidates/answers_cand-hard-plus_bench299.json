@@ -1,0 +1,1198 @@
+{
+ "pj00000": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"60\",\"claim\":\"loan of 12,40,000 not repaid\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2025-05-11\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 15.3
+ },
+ "pj00003": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"60\",\"claim\":\"loan of 1,20,000\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2013-12-14\"},\"events\":[],\"filing_date\":\"2017-02-11\",\"as_of_date\":\"2017-03-29\",\"missing_facts\":[]}\n",
+  "seconds": 11.5
+ },
+ "pj00006": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"loan of 6,50,000 rupees\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2024-05-18\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2025-07-26\",\"end_date\":null,\"note\":\"loan acknowledged in writing\"}],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 15.4
+ },
+ "pj00009": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"12,40,000 rupees outstanding\",\"start_event\":{\"type\":\"contract_broken\",\"date\":\"2014-04-24\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2018-05-08\",\"missing_facts\":[]}\n",
+  "seconds": 12.0
+ },
+ "pj00012": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"recovery of construction work money\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2021-10-01\"},\"events\":[{\"type\":\"certified_copy_applied\",\"date\":\"2021-10-08\",\"end_date\":\"2021-11-30\",\"note\":\"delayed court processing\"},{\"type\":\"filing_date\",\"date\":\"2022-07-11\",\"end_date\":null,\"note\":\"appeal filed in higher court\"}],\"filing_date\":\"2022-07-11\",\"as_of_date\":\"2022-08-13\",\"missing_facts\":[]}\n",
+  "seconds": 19.6
+ },
+ "pj00015": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"return of advance payment\",\"start_event\":{\"type\":\"refusal_noticed\",\"date\":\"2019-01-30\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2024-01-24\",\"missing_facts\":[]}\n",
+  "seconds": 9.9
+ },
+ "pj00018": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"loan of Rs 2,75,000\",\"start_event\":{\"type\":\"date_fixed_for_performance\",\"date\":\"2020-01-21\"},\"events\":[],\"filing_date\":\"2024-03-19\",\"as_of_date\":\"2024-05-04\",\"missing_facts\":[]}\n",
+  "seconds": 12.1
+ },
+ "pj00021": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"set aside decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2020-03-02\"},\"events\":[],\"filing_date\":\"2022-06-04\",\"as_of_date\":\"2022-07-20\",\"missing_facts\":[]}\n",
+  "seconds": 10.9
+ },
+ "pj00024": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"Rs 85,000 for breach of contract\",\"start_event\":{\"type\":\"contract_broken\",\"date\":\"2016-03-27\"},\"events\":[],\"filing_date\":\"2019-03-14\",\"as_of_date\":\"2019-04-28\",\"missing_facts\":[]}\n",
+  "seconds": 12.2
+ },
+ "pj00027": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2019-04-15\"},\"events\":[],\"filing_date\":\"2019-05-15\",\"as_of_date\":\"2019-07-04\",\"missing_facts\":[]}\n",
+  "seconds": 11.6
+ },
+ "pj00030": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of possession of land\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2010-02-09\"},\"events\":[],\"filing_date\":\"2023-03-04\",\"as_of_date\":\"2023-04-01\",\"missing_facts\":[]}\n",
+  "seconds": 12.0
+ },
+ "pj00033": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"return of advance payment\",\"start_event\":{\"type\":\"refusal_noticed\",\"date\":\"2022-12-13\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.7
+ },
+ "pj00036": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of Rs 1,20,000\",\"start_event\":{\"type\":\"goods_delivered\",\"date\":null},\"events\":[{\"type\":\"part_payment_with_written_record\",\"date\":\"2022-09-04\",\"end_date\":null,\"note\":\"signed note for balance\"}],\"filing_date\":null,\"as_of_date\":\"2025-06-29\",\"missing_facts\":[\"exact date of goods delivery\"]}\n",
+  "seconds": 14.2
+ },
+ "pj00039": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"recovery of 45000 rupees\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2013-04-03\"},\"events\":[],\"filing_date\":\"2015-11-24\",\"as_of_date\":\"2015-12-04\",\"missing_facts\":[]}\n",
+  "seconds": 12.1
+ },
+ "pj00042": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"seeking to set aside decree\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2018-04-17\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2018-05-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.9
+ },
+ "pj00045": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of Rs 38,00,000 deposited\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2023-10-12\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-10-14\",\"missing_facts\":[\"date of deposit\"]}\n",
+  "seconds": 11.4
+ },
+ "pj00048": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"Rs 1,20,000 for goods\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2023-01-16\"},\"events\":[],\"filing_date\":\"2023-04-10\",\"as_of_date\":\"2023-05-16\",\"missing_facts\":[]}\n",
+  "seconds": 12.5
+ },
+ "pj00051": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of advance\",\"start_event\":{\"type\":\"refusal_noticed\",\"date\":\"2023-01-22\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-01-27\",\"missing_facts\":[]}\n",
+  "seconds": 10.0
+ },
+ "pj00054": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"cancellation of sale deed\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2016-03-04\"},\"events\":[],\"filing_date\":\"2018-01-20\",\"as_of_date\":\"2020-08-01\",\"missing_facts\":[]}\n",
+  "seconds": 11.3
+ },
+ "pj00057": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"85,000 rupees loss\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2014-07-10\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2017-05-12\",\"missing_facts\":[]}\n",
+  "seconds": 11.1
+ },
+ "pj00060": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of 12,40,000 rupees\",\"start_event\":{\"type\":\"refusal_noticed\",\"date\":\"2024-02-21\"},\"events\":[{\"type\":\"prior_proceeding_wrong_court\",\"date\":\"2025-07-25\",\"end_date\":\"2026-10-13\",\"note\":\"case returned to wrong court\"},{\"type\":\"prior_proceeding_wrong_court\",\"date\":\"2026-12-11\",\"end_date\":null,\"note\":\"case filed in correct court\"}],\"filing_date\":\"2025-07-25\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 22.0
+ },
+ "pj00063": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"recovery of loan of 2,75,000\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2016-02-23\"},\"events\":[],\"filing_date\":\"2018-08-24\",\"as_of_date\":\"2018-10-13\",\"missing_facts\":[]}\n",
+  "seconds": 13.3
+ },
+ "pj00066": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"113\",\"claim\":\"money owed for renovation work\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2023-02-20\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 12.1
+ },
+ "pj00069": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of goods supplied\",\"start_event\":{\"type\":\"goods_delivered\",\"date\":\"2015-05-26\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2018-06-16\",\"missing_facts\":[]}\n",
+  "seconds": 11.2
+ },
+ "pj00072": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"decree against client\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2023-11-12\"},\"events\":[{\"type\":\"certified_copy_applied\",\"date\":\"2023-11-21\",\"end_date\":\"2024-01-07\",\"note\":\"applied for certified copy\"},{\"type\":\"certified_copy_applied\",\"date\":\"2024-01-07\",\"end_date\":null,\"note\":\"certified copy ready\"},{\"type\":\"filing_date\",\"date\":\"2024-04-11\",\"end_date\":null,\"note\":\"appeal filed in High Court\"}],\"filing_date\":\"2024-04-11\",\"as_of_date\":\"2024-05-27\",\"missing_facts\":[]}\n",
+  "seconds": 22.9
+ },
+ "pj00075": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"reclaim property and damages\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2012-10-21\"},\"events\":[],\"filing_date\":\"2026-04-25\",\"as_of_date\":\"2026-05-25\",\"missing_facts\":[]}\n",
+  "seconds": 12.1
+ },
+ "pj00078": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"payment dispute over damaged goods\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2018-05-02\"},\"events\":[],\"filing_date\":\"2018-07-31\",\"as_of_date\":\"2018-09-20\",\"missing_facts\":[]}\n",
+  "seconds": 11.4
+ },
+ "pj00081": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"60\",\"claim\":\"money back for loan\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2017-10-08\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-02-04\",\"missing_facts\":[]}\n",
+  "seconds": 10.0
+ },
+ "pj00084": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"116\",\"claim\":\"loan on demand\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2013-02-23\"},\"events\":[],\"filing_date\":\"2017-02-07\",\"as_of_date\":\"2017-03-31\",\"missing_facts\":[]}\n",
+  "seconds": 10.7
+ },
+ "pj00087": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"set aside ex parte decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2018-05-26\"},\"events\":[],\"filing_date\":\"2018-06-15\",\"as_of_date\":\"2018-08-06\",\"missing_facts\":[]}\n",
+  "seconds": 12.1
+ },
+ "pj00090": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"set aside decree without notice\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2022-05-27\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2022-05-27\",\"missing_facts\":[\"decree_date\"]}\n",
+  "seconds": 10.1
+ },
+ "pj00093": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"challenge civil judge decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2017-02-26\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2017-04-04\",\"missing_facts\":[]}\n",
+  "seconds": 9.9
+ },
+ "pj00096": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of advance payment\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2024-08-07\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.9
+ },
+ "pj00099": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of rent arrears\",\"start_event\":{\"type\":\"rent_became_due\",\"date\":\"2024-03-06\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.5
+ },
+ "pj00102": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"loan of 2,75,000 rupees\",\"start_event\":{\"type\":\"date_fixed_for_performance\",\"date\":\"2012-05-05\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2015-05-06\",\"missing_facts\":[]}\n",
+  "seconds": 11.7
+ },
+ "pj00105": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against district court decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2021-11-02\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2022-05-04\",\"missing_facts\":[\"decree_date\"]}\n",
+  "seconds": 11.2
+ },
+ "pj00108": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"money back for deposit\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2015-07-13\"},\"events\":[],\"filing_date\":\"2018-05-05\",\"as_of_date\":\"2019-09-08\",\"missing_facts\":[]}\n",
+  "seconds": 11.0
+ },
+ "pj00111": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"cancellation of fraudulent deed\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":null},\"events\":[],\"filing_date\":\"2025-01-22\",\"as_of_date\":\"2025-03-06\",\"missing_facts\":[\"date fraud was discovered\"]}\n",
+  "seconds": 10.0
+ },
+ "pj00114": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against decree\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2018-08-14\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2018-10-25\",\"missing_facts\":[]}\n",
+  "seconds": 10.2
+ },
+ "pj00117": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"116\",\"claim\":\"cancel sale deed\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2015-06-18\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2019-06-16\",\"missing_facts\":[]}\n",
+  "seconds": 10.8
+ },
+ "pj00120": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of possession of property\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2013-02-16\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.7
+ },
+ "pj00123": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":null,\"claim\":\"seeking appeal against decree\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2025-11-19\"},\"events\":[{\"type\":\"certified_copy_applied\",\"date\":\"2025-12-05\",\"end_date\":\"2026-02-03\",\"note\":\"applied for certified copy\"}],\"filing_date\":null,\"as_of_date\":\"2026-02-18\",\"missing_facts\":[]}\n",
+  "seconds": 14.5
+ },
+ "pj00126": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"recovery of loan\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2024-10-23\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.6
+ },
+ "pj00129": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"payment for work done\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2024-09-08\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.3
+ },
+ "pj00132": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15(2)(b)\",\"claim\":\"set aside ex parte decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2019-06-09\"},\"events\":[],\"filing_date\":\"2019-06-09\",\"as_of_date\":\"2019-07-03\",\"missing_facts\":[]}\n",
+  "seconds": 11.5
+ },
+ "pj00135": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"loan of 38 lakhs not repaid\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2016-12-11\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2024-10-25\",\"missing_facts\":[]}\n",
+  "seconds": 11.5
+ },
+ "pj00138": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"work done but payment refused\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2023-12-31\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.7
+ },
+ "pj00141": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2020-12-29\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2022-05-26\",\"missing_facts\":[]}\n",
+  "seconds": 10.4
+ },
+ "pj00144": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"work done by builder\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2026-12-11\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[\"exact date contract broken\"]}\n",
+  "seconds": 10.0
+ },
+ "pj00147": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"cancel fraudulent deed\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2022-12-31\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-07-25\",\"missing_facts\":[]}\n",
+  "seconds": 9.5
+ },
+ "pj00150": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of goods delivery\",\"start_event\":{\"type\":\"goods_delivered\",\"date\":\"2012-05-25\"},\"events\":[],\"filing_date\":\"2015-04-04\",\"as_of_date\":\"2015-05-05\",\"missing_facts\":[]}\n",
+  "seconds": 12.1
+ },
+ "pj00153": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"property sale not completed\",\"start_event\":{\"type\":\"date_fixed_for_performance\",\"date\":\"2018-09-28\"},\"events\":[],\"filing_date\":\"2024-09-25\",\"as_of_date\":\"2024-09-28\",\"missing_facts\":[]}\n",
+  "seconds": 11.0
+ },
+ "pj00156": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"rent overdue since 2015\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"2015-09-03\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2018-10-09\",\"end_date\":null,\"note\":\"acknowledgment of debt in letter\"}],\"filing_date\":null,\"as_of_date\":\"2018-10-10\",\"missing_facts\":[]}\n",
+  "seconds": 14.6
+ },
+ "pj00159": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of loan\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2016-08-27\"},\"events\":[],\"filing_date\":\"2024-07-20\",\"as_of_date\":\"2024-08-18\",\"missing_facts\":[]}\n",
+  "seconds": 11.7
+ },
+ "pj00162": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"possession of land\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2019-08-20\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.5
+ },
+ "pj00165": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of loan\",\"start_event\":{\"type\":\"loan_made\",\"date\":null},\"events\":[],\"filing_date\":\"2025-03-26\",\"as_of_date\":\"2025-04-15\",\"missing_facts\":[\"exact date of loan\"]}\n",
+  "seconds": 10.6
+ },
+ "pj00168": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":null,\"claim\":\"appeal against civil decree\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2025-06-10\"},\"events\":[],\"filing_date\":\"2025-09-01\",\"as_of_date\":\"2025-09-03\",\"missing_facts\":[]}\n",
+  "seconds": 11.9
+ },
+ "pj00171": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"loan of 38 lakhs not repaid\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2020-10-19\"},\"events\":[],\"filing_date\":\"2025-02-24\",\"as_of_date\":\"2025-03-27\",\"missing_facts\":[]}\n",
+  "seconds": 11.3
+ },
+ "pj00174": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"15\",\"claim\":\"appeal against decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2021-11-15\"},\"events\":[],\"filing_date\":\"2022-07-09\",\"as_of_date\":\"2022-07-12\",\"missing_facts\":[]}\n",
+  "seconds": 11.9
+ },
+ "pj00177": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"return of advance payment\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2025-01-27\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.8
+ },
+ "pj00180": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"85,000 rupees for work done\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2014-05-31\"},\"events\":[{\"type\":\"part_payment_with_written_record\",\"date\":\"2017-04-30\",\"end_date\":null,\"note\":\"partial payment with receipt signed\"},{\"type\":\"demand_made\",\"date\":\"2022-05-31\",\"end_date\":null,\"note\":\"case filed by employer\"}],\"filing_date\":\"2022-05-31\",\"as_of_date\":\"2022-06-07\",\"missing_facts\":[]}\n",
+  "seconds": 19.3
+ },
+ "pj00183": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"138\",\"claim\":\"cheque dishonour\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2025-01-03\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2025-11-07\",\"end_date\":null,\"note\":\"debt acknowledged in writing\"}],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 14.8
+ },
+ "pj00186": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"15\",\"claim\":\"appeal filed against decree\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2016-05-27\"},\"events\":[],\"filing_date\":\"2016-08-21\",\"as_of_date\":\"2016-10-20\",\"missing_facts\":[]}\n",
+  "seconds": 11.5
+ },
+ "pj00189": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"return of goods and damages\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2024-04-07\"},\"events\":[],\"filing_date\":\"2024-04-07\",\"as_of_date\":\"2024-05-28\",\"missing_facts\":[]}\n",
+  "seconds": 11.4
+ },
+ "pj00192": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"38 lakh debt dispute\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2022-04-28\"},\"events\":[],\"filing_date\":\"2022-06-20\",\"as_of_date\":\"2022-06-20\",\"missing_facts\":[]}\n",
+  "seconds": 12.3
+ },
+ "pj00195": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"loan of 6,50,000 rupees\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2015-08-19\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2020-02-12\",\"missing_facts\":[]}\n",
+  "seconds": 11.3
+ },
+ "pj00198": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"set aside ex parte decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2020-08-16\"},\"events\":[],\"filing_date\":\"2022-06-01\",\"as_of_date\":\"2022-06-12\",\"missing_facts\":[]}\n",
+  "seconds": 11.2
+ },
+ "pj00201": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"appointment of arbitrator\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2013-09-21\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2015-12-04\",\"missing_facts\":[]}\n",
+  "seconds": 10.3
+ },
+ "pj00204": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of possession\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2019-02-22\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.4
+ },
+ "pj00207": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"Rs 85,000 loan recovery\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2026-12-11\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.9
+ },
+ "pj00210": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"refund of advance or property\",\"start_event\":{\"type\":\"refusal_noticed\",\"date\":\"2016-10-30\"},\"events\":[],\"filing_date\":\"2019-10-31\",\"as_of_date\":\"2019-12-15\",\"missing_facts\":[]}\n",
+  "seconds": 11.1
+ },
+ "pj00213": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of Rs 85,000\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2022-12-12\"},\"events\":[],\"filing_date\":\"2025-12-13\",\"as_of_date\":\"2026-01-15\",\"missing_facts\":[]}\n",
+  "seconds": 11.6
+ },
+ "pj00216": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"fixed repayment date passed without payment\",\"start_event\":{\"type\":\"date_fixed_for_performance\",\"date\":\"2018-05-14\"},\"events\":[],\"filing_date\":\"2018-05-14\",\"as_of_date\":\"2018-07-07\",\"missing_facts\":[\"exact fixed repayment date\"]}\n",
+  "seconds": 11.9
+ },
+ "pj00219": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"work stopped causing loss\",\"start_event\":{\"type\":\"work_done\",\"date\":null},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-07-23\",\"missing_facts\":[\"exact date contract broken\"]}\n",
+  "seconds": 9.5
+ },
+ "pj00222": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"challenge district court decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2018-06-08\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2018-08-30\",\"missing_facts\":[]}\n",
+  "seconds": 10.4
+ },
+ "pj00225": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"appointment of arbitrator for 85000 rupees\",\"start_event\":{\"type\":\"right_to_sue_accrued\",\"date\":\"2015-10-09\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2018-09-25\",\"missing_facts\":[]}\n",
+  "seconds": 12.0
+ },
+ "pj00228": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"45,000 rupees for goods supplied\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"2014-05-19\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2017-05-16\",\"missing_facts\":[]}\n",
+  "seconds": 11.7
+ },
+ "pj00231": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"loan of 6,50,000 with partial payment\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"2022-11-08\"},\"events\":[{\"type\":\"part_payment_with_written_record\",\"date\":\"2023-10-30\",\"end_date\":null,\"note\":\"signed note acknowledging debt\"}],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 14.4
+ },
+ "pj00234": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against decree\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2016-10-25\"},\"events\":[],\"filing_date\":\"2016-11-24\",\"as_of_date\":\"2016-11-24\",\"missing_facts\":[]}\n",
+  "seconds": 10.8
+ },
+ "pj00237": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"set aside ex parte decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2024-08-13\"},\"events\":[],\"filing_date\":\"2024-08-13\",\"as_of_date\":\"2024-10-05\",\"missing_facts\":[]}\n",
+  "seconds": 10.7
+ },
+ "pj00240": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"2,75,000 rupees for breach of contract\",\"start_event\":{\"type\":\"contract_broken\",\"date\":null},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-05-06\",\"missing_facts\":[\"exact date of contract breach\"]}\n",
+  "seconds": 11.8
+ },
+ "pj00243": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"loan of 12,40,000 not returned\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2013-06-28\"},\"events\":[],\"filing_date\":\"2016-06-24\",\"as_of_date\":\"2016-08-13\",\"missing_facts\":[]}\n",
+  "seconds": 11.5
+ },
+ "pj00246": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"loan of 85,000 rupees\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2012-08-01\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2015-12-19\",\"missing_facts\":[\"part_payment_with_written_record\"]}\n",
+  "seconds": 12.3
+ },
+ "pj00249": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"138\",\"claim\":\"6500000 rupees unpaid\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"2023-12-15\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2026-02-02\",\"end_date\":null,\"note\":\"debt acknowledged in writing\"},{\"type\":\"credit_period_expired\",\"date\":\"2026-12-11\",\"end_date\":null,\"note\":\"payment still not made\"}],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 18.0
+ },
+ "pj00252": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"125\",\"claim\":\"recovery of goods value\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"2018-05-06\"},\"events\":[],\"filing_date\":\"2023-04-17\",\"as_of_date\":\"2023-04-28\",\"missing_facts\":[]}\n",
+  "seconds": 11.2
+ },
+ "pj00255": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"226\",\"claim\":\"recovery of rent\",\"start_event\":{\"type\":\"rent_became_due\",\"date\":\"2015-03-05\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2017-04-23\",\"missing_facts\":[]}\n",
+  "seconds": 11.0
+ },
+ "pj00258": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of Rs 45,000 loss\",\"start_event\":{\"type\":\"contract_broken\",\"date\":\"2022-03-27\"},\"events\":[],\"filing_date\":\"2025-10-18\",\"as_of_date\":\"2025-11-09\",\"missing_facts\":[]}\n",
+  "seconds": 12.0
+ },
+ "pj00261": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"set aside ex parte decree\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2023-10-03\"},\"events\":[],\"filing_date\":\"2023-11-30\",\"as_of_date\":\"2024-01-27\",\"missing_facts\":[]}\n",
+  "seconds": 11.8
+ },
+ "pj00264": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15(2)(a)\",\"claim\":\"set aside one-sided decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2024-12-04\"},\"events\":[],\"filing_date\":\"2025-01-03\",\"as_of_date\":\"2025-01-27\",\"missing_facts\":[]}\n",
+  "seconds": 11.7
+ },
+ "pj00267": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"loan of Rs 6,50,000\",\"start_event\":{\"type\":\"date_fixed_for_performance\",\"date\":\"2013-02-22\"},\"events\":[],\"filing_date\":\"2015-03-27\",\"as_of_date\":\"2015-04-10\",\"missing_facts\":[]}\n",
+  "seconds": 12.1
+ },
+ "pj00270": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"Rs 45,000 loss due to contract breach\",\"start_event\":{\"type\":\"contract_broken\",\"date\":\"2024-02-24\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.8
+ },
+ "pj00273": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"appointment of arbitrator\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2019-12-19\"},\"events\":[],\"filing_date\":\"2024-12-20\",\"as_of_date\":\"2025-01-01\",\"missing_facts\":[]}\n",
+  "seconds": 11.1
+ },
+ "pj00276": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"set aside ex parte decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2023-04-27\"},\"events\":[],\"filing_date\":\"2023-05-18\",\"as_of_date\":\"2023-05-31\",\"missing_facts\":[]}\n",
+  "seconds": 11.5
+ },
+ "pj00279": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of 85,000 taka\",\"start_event\":{\"type\":\"goods_delivered\",\"date\":\"2015-11-02\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2019-03-26\",\"missing_facts\":[]}\n",
+  "seconds": 11.3
+ },
+ "pj00282": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"116\",\"claim\":\"recovery of arrears of rent\",\"start_event\":{\"type\":\"rent_became_due\",\"date\":\"2025-02-28\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 12.2
+ },
+ "pj00285": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of advance payment\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2022-11-20\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-02-21\",\"missing_facts\":[]}\n",
+  "seconds": 10.4
+ },
+ "pj00288": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of possession of land\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2012-05-21\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.8
+ },
+ "pj00291": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"116(a)\",\"claim\":\"seeking appeal against decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2019-11-19\"},\"events\":[{\"type\":\"certified_copy_applied\",\"date\":\"2019-12-01\",\"end_date\":null,\"note\":\"applied for certified copy\"},{\"type\":\"legal_disability\",\"date\":\"2019-12-19\",\"end_date\":null,\"note\":\"delayed filing due to work\"}],\"filing_date\":\"2020-01-02\",\"as_of_date\":\"2020-03-02\",\"missing_facts\":[]}\n",
+  "seconds": 19.5
+ },
+ "pj00294": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of 1,20,000 rupees\",\"start_event\":{\"type\":\"goods_delivered\",\"date\":\"2023-08-31\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.9
+ },
+ "pj00297": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"85,000 rupees from contract\",\"start_event\":{\"type\":\"decree_date\",\"date\":null},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2016-12-27\",\"missing_facts\":[\"decree_date\"]}\n",
+  "seconds": 11.0
+ },
+ "pj00300": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"goods delivered and unpaid\",\"start_event\":{\"type\":\"goods_delivered\",\"date\":\"2021-04-19\"},\"events\":[{\"type\":\"demand_made\",\"date\":\"2022-03-16\",\"end_date\":null,\"note\":\"promise made without signature\"},{\"type\":\"filing_date\",\"date\":\"2025-03-07\",\"end_date\":null,\"note\":\"case filed in court\"}],\"filing_date\":\"2025-03-07\",\"as_of_date\":\"2025-04-20\",\"missing_facts\":[]}\n",
+  "seconds": 18.2
+ },
+ "pj00303": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of arrears of rent\",\"start_event\":{\"type\":\"rent_became_due\",\"date\":\"2025-05-15\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2026-07-27\",\"end_date\":null,\"note\":\"acknowledged debt in writing\"},{\"type\":\"facts_first_known\",\"date\":\"2026-12-11\",\"end_date\":null,\"note\":\"filed suit for recovery\"}],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 18.8
+ },
+ "pj00306": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of possession of land\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2015-08-29\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 12.4
+ },
+ "pj00309": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"116\",\"claim\":\"loan of 85000 not repaid\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2017-01-13\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2020-02-09\",\"missing_facts\":[]}\n",
+  "seconds": 11.3
+ },
+ "pj00312": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"138\",\"claim\":\"recovery of 38 lakh rupees\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":null},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2016-11-11\",\"missing_facts\":[\"date of delivery\"]}\n",
+  "seconds": 11.2
+ },
+ "pj00315": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"loan of 85,000 rupees not returned\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2024-03-19\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 13.3
+ },
+ "pj00318": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"recovery of 85000 rupees\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"2023-08-09\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-06-01\",\"missing_facts\":[]}\n",
+  "seconds": 12.1
+ },
+ "pj00321": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"refund of advance payment\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2015-06-01\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2018-12-18\",\"missing_facts\":[]}\n",
+  "seconds": 10.6
+ },
+ "pj00324": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"85,000 rupees unpaid\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2023-08-28\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2024-01-03\",\"end_date\":null,\"note\":\"signed agreement for 85,000 rupees\"}],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 14.7
+ },
+ "pj00327": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"116(a)\",\"claim\":\"loan on demand\",\"start_event\":{\"type\":\"loan_made\",\"date\":null},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-04-22\",\"missing_facts\":[\"date of loan\"]}\n",
+  "seconds": 9.0
+ },
+ "pj00330": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of 12000 rupees\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2013-03-31\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2017-08-17\",\"missing_facts\":[]}\n",
+  "seconds": 11.6
+ },
+ "pj00333": {
+  "answer": "{\"proceeding\":\"application\",\"article\":null,\"claim\":\"property sale not completed\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2015-07-13\"},\"events\":[],\"filing_date\":\"2018-01-07\",\"as_of_date\":\"2018-01-10\",\"missing_facts\":[]}\n",
+  "seconds": 10.4
+ },
+ "pj00336": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"rent arrears of 1,20,000 rupees\",\"start_event\":{\"type\":\"rent_became_due\",\"date\":\"2015-07-02\"},\"events\":[{\"type\":\"prior_proceeding_wrong_court\",\"date\":\"2016-02-20\",\"end_date\":\"2017-04-02\",\"note\":\"case returned for lack of jurisdiction\"},{\"type\":\"prior_proceeding_wrong_court\",\"date\":\"2017-04-02\",\"end_date\":null,\"note\":\"case returned for lack of jurisdiction\"}],\"filing_date\":\"2016-02-20\",\"as_of_date\":\"2020-03-21\",\"missing_facts\":[]}\n",
+  "seconds": 21.8
+ },
+ "pj00339": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"seeking appeal for civil suit\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2026-08-22\"},\"events\":[{\"type\":\"certified_copy_applied\",\"date\":\"2026-08-29\",\"end_date\":\"2026-10-21\",\"note\":\"applied for certified copy\"}],\"filing_date\":null,\"as_of_date\":\"2026-11-22\",\"missing_facts\":[]}\n",
+  "seconds": 15.5
+ },
+ "pj00342": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against civil suit judgment\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2018-06-01\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2018-07-27\",\"missing_facts\":[]}\n",
+  "seconds": 11.1
+ },
+ "pj00345": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"work done, no fixed date\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2021-07-05\"},\"events\":[],\"filing_date\":\"2025-02-26\",\"as_of_date\":\"2025-03-16\",\"missing_facts\":[]}\n",
+  "seconds": 11.8
+ },
+ "pj00348": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"12,40,000 rupees unpaid\",\"start_event\":{\"type\":\"goods_delivered\",\"date\":\"2023-11-03\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-11-07\",\"missing_facts\":[]}\n",
+  "seconds": 11.9
+ },
+ "pj00351": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"return of deposited money\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2016-12-12\"},\"events\":[],\"filing_date\":\"2020-09-23\",\"as_of_date\":\"2020-11-10\",\"missing_facts\":[]}\n",
+  "seconds": 10.8
+ },
+ "pj00354": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of rent\",\"start_event\":{\"type\":\"rent_became_due\",\"date\":\"2016-01-12\"},\"events\":[],\"filing_date\":\"2019-01-15\",\"as_of_date\":\"2019-02-06\",\"missing_facts\":[]}\n",
+  "seconds": 11.8
+ },
+ "pj00357": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of land\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2012-10-30\"},\"events\":[],\"filing_date\":\"2015-10-25\",\"as_of_date\":\"2015-12-21\",\"missing_facts\":[]}\n",
+  "seconds": 11.5
+ },
+ "pj00360": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"recovery of loan\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"2022-07-31\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-07-25\",\"missing_facts\":[]}\n",
+  "seconds": 10.4
+ },
+ "pj00363": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"113\",\"claim\":\"payment for professional work\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2023-08-14\"},\"events\":[],\"filing_date\":\"2026-08-12\",\"as_of_date\":\"2026-09-13\",\"missing_facts\":[]}\n",
+  "seconds": 10.6
+ },
+ "pj00366": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of 45,000 rupees\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2022-05-06\"},\"events\":[{\"type\":\"part_payment_with_written_record\",\"date\":\"2023-04-10\",\"end_date\":null,\"note\":\"partial repayment with receipt\"},{\"type\":\"demand_made\",\"date\":\"2026-07-28\",\"end_date\":null,\"note\":\"final demand made before suit\"},{\"type\":\"facts_first_known\",\"date\":\"2026-07-28\",\"end_date\":null,\"note\":\"decision to file suit\"}],\"filing_date\":\"2026-07-28\",\"as_of_date\":\"2026-09-13\",\"missing_facts\":[]}\n",
+  "seconds": 22.6
+ },
+ "pj00369": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"set aside ex parte decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2018-03-20\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2018-04-21\",\"missing_facts\":[]}\n",
+  "seconds": 10.1
+ },
+ "pj00372": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"appointment of arbitrator\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2022-04-03\"},\"events\":[],\"filing_date\":\"2025-04-05\",\"as_of_date\":\"2025-04-08\",\"missing_facts\":[]}\n",
+  "seconds": 11.2
+ },
+ "pj00375": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"payment of Rs 6,50,000\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2016-06-07\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2016-11-03\",\"missing_facts\":[]}\n",
+  "seconds": 11.0
+ },
+ "pj00378": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of rent\",\"start_event\":{\"type\":\"rent_became_due\",\"date\":\"2013-07-24\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2016-07-23\",\"end_date\":null,\"note\":\"acknowledged debt in writing\"},{\"type\":\"filing_date\",\"date\":\"2018-12-08\",\"end_date\":null,\"note\":\"suit filed\"}],\"filing_date\":\"2018-12-08\",\"as_of_date\":\"2019-01-21\",\"missing_facts\":[]}\n",
+  "seconds": 18.5
+ },
+ "pj00381": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"151\",\"claim\":\"set aside decree\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2026-02-23\"},\"events\":[],\"filing_date\":\"2026-03-30\",\"as_of_date\":\"2026-05-29\",\"missing_facts\":[]}\n",
+  "seconds": 11.5
+ },
+ "pj00384": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of goods value\",\"start_event\":{\"type\":\"goods_delivered\",\"date\":\"2024-01-18\"},\"events\":[],\"filing_date\":\"2025-02-07\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.9
+ },
+ "pj00387": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of land\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":null},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2018-12-17\",\"missing_facts\":[\"date facts first known\"]}\n",
+  "seconds": 10.1
+ },
+ "pj00390": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"appointment of arbitrator\",\"start_event\":{\"type\":\"demand_made\",\"date\":null},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-01-10\",\"missing_facts\":[\"date of demand made\"]}\n",
+  "seconds": 9.1
+ },
+ "pj00393": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"loan of Rs 45,000\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"2020-08-16\"},\"events\":[],\"filing_date\":\"2025-02-23\",\"as_of_date\":\"2025-04-23\",\"missing_facts\":[]}\n",
+  "seconds": 11.2
+ },
+ "pj00396": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"possession of land\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":null},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[\"exact date possession became adverse\"]}\n",
+  "seconds": 10.0
+ },
+ "pj00399": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"rent arrears of Rs 2,75,000\",\"start_event\":{\"type\":\"acknowledgment_signed\",\"date\":\"2020-02-15\"},\"events\":[],\"filing_date\":\"2020-09-26\",\"as_of_date\":\"2020-10-10\",\"missing_facts\":[]}\n",
+  "seconds": 12.5
+ },
+ "pj00402": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"138\",\"claim\":\"loan of Rs 45,000 not repaid\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2025-06-05\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 12.9
+ },
+ "pj00405": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"return of deposit\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2013-10-28\"},\"events\":[],\"filing_date\":\"2016-10-23\",\"as_of_date\":\"2016-12-07\",\"missing_facts\":[]}\n",
+  "seconds": 10.9
+ },
+ "pj00408": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"appointment of arbitrator\",\"start_event\":{\"type\":\"right_to_sue_accrued\",\"date\":\"2012-02-10\"},\"events\":[],\"filing_date\":\"2014-03-10\",\"as_of_date\":\"2014-05-07\",\"missing_facts\":[]}\n",
+  "seconds": 11.5
+ },
+ "pj00411": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against civil decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2018-04-16\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2018-04-16\",\"missing_facts\":[\"decree_date\"]}\n",
+  "seconds": 11.3
+ },
+ "pj00414": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"appointment of mediator\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2014-12-24\"},\"events\":[],\"filing_date\":\"2017-12-27\",\"as_of_date\":\"2018-02-02\",\"missing_facts\":[]}\n",
+  "seconds": 11.9
+ },
+ "pj00417": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against civil judgment\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2025-04-30\"},\"events\":[{\"type\":\"certified_copy_applied\",\"date\":\"2025-05-20\",\"end_date\":\"2025-06-24\",\"note\":\"applied for certified copy\"}],\"filing_date\":null,\"as_of_date\":\"2025-07-10\",\"missing_facts\":[]}\n",
+  "seconds": 15.1
+ },
+ "pj00420": {
+  "answer": "{\"proceeding\":\"application\",\"article\":null,\"claim\":\"seeking to set aside ex parte decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2016-02-18\"},\"events\":[],\"filing_date\":\"2016-03-20\",\"as_of_date\":\"2016-05-07\",\"missing_facts\":[]}\n",
+  "seconds": 11.3
+ },
+ "pj00423": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"unpaid professional work\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2023-08-28\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-11-07\",\"missing_facts\":[]}\n",
+  "seconds": 9.5
+ },
+ "pj00426": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"delivery of goods and damages\",\"start_event\":{\"type\":\"contract_broken\",\"date\":\"2018-02-24\"},\"events\":[],\"filing_date\":\"2023-02-13\",\"as_of_date\":\"2023-03-26\",\"missing_facts\":[]}\n",
+  "seconds": 12.1
+ },
+ "pj00429": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"set aside one-sided decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2021-03-19\"},\"events\":[],\"filing_date\":\"2022-05-03\",\"as_of_date\":\"2022-05-14\",\"missing_facts\":[]}\n",
+  "seconds": 11.7
+ },
+ "pj00432": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of goods value\",\"start_event\":{\"type\":\"goods_delivered\",\"date\":\"2018-08-31\"},\"events\":[],\"filing_date\":\"2023-09-24\",\"as_of_date\":\"2023-11-21\",\"missing_facts\":[]}\n",
+  "seconds": 11.6
+ },
+ "pj00435": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of 650000 rupees\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2016-03-22\"},\"events\":[],\"filing_date\":\"2018-04-17\",\"as_of_date\":\"2018-05-14\",\"missing_facts\":[]}\n",
+  "seconds": 12.4
+ },
+ "pj00438": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of goods value\",\"start_event\":{\"type\":\"goods_delivered\",\"date\":null},\"events\":[],\"filing_date\":\"2016-12-29\",\"as_of_date\":\"2017-01-17\",\"missing_facts\":[\"delivery_date\"]}\n",
+  "seconds": 10.3
+ },
+ "pj00441": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of 6,50,000 rupees\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2022-04-10\"},\"events\":[],\"filing_date\":\"2025-11-29\",\"as_of_date\":\"2025-12-26\",\"missing_facts\":[]}\n",
+  "seconds": 12.3
+ },
+ "pj00444": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"ex parte decree to be set aside\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2025-01-16\"},\"events\":[],\"filing_date\":\"2025-01-16\",\"as_of_date\":\"2025-01-21\",\"missing_facts\":[]}\n",
+  "seconds": 11.4
+ },
+ "pj00447": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal filed against civil judgment\",\"start_event\":{\"type\":\"decree_date\",\"date\":null},\"events\":[],\"filing_date\":\"2018-05-05\",\"as_of_date\":\"2018-05-26\",\"missing_facts\":[\"decree_date\"]}\n",
+  "seconds": 10.6
+ },
+ "pj00450": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"loan of 12,40,000\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2015-12-13\"},\"events\":[],\"filing_date\":\"2019-07-12\",\"as_of_date\":\"2019-08-08\",\"missing_facts\":[]}\n",
+  "seconds": 11.5
+ },
+ "pj00453": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"recovery of 6.5 lakh rupees\",\"start_event\":{\"type\":\"date_fixed_for_performance\",\"date\":\"2023-08-10\"},\"events\":[],\"filing_date\":\"2026-08-12\",\"as_of_date\":\"2026-09-26\",\"missing_facts\":[]}\n",
+  "seconds": 12.5
+ },
+ "pj00456": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"60\",\"claim\":\"loan of 38 lakhs\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2012-10-17\"},\"events\":[{\"type\":\"part_payment_with_written_record\",\"date\":\"2015-10-16\",\"end_date\":null,\"note\":\"signed note for partial payment\"}],\"filing_date\":null,\"as_of_date\":\"2018-10-21\",\"missing_facts\":[]}\n",
+  "seconds": 14.1
+ },
+ "pj00459": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of rent arrears\",\"start_event\":{\"type\":\"rent_became_due\",\"date\":\"2025-06-12\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-11-12\",\"missing_facts\":[]}\n",
+  "seconds": 10.6
+ },
+ "pj00462": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"cancel fraudulent sale deed\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2012-12-24\"},\"events\":[],\"filing_date\":\"2015-10-19\",\"as_of_date\":\"2015-11-21\",\"missing_facts\":[]}\n",
+  "seconds": 11.4
+ },
+ "pj00465": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"reconsideration of lost decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2020-02-21\"},\"events\":[],\"filing_date\":\"2022-05-29\",\"as_of_date\":\"2022-07-22\",\"missing_facts\":[]}\n",
+  "seconds": 11.6
+ },
+ "pj00468": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"138\",\"claim\":\"recovery of debt\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":null},\"events\":[],\"filing_date\":\"2025-07-30\",\"as_of_date\":\"2025-09-22\",\"missing_facts\":[\"credit_period_expired_date\"]}\n",
+  "seconds": 11.5
+ },
+ "pj00471": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"38,00,000 rupees unpaid\",\"start_event\":{\"type\":\"acknowledgment_signed\",\"date\":\"2017-11-02\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2023-05-23\",\"missing_facts\":[]}\n",
+  "seconds": 11.1
+ },
+ "pj00474": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"116(a)\",\"claim\":\"loan of 38 lakhs\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2014-02-20\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2017-07-03\",\"missing_facts\":[]}\n",
+  "seconds": 10.2
+ },
+ "pj00480": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"Rs 85,000 loss due to contract breach\",\"start_event\":{\"type\":\"contract_broken\",\"date\":\"2024-06-20\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.4
+ },
+ "pj00483": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"appointment of arbitrator\",\"start_event\":{\"type\":\"refusal_noticed\",\"date\":null},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2016-03-24\",\"missing_facts\":[\"date of notice to appoint arbitrator\"]}\n",
+  "seconds": 9.5
+ },
+ "pj00486": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"non-delivery of goods\",\"start_event\":{\"type\":\"goods_delivered\",\"date\":\"2024-02-10\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.2
+ },
+ "pj00489": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"loan of 85,000 rupees\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2014-04-29\"},\"events\":[],\"filing_date\":\"2017-04-28\",\"as_of_date\":\"2017-05-21\",\"missing_facts\":[]}\n",
+  "seconds": 12.3
+ },
+ "pj00492": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal filed for unsatisfactory decree\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2024-12-13\"},\"events\":[],\"filing_date\":\"2024-12-13\",\"as_of_date\":\"2024-12-16\",\"missing_facts\":[\"decree_date\"]}\n",
+  "seconds": 12.8
+ },
+ "pj00495": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15(2)(b)\",\"claim\":\"set aside ex parte decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2017-05-04\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2017-06-14\",\"missing_facts\":[]}\n",
+  "seconds": 10.4
+ },
+ "pj00498": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"cancel fraudulent sale deed\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2025-03-03\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[\"date of sale deed\",\"date of gift deed\",\"date of fraud discovery\"]}\n",
+  "seconds": 12.0
+ },
+ "pj00501": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"refund of advance payment\",\"start_event\":{\"type\":\"refusal_noticed\",\"date\":\"2024-12-20\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.6
+ },
+ "pj00504": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"60\",\"claim\":\"cancel fraudulent deed\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2012-04-26\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2017-12-31\",\"missing_facts\":[]}\n",
+  "seconds": 9.7
+ },
+ "pj00507": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"loan of 1,20,000 rupees\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2024-05-13\"},\"events\":[],\"filing_date\":\"2026-10-24\",\"as_of_date\":\"2026-10-26\",\"missing_facts\":[]}\n",
+  "seconds": 11.8
+ },
+ "pj00510": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"appointment of arbitrator\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2023-11-22\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.8
+ },
+ "pj00513": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"recovery of loan\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2015-04-14\"},\"events\":[],\"filing_date\":\"2017-11-23\",\"as_of_date\":\"2017-12-18\",\"missing_facts\":[]}\n",
+  "seconds": 11.7
+ },
+ "pj00516": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of land and damages\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2011-01-21\"},\"events\":[],\"filing_date\":\"2025-01-08\",\"as_of_date\":\"2025-01-15\",\"missing_facts\":[]}\n",
+  "seconds": 11.4
+ },
+ "pj00519": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of goods value\",\"start_event\":{\"type\":\"goods_delivered\",\"date\":\"2014-05-06\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2017-05-08\",\"missing_facts\":[\"part_payment_amount\"]}\n",
+  "seconds": 10.3
+ },
+ "pj00522": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"return of advance payment\",\"start_event\":{\"type\":\"date_fixed_for_performance\",\"date\":\"2025-02-28\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.1
+ },
+ "pj00525": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"60\",\"claim\":\"recovery of loan\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2023-05-13\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 9.9
+ },
+ "pj00528": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of balance\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2022-08-24\"},\"events\":[{\"type\":\"part_payment_without_written_record\",\"date\":\"2024-02-04\",\"end_date\":null,\"note\":\"cash given without receipt\"},{\"type\":\"filing_date\",\"date\":\"2025-08-06\",\"end_date\":null,\"note\":\"case filed to recover balance\"}],\"filing_date\":\"2025-08-06\",\"as_of_date\":\"2025-08-27\",\"missing_facts\":[]}\n",
+  "seconds": 17.7
+ },
+ "pj00531": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"refund of advance payment\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"2016-07-12\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2018-07-02\",\"missing_facts\":[]}\n",
+  "seconds": 10.3
+ },
+ "pj00534": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"payment for professional work\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2025-03-12\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 9.6
+ },
+ "pj00537": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"damages for breach of contract\",\"start_event\":{\"type\":\"contract_broken\",\"date\":\"2019-08-29\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2023-10-31\",\"missing_facts\":[]}\n",
+  "seconds": 10.5
+ },
+ "pj00540": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"destruction of property by fraud\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2018-03-29\"},\"events\":[],\"filing_date\":\"2023-03-13\",\"as_of_date\":\"2023-04-10\",\"missing_facts\":[]}\n",
+  "seconds": 11.5
+ },
+ "pj00543": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"money owed for goods sold\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"2012-01-09\"},\"events\":[{\"type\":\"demand_made\",\"date\":\"2012-01-10\",\"end_date\":null,\"note\":\"multiple calls and meeting\"},{\"type\":\"acknowledgment_signed\",\"date\":\"2012-10-03\",\"end_date\":null,\"note\":\"signed document admitting debt\"},{\"type\":\"filing_date\",\"date\":\"2015-08-08\",\"end_date\":null,\"note\":\"case filed\"}],\"filing_date\":\"2015-08-08\",\"as_of_date\":\"2015-10-03\",\"missing_facts\":[]}\n",
+  "seconds": 20.1
+ },
+ "pj00546": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of advance payment\",\"start_event\":{\"type\":\"refusal_noticed\",\"date\":\"2025-03-23\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.2
+ },
+ "pj00549": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"loan of 2,75,000 not repaid\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2023-02-12\"},\"events\":[],\"filing_date\":\"2026-02-24\",\"as_of_date\":\"2026-03-16\",\"missing_facts\":[]}\n",
+  "seconds": 11.9
+ },
+ "pj00552": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against decree\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2019-02-16\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2019-03-18\",\"missing_facts\":[]}\n",
+  "seconds": 10.1
+ },
+ "pj00555": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"60\",\"claim\":\"loan recovery\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2017-12-05\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2022-11-21\",\"missing_facts\":[]}\n",
+  "seconds": 9.7
+ },
+ "pj00558": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"loan of 1,20,000 not repaid\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2017-02-27\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2019-11-15\",\"missing_facts\":[]}\n",
+  "seconds": 11.6
+ },
+ "pj00561": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"12,40,000 rupees unpaid work\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2013-01-07\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2015-08-26\",\"missing_facts\":[]}\n",
+  "seconds": 11.4
+ },
+ "pj00564": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"116(a)\",\"claim\":\"admitted debt of 2,75,000\",\"start_event\":{\"type\":\"acknowledgment_signed\",\"date\":\"2015-01-31\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2015-01-31\",\"end_date\":null,\"note\":\"signed document admitting debt\"}],\"filing_date\":\"2018-02-04\",\"as_of_date\":\"2018-02-07\",\"missing_facts\":[]}\n",
+  "seconds": 15.1
+ },
+ "pj00567": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"return of property sold without consent\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2024-01-30\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.6
+ },
+ "pj00570": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"refund of advance payment\",\"start_event\":{\"type\":\"refusal_noticed\",\"date\":\"2023-05-22\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-05-24\",\"missing_facts\":[]}\n",
+  "seconds": 10.3
+ },
+ "pj00573": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"cancel deed obtained by fraud\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2014-07-08\"},\"events\":[],\"filing_date\":\"2018-01-19\",\"as_of_date\":\"2018-03-18\",\"missing_facts\":[]}\n",
+  "seconds": 10.3
+ },
+ "pj00576": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"recovery of loan\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2016-05-30\"},\"events\":[],\"filing_date\":\"2019-04-03\",\"as_of_date\":\"2019-05-05\",\"missing_facts\":[]}\n",
+  "seconds": 11.2
+ },
+ "pj00579": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of 2,75,000 rupees\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"2015-05-27\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2022-11-27\",\"missing_facts\":[]}\n",
+  "seconds": 12.0
+ },
+ "pj00582": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"cancel fraudulent gift deed\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2023-04-03\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.5
+ },
+ "pj00585": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"return of property sold by fraud\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2024-04-14\"},\"events\":[],\"filing_date\":\"2024-04-14\",\"as_of_date\":\"2024-04-19\",\"missing_facts\":[\"exact date of fraud\"]}\n",
+  "seconds": 12.6
+ },
+ "pj00588": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against lost decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2017-10-14\"},\"events\":[],\"filing_date\":\"2017-12-30\",\"as_of_date\":\"2018-01-07\",\"missing_facts\":[]}\n",
+  "seconds": 12.5
+ },
+ "pj00591": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"120000 rupees due\",\"start_event\":{\"type\":\"right_to_sue_accrued\",\"date\":\"2019-09-16\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2024-01-16\",\"missing_facts\":[]}\n",
+  "seconds": 11.0
+ },
+ "pj00594": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"12,40,000 rupees deposit return\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2016-01-05\"},\"events\":[],\"filing_date\":\"2019-01-03\",\"as_of_date\":\"2019-02-26\",\"missing_facts\":[]}\n",
+  "seconds": 12.3
+ },
+ "pj00597": {
+  "answer": "{\"proceeding\":\"application\",\"article\":null,\"claim\":\"breach of contract for supply work\",\"start_event\":{\"type\":\"contract_broken\",\"date\":\"2024-08-02\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.8
+ },
+ "pj00600": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2020-09-14\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2022-06-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.2
+ },
+ "pj00603": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":null,\"claim\":\"Rs 6,50,000\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2016-06-16\"},\"events\":[],\"filing_date\":\"2016-10-01\",\"as_of_date\":\"2016-10-13\",\"missing_facts\":[]}\n",
+  "seconds": 11.4
+ },
+ "pj00606": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"138\",\"claim\":\"45000 rupees loan recovery\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2022-10-11\"},\"events\":[],\"filing_date\":\"2026-08-13\",\"as_of_date\":\"2026-08-22\",\"missing_facts\":[]}\n",
+  "seconds": 12.3
+ },
+ "pj00609": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against unfavorable judgment\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2025-08-25\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-09-27\",\"missing_facts\":[]}\n",
+  "seconds": 11.0
+ },
+ "pj00612": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"recovery of 1,20,000 rupees\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"2012-10-10\"},\"events\":[],\"filing_date\":\"2016-05-03\",\"as_of_date\":\"2016-05-19\",\"missing_facts\":[]}\n",
+  "seconds": 12.5
+ },
+ "pj00615": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"application to set aside decree\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2021-05-10\"},\"events\":[],\"filing_date\":\"2022-06-05\",\"as_of_date\":\"2022-07-12\",\"missing_facts\":[]}\n",
+  "seconds": 11.8
+ },
+ "pj00618": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"90 days credit period expired\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"2020-08-27\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-10-31\",\"missing_facts\":[]}\n",
+  "seconds": 10.7
+ },
+ "pj00621": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"loan of 38 lakhs\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2015-01-09\"},\"events\":[],\"filing_date\":\"2018-07-24\",\"as_of_date\":\"2018-09-19\",\"missing_facts\":[]}\n",
+  "seconds": 11.0
+ },
+ "pj00624": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"Rs 38,00,000 suit against Rahul Iyer\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2019-05-11\"},\"events\":[{\"type\":\"certified_copy_applied\",\"date\":\"2019-05-18\",\"end_date\":\"2019-07-14\",\"note\":\"waiting for certified copy\"}],\"filing_date\":\"2019-09-27\",\"as_of_date\":\"2019-11-01\",\"missing_facts\":[]}\n",
+  "seconds": 16.7
+ },
+ "pj00627": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"appointment of arbitrator\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2019-05-06\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-02-09\",\"missing_facts\":[]}\n",
+  "seconds": 10.4
+ },
+ "pj00630": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"60\",\"claim\":\"recovery of loan\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2014-12-23\"},\"events\":[],\"filing_date\":\"2017-08-30\",\"as_of_date\":\"2017-10-09\",\"missing_facts\":[]}\n",
+  "seconds": 11.6
+ },
+ "pj00633": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of possession of property\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"null\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[\"date of possession becoming adverse\"]}\n",
+  "seconds": 11.3
+ },
+ "pj00636": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"work done and payment due\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2014-01-19\"},\"events\":[],\"filing_date\":\"2016-04-05\",\"as_of_date\":\"2016-04-09\",\"missing_facts\":[]}\n",
+  "seconds": 11.2
+ },
+ "pj00639": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"set aside ex parte decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2018-01-14\"},\"events\":[],\"filing_date\":\"2018-02-24\",\"as_of_date\":\"2018-04-07\",\"missing_facts\":[]}\n",
+  "seconds": 11.6
+ },
+ "pj00642": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"appointment of arbitrator\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2012-01-31\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2015-02-04\",\"missing_facts\":[]}\n",
+  "seconds": 10.2
+ },
+ "pj00645": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of Rs 85,000 loan\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2015-06-26\"},\"events\":[{\"type\":\"acknowledgment_unsigned_or_oral\",\"date\":\"2018-11-12\",\"end_date\":null,\"note\":\"admitted debt in writing\"},{\"type\":\"filing_date\",\"date\":\"2018-11-14\",\"end_date\":null,\"note\":\"case filed for recovery\"}],\"filing_date\":\"2018-11-14\",\"as_of_date\":\"2018-12-29\",\"missing_facts\":[]}\n",
+  "seconds": 18.4
+ },
+ "pj00648": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of Rs 12,40,000\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2012-04-12\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2014-08-21\",\"missing_facts\":[]}\n",
+  "seconds": 11.2
+ },
+ "pj00651": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"151\",\"claim\":\"set aside ex parte decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2025-12-16\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-01-26\",\"missing_facts\":[]}\n",
+  "seconds": 10.1
+ },
+ "pj00654": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"116(a)\",\"claim\":\"appointment of arbitrator\",\"start_event\":{\"type\":\"right_to_sue_accrued\",\"date\":\"2014-11-09\"},\"events\":[],\"filing_date\":\"2017-07-11\",\"as_of_date\":\"2017-08-09\",\"missing_facts\":[]}\n",
+  "seconds": 11.2
+ },
+ "pj00657": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"138\",\"claim\":\"recovery of goods on credit\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"2022-09-14\"},\"events\":[{\"type\":\"part_payment_without_written_record\",\"date\":\"2023-06-26\",\"end_date\":null,\"note\":\"cash payment without record\"}],\"filing_date\":\"2025-11-13\",\"as_of_date\":\"2025-11-24\",\"missing_facts\":[]}\n",
+  "seconds": 14.3
+ },
+ "pj00660": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"challenge judgment in District Court\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2023-03-25\"},\"events\":[],\"filing_date\":\"2023-05-17\",\"as_of_date\":\"2023-06-10\",\"missing_facts\":[]}\n",
+  "seconds": 10.7
+ },
+ "pj00663": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of goods value\",\"start_event\":{\"type\":\"goods_delivered\",\"date\":\"2021-04-01\"},\"events\":[],\"filing_date\":\"2025-08-09\",\"as_of_date\":\"2025-08-28\",\"missing_facts\":[]}\n",
+  "seconds": 10.8
+ },
+ "pj00666": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"loan of Rs 2,75,000\",\"start_event\":{\"type\":\"date_fixed_for_performance\",\"date\":\"2024-09-28\"},\"events\":[],\"filing_date\":\"2024-09-28\",\"as_of_date\":\"2024-10-03\",\"missing_facts\":[]}\n",
+  "seconds": 12.3
+ },
+ "pj00669": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against district court decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2024-02-19\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2024-04-27\",\"missing_facts\":[]}\n",
+  "seconds": 10.7
+ },
+ "pj00672": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"116\",\"claim\":\"set aside ex parte decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2016-05-05\"},\"events\":[],\"filing_date\":\"2016-06-02\",\"as_of_date\":\"2016-07-10\",\"missing_facts\":[]}\n",
+  "seconds": 12.2
+ },
+ "pj00675": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"650000 rupees\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2016-10-25\"},\"events\":[{\"type\":\"certified_copy_applied\",\"date\":\"2016-11-01\",\"end_date\":\"2016-11-14\",\"note\":\"applied for certified copy\"},{\"type\":\"certified_copy_applied\",\"date\":\"2017-02-07\",\"end_date\":null,\"note\":\"filed first appeal\"}],\"filing_date\":\"2016-11-01\",\"as_of_date\":\"2017-04-04\",\"missing_facts\":[]}\n",
+  "seconds": 19.9
+ },
+ "pj00678": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"return of advance payment\",\"start_event\":{\"type\":\"refusal_noticed\",\"date\":\"2023-10-16\"},\"events\":[],\"filing_date\":\"2026-10-14\",\"as_of_date\":\"2026-10-23\",\"missing_facts\":[]}\n",
+  "seconds": 10.9
+ },
+ "pj00681": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2022-10-15\"},\"events\":[],\"filing_date\":\"2022-12-18\",\"as_of_date\":\"2023-01-10\",\"missing_facts\":[]}\n",
+  "seconds": 10.7
+ },
+ "pj00684": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against civil judgment\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2026-01-22\"},\"events\":[{\"type\":\"certified_copy_applied\",\"date\":\"2026-02-10\",\"end_date\":\"2026-02-18\",\"note\":\"applied for certified copy\"},{\"type\":\"certified_copy_applied\",\"date\":\"2026-03-09\",\"end_date\":null,\"note\":\"filed appeal petition\"}],\"filing_date\":\"2026-03-09\",\"as_of_date\":\"2026-04-10\",\"missing_facts\":[]}\n",
+  "seconds": 19.3
+ },
+ "pj00687": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"loan of 38 lakhs with no written record\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2014-06-25\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2016-09-05\",\"missing_facts\":[\"exact date of loan made\"]}\n",
+  "seconds": 11.3
+ },
+ "pj00690": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of possession of land\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2026-11-12\"},\"events\":[],\"filing_date\":\"2026-11-12\",\"as_of_date\":\"2026-11-12\",\"missing_facts\":[]}\n",
+  "seconds": 12.2
+ },
+ "pj00693": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":null,\"claim\":\"seeking status of appeal case\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2022-01-07\"},\"events\":[],\"filing_date\":\"2022-07-22\",\"as_of_date\":\"2022-09-08\",\"missing_facts\":[]}\n",
+  "seconds": 11.2
+ },
+ "pj00696": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of loan\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"2022-09-01\"},\"events\":[{\"type\":\"part_payment_without_written_record\",\"date\":\"2024-01-20\",\"end_date\":null,\"note\":\"cash payment without receipt\"}],\"filing_date\":\"2025-09-06\",\"as_of_date\":\"2025-09-30\",\"missing_facts\":[]}\n",
+  "seconds": 15.4
+ },
+ "pj00699": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"45000 rupees debt recovery\",\"start_event\":{\"type\":\"goods_delivered\",\"date\":\"2012-06-03\"},\"events\":[],\"filing_date\":\"2015-02-11\",\"as_of_date\":\"2015-02-12\",\"missing_facts\":[]}\n",
+  "seconds": 11.7
+ },
+ "pj00702": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"38,00,000 rupees unpaid\",\"start_event\":{\"type\":\"goods_delivered\",\"date\":\"2015-08-05\"},\"events\":[],\"filing_date\":\"2018-01-21\",\"as_of_date\":\"2018-03-21\",\"missing_facts\":[]}\n",
+  "seconds": 12.2
+ },
+ "pj00705": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"sale of flat\",\"start_event\":{\"type\":\"date_fixed_for_performance\",\"date\":\"2015-07-08\"},\"events\":[{\"type\":\"prior_proceeding_wrong_court\",\"date\":\"2016-04-13\",\"end_date\":\"2016-11-05\",\"note\":\"case returned for lack of jurisdiction\"},{\"type\":\"prior_proceeding_wrong_court\",\"date\":\"2019-02-05\",\"end_date\":null,\"note\":\"case filed in correct court\"}],\"filing_date\":\"2019-02-05\",\"as_of_date\":\"2019-03-18\",\"missing_facts\":[]}\n",
+  "seconds": 19.8
+ },
+ "pj00708": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"116(a)\",\"claim\":\"recovery of 85,000 rupees rent\",\"start_event\":{\"type\":\"rent_became_due\",\"date\":\"2014-11-10\"},\"events\":[],\"filing_date\":\"2018-01-30\",\"as_of_date\":\"2018-03-19\",\"missing_facts\":[]}\n",
+  "seconds": 12.9
+ },
+ "pj00711": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"loan of 38 lakhs\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2022-03-17\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2025-06-30\",\"end_date\":null,\"note\":\"acknowledged debt\"}],\"filing_date\":null,\"as_of_date\":\"2025-07-16\",\"missing_facts\":[]}\n",
+  "seconds": 14.1
+ },
+ "pj00714": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"possession of property\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2010-03-09\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2024-03-30\",\"missing_facts\":[]}\n",
+  "seconds": 10.8
+ },
+ "pj00717": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"45,000 rupees loan repayment\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"null\"},\"events\":[],\"filing_date\":\"2018-12-29\",\"as_of_date\":\"2019-02-05\",\"missing_facts\":[\"loan_date\"]}\n",
+  "seconds": 11.7
+ },
+ "pj00720": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"126\",\"claim\":\"loan of 2,75,000 rupees\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2018-06-24\"},\"events\":[],\"filing_date\":\"2022-11-14\",\"as_of_date\":\"2023-01-03\",\"missing_facts\":[]}\n",
+  "seconds": 12.2
+ },
+ "pj00723": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"116(a)\",\"claim\":\"acknowledgment of rent debt\",\"start_event\":{\"type\":\"acknowledgment_signed\",\"date\":\"2017-12-17\"},\"events\":[],\"filing_date\":\"2023-07-19\",\"as_of_date\":\"2023-08-14\",\"missing_facts\":[]}\n",
+  "seconds": 11.3
+ },
+ "pj00726": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"loan recovery\",\"start_event\":{\"type\":\"loan_made\",\"date\":null},\"events\":[],\"filing_date\":\"2019-08-01\",\"as_of_date\":\"2019-08-24\",\"missing_facts\":[\"exact date loan was made\"]}\n",
+  "seconds": 10.3
+ },
+ "pj00729": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"60\",\"claim\":\"loan of 38 lakhs\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2024-08-29\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.1
+ },
+ "pj00732": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"possession of property\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":null},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-10-30\",\"missing_facts\":[\"exact date possession began\"]}\n",
+  "seconds": 10.1
+ },
+ "pj00735": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against district court decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2019-06-09\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2019-09-08\",\"missing_facts\":[]}\n",
+  "seconds": 11.0
+ },
+ "pj00738": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of deposit of Rs 45,000\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2018-08-25\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2023-10-06\",\"end_date\":null,\"note\":\"admitted debt in writing\"},{\"type\":\"filing_date\",\"date\":\"2023-10-20\",\"end_date\":null,\"note\":\"case filed for recovery\"}],\"filing_date\":\"2023-10-20\",\"as_of_date\":\"2023-12-06\",\"missing_facts\":[]}\n",
+  "seconds": 18.3
+ },
+ "pj00741": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"138\",\"claim\":\"recovery of 6,50,000 rupees\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"17-12-2023\"},\"events\":[{\"type\":\"part_payment_with_written_record\",\"date\":\"19-03-2025\",\"end_date\":null,\"note\":\"partial payment with receipt\"}],\"filing_date\":null,\"as_of_date\":\"11-12-2026\",\"missing_facts\":[]}\n",
+  "seconds": 14.7
+ },
+ "pj00744": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against erroneous decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2019-02-24\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2019-02-24\",\"missing_facts\":[\"decree_date\"]}\n",
+  "seconds": 10.6
+ },
+ "pj00747": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"loss of civil suit decree\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2023-09-13\"},\"events\":[],\"filing_date\":\"2023-11-12\",\"as_of_date\":\"2023-11-15\",\"missing_facts\":[]}\n",
+  "seconds": 10.6
+ },
+ "pj00750": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"ex parte decree set aside\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2025-05-27\"},\"events\":[],\"filing_date\":\"2025-06-06\",\"as_of_date\":\"2025-07-14\",\"missing_facts\":[]}\n",
+  "seconds": 11.0
+ },
+ "pj00753": {
+  "answer": "{\"proceeding\":\"application\",\"article\":null,\"claim\":\"set aside ex parte decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2025-09-24\"},\"events\":[],\"filing_date\":\"2025-10-23\",\"as_of_date\":\"2025-11-17\",\"missing_facts\":[]}\n",
+  "seconds": 10.4
+ },
+ "pj00756": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"recovery of loan\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2023-07-17\"},\"events\":[],\"filing_date\":\"2026-09-08\",\"as_of_date\":\"2026-11-06\",\"missing_facts\":[]}\n",
+  "seconds": 10.8
+ },
+ "pj00759": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"60\",\"claim\":\"loan on demand\",\"start_event\":{\"type\":\"loan_made\",\"date\":null},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2016-10-25\",\"missing_facts\":[\"exact date of loan delivery\"]}\n",
+  "seconds": 9.4
+ },
+ "pj00762": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"151\",\"claim\":\"set aside decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2021-09-12\"},\"events\":[],\"filing_date\":\"2022-06-10\",\"as_of_date\":\"2022-06-19\",\"missing_facts\":[]}\n",
+  "seconds": 11.9
+ },
+ "pj00765": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"set aside ex parte decree\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2017-02-28\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2017-03-25\",\"missing_facts\":[]}\n",
+  "seconds": 11.1
+ },
+ "pj00768": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"first appeal against decree\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2020-08-29\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2022-05-01\",\"missing_facts\":[]}\n",
+  "seconds": 10.1
+ },
+ "pj00771": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"payment for professional work\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2024-03-25\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.5
+ },
+ "pj00774": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"1,20,000 rupees for work done\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2021-09-19\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2025-02-15\",\"end_date\":null,\"note\":\"Debt acknowledged in writing\"}],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 14.6
+ },
+ "pj00777": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"set aside default judgment\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2022-10-29\"},\"events\":[],\"filing_date\":\"2022-11-21\",\"as_of_date\":\"2022-12-24\",\"missing_facts\":[]}\n",
+  "seconds": 11.5
+ },
+ "pj00780": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2017-04-02\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2017-07-02\",\"missing_facts\":[]}\n",
+  "seconds": 9.7
+ },
+ "pj00783": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of deposit\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2014-03-07\"},\"events\":[],\"filing_date\":\"2017-01-17\",\"as_of_date\":\"2017-03-12\",\"missing_facts\":[]}\n",
+  "seconds": 11.1
+ },
+ "pj00786": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"138\",\"claim\":\"recovery of loan\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2015-11-07\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2016-09-13\",\"end_date\":null,\"note\":\"admitted debt in letter\"},{\"type\":\"filing_date\",\"date\":\"2019-09-12\",\"end_date\":null,\"note\":\"case filed in court\"}],\"filing_date\":\"2019-09-12\",\"as_of_date\":\"2019-09-21\",\"missing_facts\":[]}\n",
+  "seconds": 17.4
+ },
+ "pj00789": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"116\",\"claim\":\"recovery of rent\",\"start_event\":{\"type\":\"rent_became_due\",\"date\":\"2015-06-01\"},\"events\":[],\"filing_date\":\"2019-06-22\",\"as_of_date\":\"2019-08-03\",\"missing_facts\":[]}\n",
+  "seconds": 11.7
+ },
+ "pj00792": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"loan of 6,50,000 without fixed date\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2013-03-10\"},\"events\":[],\"filing_date\":\"2015-07-18\",\"as_of_date\":\"2015-08-12\",\"missing_facts\":[]}\n",
+  "seconds": 11.8
+ },
+ "pj00795": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"set aside decree without notice\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2017-01-31\"},\"events\":[],\"filing_date\":\"2017-02-06\",\"as_of_date\":\"2017-03-14\",\"missing_facts\":[]}\n",
+  "seconds": 10.9
+ },
+ "pj00798": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of Rs 6,50,000\",\"start_event\":{\"type\":\"contract_broken\",\"date\":\"2025-05-04\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.8
+ },
+ "pj00801": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"rent arrears of 45000 rupees\",\"start_event\":{\"type\":\"rent_became_due\",\"date\":\"2019-08-12\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2024-03-09\",\"missing_facts\":[]}\n",
+  "seconds": 11.0
+ },
+ "pj00804": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"decree passed in absence\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2025-03-30\"},\"events\":[],\"filing_date\":\"2025-04-07\",\"as_of_date\":\"2025-04-07\",\"missing_facts\":[]}\n",
+  "seconds": 11.3
+ },
+ "pj00807": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of property and money\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2018-09-22\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.3
+ },
+ "pj00810": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"payment for work done\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2013-03-12\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2015-05-23\",\"missing_facts\":[]}\n",
+  "seconds": 9.4
+ },
+ "pj00813": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"possession of land\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2020-04-10\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.6
+ },
+ "pj00816": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"set aside ex parte decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2017-10-02\"},\"events\":[],\"filing_date\":\"2017-11-15\",\"as_of_date\":\"2017-12-01\",\"missing_facts\":[]}\n",
+  "seconds": 11.1
+ },
+ "pj00819": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of possession of land\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2015-11-01\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.4
+ },
+ "pj00822": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"138\",\"claim\":\"demand note for work done\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2022-11-06\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-01-17\",\"missing_facts\":[]}\n",
+  "seconds": 11.0
+ },
+ "pj00825": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"possession of land\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2013-07-09\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 12.2
+ },
+ "pj00828": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"loan of 38 lakhs not repaid\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2023-09-22\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-01-01\",\"missing_facts\":[]}\n",
+  "seconds": 11.8
+ },
+ "pj00831": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of 120000 rupees\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2024-11-03\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.6
+ },
+ "pj00834": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"85,000 rupees for goods delivered\",\"start_event\":{\"type\":\"goods_delivered\",\"date\":\"2022-12-30\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2024-01-22\",\"end_date\":null,\"note\":\"liability admitted in writing\"},{\"type\":\"filing_date\",\"date\":\"2026-01-01\",\"end_date\":null,\"note\":\"case filed by client\"}],\"filing_date\":\"2026-01-01\",\"as_of_date\":\"2026-01-25\",\"missing_facts\":[]}\n",
+  "seconds": 18.0
+ },
+ "pj00837": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of advance payment\",\"start_event\":{\"type\":\"date_fixed_for_performance\",\"date\":\"2012-05-30\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2015-06-04\",\"missing_facts\":[]}\n",
+  "seconds": 11.1
+ },
+ "pj00840": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of property\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2018-12-10\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.3
+ },
+ "pj00843": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"recovery of property\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2012-07-02\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.7
+ },
+ "pj00846": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"cancel fake deed\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2025-01-24\"},\"events\":[],\"filing_date\":\"2026-12-11\",\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.0
+ },
+ "pj00849": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"return of goods and compensation\",\"start_event\":{\"type\":\"contract_broken\",\"date\":\"2013-03-05\"},\"events\":[],\"filing_date\":\"2017-03-14\",\"as_of_date\":\"2017-04-03\",\"missing_facts\":[]}\n",
+  "seconds": 11.6
+ },
+ "pj00852": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"recovery of possession of property\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2022-07-10\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 11.2
+ },
+ "pj00855": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"loan recovery\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2023-06-23\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2026-08-17\",\"end_date\":null,\"note\":\"debt admitted in writing\"}],\"filing_date\":null,\"as_of_date\":\"2026-09-02\",\"missing_facts\":[]}\n",
+  "seconds": 13.4
+ },
+ "pj00858": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of ancestral house\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2014-11-22\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.7
+ },
+ "pj00861": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"refund of advance payment\",\"start_event\":{\"type\":\"refusal_noticed\",\"date\":\"2017-01-17\"},\"events\":[],\"filing_date\":\"2020-01-24\",\"as_of_date\":\"2020-03-18\",\"missing_facts\":[]}\n",
+  "seconds": 10.9
+ },
+ "pj00864": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"breach of contract for 2,75,000 rupees\",\"start_event\":{\"type\":\"contract_broken\",\"date\":\"2013-11-24\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2016-05-08\",\"missing_facts\":[]}\n",
+  "seconds": 11.3
+ },
+ "pj00867": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"recovery of loan\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2024-11-12\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-11-12\",\"missing_facts\":[]}\n",
+  "seconds": 9.7
+ },
+ "pj00870": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"loan of 1,20,000 not repaid\",\"start_event\":{\"type\":\"date_fixed_for_performance\",\"date\":\"2024-06-05\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.8
+ },
+ "pj00873": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"loan of Rs 12,40,000\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2012-11-01\"},\"events\":[],\"filing_date\":\"2015-10-30\",\"as_of_date\":\"2015-12-12\",\"missing_facts\":[]}\n",
+  "seconds": 11.4
+ },
+ "pj00876": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of 85,000 rupees\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2025-06-15\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.7
+ },
+ "pj00879": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of loan of 85000 rupees\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2022-11-17\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-11-22\",\"missing_facts\":[]}\n",
+  "seconds": 11.1
+ },
+ "pj00882": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"possession of vacant land\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2023-08-01\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-08-01\",\"missing_facts\":[\"exact date possession began\"]}\n",
+  "seconds": 11.1
+ },
+ "pj00885": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"disagreement with civil decree\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2026-04-15\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-07-11\",\"missing_facts\":[]}\n",
+  "seconds": 10.8
+ },
+ "pj00888": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"62\",\"claim\":\"loan of 45000\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2017-11-05\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2022-10-05\",\"end_date\":null,\"note\":\"admitted debt in letter\"}],\"filing_date\":null,\"as_of_date\":\"2026-09-13\",\"missing_facts\":[]}\n",
+  "seconds": 13.6
+ },
+ "pj00891": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against judgment\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2026-04-10\"},\"events\":[{\"type\":\"certified_copy_applied\",\"date\":\"2026-04-28\",\"end_date\":\"2026-05-06\",\"note\":\"applied for certified copy\"}],\"filing_date\":null,\"as_of_date\":\"2026-06-09\",\"missing_facts\":[]}\n",
+  "seconds": 14.9
+ },
+ "pj00894": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"cancel fraudulent deed\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2016-01-28\"},\"events\":[{\"type\":\"prior_proceeding_wrong_court\",\"date\":\"2016-05-14\",\"end_date\":\"2017-01-04\",\"note\":\"case returned for lack of jurisdiction\"}],\"filing_date\":\"2016-05-14\",\"as_of_date\":\"2020-07-09\",\"missing_facts\":[]}\n",
+  "seconds": 15.0
+ },
+ "pj00897": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"appeal against decree\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2024-11-24\"},\"events\":[],\"filing_date\":\"2025-02-16\",\"as_of_date\":\"2025-03-01\",\"missing_facts\":[]}\n",
+  "seconds": 10.8
+ }
+}

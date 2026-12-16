@@ -1,0 +1,178 @@
+{
+ "parisima-1927": {
+  "bench299": {
+   "n": 299,
+   "exact": 298,
+   "pct": 99.7,
+   "ci95": [
+    98.1,
+    99.9
+   ],
+   "dangerous": 0,
+   "guard_given": 259,
+   "guard_right": 259,
+   "guard_dangerous": 0
+  },
+  "hard300": {
+   "n": 300,
+   "exact": 224,
+   "pct": 74.7,
+   "ci95": [
+    69.5,
+    79.3
+   ],
+   "dangerous": 7,
+   "guard_given": 205,
+   "guard_right": 194,
+   "guard_dangerous": 2
+  },
+  "real23": {
+   "n": 23,
+   "valid_json": 23,
+   "verdict": 8,
+   "verdict_ci95": [
+    18.8,
+    55.1
+   ],
+   "last_day": 4,
+   "last_day_ci95": [
+    7.0,
+    37.1
+   ],
+   "article": 11,
+   "dangerous": 4,
+   "start_date": 14,
+   "filing_date": 22,
+   "guard_passed": 9,
+   "deadlines_given": 9,
+   "wrong_given": 5,
+   "dangerous_given": 2,
+   "court_stated_last_day_n": 8,
+   "matches_court_last_day": 2
+  }
+ },
+ "cand-hard-plus": {
+  "bench299": {
+   "n": 299,
+   "exact": 2,
+   "pct": 0.7,
+   "ci95": [
+    0.2,
+    2.4
+   ],
+   "dangerous": 0,
+   "guard_given": 3,
+   "guard_right": 2,
+   "guard_dangerous": 0,
+   "vs_control": {
+    "only_this_right": 0,
+    "only_control_right": 296,
+    "p": 1.5709099088952725e-89
+   }
+  },
+  "hard300": {
+   "n": 300,
+   "exact": 6,
+   "pct": 2.0,
+   "ci95": [
+    0.9,
+    4.3
+   ],
+   "dangerous": 2,
+   "guard_given": 4,
+   "guard_right": 3,
+   "guard_dangerous": 0,
+   "vs_control": {
+    "only_this_right": 2,
+    "only_control_right": 220,
+    "p": 7.345415124329314e-63
+   }
+  },
+  "real23": {
+   "n": 23,
+   "valid_json": 23,
+   "verdict": 0,
+   "verdict_ci95": [
+    0.0,
+    14.3
+   ],
+   "last_day": 0,
+   "last_day_ci95": [
+    0.0,
+    14.3
+   ],
+   "article": 3,
+   "dangerous": 1,
+   "start_date": 10,
+   "filing_date": 22,
+   "guard_passed": 1,
+   "deadlines_given": 1,
+   "wrong_given": 1,
+   "dangerous_given": 1,
+   "court_stated_last_day_n": 8,
+   "matches_court_last_day": 0
+  }
+ },
+ "cand-gated": {
+  "bench299": {
+   "n": 299,
+   "exact": 72,
+   "pct": 24.1,
+   "ci95": [
+    19.6,
+    29.2
+   ],
+   "dangerous": 16,
+   "guard_given": 62,
+   "guard_right": 61,
+   "guard_dangerous": 0,
+   "vs_control": {
+    "only_this_right": 0,
+    "only_control_right": 226,
+    "p": 1.8546030753437107e-68
+   }
+  },
+  "hard300": {
+   "n": 300,
+   "exact": 58,
+   "pct": 19.3,
+   "ci95": [
+    15.3,
+    24.2
+   ],
+   "dangerous": 14,
+   "guard_given": 54,
+   "guard_right": 45,
+   "guard_dangerous": 1,
+   "vs_control": {
+    "only_this_right": 10,
+    "only_control_right": 176,
+    "p": 2.3067768333608642e-40
+   }
+  },
+  "real23": {
+   "n": 23,
+   "valid_json": 23,
+   "verdict": 3,
+   "verdict_ci95": [
+    4.5,
+    32.1
+   ],
+   "last_day": 3,
+   "last_day_ci95": [
+    4.5,
+    32.1
+   ],
+   "article": 7,
+   "dangerous": 1,
+   "start_date": 13,
+   "filing_date": 22,
+   "guard_passed": 4,
+   "deadlines_given": 4,
+   "wrong_given": 1,
+   "dangerous_given": 1,
+   "court_stated_last_day_n": 8,
+   "matches_court_last_day": 1
+  }
+ }
+}

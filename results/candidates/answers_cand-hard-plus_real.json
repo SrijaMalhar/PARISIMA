@@ -1,0 +1,94 @@
+{
+ "R01": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"cancel sale deed and return land\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2009-07-02\"},\"events\":[],\"filing_date\":\"2014-12-15\",\"as_of_date\":\"2014-12-15\",\"missing_facts\":[]}\n",
+  "seconds": 13.0
+ },
+ "R04": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"refund of excess interest\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2000-07-01\"},\"events\":[],\"filing_date\":\"2005-02-23\",\"as_of_date\":\"2005-02-23\",\"missing_facts\":[]}\n",
+  "seconds": 10.8
+ },
+ "R05": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"15\",\"claim\":\"appointment of arbitrator\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2020-04-29\"},\"events\":[],\"filing_date\":\"2020-07-24\",\"as_of_date\":\"2020-07-24\",\"missing_facts\":[]}\n",
+  "seconds": 10.8
+ },
+ "R06": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"116(a)\",\"claim\":\"order sale in favour\",\"start_event\":{\"type\":\"date_fixed_for_performance\",\"date\":\"1990-01-16\"},\"events\":[],\"filing_date\":\"1993-09-06\",\"as_of_date\":\"1993-09-06\",\"missing_facts\":[]}\n",
+  "seconds": 10.8
+ },
+ "R07": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of loan\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"2016-02-16\"},\"events\":[],\"filing_date\":\"2016-02-16\",\"as_of_date\":\"2016-02-16\",\"missing_facts\":[]}\n",
+  "seconds": 10.8
+ },
+ "R08": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of Rs 10,25,130\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2022-06-24\"},\"events\":[],\"filing_date\":\"2025-05-22\",\"as_of_date\":\"2025-05-22\",\"missing_facts\":[]}\n",
+  "seconds": 11.9
+ },
+ "R09": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"60\",\"claim\":\"recovery of loan\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2016-11-18\"},\"events\":[],\"filing_date\":\"2020-10-05\",\"as_of_date\":\"2020-10-05\",\"missing_facts\":[]}\n",
+  "seconds": 10.5
+ },
+ "R10": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of loan\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2018-10-25\"},\"events\":[],\"filing_date\":\"2023-10-09\",\"as_of_date\":\"2023-10-09\",\"missing_facts\":[]}\n",
+  "seconds": 10.5
+ },
+ "R12": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"7\",\"claim\":\"application within time?\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"2011-07-08\"},\"events\":[],\"filing_date\":\"2018-03-21\",\"as_of_date\":\"2018-03-21\",\"missing_facts\":[]}\n",
+  "seconds": 10.1
+ },
+ "R13": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"7\",\"claim\":\"application within time\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2016-11-01\"},\"events\":[],\"filing_date\":\"2019-10-10\",\"as_of_date\":\"2019-10-10\",\"missing_facts\":[]}\n",
+  "seconds": 10.5
+ },
+ "R14": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"7\",\"claim\":\"insolvency application under Section 7\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2016-12-01\"},\"events\":[],\"filing_date\":\"2017-10-03\",\"as_of_date\":\"2017-10-03\",\"missing_facts\":[]}\n",
+  "seconds": 11.1
+ },
+ "R15": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"7\",\"claim\":\"petition under Section 7\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2017-07-21\"},\"events\":[],\"filing_date\":\"2017-07-21\",\"as_of_date\":\"2017-07-21\",\"missing_facts\":[]}\n",
+  "seconds": 11.0
+ },
+ "R16": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of work bill\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2023-03-14\"},\"events\":[{\"type\":\"work_done\",\"date\":\"2013-09-11\",\"end_date\":\"2013-09-20\",\"note\":\"work completed and measured\"},{\"type\":\"demand_made\",\"date\":\"2022-09-26\",\"end_date\":\"2022-09-26\",\"note\":\"demand letter sent\"}],\"filing_date\":\"2023-03-14\",\"as_of_date\":\"2023-03-14\",\"missing_facts\":[]}\n",
+  "seconds": 19.1
+ },
+ "R17": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"60\",\"claim\":\"recovery of loan\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"1999-11-15\"},\"events\":[],\"filing_date\":\"2005-10-06\",\"as_of_date\":\"2005-10-06\",\"missing_facts\":[]}\n",
+  "seconds": 10.4
+ },
+ "R18": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"60\",\"claim\":\"recovery of loan and interest\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"1994-12-10\"},\"events\":[{\"type\":\"part_payment_with_written_record\",\"date\":\"1996-01-04\",\"end_date\":null,\"note\":\"cheque for interest credited\"},{\"type\":\"legal_notice_sent\",\"date\":\"1998-12-17\",\"end_date\":null,\"note\":\"lawyer sent notice\"},{\"type\":\"suit_filed\",\"date\":\"1999-01-06\",\"end_date\":null,\"note\":\"suit filed for recovery\"}],\"filing_date\":\"1999-01-06\",\"as_of_date\":\"1999-01-06\",\"missing_facts\":[]}\n",
+  "seconds": 21.0
+ },
+ "R19": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"possession of land\",\"start_event\":{\"type\":\"right_to_sue_accrued\",\"date\":\"1982-12-14\"},\"events\":[],\"filing_date\":\"1982-12-14\",\"as_of_date\":\"1982-12-14\",\"missing_facts\":[]}\n",
+  "seconds": 11.5
+ },
+ "R20": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of dues for work done\",\"start_event\":{\"type\":\"work_done\",\"date\":\"1997-06-25\"},\"events\":[{\"type\":\"demand_made\",\"date\":\"1995-11-01\",\"end_date\":\"1999-01-22\",\"note\":\"repeated demands for payment\"},{\"type\":\"refusal_noticed\",\"date\":\"1999-01-22\",\"end_date\":null,\"note\":\"partial payment offer and refusal\"},{\"type\":\"demand_made\",\"date\":\"2002-01-09\",\"end_date\":null,\"note\":\"notice under Section 80 CPC\"},{\"type\":\"facts_first_known\",\"date\":\"2002-05-08\",\"end_date\":null,\"note\":\"filing of suit for recovery\"}],\"filing_date\":\"2002-05-08\",\"as_of_date\":\"2002-05-08\",\"missing_facts\":[]}\n",
+  "seconds": 25.5
+ },
+ "R21": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"balance of Rs 27,600\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2009-05-30\"},\"events\":[],\"filing_date\":\"2012-09-28\",\"as_of_date\":\"2012-09-28\",\"missing_facts\":[]}\n",
+  "seconds": 11.6
+ },
+ "R22": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"60\",\"claim\":\"recovery of loan\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2010-09-23\"},\"events\":[],\"filing_date\":\"2015-10-03\",\"as_of_date\":\"2015-10-03\",\"missing_facts\":[]}\n",
+  "seconds": 10.8
+ },
+ "R23": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"126\",\"claim\":\"balance of hire-purchase price\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"20.05.1984\"},\"events\":[],\"filing_date\":\"1988-05-25\",\"as_of_date\":\"1988-05-25\",\"missing_facts\":[]}\n",
+  "seconds": 11.3
+ },
+ "R24": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"incentive for cold rolled coils\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2020-01-23\"},\"events\":[],\"filing_date\":\"2021-03-15\",\"as_of_date\":\"2021-03-15\",\"missing_facts\":[]}\n",
+  "seconds": 11.4
+ },
+ "R25": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"return of security deposit\",\"start_event\":{\"type\":\"demand_made\",\"date\":\"2002-11-29\"},\"events\":[],\"filing_date\":\"2003-09-15\",\"as_of_date\":\"2003-09-15\",\"missing_facts\":[]}\n",
+  "seconds": 10.6
+ },
+ "R26": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116\",\"claim\":\"second appeal in time\",\"start_event\":{\"type\":\"knowledge_of_decree\",\"date\":\"2006-03-23\"},\"events\":[{\"type\":\"certified_copy_applied\",\"date\":\"2006-07-07\",\"end_date\":\"2006-07-14\",\"note\":\"applied for certified copy\"},{\"type\":\"certified_copy_applied\",\"date\":\"2006-08-08\",\"end_date\":null,\"note\":\"filed appeal with certified copy\"}],\"filing_date\":\"2006-08-08\",\"as_of_date\":\"2006-08-08\",\"missing_facts\":[]}\n",
+  "seconds": 19.1
+ }
+}

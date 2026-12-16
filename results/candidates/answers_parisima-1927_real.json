@@ -1,0 +1,94 @@
+{
+ "R01": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"54\",\"claim\":\"cancellation of sale deed\",\"start_event\":{\"type\":\"sale_deed_signed\",\"date\":\"2009-07-02\"},\"events\":[],\"filing_date\":\"2014-12-15\",\"as_of_date\":\"2014-12-15\",\"missing_facts\":[]}\n",
+  "seconds": 130.3
+ },
+ "R04": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"22\",\"claim\":\"cancellation of charges\",\"start_event\":{\"type\":\"refusal_noticed\",\"date\":\"2002-05-08\"},\"events\":[],\"filing_date\":\"2005-02-23\",\"as_of_date\":\"2005-02-23\",\"missing_facts\":[]}\n",
+  "seconds": 10.6
+ },
+ "R05": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"137\",\"claim\":\"application to appoint arbitrator\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2020-07-24\"},\"events\":[{\"type\":\"certified_copy_applied\",\"date\":\"2020-04-29\",\"end_date\":\"2020-06-09\",\"note\":\"applied to appoint arbitrator\"}],\"filing_date\":null,\"as_of_date\":\"2020-07-24\",\"missing_facts\":[]}\n",
+  "seconds": 14.8
+ },
+ "R06": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"54\",\"claim\":\"specific performance of agreement to sell\",\"start_event\":{\"type\":\"date_fixed_for_performance\",\"date\":\"1990-01-16\"},\"events\":[],\"filing_date\":\"1993-09-06\",\"as_of_date\":\"1993-09-06\",\"missing_facts\":[]}\n",
+  "seconds": 10.6
+ },
+ "R07": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"21\",\"claim\":\"recovery of loan payable on demand\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2003-11-01\"},\"events\":[{\"type\":\"part_payment_with_written_record\",\"date\":\"2009-02-25\",\"end_date\":null,\"note\":\"part payment with signed receipt\"}],\"filing_date\":\"2016-02-16\",\"as_of_date\":\"2016-02-16\",\"missing_facts\":[]}\n",
+  "seconds": 14.6
+ },
+ "R08": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"14\",\"claim\":\"unpaid price of goods sold on credit\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"2018-09-20\"},\"events\":[{\"type\":\"part_payment_with_written_record\",\"date\":\"2019-08-03\",\"end_date\":null,\"note\":\"part payment with signed receipt\"}],\"filing_date\":\"2025-05-22\",\"as_of_date\":\"2025-05-22\",\"missing_facts\":[]}\n",
+  "seconds": 14.6
+ },
+ "R09": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of loan with fixed repayment date\",\"start_event\":{\"type\":\"right_to_sue_accrued\",\"date\":\"2017-11-18\"},\"events\":[],\"filing_date\":\"2020-10-05\",\"as_of_date\":\"2020-10-05\",\"missing_facts\":[]}\n",
+  "seconds": 11.4
+ },
+ "R10": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"19\",\"claim\":\"recovery of loan payable on demand\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2018-10-25\"},\"events\":[{\"type\":\"demand_made\",\"date\":\"2023-07-12\",\"end_date\":null,\"note\":\"demand letter sent by post\"}],\"filing_date\":\"2023-10-09\",\"as_of_date\":\"2023-10-09\",\"missing_facts\":[]}\n",
+  "seconds": 14.2
+ },
+ "R12": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"113\",\"claim\":\"application to initiate insolvency\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2011-07-08\"},\"events\":[],\"filing_date\":\"2018-03-21\",\"as_of_date\":\"2018-03-21\",\"missing_facts\":[]}\n",
+  "seconds": 11.0
+ },
+ "R13": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"113\",\"claim\":\"application to CIRP\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2016-11-01\"},\"events\":[],\"filing_date\":\"2019-10-10\",\"as_of_date\":\"2019-10-10\",\"missing_facts\":[]}\n",
+  "seconds": 11.0
+ },
+ "R14": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"139\",\"claim\":\"application to initiate insolvency\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2016-12-01\"},\"events\":[],\"filing_date\":\"2017-10-03\",\"as_of_date\":\"2017-10-03\",\"missing_facts\":[]}\n",
+  "seconds": 11.2
+ },
+ "R15": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"23\",\"claim\":\"application to initiate insolvency\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2017-07-21\"},\"events\":[],\"filing_date\":\"2017-07-21\",\"as_of_date\":\"2017-07-21\",\"missing_facts\":[]}\n",
+  "seconds": 11.1
+ },
+ "R16": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"18\",\"claim\":\"unpaid charges for work done\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2013-09-11\"},\"events\":[],\"filing_date\":\"2023-03-14\",\"as_of_date\":\"2023-03-14\",\"missing_facts\":[]}\n",
+  "seconds": 10.7
+ },
+ "R17": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of loan with fixed repayment date\",\"start_event\":{\"type\":\"right_to_sue_accrued\",\"date\":\"2004-11-15\"},\"events\":[],\"filing_date\":\"2005-10-06\",\"as_of_date\":\"2005-10-06\",\"missing_facts\":[]}\n",
+  "seconds": 11.5
+ },
+ "R18": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of loan with fixed repayment date\",\"start_event\":{\"type\":\"right_to_sue_accrued\",\"date\":\"1995-12-10\"},\"events\":[{\"type\":\"part_payment_with_written_record\",\"date\":\"1996-01-04\",\"end_date\":null,\"note\":\"part payment with signed receipt\"}],\"filing_date\":\"1999-01-06\",\"as_of_date\":\"1999-01-06\",\"missing_facts\":[]}\n",
+  "seconds": 15.2
+ },
+ "R19": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"59\",\"claim\":\"cancellation of sale deed\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"1941-09-17\"},\"events\":[{\"type\":\"prior_proceeding_wrong_court\",\"date\":\"1959-05-27\",\"end_date\":\"1981-11-18\",\"note\":\"case disposed of in lower court\"}],\"filing_date\":\"1982-12-14\",\"as_of_date\":\"1982-12-14\",\"missing_facts\":[]}\n",
+  "seconds": 15.8
+ },
+ "R20": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"18\",\"claim\":\"unpaid charges for work done\",\"start_event\":{\"type\":\"work_done\",\"date\":\"1997-06-25\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"1999-01-22\",\"end_date\":null,\"note\":\"signed letter admitting the claim\"}],\"filing_date\":\"2002-05-08\",\"as_of_date\":\"2002-05-08\",\"missing_facts\":[]}\n",
+  "seconds": 14.2
+ },
+ "R21": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"18\",\"claim\":\"unpaid charges for work done\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2003-06-13\"},\"events\":[{\"type\":\"part_payment_with_written_record\",\"date\":\"2003-06-18\",\"end_date\":null,\"note\":\"part payment with signed receipt\"}],\"filing_date\":\"2012-09-28\",\"as_of_date\":\"2012-09-28\",\"missing_facts\":[]}\n",
+  "seconds": 14.6
+ },
+ "R22": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of loan with fixed repayment date\",\"start_event\":{\"type\":\"right_to_sue_accrued\",\"date\":\"2011-02-23\"},\"events\":[{\"type\":\"part_payment_without_written_record\",\"date\":\"2013-12-02\",\"end_date\":null,\"note\":\"bounced cheque\"}],\"filing_date\":\"2015-10-03\",\"as_of_date\":\"2015-10-03\",\"missing_facts\":[]}\n",
+  "seconds": 15.0
+ },
+ "R23": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"54\",\"claim\":\"arrears of rent\",\"start_event\":{\"type\":\"rent_became_due\",\"date\":\"1984-05-20\"},\"events\":[{\"type\":\"part_payment_without_written_record\",\"date\":\"1985-02-09\",\"end_date\":null,\"note\":\"possession of property sold\"}],\"filing_date\":\"1988-05-25\",\"as_of_date\":\"1988-05-25\",\"missing_facts\":[]}\n",
+  "seconds": 14.7
+ },
+ "R24": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"recovery of incentive payable\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2016-04-27\"},\"events\":[],\"filing_date\":\"2021-03-15\",\"as_of_date\":\"2021-03-15\",\"missing_facts\":[]}\n",
+  "seconds": 11.6
+ },
+ "R25": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"52\",\"claim\":\"return of security deposit\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"1999-01-21\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2001-03-07\",\"end_date\":null,\"note\":\"signed letter admitting the claim\"}],\"filing_date\":\"2003-09-15\",\"as_of_date\":\"2003-09-15\",\"missing_facts\":[]}\n",
+  "seconds": 14.5
+ },
+ "R26": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116(a)\",\"claim\":\"first appeal to High Court\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2006-03-23\"},\"events\":[{\"type\":\"certified_copy_applied\",\"date\":\"2006-07-07\",\"end_date\":\"2006-07-14\",\"note\":\"applied for certified copy of decree\"}],\"filing_date\":\"2006-08-08\",\"as_of_date\":\"2006-08-08\",\"missing_facts\":[]}\n",
+  "seconds": 15.6
+ }
+}
