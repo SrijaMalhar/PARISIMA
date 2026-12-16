@@ -52,7 +52,7 @@ def main():
         a = lambda tag: json.loads((folder / f"answers_{name}_{tag}.json").read_text(encoding="utf-8"))
         res = {}
         res["bench299"], hits[(name, "bench299")] = bench(test, gold3000, a("bench299"))
-        if hard is not None:
+        if hard is not None and (folder / f"answers_{name}_hard300.json").exists():
             res["hard300"], hits[(name, "hard300")] = bench(hard, {r["id"]: r for r in hard}, a("hard300"))
         res["real23"], _ = score_real(real, a("real"))
         out[name] = res
