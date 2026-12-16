@@ -2,15 +2,17 @@
 
 Launched 12 Dec 2026 on Adaption AutoScientist. Every run uses the same verified data (`indian_civil_case_extraction`, 1,390 rows, original completions, no augmentation), so the only thing that changes is the base model.
 
-| Base model | Size | Recipe AutoScientist proposed | Status at 02:00 IST, 13 Dec |
+| Base model | Size | Recipe AutoScientist chose | Outcome (final, 16 Dec) |
 |---|---|---|---|
-| Qwen3.5 2B | 2B | LoRA r16, 3 epochs | no trained model listed yet |
-| Qwen3.5 4B (PARISIMA reader) | 4B | LoRA r64, alpha 128 | done, released |
-| gpt-oss 20B | 20B | LoRA r4, 1 epoch | no trained model listed yet |
-| Llama 3.3 70B Instruct | 70B | LoRA r64, 5 epochs | no trained model listed yet |
-| gpt-oss 120B | 120B | LoRA r4, alpha 8, 1 epoch, lr 5e-5, q/v projections only | **done**: `adaption_gpt_oss_120b_indian_civil_case_extrac_e5dcc7b8` (finetune job 3aff2d66) |
+| Qwen3.5 2B | 2B | LoRA r 16, 3 epochs | **trained** (`a8879d9d`); exported to the `qwen3.5-2b` branch of the model repo |
+| Qwen3.5 4B (the PARISIMA readers) | 4B | LoRA r 64 for the 1,390 rows, r 32 for the 1,927 | **trained and released**: 94.3% and 99.7% exact last day |
+| Qwen3-4B-Base | 4B | LoRA r 32, 4 epochs | **trained** (`f624a128`), to separate the newer base model from the training data |
+| Gemma-3-4B | 4B | LoRA r 32, 4 epochs | **trained** (`4934ac9a`), another model family at the same size |
+| gpt-oss 20B | 20B | LoRA r 4, 1 epoch | never produced a model; dropped |
+| Llama 3.3 70B Instruct | 70B | LoRA r 64, 5 epochs | never produced a model; dropped |
+| gpt-oss 120B | 120B | LoRA r 4, alpha 8, 1 epoch, lr 5e-5, q/v projections only | **trained** (`e5dcc7b8`): `adaption_gpt_oss_120b_indian_civil_case_extrac_e5dcc7b8` |
 
-Only the 4B and 120B runs have produced a model so far. The 120B adapter cannot be scored on the free hardware used for every other number here (a 120B model does not fit a Kaggle T4 or a laptop), which is itself the point of the study: the 4B reader is the one a lawyer can run offline. If the other runs finish before the deadline they are added here; if they do not, this table says so rather than implying a result.
+Six runs produced a model; the 20B and 70B never did, and are reported as dropped rather than pending. The 120B adapter cannot be scored on the free hardware used for every other number here (a 120B model does not fit a Kaggle T4 or a laptop), which is itself the point of the study: the 4B reader is the one a lawyer can run offline. If the other runs finish before the deadline they are added here; if they do not, this table says so rather than implying a result.
 
 ## The question it answers
 
@@ -76,11 +78,16 @@ Both come from one Gemini-judged comparison on the dataset's own held-out rows. 
 
 ## Results as they arrive
 
-| Run | Data | Adaption win rate on the dataset (base → adapted) | Legal domain win rate |
-|---|---|---|---|
-| Qwen3.5 4B, r64 (`18f71f8a`, the released PARISIMA reader) | verified 1,390 rows | 11 → 89 | 40 → 70 |
-| Qwen3.5 4B, r64 (`6e8a386b`, 10-language) | 13,475 rows: the verified 1,927 rows plus their translations into Hindi, Bengali, Tamil, Gujarati, Punjabi and Urdu | 25 → 75 | 40 → 70 |
-| 120B (`e5dcc7b8`) | verified 1,390 rows | trained; scoring needs hardware beyond the free tier | |
-| 2B, 20B, 70B | verified 1,390 rows | no trained model listed at 02:00 IST, 13 Dec | |
+| Run | Base model | Data | Judged win rate | Scored on PARISIMA-Bench? |
+|---|---|---|---|---|
+| `18f71f8a`, the first released reader | Qwen3.5 4B, r 64 | verified 1,390 rows | 68.5% | Yes: 94.3% exact last day |
+| `743ff8f8`, the recommended reader | Qwen3.5 4B, r 32 | verified 1,927 rows | 65.9% | Yes: 99.7% exact last day |
+| `6e8a386b`, 10-language | Qwen3.5 4B, r 64 | 13,475 rows: the verified 1,927 rows plus their translations into Hindi, Bengali, Tamil, Gujarati, Punjabi and Urdu (Adaption shows this run as 25 before training against 75 after) | 75.1% | No, and not released: a translated row teaches the same facts in other words, so this was an experiment in coverage, not accuracy |
+| `a8879d9d` | Qwen3.5 **2B**, r 16 | verified 1,927 rows | 86.5% | Export on the `qwen3.5-2b` branch of the model repo |
+| `f624a128` | Qwen3-4B-**Base**, r 32 | verified 1,927 rows | 53.8% | No: the previous generation at the same size, trained to see how much of the gain comes from the newer base |
+| `4934ac9a` | **Gemma-3-4B**, r 32 | verified 1,927 rows | 100.0% | No. A perfect judged win rate on another model family is the clearest sign that this judge measures preference, not law |
+| `e5dcc7b8` | **120B** (gpt-oss), r 4 | verified 1,390 rows | 44.8% | No: scoring it needs hardware beyond the free tier, and the judge scored it below its own base |
+
+The win rate is Adaption's own judge on each dataset's held-out rows, with ties as half. Every one of these finished; none is pending. The full list, written straight from the Adaption API, is [`results/autoscientist_runs.md`](../results/autoscientist_runs.md).
 
 Adaption's win rate is a judge's preference, not the exact last day; earlier runs showed the two can disagree (the Adaptive Data rewrites scored higher with the judge while changing the legal article in 34% of rows). The exact-last-day score from the head-to-head notebook decides which reader is released.
