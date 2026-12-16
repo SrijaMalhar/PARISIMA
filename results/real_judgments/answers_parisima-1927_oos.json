@@ -1,0 +1,122 @@
+{
+ "O01": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"59\",\"claim\":\"cancellation of sale deed\",\"start_event\":{\"type\":\"refusal_noticed\",\"date\":\"2021-03-14\"},\"events\":[{\"type\":\"legal_disability\",\"date\":\"2021-03-14\",\"end_date\":\"2021-08-02\",\"note\":\"plaintiff was a minor\"}],\"filing_date\":null,\"as_of_date\":\"2021-09-19\",\"missing_facts\":[]}\n",
+  "seconds": 29.5
+ },
+ "O02": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"59\",\"claim\":\"specific performance of sale deed\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"1994-06-11\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2024-12-10\",\"missing_facts\":[]}\n",
+  "seconds": 19.9
+ },
+ "O03": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"123\",\"claim\":\"application to execute decree\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2015-02-07\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-01-10\",\"missing_facts\":[]}\n",
+  "seconds": 20.8
+ },
+ "O04": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"137\",\"claim\":\"setting aside arbitral award\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2024-10-21\"},\"events\":[{\"type\":\"certified_copy_applied\",\"date\":\"2024-10-21\",\"end_date\":\"2024-10-28\",\"note\":\"applied for certified copy of award\"}],\"filing_date\":null,\"as_of_date\":\"2024-10-28\",\"missing_facts\":[]}\n",
+  "seconds": 29.4
+ },
+ "O05": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"22\",\"claim\":\"possession of cheque deposited\",\"start_event\":{\"type\":\"right_to_sue_accrued\",\"date\":\"2025-09-03\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-09-14\",\"missing_facts\":[]}\n",
+  "seconds": 20.9
+ },
+ "O06": {
+  "answer": "{\"proceeding\":\"complaint\",\"article\":\"54\",\"claim\":\"compensation for defective goods\",\"start_event\":{\"type\":\"refusal_noticed\",\"date\":\"2025-02-15\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-02-15\",\"missing_facts\":[]}\n",
+  "seconds": 21.6
+ },
+ "O07": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"137\",\"claim\":\"setting aside sealing of property\",\"start_event\":{\"type\":\"refusal_noticed\",\"date\":\"2026-06-05\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-06-05\",\"missing_facts\":[]}\n",
+  "seconds": 22.1
+ },
+ "O08": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"119\",\"claim\":\"application to administrative tribunal\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2025-04-30\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-04-30\",\"missing_facts\":[]}\n",
+  "seconds": 21.9
+ },
+ "O09": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"61\",\"claim\":\"partition of property on title\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":null},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-01-15\",\"missing_facts\":[\"exact date: facts first known\"]}\n",
+  "seconds": 21.6
+ },
+ "O10": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"59\",\"claim\":\"return of property deposited\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"2023-12-08\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2024-01-15\",\"missing_facts\":[]}\n",
+  "seconds": 21.6
+ },
+ "O11": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"55\",\"claim\":\"cancellation of marriage\",\"start_event\":{\"type\":\"refusal_noticed\",\"date\":\"2024-02-02\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2024-02-02\",\"missing_facts\":[]}\n",
+  "seconds": 18.4
+ },
+ "O12": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"51\",\"claim\":\"compensation for damage to property\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2025-07-17\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-07-17\",\"missing_facts\":[]}\n",
+  "seconds": 20.1
+ },
+ "O13": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"59\",\"claim\":\"compensation for personal injury\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2026-03-23\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-03-23\",\"missing_facts\":[]}\n",
+  "seconds": 20.6
+ },
+ "O14": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"57\",\"claim\":\"application for probate of will\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":\"2022-08-30\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2024-12-18\",\"missing_facts\":[]}\n",
+  "seconds": 19.4
+ },
+ "O15": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"139\",\"claim\":\"application to appoint administrator\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2023-05-15\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2023-05-15\",\"missing_facts\":[]}\n",
+  "seconds": 18.4
+ },
+ "O16": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"52\",\"claim\":\"possession of property on title\",\"start_event\":{\"type\":\"rent_became_due\",\"date\":null},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2024-12-10\",\"missing_facts\":[\"exact date: rent became due\"]}\n",
+  "seconds": 18.5
+ },
+ "O17": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116(a)\",\"claim\":\"first appeal to district court\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2025-09-09\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-09-09\",\"missing_facts\":[]}\n",
+  "seconds": 19.9
+ },
+ "O18": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116(b)\",\"claim\":\"application to set aside ex parte decree\",\"start_event\":{\"type\":\"decree_date\",\"date\":null},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2024-12-10\",\"missing_facts\":[\"exact date: decree date\"]}\n",
+  "seconds": 21.1
+ },
+ "O19": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"123\",\"claim\":\"application to set aside decree\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2026-01-12\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-01-12\",\"missing_facts\":[]}\n",
+  "seconds": 21.1
+ },
+ "O20": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"59\",\"claim\":\"cancellation of sale deed\",\"start_event\":{\"type\":\"contract_broken\",\"date\":null},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-01-15\",\"missing_facts\":[\"exact date: contract broken\"]}\n",
+  "seconds": 20.0
+ },
+ "O21": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"59\",\"claim\":\"cancellation of sale deed\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":null},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-04-04\",\"missing_facts\":[\"exact date: facts first known\"]}\n",
+  "seconds": 20.4
+ },
+ "O22": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"137\",\"claim\":\"application to strike off case\",\"start_event\":{\"type\":\"refusal_noticed\",\"date\":\"2025-02-26\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-02-26\",\"missing_facts\":[]}\n",
+  "seconds": 21.9
+ },
+ "O23": {
+  "answer": "{\"proceeding\":\"appeal\",\"article\":\"116(a)\",\"claim\":\"first appeal to High Court\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2025-08-18\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-08-18\",\"missing_facts\":[]}\n",
+  "seconds": 21.3
+ },
+ "O24": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"65\",\"claim\":\"injunction to stop work\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2026-12-01\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-12-01\",\"missing_facts\":[]}\n",
+  "seconds": 21.9
+ },
+ "O25": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"59\",\"claim\":\"cancellation of sale deed\",\"start_event\":{\"type\":\"contract_broken\",\"date\":\"2018-02-22\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-12-10\",\"missing_facts\":[]}\n",
+  "seconds": 20.5
+ },
+ "O26": {
+  "answer": "{\"proceeding\":\"suit\",\"article\":\"59\",\"claim\":\"setting aside sale of property\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":null},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-12-10\",\"missing_facts\":[\"exact date: facts first known\"]}\n",
+  "seconds": 18.7
+ },
+ "O27": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"137\",\"claim\":\"application for succession certificate\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2026-04-19\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2026-04-19\",\"missing_facts\":[]}\n",
+  "seconds": 24.4
+ },
+ "O28": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"123\",\"claim\":\"application to caveat suit\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":null},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2024-12-10\",\"missing_facts\":[\"exact date: right to apply accrued\"]}\n",
+  "seconds": 22.1
+ },
+ "O29": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"113\",\"claim\":\"application to court for enhancement\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2025-07-07\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-07-07\",\"missing_facts\":[]}\n",
+  "seconds": 21.2
+ },
+ "O30": {
+  "answer": "{\"proceeding\":\"application\",\"article\":\"54\",\"claim\":\"application to court\",\"start_event\":{\"type\":\"date_fixed_for_performance\",\"date\":\"2024-12-01\"},\"events\":[],\"filing_date\":null,\"as_of_date\":\"2025-01-15\",\"missing_facts\":[]}\n",
+  "seconds": 20.0
+ }
+}

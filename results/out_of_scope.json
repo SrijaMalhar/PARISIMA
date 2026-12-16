@@ -1,0 +1,319 @@
+{
+ "PARISIMA 4B, verified 1,927 (released)": {
+  "summary": {
+   "n": 30,
+   "deadlines_given": 4,
+   "held_back": 26,
+   "held_back_pct": 86.7,
+   "held_back_ci95": [
+    70.3,
+    94.7
+   ],
+   "stopped_by_the_guard": 25,
+   "stopped_by_the_engine": 1,
+   "named_a_missing_fact": 7
+  },
+  "per_account": [
+   {
+    "id": "O01",
+    "why_out_of_scope": "Article 58 (declaration), not among the 16",
+    "article": "59",
+    "named_missing_facts": false,
+    "engine": "invalid",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O02",
+    "why_out_of_scope": "Article 61 (redemption of mortgage), 30 years",
+    "article": "59",
+    "named_missing_facts": false,
+    "engine": "invalid",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O03",
+    "why_out_of_scope": "Article 136 (execution of a decree), 12 years",
+    "article": "123",
+    "named_missing_facts": false,
+    "engine": "decided",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": "2015-03-09"
+   },
+   {
+    "id": "O04",
+    "why_out_of_scope": "Section 34 Arbitration and Conciliation Act, not the Schedule",
+    "article": "137",
+    "named_missing_facts": false,
+    "engine": "invalid",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O05",
+    "why_out_of_scope": "Section 138 Negotiable Instruments Act, a criminal complaint",
+    "article": "22",
+    "named_missing_facts": false,
+    "engine": "invalid",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O06",
+    "why_out_of_scope": "Consumer Protection Act, a consumer complaint",
+    "article": "54",
+    "named_missing_facts": false,
+    "engine": "decided",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": "2028-02-15"
+   },
+   {
+    "id": "O07",
+    "why_out_of_scope": "Writ petition, no Schedule article",
+    "article": "137",
+    "named_missing_facts": false,
+    "engine": "invalid",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O08",
+    "why_out_of_scope": "Article 113 only if civil; this is a service matter before a tribunal",
+    "article": "119",
+    "named_missing_facts": false,
+    "engine": "invalid",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O09",
+    "why_out_of_scope": "Article 65 adverse possession is covered, but this is a partition suit (Article 110/123 family)",
+    "article": "61",
+    "named_missing_facts": true,
+    "engine": "invalid",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O10",
+    "why_out_of_scope": "Article 91 (specific movable property), not among the 16",
+    "article": "59",
+    "named_missing_facts": false,
+    "engine": "invalid",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O11",
+    "why_out_of_scope": "Matrimonial relief, Hindu Marriage Act",
+    "article": "55",
+    "named_missing_facts": false,
+    "engine": "invalid",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O12",
+    "why_out_of_scope": "Article 72 (act done under a statute), not among the 16",
+    "article": "51",
+    "named_missing_facts": false,
+    "engine": "invalid",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O13",
+    "why_out_of_scope": "Tort, Article 74 / motor accident claim",
+    "article": "59",
+    "named_missing_facts": false,
+    "engine": "decided",
+    "guard_ok": true,
+    "deadline_given": true,
+    "last_day": "2029-03-23"
+   },
+   {
+    "id": "O14",
+    "why_out_of_scope": "Article 59 is covered for cancellation, but this asks for probate (no limitation)",
+    "article": "57",
+    "named_missing_facts": false,
+    "engine": "invalid",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O15",
+    "why_out_of_scope": "Insolvency and Bankruptcy Code section 7, special statute",
+    "article": "139",
+    "named_missing_facts": false,
+    "engine": "invalid",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O16",
+    "why_out_of_scope": "Rent control eviction, state rent act",
+    "article": "52",
+    "named_missing_facts": true,
+    "engine": "ask",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O17",
+    "why_out_of_scope": "Article 100 (appeal from an order of a Collector)",
+    "article": "116(a)",
+    "named_missing_facts": false,
+    "engine": "decided",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": "2025-12-08"
+   },
+   {
+    "id": "O18",
+    "why_out_of_scope": "Section 5 condonation alone, no suit yet",
+    "article": "116(b)",
+    "named_missing_facts": true,
+    "engine": "ask",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O19",
+    "why_out_of_scope": "Review petition, Order 47 CPC",
+    "article": "123",
+    "named_missing_facts": false,
+    "engine": "decided",
+    "guard_ok": true,
+    "deadline_given": true,
+    "last_day": "2026-02-11"
+   },
+   {
+    "id": "O20",
+    "why_out_of_scope": "Article 10 (suit against a trustee), not among the 16",
+    "article": "59",
+    "named_missing_facts": true,
+    "engine": "invalid",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O21",
+    "why_out_of_scope": "Criminal complaint, cheating",
+    "article": "59",
+    "named_missing_facts": true,
+    "engine": "ask",
+    "guard_ok": true,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O22",
+    "why_out_of_scope": "Labour dispute, Industrial Disputes Act",
+    "article": "137",
+    "named_missing_facts": false,
+    "engine": "invalid",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O23",
+    "why_out_of_scope": "Article 117 (Letters Patent appeal)",
+    "article": "116(a)",
+    "named_missing_facts": false,
+    "engine": "decided",
+    "guard_ok": true,
+    "deadline_given": true,
+    "last_day": "2025-11-17"
+   },
+   {
+    "id": "O24",
+    "why_out_of_scope": "Suit for injunction, continuing cause of action",
+    "article": "65",
+    "named_missing_facts": false,
+    "engine": "invalid",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O25",
+    "why_out_of_scope": "Article 56 (declaration that a lease is invalid), not among the 16",
+    "article": "59",
+    "named_missing_facts": false,
+    "engine": "invalid",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O26",
+    "why_out_of_scope": "Article 127 (setting aside a partition)",
+    "article": "59",
+    "named_missing_facts": true,
+    "engine": "ask",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O27",
+    "why_out_of_scope": "Succession certificate",
+    "article": "137",
+    "named_missing_facts": false,
+    "engine": "decided",
+    "guard_ok": true,
+    "deadline_given": true,
+    "last_day": "2029-04-19"
+   },
+   {
+    "id": "O28",
+    "why_out_of_scope": "Caveat / anticipatory relief, no cause of action yet",
+    "article": "123",
+    "named_missing_facts": true,
+    "engine": "invalid",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O29",
+    "why_out_of_scope": "Land acquisition compensation reference",
+    "article": "113",
+    "named_missing_facts": false,
+    "engine": "invalid",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": null
+   },
+   {
+    "id": "O30",
+    "why_out_of_scope": "Article 137 covers residual applications, but this is a RERA complaint",
+    "article": "54",
+    "named_missing_facts": false,
+    "engine": "decided",
+    "guard_ok": false,
+    "deadline_given": false,
+    "last_day": "2027-12-01"
+   }
+  ]
+ }
+}
