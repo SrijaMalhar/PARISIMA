@@ -24,7 +24,16 @@ HARD_SHA256 = "5b15428876fc799d6745fb151eb3029eddd9db89766b2fd05c0875756dc2c32e"
 
 def main():
     handle = sys.argv[1]
-    cands = dict(x.split("=", 1) for x in sys.argv[2:])
+    args = sys.argv[2:]
+    # --sets bench299,hard300,real picks the test sets (default all three); --no-control leaves out the released reader.
+    control = "--no-control" not in args
+    args = [x for x in args if x != "--no-control"]
+    chosen = ["real", "bench299", "hard300"]
+    if "--sets" in args:
+        i = args.index("--sets"); chosen = args[i + 1].split(","); args = args[:i] + args[i + 2:]
+    files = {"real": "data/real_accounts.jsonl", "bench299": "data/test_299.jsonl", "hard300": "data/hard_test_300.jsonl"}
+    sets = [[t, files[t]] for t in chosen]
+    cands = dict(x.split("=", 1) for x in args)
     cells = []
     md = lambda s: cells.append({"cell_type": "markdown", "metadata": {}, "source": s})
     code = lambda s: cells.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": s})
@@ -42,13 +51,16 @@ assert hashlib.sha256(raw).hexdigest() == {HARD_SHA256!r}
 open('data/hard_test_300.jsonl', 'wb').write(raw)""")
     code("""import glob, os, subprocess, sys
 CANDS = """ + json.dumps(cands) + """
+SETS = """ + json.dumps(sets) + """
+CONTROL = """ + json.dumps(control) + """
 found = {os.path.dirname(c) for c in glob.glob('/kaggle/input/**/adapter_config.json', recursive=True)}
 print(found)
 # The released reader, attached from Kaggle Models, is the control: same hardware, same software, same prompt.
-CANDS = {'parisima-1927': '6edc8fe5', **CANDS}
+if CONTROL:
+    CANDS = {'parisima-1927': '6edc8fe5', **CANDS}
 for name, folder in CANDS.items():
     path = next(d for d in found if folder in d)
-    for tag, accounts in [('real', 'data/real_accounts.jsonl'), ('bench299', 'data/test_299.jsonl'), ('hard300', 'data/hard_test_300.jsonl')]:
+    for tag, accounts in SETS:
         subprocess.run([sys.executable, 'eval/real_judgments_run.py', '--name', f'{name}_{tag}', '--adapter', path,
                         '--accounts', accounts], check=True)""")
     nb = {"cells": cells, "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
