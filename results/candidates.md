@@ -1,5 +1,16 @@
 # Candidate readers against the released one
 
+Two datasets were built to try to beat the released 1,927-row reader, and trained with Adaption AutoScientist on 15 and 16 Dec 2026:
+
+- **hard-plus**: the 1,927 verified rows plus 993 harder ones (2 to 4 legally inert distractor dates, month-only mentions, missing start dates), 2,920 rows in all.
+- **gated**: the same 1,927 rows with Adaption's Adaptive Data rewrites kept only where the Reckoner confirms the rewrite changed neither the article nor the outcome.
+
+**Round 1, with AutoScientist's own hyperparameter search (`cand-*`).** Its judge scored the two readers 77.8% and 83.7% against the base model, and both collapsed on the real measure: 0.7% and 24.1% exact last day on the 299 held-out cases. The search had chosen 1 epoch at a learning rate of 1e-5 with LoRA r 16 for both, against 3 epochs at 1e-4 with r 32 for the released reader, so both were undertrained: they write valid JSON but pick the wrong Schedule article. Neither was released. This is the Adaptive Data lesson again: a judged win rate is a preference, not legal accuracy.
+
+**Round 2, with the released reader's recipe (`cand2-*`).** Retrained on the same two datasets at 3 epochs, learning rate 1e-4, LoRA r 32. Both became usable, and both are still behind the released reader where it counts: on the 299 cases, 15 cases only the released reader gets right against 1 for the hard-trained candidate (exact McNemar p = 0.00052), and 29 against 0 for the gated one (p = 3.7e-09). Neither was released.
+
+The hard-trained candidate is the interesting one. On the 23 accounts written from real judgments it agrees with the court in 11 of 23 against the released reader's 8, and gives the exact last day in 7 against 4. With 23 accounts that is not significant (5 cases only it gets right, 2 the other way, p = 0.45), so it is a lead worth following, not a result: training on harder accounts appears to trade synthetic-benchmark accuracy for real legal prose, and the way to settle it is more real accounts, not more training. The Hard-set run for the round-2 pair was not completed, and the decision does not turn on it: a reader significantly worse on the held-out benchmark is not a replacement whatever it scores there. The notebook that runs it is in the repo (`eval/parisima_candidates_kaggle.ipynb`, `--sets hard300`).
+
 Same prompt, greedy decoding, Kaggle T4 for every row (`eval/parisima_candidates_kaggle.ipynb`), scored by `eval/score_candidates.py`.
 
 | Reader | Bench 299 exact | 95% interval | Hard 300 exact | 95% interval | Guard on Hard: given / right | Real 23: verdict | Real 23: exact |

@@ -3,7 +3,7 @@
   python eval/score_candidates.py <answers folder> parisima-1927 cand-a cand-b ...
 The first name is the control. For PARISIMA-Bench (299) and Hard (300): exact last day with a Wilson 95% interval,
 dangerous errors, the grounding guard (deadlines given, how many right), and an exact McNemar test against the control.
-For the 23 real-judgment accounts: the same scorer as results/real_judgments.md. Writes results/candidates.json and .md.
+For the 23 real-judgment accounts: the same scorer as results/real_judgments.md. Writes results/candidates.json and results/candidates_table.md; the write-up in results/candidates.md is kept by hand.
 """
 import json, sys
 from math import comb
@@ -79,7 +79,7 @@ def main():
             v = r.get(tag, {}).get("vs_control")
             if v:
                 L.append(f"- {name}, {tag}: {v['only_this_right']} only this one, {v['only_control_right']} only the released reader, p = {v['p']:.2g}")
-    (ROOT / "results/candidates.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (ROOT / "results/candidates_table.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 
 
