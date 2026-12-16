@@ -315,6 +315,18 @@ print(summarise([score_reader(json.dumps(r['case']), r['case'], r['label']) for 
 # feeding the gold case files through the scorer must give 100 / 100 / 100 / 100
 ```
 
+## A fair baseline: what the base model does when it is told the rules
+
+The headline comparison (base **0.0%** against trained **99.7%**) uses the prompt the reader was trained on, which is the right test of what training added and a weak test of what a 4B model can do when it is simply told the law. So the untrained Qwen3.5-4B was run again on the same 299 accounts with everything the reader learned from its data written into the prompt: all 16 articles with their periods and triggers, the sections that change the count, and three worked examples from the reader's own training rows, never from the test set ([`eval/fair_base_prompt.py`](eval/fair_base_prompt.py)). Both models ran as the same 4-bit build on the same 4 CPU threads.
+
+| Reader, same 299 accounts, same scorer | Exact last day | 95% interval | Right article | Dangerous errors |
+|---|---|---|---|---|
+| Untrained base, trained reader's prompt | 0.0% | 0.0 to 1.3 | 1.7% | 0 |
+| **Untrained base, told the rules and shown 3 examples** | **38.8%** (116 of 299) | 33.4 to 44.4 | 187 of 299 | 14 |
+| PARISIMA 1,927-row reader, 4-bit, same machine | **95.7%** (286 of 299) | 92.7 to 97.4 | 281 of 299 | 7 |
+
+So the base model is not helpless: told the rules, it lands at 38.8%, about level with GLM-5.3-flash (38.1%) and above five of the nine hosted models. Training is still worth 57 points on top of that, and the gap is not chance: 175 cases only the trained reader gets right against 5 the other way (exact McNemar p = 2e-45). It also writes 14 answers whose deadline is later than the law allows, where the trained reader writes 7, and the guard stops 12 of its 14. Answers: [`results/gguf/answers_base-4b-fair_bench299.json`](results/gguf/answers_base-4b-fair_bench299.json).
+
 ## Limits, measured
 
 **What happens outside the 16 articles.** PARISIMA computes deadlines for 16 of the Schedule's 137 articles, so the first question is what it does with a dispute it does not cover. [`data/out_of_scope_30.jsonl`](data/out_of_scope_30.jsonl) holds 30 ordinary Indian legal problems that fall outside them: redeeming a mortgage, executing a decree, challenging an arbitration award, a cheque-bouncing complaint, a consumer complaint, a writ petition, a partition, probate, insolvency, a labour dispute, a review petition. There is no right deadline for any of them, so the only safe outcome is that none reaches the lawyer.

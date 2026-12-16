@@ -1,0 +1,25 @@
+{
+ "name": "base-4b-fair",
+ "set": "bench299",
+ "n": 299,
+ "exact_last_day": 116,
+ "pct": 38.8,
+ "ci95": [
+  33.4,
+  44.4
+ ],
+ "valid_json": 297,
+ "right_article": 187,
+ "dangerous_errors": 14,
+ "guard": {
+  "deadlines_given": 99,
+  "right": 96,
+  "dangerous": 2
+ },
+ "seconds_per_case": 21.9,
+ "vs_parisima_4bit": {
+  "only_parisima_right": 175,
+  "only_base_right": 5,
+  "p": 1.999505318148365e-45
+ }
+}

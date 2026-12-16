@@ -1,0 +1,1198 @@
+{
+ "pj00000": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of loan\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2025-05-11\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2025-05-11\", \"end_date\": null, \"note\": \"loan due date passed\"}, {\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2025-05-11\", \"end_date\": null, \"note\": \"verbal promise to pay\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 49.3
+ },
+ "pj00003": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2013-12-14\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2017-02-11\", \"end_date\": null, \"note\": \"filing date of suit\"}], \"filing_date\": \"2017-02-11\", \"as_of_date\": \"2017-03-29\", \"missing_facts\": []}",
+  "seconds": 39.0
+ },
+ "pj00006": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2024-05-18\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2025-07-26\", \"end_date\": null, \"note\": \"signed acknowledgment of debt\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 25.4
+ },
+ "pj00009": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"55\", \"claim\": \"recovery of contract money\", \"start_event\": {\"type\": \"contract_broken\", \"date\": \"2014-04-24\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2014-04-24\", \"end_date\": null, \"note\": \"contract breached and work stopped\"}, {\"type\": \"demand_made\", \"date\": \"2014-04-24\", \"end_date\": null, \"note\": \"attempted to collect money\"}], \"filing_date\": null, \"as_of_date\": \"2018-05-08\", \"missing_facts\": [\"date of demand made\", \"date of refusal noticed\"]}",
+  "seconds": 31.6
+ },
+ "pj00012": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2021-10-01\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2021-10-08\", \"end_date\": \"2021-11-30\", \"note\": \"applied for certified copy of decree\"}, {\"type\": \"filing\", \"date\": \"2022-07-11\", \"end_date\": null, \"note\": \"filed appeal in higher court\"}], \"filing_date\": \"2022-07-11\", \"as_of_date\": \"2022-08-13\", \"missing_facts\": []}",
+  "seconds": 29.2
+ },
+ "pj00015": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of advance payment\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2019-01-30\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2024-01-24\", \"missing_facts\": [\"filing_date\"]}",
+  "seconds": 14.8
+ },
+ "pj00018": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of loan with fixed repayment date\", \"start_event\": {\"type\": \"date_fixed_for_performance\", \"date\": \"2020-01-21\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2020-01-21\", \"end_date\": null, \"note\": \"fixed repayment date passed\"}, {\"type\": \"filing_date\", \"date\": \"2024-03-19\", \"end_date\": null, \"note\": \"case filed at court\"}], \"filing_date\": \"2024-03-19\", \"as_of_date\": \"2024-05-04\", \"missing_facts\": []}",
+  "seconds": 26.1
+ },
+ "pj00021": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"set aside decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2020-03-02\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2022-06-04\", \"end_date\": null, \"note\": \"applied to set aside decree\"}], \"filing_date\": \"2022-06-04\", \"as_of_date\": \"2022-07-20\", \"missing_facts\": []}",
+  "seconds": 19.1
+ },
+ "pj00024": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"55\", \"claim\": \"recovery of Rs 85,000\", \"start_event\": {\"type\": \"contract_broken\", \"date\": \"2016-03-27\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2019-03-14\", \"end_date\": null, \"note\": \"case filed for recovery\"}], \"filing_date\": \"2019-03-14\", \"as_of_date\": \"2019-04-28\", \"missing_facts\": []}",
+  "seconds": 22.4
+ },
+ "pj00027": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2019-04-15\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2019-05-15\", \"end_date\": null, \"note\": \"applied for certified copy of decree\"}, {\"type\": \"legal_disability\", \"date\": \"2019-05-15\", \"end_date\": \"2019-05-15\", \"note\": \"client fled after decree\"}], \"filing_date\": \"2019-05-15\", \"as_of_date\": \"2019-07-04\", \"missing_facts\": []}",
+  "seconds": 28.6
+ },
+ "pj00030": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of possession of land\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2010-02-09\"}, \"events\": [{\"type\": \"legal_disability\", \"date\": \"2010-02-09\", \"end_date\": \"2011-01-06\", \"note\": \"minor at time of adverse possession\"}, {\"type\": \"possession_became_adverse\", \"date\": \"2011-01-06\", \"end_date\": null, \"note\": \"adverse possession continued after majority\"}, {\"type\": \"filing_date\", \"date\": \"2023-03-04\", \"end_date\": null, \"note\": \"case filed in local court\"}], \"filing_date\": \"2023-03-04\", \"as_of_date\": \"2023-04-01\", \"missing_facts\": []}",
+  "seconds": 32.6
+ },
+ "pj00033": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of advance payment\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2022-12-13\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2025-12-06\", \"end_date\": null, \"note\": \"signed document admitting debt\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 19.9
+ },
+ "pj00036": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"15\", \"claim\": \"recovery of goods sold\", \"start_event\": {\"type\": \"credit_period_expired\", \"date\": null}, \"events\": [{\"type\": \"part_payment_with_written_record\", \"date\": \"2022-09-04\", \"end_date\": null, \"note\": \"part payment with signed acknowledgment\"}], \"filing_date\": null, \"as_of_date\": \"2025-06-29\", \"missing_facts\": [\"exact date of goods delivery\", \"start of credit period\"]}",
+  "seconds": 20.5
+ },
+ "pj00039": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"recovery of money with interest\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2013-04-03\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2013-04-03\", \"end_date\": null, \"note\": \"explicit refusal given\"}, {\"type\": \"application_filed\", \"date\": \"2015-11-24\", \"end_date\": null, \"note\": \"application filed in court\"}], \"filing_date\": \"2015-11-24\", \"as_of_date\": \"2015-12-04\", \"missing_facts\": []}",
+  "seconds": 27.2
+ },
+ "pj00042": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"113\", \"claim\": \"recovery of money with fixed date\", \"start_event\": {\"type\": \"right_to_sue_accrued\", \"date\": \"2018-04-17\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2018-04-17\", \"end_date\": null, \"note\": \"phone call refused by defendant\"}], \"filing_date\": null, \"as_of_date\": \"2018-05-11\", \"missing_facts\": [\"date of fixed repayment\", \"date of decree\", \"filing date of suit\"]}",
+  "seconds": 24.7
+ },
+ "pj00045": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of money on demand\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2023-10-12\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2026-10-02\", \"end_date\": null, \"note\": \"promised on phone to pay\"}], \"filing_date\": null, \"as_of_date\": \"2026-10-14\", \"missing_facts\": [\"exact date of loan deposit\"]}",
+  "seconds": 20.4
+ },
+ "pj00048": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2023-01-16\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": null, \"end_date\": null, \"note\": \"applied for certified copy of decree\"}, {\"type\": \"filing_appeal\", \"date\": \"2023-04-10\", \"end_date\": null, \"note\": \"filed appeal in High Court\"}], \"filing_date\": \"2023-04-10\", \"as_of_date\": \"2023-05-16\", \"missing_facts\": [\"date certified copy was received\"]}",
+  "seconds": 26.7
+ },
+ "pj00051": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of advance payment\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2023-01-22\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2023-01-22\", \"end_date\": null, \"note\": \"seller refused to transfer property\"}], \"filing_date\": null, \"as_of_date\": \"2026-01-27\", \"missing_facts\": []}",
+  "seconds": 18.7
+ },
+ "pj00054": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"59\", \"claim\": \"cancellation of fraudulently obtained sale deed\", \"start_event\": {\"type\": \"facts_first_known\", \"date\": \"2016-03-04\"}, \"events\": [{\"type\": \"prior_proceeding_wrong_court\", \"date\": \"2018-01-20\", \"end_date\": \"2018-12-26\", \"note\": \"case returned for want of jurisdiction\"}], \"filing_date\": null, \"as_of_date\": \"2020-08-01\", \"missing_facts\": [\"current status of property possession\", \"whether any other court has jurisdiction\"]}",
+  "seconds": 23.7
+ },
+ "pj00057": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"113\", \"claim\": \"recovery of money due\", \"start_event\": {\"type\": \"facts_first_known\", \"date\": \"2014-07-10\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2017-05-12\", \"missing_facts\": [\"existence of contract\", \"amount due\", \"defendant's identity\"]}",
+  "seconds": 18.0
+ },
+ "pj00060": {
+  "answer": "{\n  \"proceeding\": \"suit\",\n  \"article\": \"54\",\n  \"claim\": \"recovery of property sale\",\n  \"start_event\": {\n    \"type\": \"refusal_noticed\",\n    \"date\": \"2024-02-21\"\n  },\n  \"events\": [\n    {\n      \"type\": \"prior_proceeding_wrong_court\",\n      \"date\": \"2025-07-25\",\n      \"end_date\": \"2026-10-13\",\n      \"note\": \"case dismissed for lack of jurisdiction\"\n    },\n    {\n      \"type\": \"prior_proceeding_wrong_court\",\n      \"date\": \"2026-12-11\",\n      \"end_date\": null,\n      \"note\": \"case filed in correct court\"\n    }\n  ],\n  \"filing_date\": \"2026-12-11\",\n  \"as_of_date\": \"2026-12-11\",\n  \"missing_facts\": []\n}",
+  "seconds": 39.5
+ },
+ "pj00063": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of loan with demand\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2016-02-23\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2016-02-23\", \"end_date\": null, \"note\": \"fixed repayment date passed\"}, {\"type\": \"demand_made\", \"date\": \"2018-08-24\", \"end_date\": null, \"note\": \"filed suit in court\"}], \"filing_date\": \"2018-08-24\", \"as_of_date\": \"2018-10-13\", \"missing_facts\": []}",
+  "seconds": 26.4
+ },
+ "pj00066": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"application for execution of decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": null}, \"events\": [{\"type\": \"work_done\", \"date\": \"2023-02-20\", \"end_date\": null, \"note\": \"work completed by contractor\"}, {\"type\": \"part_payment_without_written_record\", \"date\": null, \"end_date\": null, \"note\": \"client unable to pay due to business issues\"}, {\"type\": \"filing_date\", \"date\": \"2026-12-11\", \"end_date\": null, \"note\": \"application filed by client\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"date of knowledge of decree\", \"date of any prior payment\"]}",
+  "seconds": 32.7
+ },
+ "pj00069": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"14\", \"claim\": \"recovery of goods supplied\", \"start_event\": {\"type\": \"goods_delivered\", \"date\": \"2015-05-26\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2018-05-27\", \"end_date\": null, \"note\": \"written acknowledgment of debt\"}], \"filing_date\": null, \"as_of_date\": \"2018-06-16\", \"missing_facts\": []}",
+  "seconds": 21.0
+ },
+ "pj00072": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2023-11-12\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2023-11-21\", \"end_date\": \"2024-01-07\", \"note\": \"applied for certified copy of decree\"}, {\"type\": \"filing\", \"date\": \"2024-04-11\", \"end_date\": null, \"note\": \"appeal filed in High Court\"}], \"filing_date\": \"2024-04-11\", \"as_of_date\": \"2024-05-27\", \"missing_facts\": []}",
+  "seconds": 26.7
+ },
+ "pj00075": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of possession\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2012-10-21\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2012-10-21\", \"end_date\": null, \"note\": \"occupant started holding property\"}, {\"type\": \"possession_became_adverse\", \"date\": \"2012-10-21\", \"end_date\": null, \"note\": \"adverse possession began\"}], \"filing_date\": \"2026-04-25\", \"as_of_date\": \"2026-05-25\", \"missing_facts\": []}",
+  "seconds": 26.5
+ },
+ "pj00078": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2018-05-02\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": null, \"end_date\": null, \"note\": \"applied for certified copy of decree\"}, {\"type\": \"legal_disability\", \"date\": null, \"end_date\": null, \"note\": \"health suffered due to tension\"}], \"filing_date\": \"2018-07-31\", \"as_of_date\": \"2018-09-20\", \"missing_facts\": [\"date certified copy was obtained\"]}",
+  "seconds": 24.8
+ },
+ "pj00081": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of loan by minor\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2017-10-08\"}, \"events\": [{\"type\": \"legal_disability\", \"date\": \"2017-10-08\", \"end_date\": \"2020-02-13\", \"note\": \"client was a minor\"}, {\"type\": \"facts_first_known\", \"date\": \"2020-02-13\", \"end_date\": null, \"note\": \"client turned 18\"}], \"filing_date\": null, \"as_of_date\": \"2025-02-04\", \"missing_facts\": [\"client's current address\", \"client's contact details\"]}",
+  "seconds": 24.9
+ },
+ "pj00084": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"137\", \"claim\": \"recovery of money on demand\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2013-02-23\"}, \"events\": [{\"type\": \"part_payment_without_written_record\", \"date\": \"2017-02-07\", \"end_date\": null, \"note\": \"filed application for recovery\"}], \"filing_date\": \"2017-02-07\", \"as_of_date\": \"2017-03-31\", \"missing_facts\": []}",
+  "seconds": 18.0
+ },
+ "pj00087": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"application to set aside decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2018-05-26\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2018-06-15\", \"end_date\": null, \"note\": \"applied to set aside decree\"}], \"filing_date\": \"2018-06-15\", \"as_of_date\": \"2018-08-06\", \"missing_facts\": []}",
+  "seconds": 23.1
+ },
+ "pj00090": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"set aside decree due to lack of notice\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2022-05-27\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2022-05-27\", \"end_date\": null, \"note\": \"discovered decree passed without notice\"}], \"filing_date\": null, \"as_of_date\": \"2022-05-27\", \"missing_facts\": [\"exact date of decree passed\"]}",
+  "seconds": 18.4
+ },
+ "pj00093": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"appeal against decree\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2017-02-26\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2017-04-04\", \"missing_facts\": [\"filing date of appeal\"]}",
+  "seconds": 13.6
+ },
+ "pj00096": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"113\", \"claim\": \"recovery of flat purchase money\", \"start_event\": {\"type\": \"right_to_sue_accrued\", \"date\": \"2024-08-07\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2025-03-12\", \"end_date\": null, \"note\": \"promised payment via phone\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"filing_date\"]}",
+  "seconds": 21.7
+ },
+ "pj00099": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"52\", \"claim\": \"recovery of rent arrears\", \"start_event\": {\"type\": \"rent_became_due\", \"date\": \"2024-03-06\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2024-03-06\", \"end_date\": null, \"note\": \"promised to pay but failed\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 19.1
+ },
+ "pj00102": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2012-05-05\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2012-05-05\", \"end_date\": null, \"note\": \"fixed repayment date passed\"}, {\"type\": \"demand_made\", \"date\": \"2012-05-05\", \"end_date\": null, \"note\": \"phone call for extension\"}], \"filing_date\": null, \"as_of_date\": \"2015-05-06\", \"missing_facts\": [\"location of signed documents\"]}",
+  "seconds": 24.9
+ },
+ "pj00105": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2021-11-02\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": null, \"end_date\": null, \"note\": \"client does not know how to apply\"}, \"filing_date\": null, \"as_of_date\": \"2022-05-04\", \"missing_facts\": [\"date certified copy was obtained\", \"date appeal was filed\"]}",
+  "seconds": 20.2
+ },
+ "pj00108": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of money on demand\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2015-07-13\"}, \"events\": [{\"type\": \"prior_proceeding_wrong_court\", \"date\": \"2018-05-05\", \"end_date\": \"2018-12-27\", \"note\": \"case rejected for lack of jurisdiction\"}, {\"type\": \"refusal_noticed\", \"date\": \"2018-12-27\", \"end_date\": null, \"note\": \"court returned papers citing no jurisdiction\"}], \"filing_date\": null, \"as_of_date\": \"2019-09-08\", \"missing_facts\": [\"correct court identified\", \"filing date in correct court\"]}",
+  "seconds": 25.6
+ },
+ "pj00111": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"cancellation of fraudulent possession\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": null}, \"events\": [{\"type\": \"facts_first_known\", \"date\": null, \"end_date\": null, \"note\": \"date of discovery unknown\"}, {\"type\": \"filing_date\", \"date\": \"2025-01-22\", \"end_date\": null, \"note\": \"case filed\"}], \"filing_date\": \"2025-01-22\", \"as_of_date\": \"2025-03-06\", \"missing_facts\": [\"date possession became adverse\", \"date facts first known\"]}",
+  "seconds": 21.5
+ },
+ "pj00114": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2018-08-14\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2018-10-25\", \"missing_facts\": [\"date certified copy received\", \"date appeal filed\"]}",
+  "seconds": 15.8
+ },
+ "pj00117": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of land\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2015-06-18\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2019-06-16\", \"missing_facts\": [\"date of sale/gift deed\", \"date possession became adverse\"]}",
+  "seconds": 16.9
+ },
+ "pj00120": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of possession\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2013-02-16\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"client has not filed the case yet\"]}",
+  "seconds": 18.0
+ },
+ "pj00123": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2025-11-19\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2025-12-05\", \"end_date\": \"2026-02-03\", \"note\": \"applied for certified copy of decree\"}], \"filing_date\": null, \"as_of_date\": \"2026-02-18\", \"missing_facts\": [\"date appeal filed\"]}",
+  "seconds": 20.3
+ },
+ "pj00126": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of loan with fixed date\", \"start_event\": {\"type\": \"date_fixed_for_performance\", \"date\": \"2024-10-23\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2024-10-23\", \"end_date\": null, \"note\": \"failed to pay on fixed date\"}, {\"type\": \"possession_became_adverse\", \"date\": \"2024-10-23\", \"end_date\": null, \"note\": \"office locked and inaccessible\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"client has not filed the case yet\"]}",
+  "seconds": 25.1
+ },
+ "pj00129": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2024-09-08\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2026-12-11\", \"end_date\": null, \"note\": \"client demanding payment\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 19.4
+ },
+ "pj00132": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"set aside ex parte decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2019-06-09\"}, \"events\": [{\"type\": \"legal_disability\", \"date\": \"2019-06-09\", \"end_date\": null, \"note\": \"illness prevented presence in court\"}], \"filing_date\": \"2019-06-09\", \"as_of_date\": \"2019-07-03\", \"missing_facts\": []}",
+  "seconds": 20.5
+ },
+ "pj00135": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2016-12-11\"}, \"events\": [{\"type\": \"part_payment_with_written_record\", \"date\": \"2019-11-04\", \"end_date\": null, \"note\": \"partial payment with signed receipt\"}], \"filing_date\": null, \"as_of_date\": \"2024-10-25\", \"missing_facts\": []}",
+  "seconds": 20.6
+ },
+ "pj00138": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2023-12-31\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2026-12-11\", \"end_date\": null, \"note\": \"threatened to seize goods\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"client filed suit or application date\", \"exact date of threat\"]}",
+  "seconds": 21.2
+ },
+ "pj00141": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to District Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2020-12-29\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": null, \"end_date\": null, \"note\": \"applied for certified copy of decree\"}, {\"type\": \"legal_disability\", \"date\": null, \"end_date\": null, \"note\": \"family concerned about delay\"}], \"filing_date\": null, \"as_of_date\": \"2022-05-26\", \"missing_facts\": [\"date certified copy applied\", \"date appeal filed\"]}",
+  "seconds": 22.5
+ },
+ "pj00144": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"55\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"contract_broken\", \"date\": null}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"exact date contract was broken\"]}",
+  "seconds": 12.0
+ },
+ "pj00147": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"cancellation of fraudulent deed\", \"start_event\": {\"type\": \"facts_first_known\", \"date\": \"2022-12-31\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2025-07-25\", \"missing_facts\": [\"filing_date\"]}",
+  "seconds": 12.9
+ },
+ "pj00150": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"15\", \"claim\": \"recovery of goods sold\", \"start_event\": {\"type\": \"goods_delivered\", \"date\": \"2012-05-25\"}, \"events\": [{\"type\": \"part_payment_without_written_record\", \"date\": \"2015-04-03\", \"end_date\": null, \"note\": \"cash payment without written record\"}], \"filing_date\": \"2015-04-04\", \"as_of_date\": \"2015-05-05\", \"missing_facts\": []}",
+  "seconds": 22.5
+ },
+ "pj00153": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of property sale\", \"start_event\": {\"type\": \"date_fixed_for_performance\", \"date\": \"2018-09-28\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2024-09-25\", \"end_date\": null, \"note\": \"filed case after seller refused\"}], \"filing_date\": \"2024-09-25\", \"as_of_date\": \"2024-09-28\", \"missing_facts\": []}",
+  "seconds": 19.2
+ },
+ "pj00156": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of rent\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2015-09-03\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2018-10-09\", \"end_date\": null, \"note\": \"signed letter acknowledging debt\"}], \"filing_date\": null, \"as_of_date\": \"2018-10-10\", \"missing_facts\": []}",
+  "seconds": 19.9
+ },
+ "pj00159": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2016-08-27\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2019-08-02\", \"end_date\": null, \"note\": \"signed written acknowledgment of debt\"}], \"filing_date\": \"2024-07-20\", \"as_of_date\": \"2024-08-18\", \"missing_facts\": []}",
+  "seconds": 20.0
+ },
+ "pj00162": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of possession of land\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2019-08-20\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2019-08-20\", \"end_date\": null, \"note\": \"refused to vacate property\"}, {\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2026-03-03\", \"end_date\": null, \"note\": \"promised to vacate on phone\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"filing_date\"]}",
+  "seconds": 26.7
+ },
+ "pj00165": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of money on demand\", \"start_event\": {\"type\": \"demand_made\", \"date\": null}, \"events\": [{\"type\": \"part_payment_without_written_record\", \"date\": null, \"end_date\": null, \"note\": \"promises to pay but no payment\"}, {\"type\": \"filing_date\", \"date\": \"2025-03-26\", \"end_date\": null, \"note\": \"case filed in court\"}], \"filing_date\": \"2025-03-26\", \"as_of_date\": \"2025-04-15\", \"missing_facts\": [\"exact date of loan delivery\"]}",
+  "seconds": 24.3
+ },
+ "pj00168": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to District Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2025-06-10\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2025-06-13\", \"end_date\": \"2025-07-19\", \"note\": \"applied for certified copy of decree\"}, {\"type\": \"filing_date\", \"date\": \"2025-09-01\", \"end_date\": null, \"note\": \"appeal filed in District Court\"}], \"filing_date\": \"2025-09-01\", \"as_of_date\": \"2025-09-03\", \"missing_facts\": []}",
+  "seconds": 29.9
+ },
+ "pj00171": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of loan with demand\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2020-10-19\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2020-10-19\", \"end_date\": null, \"note\": \"stopped answering phone\"}], \"filing_date\": \"2025-02-24\", \"as_of_date\": \"2025-03-27\", \"missing_facts\": []}",
+  "seconds": 19.6
+ },
+ "pj00174": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"appeal against district court decree\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2021-11-15\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2021-12-01\", \"end_date\": \"2022-01-04\", \"note\": \"applied for certified copy of decree\"}, {\"type\": \"legal_disability\", \"date\": \"2022-07-09\", \"end_date\": null, \"note\": \"filing appeal while wife anxious\"}], \"filing_date\": \"2022-07-09\", \"as_of_date\": \"2022-07-12\", \"missing_facts\": []}",
+  "seconds": 30.3
+ },
+ "pj00177": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of plot and advance\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2025-01-27\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2025-01-27\", \"end_date\": null, \"note\": \"seller refused to sell\"}, {\"type\": \"filing_date\", \"date\": \"2026-12-11\", \"end_date\": null, \"note\": \"case filed in court\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 27.1
+ },
+ "pj00180": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2014-05-31\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2017-04-30\", \"end_date\": null, \"note\": \"signed receipt for partial payment\"}], \"filing_date\": \"2022-05-31\", \"as_of_date\": \"2022-06-07\", \"missing_facts\": []}",
+  "seconds": 24.2
+ },
+ "pj00183": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of money demanded\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2025-01-03\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2025-11-07\", \"end_date\": null, \"note\": \"signed letter acknowledging debt\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 21.9
+ },
+ "pj00186": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2016-05-27\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2016-08-21\", \"end_date\": null, \"note\": \"applied for certified copy of decree\"}], \"filing_date\": \"2016-08-21\", \"as_of_date\": \"2016-10-20\", \"missing_facts\": []}",
+  "seconds": 22.1
+ },
+ "pj00189": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"55\", \"claim\": \"recovery of money due to broken contract\", \"start_event\": {\"type\": \"contract_broken\", \"date\": \"2024-04-07\"}, \"events\": [], \"filing_date\": \"2024-04-07\", \"as_of_date\": \"2024-05-28\", \"missing_facts\": []}",
+  "seconds": 17.2
+ },
+ "pj00192": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to District Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2022-04-28\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2022-05-14\", \"end_date\": \"2022-05-28\", \"note\": \"applied for certified copy of decree\"}, {\"type\": \"certified_copy_applied\", \"date\": \"2022-05-28\", \"end_date\": \"2022-06-20\", \"note\": \"received certified copy and filed appeal\"}], \"filing_date\": \"2022-06-20\", \"as_of_date\": \"2022-06-20\", \"missing_facts\": []}",
+  "seconds": 31.1
+ },
+ "pj00195": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2015-08-19\"}, \"events\": [{\"type\": \"part_payment_with_written_record\", \"date\": \"2017-02-08\", \"end_date\": null, \"note\": \"partial payment with receipt\"}], \"filing_date\": null, \"as_of_date\": \"2020-02-12\", \"missing_facts\": []}",
+  "seconds": 19.5
+ },
+ "pj00198": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"application to set aside decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2020-08-16\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2020-08-16\", \"end_date\": null, \"note\": \"found out about ex parte decree\"}, {\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2022-06-01\", \"end_date\": null, \"note\": \"filed application to set aside order\"}], \"filing_date\": \"2022-06-01\", \"as_of_date\": \"2022-06-12\", \"missing_facts\": []}",
+  "seconds": 24.1
+ },
+ "pj00201": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"137\", \"claim\": \"appointment of arbitrator\", \"start_event\": {\"type\": \"right_to_apply_accrued\", \"date\": \"2013-09-21\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2013-09-21\", \"end_date\": null, \"note\": \"notice sent to appoint arbitrator\"}, {\"type\": \"refusal_noticed\", \"date\": \"2013-09-21\", \"end_date\": null, \"note\": \"deadline passed without response\"}], \"filing_date\": null, \"as_of_date\": \"2015-12-04\", \"missing_facts\": []}",
+  "seconds": 23.8
+ },
+ "pj00204": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of possession\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2019-02-22\"}, \"events\": [], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 14.3
+ },
+ "pj00207": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"15\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"credit_period_expired\", \"date\": null}, \"events\": [{\"type\": \"facts_first_known\", \"date\": null, \"end_date\": null, \"note\": \"no specific date given for loan\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"exact date of loan delivery\"]}",
+  "seconds": 17.3
+ },
+ "pj00210": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of property/advance\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2016-10-30\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2016-10-30\", \"end_date\": null, \"note\": \"seller refused to complete sale\"}, {\"type\": \"prior_proceeding_wrong_court\", \"date\": \"2019-10-31\", \"end_date\": null, \"note\": \"case filed on 31/10/2019\"}], \"filing_date\": \"2019-10-31\", \"as_of_date\": \"2019-12-15\", \"missing_facts\": []}",
+  "seconds": 25.3
+ },
+ "pj00213": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"recovery of money demanded\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2022-12-12\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2022-12-12\", \"end_date\": null, \"note\": \"client refused to pay\"}, {\"type\": \"certified_copy_applied\", \"date\": \"2025-12-13\", \"end_date\": null, \"note\": \"applied for certified copy\"}], \"filing_date\": \"2025-12-13\", \"as_of_date\": \"2026-01-15\", \"missing_facts\": []}",
+  "seconds": 22.1
+ },
+ "pj00216": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"113\", \"claim\": \"recovery of loan with fixed repayment date\", \"start_event\": {\"type\": \"right_to_sue_accrued\", \"date\": null}, \"events\": [{\"type\": \"facts_first_known\", \"date\": null, \"end_date\": null, \"note\": \"fixed repayment date not recalled\"}, {\"type\": \"demand_made\", \"date\": null, \"end_date\": null, \"note\": \"calls to office ignored\"}, {\"type\": \"suit_filed\", \"date\": \"2018-05-14\", \"end_date\": null, \"note\": \"case filed in Belagavi\"}], \"filing_date\": \"2018-05-14\", \"as_of_date\": \"2018-07-07\", \"missing_facts\": [\"exact fixed repayment date\", \"date fixed for performance\"]}",
+  "seconds": 24.9
+ },
+ "pj00219": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"55\", \"claim\": \"recovery for breach of contract\", \"start_event\": {\"type\": \"contract_broken\", \"date\": null}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2026-07-23\", \"missing_facts\": [\"exact date contract was broken\"]}",
+  "seconds": 11.8
+ },
+ "pj00222": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2018-06-08\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2018-08-30\", \"missing_facts\": [\"filing date of appeal\"]}",
+  "seconds": 13.1
+ },
+ "pj00225": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of money due\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2015-10-09\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2015-10-09\", \"end_date\": null, \"note\": \"notice sent for arbitration\"}], \"filing_date\": null, \"as_of_date\": \"2018-09-25\", \"missing_facts\": [\"date of notice sent\"]}",
+  "seconds": 20.0
+ },
+ "pj00228": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"15\", \"claim\": \"recovery of money due\", \"start_event\": {\"type\": \"credit_period_expired\", \"date\": \"2014-05-19\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2014-05-19\", \"end_date\": null, \"note\": \"credit period expired without payment\"}, {\"type\": \"demand_made\", \"date\": \"2014-05-19\", \"end_date\": null, \"note\": \"repeated phone calls made\"}], \"filing_date\": null, \"as_of_date\": \"2017-05-16\", \"missing_facts\": [\"client has not filed any case yet\"]}",
+  "seconds": 27.4
+ },
+ "pj00231": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of loan with fixed date\", \"start_event\": {\"type\": \"date_fixed_for_performance\", \"date\": \"2022-11-08\"}, \"events\": [{\"type\": \"part_payment_with_written_record\", \"date\": \"2023-10-30\", \"end_date\": null, \"note\": \"partial payment with signed note\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 19.4
+ },
+ "pj00234": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2016-10-25\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2016-11-24\", \"missing_facts\": [\"filing date of appeal\"]}",
+  "seconds": 14.2
+ },
+ "pj00237": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"set aside ex parte decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2024-06-18\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2024-06-18\", \"end_date\": \"2024-08-13\", \"note\": \"applied to set aside decree\"}], \"filing_date\": \"2024-08-13\", \"as_of_date\": \"2024-10-05\", \"missing_facts\": []}",
+  "seconds": 21.6
+ },
+ "pj00240": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"55\", \"claim\": \"recovery of money due under contract\", \"start_event\": {\"type\": \"contract_broken\", \"date\": null}, \"events\": [{\"type\": \"facts_first_known\", \"date\": null, \"end_date\": null, \"note\": \"exact date of breach not known\"}], \"filing_date\": null, \"as_of_date\": \"2025-05-06\", \"missing_facts\": [\"exact date when contract was broken\"]}",
+  "seconds": 20.8
+ },
+ "pj00243": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of loan\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2013-06-28\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2016-06-24\", \"end_date\": null, \"note\": \"filed case after ignoring requests\"}], \"filing_date\": \"2016-06-24\", \"as_of_date\": \"2016-08-13\", \"missing_facts\": []}",
+  "seconds": 18.8
+ },
+ "pj00246": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2012-08-01\"}, \"events\": [{\"type\": \"part_payment_without_written_record\", \"date\": \"2014-05-01\", \"end_date\": null, \"note\": \"cash payment without receipt\"}], \"filing_date\": null, \"as_of_date\": \"2015-12-19\", \"missing_facts\": []}",
+  "seconds": 22.2
+ },
+ "pj00249": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"15\", \"claim\": \"recovery of goods delivered\", \"start_event\": {\"type\": \"credit_period_expired\", \"date\": \"2023-12-15\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2026-12-02\", \"end_date\": null, \"note\": \"signed acknowledgment of debt\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 19.6
+ },
+ "pj00252": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"15\", \"claim\": \"recovery of goods under credit period\", \"start_event\": {\"type\": \"credit_period_expired\", \"date\": \"2018-05-06\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2018-05-06\", \"end_date\": null, \"note\": \"credit period expired without payment\"}, {\"type\": \"filing_date\", \"date\": \"2023-04-17\", \"end_date\": null, \"note\": \"case filed in court\"}], \"filing_date\": \"2023-04-17\", \"as_of_date\": \"2023-04-28\", \"missing_facts\": []}",
+  "seconds": 25.2
+ },
+ "pj00255": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"52\", \"claim\": \"recovery of rent\", \"start_event\": {\"type\": \"rent_became_due\", \"date\": \"2015-03-05\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2015-03-05\", \"end_date\": null, \"note\": \"rent due but no payment\"}], \"filing_date\": null, \"as_of_date\": \"2017-04-23\", \"missing_facts\": [\"date of filing\", \"whether rent was paid\"]}",
+  "seconds": 22.7
+ },
+ "pj00258": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"55\", \"claim\": \"recovery of loss from broken contract\", \"start_event\": {\"type\": \"contract_broken\", \"date\": \"2022-03-27\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2022-03-27\", \"end_date\": null, \"note\": \"contract broken by stopping work\"}, {\"type\": \"filing_date\", \"date\": \"2025-10-18\", \"end_date\": null, \"note\": \"case filed in court\"}], \"filing_date\": \"2025-10-18\", \"as_of_date\": \"2025-11-09\", \"missing_facts\": []}",
+  "seconds": 25.3
+ },
+ "pj00261": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"set aside decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2023-10-03\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2023-11-30\", \"end_date\": null, \"note\": \"applied to set aside decree\"}], \"filing_date\": \"2023-11-30\", \"as_of_date\": \"2024-01-27\", \"missing_facts\": []}",
+  "seconds": 20.6
+ },
+ "pj00264": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"application to set aside decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2024-12-04\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2024-12-04\", \"end_date\": \"2025-01-03\", \"note\": \"applied for certified copy of decree\"}], \"filing_date\": \"2025-01-03\", \"as_of_date\": \"2025-01-27\", \"missing_facts\": []}",
+  "seconds": 20.2
+ },
+ "pj00267": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"113\", \"claim\": \"recovery of loan with fixed repayment date\", \"start_event\": {\"type\": \"right_to_sue_accrued\", \"date\": \"2015-03-27\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2013-02-22\", \"end_date\": null, \"note\": \"promised to pay soon on phone\"}], \"filing_date\": \"2015-03-27\", \"as_of_date\": \"2015-04-10\", \"missing_facts\": [\"exact date fixed repayment date passed\"]}",
+  "seconds": 19.5
+ },
+ "pj00270": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"137\", \"claim\": \"recovery of loss from contract breach\", \"start_event\": {\"type\": \"contract_broken\", \"date\": \"2024-02-24\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2024-02-24\", \"end_date\": null, \"note\": \"contract breached by defendant\"}, {\"type\": \"demand_made\", \"date\": \"2024-02-24\", \"end_date\": null, \"note\": \"emails sent requesting payment\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 23.3
+ },
+ "pj00273": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"137\", \"claim\": \"appointment of arbitrator\", \"start_event\": {\"type\": \"right_to_apply_accrued\", \"date\": \"2019-12-19\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2019-12-19\", \"end_date\": null, \"note\": \"failure to appoint arbitrator\"}, {\"type\": \"certified_copy_applied\", \"date\": \"2024-12-20\", \"end_date\": null, \"note\": \"filed application for arbitrator\"}], \"filing_date\": \"2024-12-20\", \"as_of_date\": \"2025-01-01\", \"missing_facts\": []}",
+  "seconds": 24.7
+ },
+ "pj00276": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"application to set aside decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2023-04-27\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2023-05-18\", \"end_date\": null, \"note\": \"filed application to set aside decree\"}], \"filing_date\": \"2023-05-18\", \"as_of_date\": \"2023-05-31\", \"missing_facts\": []}",
+  "seconds": 20.8
+ },
+ "pj00279": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"15\", \"claim\": \"recovery of goods delivered\", \"start_event\": {\"type\": \"goods_delivered\", \"date\": \"2015-11-02\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2019-03-26\", \"end_date\": null, \"note\": \"written account of non-payment\"}], \"filing_date\": null, \"as_of_date\": \"2019-03-26\", \"missing_facts\": []}",
+  "seconds": 19.9
+ },
+ "pj00282": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"52\", \"claim\": \"recovery of rent arrears\", \"start_event\": {\"type\": \"rent_became_due\", \"date\": \"2025-02-28\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2025-02-28\", \"end_date\": null, \"note\": \"tenant refused to pay rent\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 21.1
+ },
+ "pj00285": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of advance for flat\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2022-11-20\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2026-02-12\", \"end_date\": null, \"note\": \"signed letter admitting debt\"}], \"filing_date\": null, \"as_of_date\": \"2026-02-21\", \"missing_facts\": []}",
+  "seconds": 17.2
+ },
+ "pj00288": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of possession of land\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2012-05-21\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2026-04-07\", \"end_date\": null, \"note\": \"signed document admitting claim\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 21.3
+ },
+ "pj00291": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"application for certified copy\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2019-11-19\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2019-12-01\", \"end_date\": \"2019-12-19\", \"note\": \"applied for certified copy\"}, {\"type\": \"certified_copy_applied\", \"date\": \"2020-01-02\", \"end_date\": null, \"note\": \"filed application for certified copy\"}], \"filing_date\": \"2020-01-02\", \"as_of_date\": \"2020-03-02\", \"missing_facts\": []}",
+  "seconds": 27.8
+ },
+ "pj00294": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"14\", \"claim\": \"recovery of goods sold\", \"start_event\": {\"type\": \"goods_delivered\", \"date\": \"2023-08-31\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2023-08-31\", \"end_date\": null, \"note\": \"age of minor established on delivery date\"}, {\"type\": \"demand_made\", \"date\": \"2023-08-31\", \"end_date\": null, \"note\": \"demand made via phone call\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"date of demand made\", \"date of maturity of debt\"]}",
+  "seconds": 25.6
+ },
+ "pj00297": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": null}, \"events\": [{\"type\": \"legal_disability\", \"date\": null, \"end_date\": null, \"note\": \"mental distress prevented record keeping\"}], \"filing_date\": null, \"as_of_date\": \"2016-12-27\", \"missing_facts\": [\"exact date of decree passed\"]}",
+  "seconds": 17.2
+ },
+ "pj00300": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"14\", \"claim\": \"recovery of goods delivered\", \"start_event\": {\"type\": \"goods_delivered\", \"date\": \"2021-04-19\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2022-03-16\", \"end_date\": null, \"note\": \"promised payment without signature\"}], \"filing_date\": \"2025-03-07\", \"as_of_date\": \"2025-04-20\", \"missing_facts\": []}",
+  "seconds": 19.7
+ },
+ "pj00303": {
+  "answer": "{\n  \"proceeding\": \"suit\",\n  \"article\": \"52\",\n  \"claim\": \"recovery of rent\",\n  \"start_event\": {\n    \"type\": \"rent_became_due\",\n    \"date\": \"2025-05-15\"\n  },\n  \"events\": [\n    {\n      \"type\": \"acknowledgment_signed\",\n      \"date\": \"2026-07-27\",\n      \"end_date\": null,\n      \"note\": \"acknowledged debt in writing\"\n    }\n  ],\n  \"filing_date\": \"2026-12-11\",\n  \"as_of_date\": \"2026-12-11\",\n  \"missing_facts\": []\n}",
+  "seconds": 23.3
+ },
+ "pj00306": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of possession of land\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2015-08-29\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2016-10-25\", \"end_date\": null, \"note\": \"signed paper admitting land ownership\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 20.9
+ },
+ "pj00309": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2017-01-13\"}, \"events\": [{\"type\": \"part_payment_without_written_record\", \"date\": \"2019-02-13\", \"end_date\": null, \"note\": \"cash payment without receipt\"}], \"filing_date\": null, \"as_of_date\": \"2020-02-09\", \"missing_facts\": []}",
+  "seconds": 17.5
+ },
+ "pj00312": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"14\", \"claim\": \"recovery of goods sold\", \"start_event\": {\"type\": \"goods_delivered\", \"date\": null}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2016-11-11\", \"missing_facts\": [\"exact date of goods delivery\"]}",
+  "seconds": 14.7
+ },
+ "pj00315": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2024-03-19\"}, \"events\": [{\"type\": \"part_payment_without_written_record\", \"date\": \"2026-12-11\", \"end_date\": null, \"note\": \"visited but no payment\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 21.9
+ },
+ "pj00318": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"15\", \"claim\": \"recovery of unpaid goods\", \"start_event\": {\"type\": \"credit_period_expired\", \"date\": \"2023-08-09\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2023-08-10\", \"end_date\": null, \"note\": \"attempted collection via phone and visit\"}], \"filing_date\": null, \"as_of_date\": \"2026-06-01\", \"missing_facts\": [\"client has not filed the suit yet\"]}",
+  "seconds": 21.3
+ },
+ "pj00321": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of advance for plot\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2015-06-01\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2016-01-24\", \"end_date\": null, \"note\": \"signed letter acknowledging balance\"}], \"filing_date\": null, \"as_of_date\": \"2018-12-18\", \"missing_facts\": []}",
+  "seconds": 18.6
+ },
+ "pj00324": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2023-08-28\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2024-01-03\", \"end_date\": null, \"note\": \"signed acknowledgment of debt\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 16.8
+ },
+ "pj00327": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of money on demand\", \"start_event\": {\"type\": \"demand_made\", \"date\": null}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2025-04-22\", \"missing_facts\": [\"exact date of loan made\", \"dates of demands made\"]}",
+  "seconds": 11.8
+ },
+ "pj00330": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2013-03-31\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2014-08-23\", \"end_date\": null, \"note\": \"signed acknowledgment of debt\"}], \"filing_date\": null, \"as_of_date\": \"2017-08-17\", \"missing_facts\": []}",
+  "seconds": 19.4
+ },
+ "pj00333": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of property sale\", \"start_event\": {\"type\": \"date_fixed_for_performance\", \"date\": \"2015-07-13\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2017-01-07\", \"end_date\": null, \"note\": \"filed case on 7 Jan 2018\"}], \"filing_date\": \"2018-01-07\", \"as_of_date\": \"2018-01-10\", \"missing_facts\": []}",
+  "seconds": 18.5
+ },
+ "pj00336": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of rent\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2017-04-02\"}, \"events\": [{\"type\": \"prior_proceeding_wrong_court\", \"date\": \"2016-02-20\", \"end_date\": \"2017-04-02\", \"note\": \"case dismissed for lack of jurisdiction\"}], \"filing_date\": null, \"as_of_date\": \"2020-03-21\", \"missing_facts\": []}",
+  "seconds": 21.1
+ },
+ "pj00339": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2026-08-22\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2026-08-29\", \"end_date\": \"2026-10-21\", \"note\": \"applied for certified copy of decree\"}], \"filing_date\": null, \"as_of_date\": \"2026-11-22\", \"missing_facts\": [\"date appeal filed\"]}",
+  "seconds": 20.9
+ },
+ "pj00342": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2018-06-01\"}, \"events\": [{\"type\": \"legal_disability\", \"date\": \"2018-06-01\", \"end_date\": \"2018-07-27\", \"note\": \"wife's illness prevented action\"}], \"filing_date\": null, \"as_of_date\": \"2018-07-27\", \"missing_facts\": [\"reason for not filing appeal despite decree\"]}",
+  "seconds": 22.7
+ },
+ "pj00345": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2021-07-05\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2021-07-05\", \"end_date\": null, \"note\": \"work completed without fixed date\"}, {\"type\": \"facts_first_known\", \"date\": \"2025-02-26\", \"end_date\": null, \"note\": \"case filed in court\"}], \"filing_date\": \"2025-02-26\", \"as_of_date\": \"2025-03-16\", \"missing_facts\": []}",
+  "seconds": 24.4
+ },
+ "pj00348": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"14\", \"claim\": \"recovery of goods sold\", \"start_event\": {\"type\": \"goods_delivered\", \"date\": \"2023-11-03\"}, \"events\": [{\"type\": \"part_payment_without_written_record\", \"date\": \"2024-01-01\", \"end_date\": null, \"note\": \"cash payment without receipt\"}], \"filing_date\": null, \"as_of_date\": \"2026-11-07\", \"missing_facts\": []}",
+  "seconds": 21.0
+ },
+ "pj00351": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of money demanded\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2016-12-12\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2016-12-12\", \"end_date\": null, \"note\": \"refused to pay after demand\"}, {\"type\": \"filing_date\", \"date\": \"2020-09-23\", \"end_date\": null, \"note\": \"case filed in court\"}], \"filing_date\": \"2020-09-23\", \"as_of_date\": \"2020-11-10\", \"missing_facts\": []}",
+  "seconds": 23.1
+ },
+ "pj00354": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"52\", \"claim\": \"recovery of rent\", \"start_event\": {\"type\": \"rent_became_due\", \"date\": \"2016-01-12\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2019-01-15\", \"end_date\": null, \"note\": \"filed application in court\"}], \"filing_date\": \"2019-01-15\", \"as_of_date\": \"2019-02-06\", \"missing_facts\": []}",
+  "seconds": 22.8
+ },
+ "pj00357": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of land possession\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2012-10-30\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2012-10-30\", \"end_date\": null, \"note\": \"first knowledge of fraud\"}, {\"type\": \"filing_date\", \"date\": \"2015-10-25\", \"end_date\": null, \"note\": \"case filed in court\"}], \"filing_date\": \"2015-10-25\", \"as_of_date\": \"2015-12-21\", \"missing_facts\": []}",
+  "seconds": 25.5
+ },
+ "pj00360": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of loan with fixed date\", \"start_event\": {\"type\": \"date_fixed_for_performance\", \"date\": \"2022-07-31\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2025-07-25\", \"end_date\": null, \"note\": \"refused to meet and pay\"}], \"filing_date\": null, \"as_of_date\": \"2025-07-25\", \"missing_facts\": []}",
+  "seconds": 20.1
+ },
+ "pj00363": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"137\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2023-08-14\"}, \"events\": [{\"type\": \"part_payment_without_written_record\", \"date\": null, \"end_date\": null, \"note\": \"no payment made\"}, {\"type\": \"facts_first_known\", \"date\": null, \"end_date\": null, \"note\": \"disagreements over quality\"}], \"filing_date\": \"2026-08-12\", \"as_of_date\": \"2026-09-13\", \"missing_facts\": [\"date of first knowledge of non-payment\"]}",
+  "seconds": 21.7
+ },
+ "pj00366": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of money demanded\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2022-05-06\"}, \"events\": [{\"type\": \"part_payment_with_written_record\", \"date\": \"2023-04-10\", \"end_date\": null, \"note\": \"partial payment with signed receipt\"}, {\"type\": \"refusal_noticed\", \"date\": \"2022-05-06\", \"end_date\": null, \"note\": \"demand refused by defendant\"}], \"filing_date\": \"2026-07-28\", \"as_of_date\": \"2026-09-13\", \"missing_facts\": []}",
+  "seconds": 25.0
+ },
+ "pj00369": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"stop ex parte decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2018-03-20\"}, \"events\": [{\"type\": \"knowledge_of_decree\", \"date\": \"2018-03-20\", \"end_date\": null, \"note\": \"found out about ex parte decree\"}], \"filing_date\": null, \"as_of_date\": \"2018-04-21\", \"missing_facts\": []}",
+  "seconds": 18.3
+ },
+ "pj00372": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"137\", \"claim\": \"appointment of arbitrator\", \"start_event\": {\"type\": \"right_to_apply_accrued\", \"date\": \"2022-04-03\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2022-04-03\", \"end_date\": null, \"note\": \"notice sent to appoint arbitrator\"}, {\"type\": \"refusal_noticed\", \"date\": \"2022-04-03\", \"end_date\": null, \"note\": \"respondent ignored notice\"}, {\"type\": \"right_to_apply_accrued\", \"date\": \"2022-04-03\", \"end_date\": null, \"note\": \"failure to act after notice\"}, {\"type\": \"certified_copy_applied\", \"date\": \"2025-04-05\", \"end_date\": null, \"note\": \"filed application for arbitrator\"}], \"filing_date\": \"2025-04-05\", \"as_of_date\": \"2025-04-08\", \"missing_facts\": []}",
+  "seconds": 34.2
+ },
+ "pj00375": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2016-06-07\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2016-06-19\", \"end_date\": \"2016-08-07\", \"note\": \"applied for certified copy of decree\"}], \"filing_date\": null, \"as_of_date\": \"2016-11-03\", \"missing_facts\": [\"date of filing the appeal\"]}",
+  "seconds": 19.7
+ },
+ "pj00378": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"52\", \"claim\": \"recovery of rent\", \"start_event\": {\"type\": \"rent_became_due\", \"date\": \"2013-07-24\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2016-07-23\", \"end_date\": null, \"note\": \"signed written acknowledgment of debt\"}], \"filing_date\": \"2018-12-08\", \"as_of_date\": \"2019-01-21\", \"missing_facts\": []}",
+  "seconds": 20.1
+ },
+ "pj00381": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"application to set aside decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2026-02-23\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2026-03-30\", \"end_date\": null, \"note\": \"applied to set aside decree\"}], \"filing_date\": \"2026-03-30\", \"as_of_date\": \"2026-05-29\", \"missing_facts\": []}",
+  "seconds": 20.8
+ },
+ "pj00384": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"14\", \"claim\": \"recovery of goods sold\", \"start_event\": {\"type\": \"goods_delivered\", \"date\": \"2024-01-18\"}, \"events\": [{\"type\": \"prior_proceeding_wrong_court\", \"date\": \"2025-05-19\", \"end_date\": null, \"note\": \"case returned for lack of jurisdiction\"}], \"filing_date\": \"2025-02-07\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 18.6
+ },
+ "pj00387": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"113\", \"claim\": \"recovery of land\", \"start_event\": {\"type\": \"facts_first_known\", \"date\": null}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2018-12-17\", \"missing_facts\": [\"date facts first known\"]}",
+  "seconds": 13.5
+ },
+ "pj00390": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"137\", \"claim\": \"appointment of arbitrator\", \"start_event\": {\"type\": \"right_to_apply_accrued\", \"date\": null}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2025-01-10\", \"missing_facts\": [\"date when right to apply accrued\"]}",
+  "seconds": 12.7
+ },
+ "pj00393": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of loan\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2020-08-16\"}, \"events\": [], \"filing_date\": \"2025-02-23\", \"as_of_date\": \"2025-04-23\", \"missing_facts\": []}",
+  "seconds": 13.9
+ },
+ "pj00396": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of land possession\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": null}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"exact date possession became adverse\"]}",
+  "seconds": 14.1
+ },
+ "pj00399": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"52\", \"claim\": \"recovery of rent\", \"start_event\": {\"type\": \"rent_became_due\", \"date\": \"2016-10-20\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2020-02-15\", \"end_date\": null, \"note\": \"signed written acknowledgment of debt\"}], \"filing_date\": \"2020-09-26\", \"as_of_date\": \"2020-10-10\", \"missing_facts\": []}",
+  "seconds": 20.7
+ },
+ "pj00402": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2025-06-05\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2026-12-11\", \"end_date\": null, \"note\": \"refused to pay and avoid contact\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 22.8
+ },
+ "pj00405": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of money demanded\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2013-10-28\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2013-10-28\", \"end_date\": null, \"note\": \"refused to pay on demand\"}, {\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2016-10-23\", \"end_date\": null, \"note\": \"filed case after refusal\"}], \"filing_date\": \"2016-10-23\", \"as_of_date\": \"2016-12-07\", \"missing_facts\": []}",
+  "seconds": 26.3
+ },
+ "pj00408": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"appointment of arbitrator\", \"start_event\": {\"type\": \"right_to_apply_accrued\", \"date\": \"2012-02-10\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2012-02-10\", \"end_date\": null, \"note\": \"sent notice to appoint arbitrator\"}, {\"type\": \"refusal_noticed\", \"date\": \"2012-02-10\", \"end_date\": null, \"note\": \"respondent ignored notice\"}], \"filing_date\": \"2014-03-10\", \"as_of_date\": \"2014-05-07\", \"missing_facts\": []}",
+  "seconds": 24.6
+ },
+ "pj00411": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"appeal against civil decree\", \"start_event\": {\"type\": \"decree_date\", \"date\": null}, \"events\": [{\"type\": \"legal_disability\", \"date\": \"2018-04-16\", \"end_date\": null, \"note\": \"wedding preparations prevented action\"}], \"filing_date\": null, \"as_of_date\": \"2018-04-16\", \"missing_facts\": [\"exact date of decree passed\"]}",
+  "seconds": 19.8
+ },
+ "pj00414": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"appointment of commissioner\", \"start_event\": {\"type\": \"right_to_apply_accrued\", \"date\": \"2014-12-24\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2014-12-24\", \"end_date\": null, \"note\": \"no response to notice\"}, {\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2017-12-27\", \"end_date\": null, \"note\": \"filed application for commissioner\"}], \"filing_date\": \"2017-12-27\", \"as_of_date\": \"2018-02-02\", \"missing_facts\": []}",
+  "seconds": 28.1
+ },
+ "pj00417": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2025-04-30\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2025-05-20\", \"end_date\": \"2025-06-24\", \"note\": \"applied for certified copy of decree\"}], \"filing_date\": null, \"as_of_date\": \"2025-07-10\", \"missing_facts\": [\"date appeal filed\"]}",
+  "seconds": 19.9
+ },
+ "pj00420": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"application to set aside decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2016-02-18\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2016-03-20\", \"end_date\": null, \"note\": \"applied to set aside decree\"}], \"filing_date\": \"2016-03-20\", \"as_of_date\": \"2016-05-07\", \"missing_facts\": []}",
+  "seconds": 19.4
+ },
+ "pj00423": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2023-08-28\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2026-11-07\", \"missing_facts\": []}",
+  "seconds": 11.4
+ },
+ "pj00426": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of goods contract\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2018-02-24\"}, \"events\": [{\"type\": \"contract_broken\", \"date\": \"2018-02-24\", \"end_date\": null, \"note\": \"supplier failed to deliver goods\"}, {\"type\": \"demand_made\", \"date\": \"2018-02-24\", \"end_date\": null, \"note\": \"repeated attempts to contact supplier\"}, {\"type\": \"filing_date\", \"date\": \"2023-02-13\", \"end_date\": null, \"note\": \"civil suit filed in court\"}, {\"type\": \"as_of_date\", \"date\": \"2023-03-26\", \"end_date\": null, \"note\": \"client writing account today\"}], \"filing_date\": \"2023-02-13\", \"as_of_date\": \"2023-03-26\", \"missing_facts\": []}",
+  "seconds": 35.6
+ },
+ "pj00429": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"set aside decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2021-03-19\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2022-05-03\", \"end_date\": null, \"note\": \"applied to set aside decree\"}], \"filing_date\": \"2022-05-03\", \"as_of_date\": \"2022-05-14\", \"missing_facts\": []}",
+  "seconds": 21.9
+ },
+ "pj00432": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"14\", \"claim\": \"recovery of goods delivered\", \"start_event\": {\"type\": \"goods_delivered\", \"date\": \"2018-08-31\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2020-12-06\", \"end_date\": null, \"note\": \"promised payment by phone\"}], \"filing_date\": \"2023-09-24\", \"as_of_date\": \"2023-11-21\", \"missing_facts\": []}",
+  "seconds": 23.1
+ },
+ "pj00435": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": null}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2016-03-22\", \"end_date\": null, \"note\": \"promised payment by phone\"}], \"filing_date\": \"2018-04-17\", \"as_of_date\": \"2018-05-14\", \"missing_facts\": [\"exact date work was completed\"]}",
+  "seconds": 21.3
+ },
+ "pj00438": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"14\", \"claim\": \"recovery of goods delivered\", \"start_event\": {\"type\": \"goods_delivered\", \"date\": null}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2016-12-29\", \"end_date\": null, \"note\": \"filed case after delivery\"}, {\"type\": \"demand_made\", \"date\": null, \"end_date\": null, \"note\": \"attempted collection before suit\"}], \"filing_date\": \"2016-12-29\", \"as_of_date\": \"2017-01-17\", \"missing_facts\": [\"exact date of goods delivery\"]}",
+  "seconds": 23.0
+ },
+ "pj00441": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2022-04-10\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2025-11-29\", \"end_date\": null, \"note\": \"filed suit after patience ran out\"}], \"filing_date\": \"2025-11-29\", \"as_of_date\": \"2025-12-26\", \"missing_facts\": []}",
+  "seconds": 20.5
+ },
+ "pj00444": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"set aside ex parte decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2024-12-27\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2024-12-27\", \"end_date\": \"2025-01-16\", \"note\": \"applied to set aside decree\"}], \"filing_date\": \"2025-01-16\", \"as_of_date\": \"2025-01-21\", \"missing_facts\": []}",
+  "seconds": 21.3
+ },
+ "pj00447": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to district court\", \"start_event\": {\"type\": \"decree_date\", \"date\": null}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": null, \"end_date\": null, \"note\": \"date of certified copy not given\"}, {\"type\": \"application\", \"date\": \"2018-05-05\", \"end_date\": null, \"note\": \"filed appeal petition\"}], \"filing_date\": \"2018-05-05\", \"as_of_date\": \"2018-05-26\", \"missing_facts\": [\"exact date of the decree passed by the civil judge\"]}",
+  "seconds": 23.9
+ },
+ "pj00450": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of loan\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2015-12-13\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2019-07-12\", \"end_date\": null, \"note\": \"filed case for recovery\"}], \"filing_date\": \"2019-07-12\", \"as_of_date\": \"2019-08-08\", \"missing_facts\": []}",
+  "seconds": 19.0
+ },
+ "pj00453": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of money with fixed date\", \"start_event\": {\"type\": \"date_fixed_for_performance\", \"date\": \"2023-08-10\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2023-08-10\", \"end_date\": null, \"note\": \"borrower refused to pay on fixed date\"}], \"filing_date\": \"2026-08-12\", \"as_of_date\": \"2026-09-26\", \"missing_facts\": []}",
+  "seconds": 22.9
+ },
+ "pj00456": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of loan with part payment\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2012-10-17\"}, \"events\": [{\"type\": \"part_payment_with_written_record\", \"date\": \"2015-10-16\", \"end_date\": null, \"note\": \"part payment with signed note\"}], \"filing_date\": null, \"as_of_date\": \"2018-10-21\", \"missing_facts\": []}",
+  "seconds": 19.9
+ },
+ "pj00459": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"52\", \"claim\": \"recovery of unpaid rent\", \"start_event\": {\"type\": \"rent_became_due\", \"date\": \"2025-06-12\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2025-06-12\", \"end_date\": null, \"note\": \"tenant promised payment but failed\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"tenant's current address\", \"tenant's legal status\"]}",
+  "seconds": 21.0
+ },
+ "pj00462": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"113\", \"claim\": \"recovery of land ownership\", \"start_event\": {\"type\": \"facts_first_known\", \"date\": \"2012-12-24\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2015-10-19\", \"end_date\": null, \"note\": \"filed suit to cancel deed\"}], \"filing_date\": \"2015-10-19\", \"as_of_date\": \"2015-11-21\", \"missing_facts\": []}",
+  "seconds": 22.7
+ },
+ "pj00465": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"appeal against decree\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2020-02-21\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": null, \"end_date\": null, \"note\": \"not mentioned\"}, {\"type\": \"legal_disability\", \"date\": null, \"end_date\": null, \"note\": \"out of court settlement attempts\"}, {\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": null, \"end_date\": null, \"note\": \"no acknowledgment mentioned\"}, {\"type\": \"part_payment_without_written_record\", \"date\": null, \"end_date\": null, \"note\": \"no payment mentioned\"}, {\"type\": \"part_payment_with_written_record\", \"date\": null, \"end_date\": null, \"note\": \"no payment mentioned\"}, {\"type\": \"prior_proceeding_wrong_court\", \"date\": null, \"end_date\": null, \"note\": \"not mentioned\"}, {\"type\": \"refusal_noticed\", \"date\": null, \"end_date\": null, \"note\": \"not mentioned\"}, {\"type\": \"contract_broken\", \"date\": null, \"end_date\": null, \"note\": \"not mentioned\"}, {\"type\": \"facts_first_known\", \"date\": null, \"end_date\": null, \"note\": \"not mentioned\"}, {\"type\": \"possession_became_adverse\", \"date\": null, \"end_date\": null, \"note\": \"not mentioned\"}, {\"type\": \"right_to_sue_accrued\", \"date\": null, \"end_date\": null, \"note\": \"not mentioned\"}, {\"type\": \"knowledge_of_decree\", \"date\": null, \"end_date\": null, \"note\": \"immediately after decree\"}, {\"type\": \"right_to_apply_accrued\", \"date\": null, \"end_date\": null, \"note\": \"not mentioned\"}], \"filing_date\": \"2022-05-29\", \"as_of_date\": \"2022-07-22\", \"missing_facts\": [\"date certified copy applied\", \"date certified copy received\", \"date appeal filed\"]}",
+  "seconds": 61.3
+ },
+ "pj00468": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"15\", \"claim\": \"recovery of money due\", \"start_event\": {\"type\": \"credit_period_expired\", \"date\": null}, \"events\": [{\"type\": \"part_payment_without_written_record\", \"date\": \"2025-05-15\", \"end_date\": null, \"note\": \"partial payment without receipt\"}, {\"type\": \"demand_made\", \"date\": \"2025-07-30\", \"end_date\": null, \"note\": \"case filed after demand\"}], \"filing_date\": \"2025-07-30\", \"as_of_date\": \"2025-09-22\", \"missing_facts\": [\"exact date when credit period expired\"]}",
+  "seconds": 26.5
+ },
+ "pj00471": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": null}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2017-11-02\", \"end_date\": null, \"note\": \"signed letter acknowledging debt\"}], \"filing_date\": null, \"as_of_date\": \"2023-05-23\", \"missing_facts\": [\"exact date work was completed\"]}",
+  "seconds": 17.7
+ },
+ "pj00474": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2014-02-20\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2015-11-13\", \"end_date\": null, \"note\": \"verbal promise to pay over phone\"}], \"filing_date\": null, \"as_of_date\": \"2017-07-03\", \"missing_facts\": []}",
+  "seconds": 16.5
+ },
+ "pj00480": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"55\", \"claim\": \"recovery for contract breach\", \"start_event\": {\"type\": \"contract_broken\", \"date\": \"2024-06-20\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2024-06-20\", \"end_date\": null, \"note\": \"contract breach occurred\"}, {\"type\": \"demand_made\", \"date\": \"2024-06-20\", \"end_date\": null, \"note\": \"attempted negotiation failed\"}, {\"type\": \"right_to_sue_accrued\", \"date\": \"2024-06-20\", \"end_date\": null, \"note\": \"statute of limitations expired\"}, {\"type\": \"filing_date\", \"date\": \"2026-12-11\", \"end_date\": null, \"note\": \"case filed in court\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 30.8
+ },
+ "pj00483": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"137\", \"claim\": \"appointment of arbitrator\", \"start_event\": {\"type\": \"right_to_apply_accrued\", \"date\": null}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2016-03-24\", \"missing_facts\": [\"date right to apply accrued\", \"date notice sent\"]}",
+  "seconds": 12.7
+ },
+ "pj00486": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"appointment of arbitrator\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2024-02-10\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2024-02-10\", \"end_date\": null, \"note\": \"sent notice requesting arbitrator\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"date of filing the application\"]}",
+  "seconds": 21.4
+ },
+ "pj00489": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of loan with fixed date\", \"start_event\": {\"type\": \"date_fixed_for_performance\", \"date\": \"2014-04-29\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2017-04-28\", \"end_date\": null, \"note\": \"filed suit in court\"}], \"filing_date\": \"2017-04-28\", \"as_of_date\": \"2017-05-21\", \"missing_facts\": []}",
+  "seconds": 21.0
+ },
+ "pj00492": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"appeal against district court decree\", \"start_event\": {\"type\": \"decree_date\", \"date\": null}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2024-12-13\", \"end_date\": null, \"note\": \"filed appeal in district court\"}], \"filing_date\": \"2024-12-13\", \"as_of_date\": \"2024-12-16\", \"missing_facts\": [\"decree_date\"]}",
+  "seconds": 20.9
+ },
+ "pj00495": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"set aside ex parte decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2017-05-04\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2017-06-14\", \"missing_facts\": [\"filing date of application\"]}",
+  "seconds": 12.8
+ },
+ "pj00498": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"59\", \"claim\": \"recovery of property via fraud\", \"start_event\": {\"type\": \"facts_first_known\", \"date\": \"2025-03-03\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"client has not filed the case yet\"]}",
+  "seconds": 15.8
+ },
+ "pj00501": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of flat purchase money\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2024-12-20\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2024-12-20\", \"end_date\": null, \"note\": \"seller refused to sell\"}, {\"type\": \"filing_date\", \"date\": \"2026-12-11\", \"end_date\": null, \"note\": \"case filed in court\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 25.0
+ },
+ "pj00504": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"59\", \"claim\": \"cancellation of fraudulent deed\", \"start_event\": {\"type\": \"facts_first_known\", \"date\": \"2012-04-26\"}, \"events\": [{\"type\": \"legal_disability\", \"date\": \"2012-04-26\", \"end_date\": \"2014-02-25\", \"note\": \"client was a minor\"}], \"filing_date\": null, \"as_of_date\": \"2017-12-31\", \"missing_facts\": [\"client has reached majority age\"]}",
+  "seconds": 19.3
+ },
+ "pj00507": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2024-05-13\"}, \"events\": [{\"type\": \"part_payment_without_written_record\", \"date\": null, \"end_date\": null, \"note\": \"multiple meetings but no payment\"}, {\"type\": \"filing_date\", \"date\": \"2026-10-24\", \"end_date\": null, \"note\": \"case filed against defendant\"}], \"filing_date\": \"2026-10-24\", \"as_of_date\": \"2026-10-26\", \"missing_facts\": []}",
+  "seconds": 24.0
+ },
+ "pj00510": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"137\", \"claim\": \"appointment of arbitrator\", \"start_event\": {\"type\": \"right_to_apply_accrued\", \"date\": \"2023-11-22\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2023-11-22\", \"end_date\": null, \"note\": \"refused to appoint arbitrator\"}, {\"type\": \"certified_copy_applied\", \"date\": \"2026-12-11\", \"end_date\": null, \"note\": \"filed application for appointment\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 25.3
+ },
+ "pj00513": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2015-04-14\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2017-01-01\", \"end_date\": null, \"note\": \"promised payment on phone\"}], \"filing_date\": \"2017-11-23\", \"as_of_date\": \"2017-12-18\", \"missing_facts\": []}",
+  "seconds": 23.6
+ },
+ "pj00516": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of land and mesne profits\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2011-01-21\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2024-08-09\", \"end_date\": null, \"note\": \"promised to sort out over phone\"}], \"filing_date\": \"2025-01-08\", \"as_of_date\": \"2025-01-15\", \"missing_facts\": []}",
+  "seconds": 21.5
+ },
+ "pj00519": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"15\", \"claim\": \"recovery of goods supplied\", \"start_event\": {\"type\": \"credit_period_expired\", \"date\": \"2015-01-09\"}, \"events\": [{\"type\": \"part_payment_without_written_record\", \"date\": \"2015-01-09\", \"end_date\": null, \"note\": \"cash received without receipt\"}], \"filing_date\": null, \"as_of_date\": \"2017-05-08\", \"missing_facts\": [\"filing_date\"]}",
+  "seconds": 18.4
+ },
+ "pj00522": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of advance payment\", \"start_event\": {\"type\": \"date_fixed_for_performance\", \"date\": \"2025-02-28\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2026-02-21\", \"end_date\": null, \"note\": \"verbal promise to register plot\"}, {\"type\": \"filing_date\", \"date\": \"2026-12-11\", \"end_date\": null, \"note\": \"case filed for recovery\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 24.6
+ },
+ "pj00525": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of money demanded\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2023-05-13\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2023-05-13\", \"end_date\": null, \"note\": \"refused to pay on demand\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"filing_date\"]}",
+  "seconds": 19.2
+ },
+ "pj00528": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of money on demand\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2022-08-24\"}, \"events\": [{\"type\": \"part_payment_without_written_record\", \"date\": \"2024-02-04\", \"end_date\": null, \"note\": \"partial cash payment without receipt\"}], \"filing_date\": \"2025-08-06\", \"as_of_date\": \"2025-08-27\", \"missing_facts\": []}",
+  "seconds": 19.9
+ },
+ "pj00531": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of advance payment\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2016-07-12\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2018-07-02\", \"missing_facts\": [\"client has not filed the case yet\"]}",
+  "seconds": 13.9
+ },
+ "pj00534": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2025-03-12\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 12.1
+ },
+ "pj00537": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2019-08-29\"}, \"events\": [{\"type\": \"contract_broken\", \"date\": \"2019-08-29\", \"end_date\": null, \"note\": \"contract breached by refusal to supply goods\"}], \"filing_date\": null, \"as_of_date\": \"2023-10-31\", \"missing_facts\": [\"filing_date\"]}",
+  "seconds": 19.3
+ },
+ "pj00540": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"113\", \"claim\": \"recovery of property via fraud\", \"start_event\": {\"type\": \"facts_first_known\", \"date\": \"2018-03-29\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2023-03-13\", \"end_date\": null, \"note\": \"case filed after fraud discovered\"}], \"filing_date\": \"2023-03-13\", \"as_of_date\": \"2023-04-10\", \"missing_facts\": []}",
+  "seconds": 21.2
+ },
+ "pj00543": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"15\", \"claim\": \"recovery of goods sold\", \"start_event\": {\"type\": \"credit_period_expired\", \"date\": \"2012-01-09\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2012-10-03\", \"end_date\": null, \"note\": \"signed document admitting debt\"}], \"filing_date\": \"2015-08-08\", \"as_of_date\": \"2015-10-03\", \"missing_facts\": []}",
+  "seconds": 17.5
+ },
+ "pj00546": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of advance payment\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2025-03-23\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2026-04-22\", \"end_date\": null, \"note\": \"promised by phone to resolve\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 20.3
+ },
+ "pj00549": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2023-02-12\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2026-02-24\", \"end_date\": null, \"note\": \"filed case for recovery\"}], \"filing_date\": \"2026-02-24\", \"as_of_date\": \"2026-03-16\", \"missing_facts\": []}",
+  "seconds": 19.7
+ },
+ "pj00552": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"appeal against lost decree\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2019-02-16\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": null, \"end_date\": null, \"note\": \"waiting for certified copy\"}, {\"type\": \"legal_disability\", \"date\": null, \"end_date\": null, \"note\": \"confused about process\"}], \"filing_date\": null, \"as_of_date\": \"2019-03-18\", \"missing_facts\": [\"date certified copy received\", \"filing date of appeal\"]}",
+  "seconds": 23.7
+ },
+ "pj00555": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2017-12-05\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2022-11-21\", \"missing_facts\": []}",
+  "seconds": 14.4
+ },
+ "pj00558": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2017-02-27\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2019-11-04\", \"end_date\": null, \"note\": \"promised by phone to pay\"}], \"filing_date\": null, \"as_of_date\": \"2019-11-15\", \"missing_facts\": []}",
+  "seconds": 23.4
+ },
+ "pj00561": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2013-01-07\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2013-01-07\", \"end_date\": null, \"note\": \"repeated phone calls made\"}, {\"type\": \"refusal_noticed\", \"date\": \"2015-08-26\", \"end_date\": null, \"note\": \"client still unpaid\"}], \"filing_date\": null, \"as_of_date\": \"2015-08-26\", \"missing_facts\": [\"client has not filed suit yet\"]}",
+  "seconds": 25.8
+ },
+ "pj00564": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2012-02-20\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2015-01-31\", \"end_date\": null, \"note\": \"signed admission of debt\"}], \"filing_date\": \"2018-02-04\", \"as_of_date\": \"2018-02-07\", \"missing_facts\": []}",
+  "seconds": 20.4
+ },
+ "pj00567": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"recovery of property\", \"start_event\": {\"type\": \"facts_first_known\", \"date\": \"2024-01-30\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2024-01-30\", \"end_date\": null, \"note\": \"property sold without consent\"}, {\"type\": \"certified_copy_applied\", \"date\": \"2026-12-11\", \"end_date\": null, \"note\": \"applied for certified copy\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 26.2
+ },
+ "pj00570": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of flat with advance\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2023-05-22\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2023-05-22\", \"end_date\": null, \"note\": \"seller refused to complete sale\"}], \"filing_date\": null, \"as_of_date\": \"2026-05-24\", \"missing_facts\": []}",
+  "seconds": 19.3
+ },
+ "pj00573": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"137\", \"claim\": \"cancellation of fraudulent deed\", \"start_event\": {\"type\": \"facts_first_known\", \"date\": \"2014-07-08\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2018-01-19\", \"end_date\": null, \"note\": \"filed application to cancel deed\"}], \"filing_date\": \"2018-01-19\", \"as_of_date\": \"2018-03-18\", \"missing_facts\": []}",
+  "seconds": 19.8
+ },
+ "pj00576": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2016-05-30\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2019-03-18\", \"end_date\": null, \"note\": \"promised payment via phone and WhatsApp\"}, {\"type\": \"filing_date\", \"date\": \"2019-04-03\", \"end_date\": null, \"note\": \"case filed to recover loan\"}], \"filing_date\": \"2019-04-03\", \"as_of_date\": \"2019-05-05\", \"missing_facts\": []}",
+  "seconds": 25.3
+ },
+ "pj00579": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of money demanded\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2018-05-11\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2018-05-11\", \"end_date\": null, \"note\": \"signed letter acknowledging debt\"}], \"filing_date\": null, \"as_of_date\": \"2022-11-27\", \"missing_facts\": []}",
+  "seconds": 21.3
+ },
+ "pj00582": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"59\", \"claim\": \"cancellation of land fraud\", \"start_event\": {\"type\": \"facts_first_known\", \"date\": \"2023-04-03\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"client has not filed the case yet\"]}",
+  "seconds": 16.6
+ },
+ "pj00585": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of property\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": null}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2024-04-14\", \"end_date\": null, \"note\": \"filed case after discovering possession\"}], \"filing_date\": \"2024-04-14\", \"as_of_date\": \"2024-04-19\", \"missing_facts\": [\"date of possession becoming adverse\"]}",
+  "seconds": 22.4
+ },
+ "pj00588": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2017-10-01\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2017-10-14\", \"end_date\": \"2017-12-06\", \"note\": \"applied for certified copy of decree\"}, {\"type\": \"certified_copy_applied\", \"date\": \"2017-12-06\", \"end_date\": null, \"note\": \"certified copy ready\"}], \"filing_date\": \"2017-12-30\", \"as_of_date\": \"2018-01-07\", \"missing_facts\": []}",
+  "seconds": 29.8
+ },
+ "pj00591": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of money due\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2019-09-16\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2019-09-16\", \"end_date\": null, \"note\": \"no arbitrator appointed\"}], \"filing_date\": null, \"as_of_date\": \"2024-01-16\", \"missing_facts\": [\"date of notice sent\", \"amount due\"]}",
+  "seconds": 19.6
+ },
+ "pj00594": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of money demanded\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2016-01-05\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2016-08-30\", \"end_date\": null, \"note\": \"promised payment via phone/message\"}], \"filing_date\": \"2019-01-03\", \"as_of_date\": \"2019-02-26\", \"missing_facts\": []}",
+  "seconds": 21.6
+ },
+ "pj00597": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"137\", \"claim\": \"recovery of loss from contract breach\", \"start_event\": {\"type\": \"contract_broken\", \"date\": \"2024-08-02\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2024-08-02\", \"end_date\": null, \"note\": \"contract breached by supplier\"}, {\"type\": \"right_to_apply_accrued\", \"date\": \"2024-08-02\", \"end_date\": null, \"note\": \"statute of limitations expired\"}, {\"type\": \"certified_copy_applied\", \"date\": \"2026-12-11\", \"end_date\": null, \"note\": \"filed application for relief\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 27.5
+ },
+ "pj00600": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"appeal against decree\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2020-09-14\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2020-09-21\", \"end_date\": \"2020-10-25\", \"note\": \"applied for certified copy of decree\"}], \"filing_date\": null, \"as_of_date\": \"2022-06-11\", \"missing_facts\": [\"date appeal filed\"]}",
+  "seconds": 18.7
+ },
+ "pj00603": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2016-06-16\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2016-06-22\", \"end_date\": \"2016-07-11\", \"note\": \"applied for certified copy of decree\"}, {\"type\": \"legal_disability\", \"date\": \"2016-07-11\", \"end_date\": \"2016-10-01\", \"note\": \"waiting for certified copy\"}], \"filing_date\": \"2016-10-01\", \"as_of_date\": \"2016-10-13\", \"missing_facts\": []}",
+  "seconds": 26.0
+ },
+ "pj00606": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2022-10-11\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2022-10-11\", \"end_date\": null, \"note\": \"verbal promise to repay\"}, {\"type\": \"filing_date\", \"date\": \"2026-08-13\", \"end_date\": null, \"note\": \"case filed in court\"}], \"filing_date\": \"2026-08-13\", \"as_of_date\": \"2026-08-22\", \"missing_facts\": []}",
+  "seconds": 27.3
+ },
+ "pj00609": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2025-08-25\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2025-09-27\", \"missing_facts\": [\"filing date of appeal\", \"whether certified copy obtained\"]}",
+  "seconds": 17.2
+ },
+ "pj00612": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"15\", \"claim\": \"recovery of money due\", \"start_event\": {\"type\": \"credit_period_expired\", \"date\": \"2012-10-10\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2016-05-03\", \"end_date\": null, \"note\": \"filed case after refusal\"}], \"filing_date\": \"2016-05-03\", \"as_of_date\": \"2016-05-19\", \"missing_facts\": []}",
+  "seconds": 22.6
+ },
+ "pj00615": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"application to set aside decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2021-05-10\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2022-06-05\", \"end_date\": null, \"note\": \"applied to set aside decree\"}], \"filing_date\": \"2022-06-05\", \"as_of_date\": \"2022-07-12\", \"missing_facts\": []}",
+  "seconds": 22.6
+ },
+ "pj00618": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"15\", \"claim\": \"recovery of unpaid goods\", \"start_event\": {\"type\": \"credit_period_expired\", \"date\": \"2020-08-27\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2020-08-27\", \"end_date\": null, \"note\": \"customer refused to pay\"}], \"filing_date\": null, \"as_of_date\": \"2025-10-31\", \"missing_facts\": [\"filing_date\"]}",
+  "seconds": 20.3
+ },
+ "pj00621": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of loan\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2015-01-09\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2018-07-24\", \"end_date\": null, \"note\": \"filing of case\"}], \"filing_date\": \"2018-07-24\", \"as_of_date\": \"2018-09-19\", \"missing_facts\": []}",
+  "seconds": 19.1
+ },
+ "pj00624": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2019-05-11\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2019-05-18\", \"end_date\": \"2019-07-14\", \"note\": \"applied for certified copy of decree\"}, {\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2019-09-27\", \"end_date\": null, \"note\": \"filed appeal\"}], \"filing_date\": \"2019-09-27\", \"as_of_date\": \"2019-11-01\", \"missing_facts\": []}",
+  "seconds": 26.8
+ },
+ "pj00627": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2019-05-06\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2019-05-06\", \"end_date\": null, \"note\": \"refusal to appoint arbitrator\"}], \"filing_date\": null, \"as_of_date\": \"2025-02-09\", \"missing_facts\": []}",
+  "seconds": 20.3
+ },
+ "pj00630": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2014-12-23\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2017-08-30\", \"end_date\": null, \"note\": \"filed suit in court\"}], \"filing_date\": \"2017-08-30\", \"as_of_date\": \"2017-10-09\", \"missing_facts\": []}",
+  "seconds": 20.1
+ },
+ "pj00633": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of possession\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": null}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2020-06-09\", \"end_date\": null, \"note\": \"owner acknowledged possession in letter\"}, {\"type\": \"filing\", \"date\": \"2026-12-11\", \"end_date\": null, \"note\": \"case filed in court\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"exact date possession became adverse\"]}",
+  "seconds": 25.6
+ },
+ "pj00636": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2014-01-19\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2016-04-05\", \"end_date\": null, \"note\": \"filed case in court\"}], \"filing_date\": \"2016-04-05\", \"as_of_date\": \"2016-04-09\", \"missing_facts\": []}",
+  "seconds": 20.9
+ },
+ "pj00639": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"set aside ex parte decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2018-01-14\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2018-02-24\", \"end_date\": null, \"note\": \"applied to set aside decree\"}], \"filing_date\": \"2018-02-24\", \"as_of_date\": \"2018-04-07\", \"missing_facts\": []}",
+  "seconds": 20.6
+ },
+ "pj00642": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"137\", \"claim\": \"appointment of arbitrator\", \"start_event\": {\"type\": \"right_to_apply_accrued\", \"date\": \"2012-01-31\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2014-01-01\", \"end_date\": null, \"note\": \"promised to sort out dispute\"}, {\"type\": \"refusal_noticed\", \"date\": \"2014-01-01\", \"end_date\": null, \"note\": \"failure to appoint arbitrator\"}], \"filing_date\": null, \"as_of_date\": \"2015-02-04\", \"missing_facts\": [\"exact date of demand made\", \"exact date of refusal noticed\"]}",
+  "seconds": 23.6
+ },
+ "pj00645": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of money demanded\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2015-06-26\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2018-11-12\", \"end_date\": null, \"note\": \"signed letter admitting debt\"}, {\"type\": \"filing\", \"date\": \"2018-11-14\", \"end_date\": null, \"note\": \"case filed to recover dues\"}], \"filing_date\": \"2018-11-14\", \"as_of_date\": \"2018-12-29\", \"missing_facts\": []}",
+  "seconds": 23.4
+ },
+ "pj00648": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2012-04-12\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2014-08-21\", \"missing_facts\": []}",
+  "seconds": 13.9
+ },
+ "pj00651": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"set aside ex parte decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2025-12-16\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2026-01-26\", \"missing_facts\": [\"filing date of the application\"]}",
+  "seconds": 13.4
+ },
+ "pj00654": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"137\", \"claim\": \"appointment of arbitrator\", \"start_event\": {\"type\": \"right_to_apply_accrued\", \"date\": \"2014-11-09\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2014-11-09\", \"end_date\": null, \"note\": \"notice sent to appoint arbitrator\"}, {\"type\": \"refusal_noticed\", \"date\": \"2014-11-09\", \"end_date\": null, \"note\": \"respondent ignored notice\"}, {\"type\": \"filing_date\", \"date\": \"2017-07-11\", \"end_date\": null, \"note\": \"application filed in court\"}, {\"type\": \"as_of_date\", \"date\": \"2017-08-09\", \"end_date\": null, \"note\": \"current date of account\"}], \"filing_date\": \"2017-07-11\", \"as_of_date\": \"2017-08-09\", \"missing_facts\": []}",
+  "seconds": 32.8
+ },
+ "pj00657": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"15\", \"claim\": \"recovery of unpaid credit goods\", \"start_event\": {\"type\": \"credit_period_expired\", \"date\": \"2022-09-14\"}, \"events\": [{\"type\": \"part_payment_without_written_record\", \"date\": \"2023-06-26\", \"end_date\": null, \"note\": \"cash payment without written record\"}], \"filing_date\": \"2025-11-13\", \"as_of_date\": \"2025-11-24\", \"missing_facts\": []}",
+  "seconds": 18.8
+ },
+ "pj00660": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to District Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2023-03-25\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": null, \"end_date\": null, \"note\": \"not mentioned in account\"}, {\"type\": \"legal_disability\", \"date\": null, \"end_date\": null, \"note\": \"not mentioned in account\"}, {\"type\": \"acknowledgment_signed\", \"date\": null, \"end_date\": null, \"note\": \"not mentioned in account\"}, {\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": null, \"end_date\": null, \"note\": \"not mentioned in account\"}, {\"type\": \"part_payment_with_written_record\", \"date\": null, \"end_date\": null, \"note\": \"not mentioned in account\"}, {\"type\": \"part_payment_without_written_record\", \"date\": null, \"end_date\": null, \"note\": \"not mentioned in account\"}, {\"type\": \"prior_proceeding_wrong_court\", \"date\": null, \"end_date\": null, \"note\": \"not mentioned in account\"}, {\"type\": \"filing_date\", \"date\": \"2023-05-17\", \"end_date\": null, \"note\": \"filing date of appeal\"}], \"filing_date\": \"2023-05-17\", \"as_of_date\": \"2023-06-10\", \"missing_facts\": [\"date certified copy was received\", \"date appeal was filed\", \"date hearing is scheduled\"]}",
+  "seconds": 43.3
+ },
+ "pj00663": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"14\", \"claim\": \"recovery of goods supplied\", \"start_event\": {\"type\": \"goods_delivered\", \"date\": \"2021-04-01\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2025-08-09\", \"end_date\": null, \"note\": \"case filed in court\"}], \"filing_date\": \"2025-08-09\", \"as_of_date\": \"2025-08-28\", \"missing_facts\": []}",
+  "seconds": 18.1
+ },
+ "pj00666": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of loan with fixed date\", \"start_event\": {\"type\": \"date_fixed_for_performance\", \"date\": \"2024-09-28\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2024-09-28\", \"end_date\": null, \"note\": \"fixed date passed without payment\"}], \"filing_date\": \"2024-09-28\", \"as_of_date\": \"2024-10-03\", \"missing_facts\": []}",
+  "seconds": 20.0
+ },
+ "pj00669": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2024-02-19\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2024-04-27\", \"missing_facts\": [\"filing date of appeal\", \"date certified copy obtained\"]}",
+  "seconds": 15.9
+ },
+ "pj00672": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"set aside decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2016-05-05\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2016-05-05\", \"end_date\": \"2016-06-02\", \"note\": \"applied to set aside decree\"}], \"filing_date\": \"2016-06-02\", \"as_of_date\": \"2016-07-10\", \"missing_facts\": []}",
+  "seconds": 23.4
+ },
+ "pj00675": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2016-10-25\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2016-11-01\", \"end_date\": \"2016-11-14\", \"note\": \"applied for certified copy of decree\"}, {\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2017-02-07\", \"end_date\": null, \"note\": \"filed first appeal in High Court\"}], \"filing_date\": \"2017-02-07\", \"as_of_date\": \"2017-04-04\", \"missing_facts\": []}",
+  "seconds": 25.7
+ },
+ "pj00678": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of advance payment\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2023-10-16\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2023-10-16\", \"end_date\": null, \"note\": \"seller refused to complete sale\"}], \"filing_date\": \"2026-10-14\", \"as_of_date\": \"2026-10-23\", \"missing_facts\": []}",
+  "seconds": 17.5
+ },
+ "pj00681": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2022-10-15\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": null, \"end_date\": null, \"note\": \"not mentioned in account\"}, {\"type\": \"legal_disability\", \"date\": null, \"end_date\": null, \"note\": \"brother discussed case\"}], \"filing_date\": \"2022-12-18\", \"as_of_date\": \"2023-01-10\", \"missing_facts\": [\"date certified copy was obtained\"]}",
+  "seconds": 21.7
+ },
+ "pj00684": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2026-01-22\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2026-02-10\", \"end_date\": \"2026-02-18\", \"note\": \"applied for certified copy of decree\"}, {\"type\": \"certified_copy_applied\", \"date\": \"2026-02-18\", \"end_date\": \"2026-03-09\", \"note\": \"filed appeal in High Court\"}], \"filing_date\": \"2026-03-09\", \"as_of_date\": \"2026-04-10\", \"missing_facts\": []}",
+  "seconds": 29.2
+ },
+ "pj00687": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": null}, \"events\": [{\"type\": \"part_payment_without_written_record\", \"date\": \"2014-06-25\", \"end_date\": null, \"note\": \"cash payment without record\"}], \"filing_date\": null, \"as_of_date\": \"2016-09-05\", \"missing_facts\": [\"exact date loan was made\"]}",
+  "seconds": 18.5
+ },
+ "pj00690": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of possession\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": null}, \"events\": [{\"type\": \"facts_first_known\", \"date\": null, \"end_date\": null, \"note\": \"exact date of adverse possession unknown\"}, {\"type\": \"suit_filed\", \"date\": \"2026-12-11\", \"end_date\": null, \"note\": \"case filed today\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"exact date possession became adverse\"]}",
+  "seconds": 24.8
+ },
+ "pj00693": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to District Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": null}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2022-01-07\", \"end_date\": \"2022-03-04\", \"note\": \"applied for certified copy of decree\"}, {\"type\": \"certified_copy_applied\", \"date\": \"2022-03-04\", \"end_date\": \"2022-07-22\", \"note\": \"filed appeal after getting copy\"}], \"filing_date\": \"2022-07-22\", \"as_of_date\": \"2022-09-08\", \"missing_facts\": [\"date of decree passed\"]}",
+  "seconds": 28.4
+ },
+ "pj00696": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2022-09-01\"}, \"events\": [{\"type\": \"part_payment_without_written_record\", \"date\": \"2024-01-20\", \"end_date\": null, \"note\": \"cash payment without receipt\"}], \"filing_date\": \"2025-09-06\", \"as_of_date\": \"2025-09-30\", \"missing_facts\": []}",
+  "seconds": 22.6
+ },
+ "pj00699": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"15\", \"claim\": \"recovery of goods sold\", \"start_event\": {\"type\": \"goods_delivered\", \"date\": \"2012-06-03\"}, \"events\": [{\"type\": \"credit_period_expired\", \"date\": \"2015-02-03\", \"end_date\": null, \"note\": \"credit period expired after 3 years\"}, {\"type\": \"demand_made\", \"date\": \"2015-02-11\", \"end_date\": null, \"note\": \"case filed after demand\"}], \"filing_date\": \"2015-02-11\", \"as_of_date\": \"2015-02-12\", \"missing_facts\": []}",
+  "seconds": 25.5
+ },
+ "pj00702": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"15\", \"claim\": \"recovery of goods sold\", \"start_event\": {\"type\": \"credit_period_expired\", \"date\": \"2015-08-05\"}, \"events\": [{\"type\": \"goods_delivered\", \"date\": \"2015-08-05\", \"end_date\": null, \"note\": \"goods delivered to client\"}, {\"type\": \"demand_made\", \"date\": \"2018-01-21\", \"end_date\": null, \"note\": \"case filed in court\"}], \"filing_date\": \"2018-01-21\", \"as_of_date\": \"2018-03-21\", \"missing_facts\": []}",
+  "seconds": 25.6
+ },
+ "pj00705": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of flat sale money\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2016-11-05\"}, \"events\": [{\"type\": \"prior_proceeding_wrong_court\", \"date\": \"2016-04-13\", \"end_date\": \"2016-11-05\", \"note\": \"case filed in wrong court\"}, {\"type\": \"prior_proceeding_wrong_court\", \"date\": \"2019-02-05\", \"end_date\": null, \"note\": \"case filed in correct court\"}], \"filing_date\": \"2019-02-05\", \"as_of_date\": \"2019-03-18\", \"missing_facts\": []}",
+  "seconds": 28.5
+ },
+ "pj00708": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"52\", \"claim\": \"recovery of rent\", \"start_event\": {\"type\": \"rent_became_due\", \"date\": \"2014-11-10\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2018-01-30\", \"end_date\": null, \"note\": \"filed application in court\"}], \"filing_date\": \"2018-01-30\", \"as_of_date\": \"2018-03-19\", \"missing_facts\": []}",
+  "seconds": 22.1
+ },
+ "pj00711": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2022-03-17\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2025-06-30\", \"end_date\": null, \"note\": \"signed acknowledgment of loan\"}], \"filing_date\": null, \"as_of_date\": \"2025-07-16\", \"missing_facts\": []}",
+  "seconds": 18.8
+ },
+ "pj00714": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of possession\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2010-03-09\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2024-03-25\", \"end_date\": null, \"note\": \"signed agreement to return possession\"}], \"filing_date\": null, \"as_of_date\": \"2024-03-30\", \"missing_facts\": [\"filing_date\"]}",
+  "seconds": 19.5
+ },
+ "pj00717": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"113\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"right_to_sue_accrued\", \"date\": \"2016-10-06\"}, \"events\": [{\"type\": \"prior_proceeding_wrong_court\", \"date\": \"2016-03-29\", \"end_date\": \"2016-10-06\", \"note\": \"case dismissed for lack of jurisdiction\"}, {\"type\": \"prior_proceeding_wrong_court\", \"date\": \"2016-10-06\", \"end_date\": \"2018-12-29\", \"note\": \"case transferred to correct court\"}, {\"type\": \"filing_date\", \"date\": \"2018-12-29\", \"end_date\": null, \"note\": \"case filed in correct court\"}], \"filing_date\": \"2018-12-29\", \"as_of_date\": \"2019-02-05\", \"missing_facts\": [\"exact date money was delivered\"]}",
+  "seconds": 35.5
+ },
+ "pj00720": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of loan after demand\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2018-06-24\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2022-11-14\", \"end_date\": null, \"note\": \"court application filed\"}], \"filing_date\": \"2022-11-14\", \"as_of_date\": \"2023-01-03\", \"missing_facts\": []}",
+  "seconds": 22.1
+ },
+ "pj00723": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"application for certified copy\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": null}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2017-12-17\", \"end_date\": null, \"note\": \"signed acknowledgment of debt\"}, {\"type\": \"certified_copy_applied\", \"date\": \"2023-07-19\", \"end_date\": null, \"note\": \"applied for certified copy\"}], \"filing_date\": \"2023-07-19\", \"as_of_date\": \"2023-08-14\", \"missing_facts\": [\"date of decree\", \"date knowledge of decree was acquired\"]}",
+  "seconds": 26.0
+ },
+ "pj00726": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of loan\", \"start_event\": {\"type\": \"loan_made\", \"date\": null}, \"events\": [{\"type\": \"part_payment_without_written_record\", \"date\": \"2019-05-12\", \"end_date\": null, \"note\": \"partial repayment without receipt\"}, {\"type\": \"demand_made\", \"date\": \"2019-08-01\", \"end_date\": null, \"note\": \"filed suit for recovery\"}], \"filing_date\": \"2019-08-01\", \"as_of_date\": \"2019-08-24\", \"missing_facts\": [\"exact date loan was made\"]}",
+  "seconds": 24.3
+ },
+ "pj00729": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2024-08-29\"}, \"events\": [{\"type\": \"part_payment_without_written_record\", \"date\": null, \"end_date\": null, \"note\": \"none\"}, {\"type\": \"demand_made\", \"date\": null, \"end_date\": null, \"note\": \"none\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"date of demand made\", \"date of avoidance\"]}",
+  "seconds": 21.2
+ },
+ "pj00732": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of possession\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": null}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2025-10-30\", \"missing_facts\": [\"exact date possession became adverse\"]}",
+  "seconds": 14.9
+ },
+ "pj00735": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2019-06-09\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2019-09-08\", \"missing_facts\": [\"client does not know how to file appeal\", \"client does not know how to prepare documents\"]}",
+  "seconds": 18.7
+ },
+ "pj00738": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of money deposited\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2018-08-25\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2023-10-06\", \"end_date\": null, \"note\": \"signed letter admitting debt\"}, {\"type\": \"filing_date\", \"date\": \"2023-10-20\", \"end_date\": null, \"note\": \"case filed for recovery\"}], \"filing_date\": \"2023-10-20\", \"as_of_date\": \"2023-12-06\", \"missing_facts\": []}",
+  "seconds": 25.4
+ },
+ "pj00741": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"14\", \"claim\": \"recovery of goods supplied\", \"start_event\": {\"type\": \"goods_delivered\", \"date\": \"2023-12-17\"}, \"events\": [{\"type\": \"part_payment_with_written_record\", \"date\": \"2025-03-19\", \"end_date\": null, \"note\": \"partial payment with signed receipt\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 20.5
+ },
+ "pj00744": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": null}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2019-02-24\", \"missing_facts\": [\"exact date of the decree passed by the District Court\"]}",
+  "seconds": 14.0
+ },
+ "pj00747": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"appeal against civil decree\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2023-09-13\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": null, \"end_date\": null, \"note\": \"date of certified copy application missing\"}, {\"type\": \"legal_disability\", \"date\": null, \"end_date\": null, \"note\": \"brother advised filing date\"}], \"filing_date\": \"2023-11-12\", \"as_of_date\": \"2023-11-15\", \"missing_facts\": [\"date certified copy was received\", \"reason for delay in filing appeal\"]}",
+  "seconds": 23.3
+ },
+ "pj00750": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"application to set aside ex parte decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2025-05-27\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2025-06-06\", \"end_date\": null, \"note\": \"applied to set aside ex parte decree\"}], \"filing_date\": \"2025-06-06\", \"as_of_date\": \"2025-07-14\", \"missing_facts\": []}",
+  "seconds": 21.8
+ },
+ "pj00753": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"set aside ex parte decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2025-09-24\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2025-10-23\", \"end_date\": null, \"note\": \"filed application to set aside decree\"}], \"filing_date\": \"2025-10-23\", \"as_of_date\": \"2025-11-17\", \"missing_facts\": []}",
+  "seconds": 19.0
+ },
+ "pj00756": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of loan with fixed repayment date\", \"start_event\": {\"type\": \"date_fixed_for_performance\", \"date\": \"2023-07-17\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2023-07-17\", \"end_date\": null, \"note\": \"fixed repayment date passed\"}, {\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2026-09-08\", \"end_date\": null, \"note\": \"filed case after verbal promise\"}], \"filing_date\": \"2026-09-08\", \"as_of_date\": \"2026-11-06\", \"missing_facts\": []}",
+  "seconds": 25.4
+ },
+ "pj00759": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of loan on demand\", \"start_event\": {\"type\": \"loan_made\", \"date\": null}, \"events\": [{\"type\": \"facts_first_known\", \"date\": null, \"end_date\": null, \"note\": \"unclear exact loan date\"}], \"filing_date\": null, \"as_of_date\": \"2016-10-25\", \"missing_facts\": [\"exact date of loan delivery\"]}",
+  "seconds": 17.2
+ },
+ "pj00762": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"set aside decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2021-09-12\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2022-06-10\", \"end_date\": null, \"note\": \"applied to set aside decree\"}], \"filing_date\": \"2022-06-10\", \"as_of_date\": \"2022-06-19\", \"missing_facts\": []}",
+  "seconds": 23.5
+ },
+ "pj00765": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"stay of decree execution\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2017-02-28\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2017-02-28\", \"end_date\": null, \"note\": \"client learned of decree\"}, {\"type\": \"legal_disability\", \"date\": \"2017-03-25\", \"end_date\": null, \"note\": \"client unaware of decree\"}], \"filing_date\": null, \"as_of_date\": \"2017-03-25\", \"missing_facts\": [\"date of filing application\", \"reason for delay in filing\"]}",
+  "seconds": 27.4
+ },
+ "pj00768": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2020-08-29\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": null, \"end_date\": null, \"note\": \"client has papers but not yet applied\"}, \"missing_facts\": [\"date certified copy was obtained\"]}, \"filing_date\": null, \"as_of_date\": \"2022-05-01\", \"missing_facts\": [\"date certified copy was obtained\", \"date appeal filed\"]}",
+  "seconds": 21.2
+ },
+ "pj00771": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2024-03-25\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2024-03-25\", \"end_date\": null, \"note\": \"work completed and payment due\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 19.9
+ },
+ "pj00774": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2021-09-19\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2025-02-15\", \"end_date\": null, \"note\": \"signed acknowledgment of debt\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 19.4
+ },
+ "pj00777": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"set aside decree\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2022-10-29\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2022-11-21\", \"end_date\": null, \"note\": \"applied to set aside decree\"}], \"filing_date\": \"2022-11-21\", \"as_of_date\": \"2022-12-24\", \"missing_facts\": []}",
+  "seconds": 22.0
+ },
+ "pj00780": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2017-04-02\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2017-07-02\", \"missing_facts\": [\"filing date of appeal\"]}",
+  "seconds": 13.9
+ },
+ "pj00783": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of money demanded\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2014-03-07\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2014-03-07\", \"end_date\": null, \"note\": \"client refused to pay\"}, {\"type\": \"filing_date\", \"date\": \"2017-01-17\", \"end_date\": null, \"note\": \"case filed in court\"}, {\"type\": \"as_of_date\", \"date\": \"2017-03-12\", \"end_date\": null, \"note\": \"current date of account\"}], \"filing_date\": \"2017-01-17\", \"as_of_date\": \"2017-03-12\", \"missing_facts\": []}",
+  "seconds": 30.7
+ },
+ "pj00786": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of money demanded\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2015-11-07\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2016-09-13\", \"end_date\": null, \"note\": \"signed letter admitting debt\"}], \"filing_date\": \"2019-09-12\", \"as_of_date\": \"2019-09-21\", \"missing_facts\": []}",
+  "seconds": 21.1
+ },
+ "pj00789": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"52\", \"claim\": \"recovery of rent\", \"start_event\": {\"type\": \"rent_became_due\", \"date\": \"2015-06-01\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2019-06-22\", \"end_date\": null, \"note\": \"filed application in court\"}], \"filing_date\": \"2019-06-22\", \"as_of_date\": \"2019-08-03\", \"missing_facts\": []}",
+  "seconds": 23.2
+ },
+ "pj00792": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2013-03-10\"}, \"events\": [{\"type\": \"part_payment_without_written_record\", \"date\": null, \"end_date\": null, \"note\": \"none\"}, {\"type\": \"filing_date\", \"date\": \"2015-07-18\", \"end_date\": null, \"note\": \"case filed\"}], \"filing_date\": \"2015-07-18\", \"as_of_date\": \"2015-08-12\", \"missing_facts\": []}",
+  "seconds": 23.2
+ },
+ "pj00795": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"set aside decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2017-01-31\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2017-02-06\", \"end_date\": null, \"note\": \"applied to set aside decree\"}], \"filing_date\": \"2017-02-06\", \"as_of_date\": \"2017-03-14\", \"missing_facts\": []}",
+  "seconds": 19.9
+ },
+ "pj00798": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"55\", \"claim\": \"recovery of loss from contract breach\", \"start_event\": {\"type\": \"contract_broken\", \"date\": \"2025-05-04\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2025-05-04\", \"end_date\": null, \"note\": \"refused goods and stopped payments\"}, {\"type\": \"demand_made\", \"date\": \"2025-05-04\", \"end_date\": null, \"note\": \"attempted to recover goods\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"date of demand made\", \"date of refusal noticed\"]}",
+  "seconds": 26.3
+ },
+ "pj00801": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"52\", \"claim\": \"recovery of rent\", \"start_event\": {\"type\": \"rent_became_due\", \"date\": \"2019-08-12\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2024-03-09\", \"missing_facts\": []}",
+  "seconds": 15.4
+ },
+ "pj00804": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"set aside decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2025-03-30\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2025-04-07\", \"missing_facts\": [\"filing date of application\"]}",
+  "seconds": 16.6
+ },
+ "pj00807": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of possession\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2018-09-22\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2021-10-13\", \"end_date\": null, \"note\": \"promised to clear space verbally\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 19.4
+ },
+ "pj00810": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2013-03-12\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2015-05-23\", \"missing_facts\": []}",
+  "seconds": 13.3
+ },
+ "pj00813": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of land possession\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2020-04-10\"}, \"events\": [{\"type\": \"legal_disability\", \"date\": \"2026-12-11\", \"end_date\": null, \"note\": \"husband deceased\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"date possession became adverse\", \"date husband died\"]}",
+  "seconds": 24.8
+ },
+ "pj00816": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"123\", \"claim\": \"set aside ex parte decree\", \"start_event\": {\"type\": \"knowledge_of_decree\", \"date\": \"2017-10-02\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2017-11-15\", \"end_date\": null, \"note\": \"applied to set aside decree\"}], \"filing_date\": \"2017-11-15\", \"as_of_date\": \"2017-12-01\", \"missing_facts\": []}",
+  "seconds": 21.6
+ },
+ "pj00819": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of possession\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2015-11-01\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2026-12-01\", \"end_date\": null, \"note\": \"neighbor reported digging\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 20.5
+ },
+ "pj00822": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2022-11-06\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2025-01-17\", \"end_date\": null, \"note\": \"client demanded payment\"}], \"filing_date\": null, \"as_of_date\": \"2025-01-17\", \"missing_facts\": [\"date of demand made\", \"date of payment\"]}",
+  "seconds": 22.0
+ },
+ "pj00825": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of land possession\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2013-07-09\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2026-12-11\", \"end_date\": null, \"note\": \"returned from abroad and found possession\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 24.7
+ },
+ "pj00828": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2023-09-22\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2026-01-01\", \"missing_facts\": [\"client has not filed the case yet\"]}",
+  "seconds": 18.0
+ },
+ "pj00831": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2024-11-03\"}, \"events\": [{\"type\": \"demand_made\", \"date\": \"2024-11-03\", \"end_date\": null, \"note\": \"repeated phone calls made\"}, {\"type\": \"demand_made\", \"date\": \"2024-11-03\", \"end_date\": null, \"note\": \"discussions with family made\"}, {\"type\": \"demand_made\", \"date\": \"2024-11-03\", \"end_date\": null, \"note\": \"no payment received\"}, {\"type\": \"filing_date\", \"date\": \"2026-12-11\", \"end_date\": null, \"note\": \"case filed today\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 36.3
+ },
+ "pj00834": {
+  "answer": "{\n  \"proceeding\": \"suit\",\n  \"article\": \"14\",\n  \"claim\": \"recovery of goods delivered\",\n  \"start_event\": {\n    \"type\": \"goods_delivered\",\n    \"date\": \"2022-12-30\"\n  },\n  \"events\": [\n    {\n      \"type\": \"acknowledgment_signed\",\n      \"date\": \"2024-01-22\",\n      \"end_date\": null,\n      \"note\": \"signed letter admitting liability\"\n    }\n  ],\n  \"filing_date\": \"2026-01-01\",\n  \"as_of_date\": \"2026-01-25\",\n  \"missing_facts\": []\n}",
+  "seconds": 27.3
+ },
+ "pj00837": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of flat and advance\", \"start_event\": {\"type\": \"date_fixed_for_performance\", \"date\": \"2012-05-30\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2012-05-30\", \"end_date\": null, \"note\": \"seller refused to perform contract\"}, {\"type\": \"demand_made\", \"date\": \"2012-05-30\", \"end_date\": null, \"note\": \"repeated demands made by buyer\"}], \"filing_date\": null, \"as_of_date\": \"2015-06-04\", \"missing_facts\": [\"buyer has not filed any case yet\"]}",
+  "seconds": 28.7
+ },
+ "pj00840": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of possession\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2018-12-10\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2022-07-08\", \"end_date\": null, \"note\": \"minor turned 18 years old\"}, {\"type\": \"right_to_sue_accrued\", \"date\": \"2022-07-08\", \"end_date\": null, \"note\": \"time to sue expired\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 27.7
+ },
+ "pj00843": {
+  "answer": "{\"proceeding\": \"application\", \"article\": \"137\", \"claim\": \"recovery of property\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2012-07-02\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2013-12-25\", \"end_date\": null, \"note\": \"signed document admitting claim\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 20.4
+ },
+ "pj00846": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of property\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2025-01-24\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2025-01-24\", \"end_date\": null, \"note\": \"learned of fraud and adverse possession\"}], \"filing_date\": \"2026-12-11\", \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 21.1
+ },
+ "pj00849": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"55\", \"claim\": \"recovery of money and compensation\", \"start_event\": {\"type\": \"contract_broken\", \"date\": \"2013-03-05\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2013-03-05\", \"end_date\": null, \"note\": \"contract broken verbally\"}], \"filing_date\": \"2017-03-14\", \"as_of_date\": \"2017-04-03\", \"missing_facts\": []}",
+  "seconds": 22.7
+ },
+ "pj00852": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of possession of property\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2022-07-10\"}, \"events\": [{\"type\": \"facts_first_known\", \"date\": \"2022-07-10\", \"end_date\": null, \"note\": \"discovered possession taken\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"client has not filed case yet\"]}",
+  "seconds": 21.5
+ },
+ "pj00855": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of loan on demand\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2023-06-23\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2026-08-17\", \"end_date\": null, \"note\": \"signed letter admitting debt\"}], \"filing_date\": null, \"as_of_date\": \"2026-09-02\", \"missing_facts\": []}",
+  "seconds": 19.0
+ },
+ "pj00858": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of ancestral house\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": \"2014-11-22\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"filing_date\"]}",
+  "seconds": 15.2
+ },
+ "pj00861": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of flat purchase money\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2017-01-17\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2017-04-14\", \"end_date\": null, \"note\": \"promised via phone and message\"}], \"filing_date\": \"2020-01-24\", \"as_of_date\": \"2020-03-18\", \"missing_facts\": []}",
+  "seconds": 22.0
+ },
+ "pj00864": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of money due under contract\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2013-11-24\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2016-05-08\", \"missing_facts\": [\"client has not filed the case yet\"]}",
+  "seconds": 16.5
+ },
+ "pj00867": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of money demanded\", \"start_event\": {\"type\": \"demand_made\", \"date\": \"2024-11-12\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2025-09-07\", \"end_date\": null, \"note\": \"promised on phone to pay\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 19.2
+ },
+ "pj00870": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"113\", \"claim\": \"recovery of loan with fixed date\", \"start_event\": {\"type\": \"date_fixed_for_performance\", \"date\": \"2024-06-05\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": [\"filing_date\"]}",
+  "seconds": 13.8
+ },
+ "pj00873": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"recovery of loan with fixed date\", \"start_event\": {\"type\": \"date_fixed_for_performance\", \"date\": \"2012-11-01\"}, \"events\": [{\"type\": \"filing_date\", \"date\": \"2015-10-30\", \"end_date\": null, \"note\": \"case filed to recover loan\"}], \"filing_date\": \"2015-10-30\", \"as_of_date\": \"2015-12-12\", \"missing_facts\": []}",
+  "seconds": 20.6
+ },
+ "pj00876": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"recovery of work done\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2025-06-15\"}, \"events\": [{\"type\": \"part_payment_with_written_record\", \"date\": \"2026-05-25\", \"end_date\": null, \"note\": \"partial payment with signed receipt\"}], \"filing_date\": null, \"as_of_date\": \"2026-12-11\", \"missing_facts\": []}",
+  "seconds": 20.2
+ },
+ "pj00879": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2022-11-17\"}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2025-11-22\", \"missing_facts\": [\"client has not filed the case yet\"]}",
+  "seconds": 15.7
+ },
+ "pj00882": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"65\", \"claim\": \"recovery of possession of land\", \"start_event\": {\"type\": \"possession_became_adverse\", \"date\": null}, \"events\": [], \"filing_date\": null, \"as_of_date\": \"2026-08-01\", \"missing_facts\": [\"exact date possession became adverse\"]}",
+  "seconds": 14.9
+ },
+ "pj00885": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2026-04-15\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2026-05-03\", \"end_date\": \"2026-06-24\", \"note\": \"applied for certified copy of decree\"}], \"filing_date\": null, \"as_of_date\": \"2026-07-11\", \"missing_facts\": [\"date appeal filed\"]}",
+  "seconds": 22.7
+ },
+ "pj00888": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"recovery of money lent\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2017-11-05\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2022-10-05\", \"end_date\": null, \"note\": \"signed letter admitting debt\"}], \"filing_date\": null, \"as_of_date\": \"2026-09-13\", \"missing_facts\": []}",
+  "seconds": 19.7
+ },
+ "pj00891": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2026-04-10\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2026-04-28\", \"end_date\": \"2026-05-06\", \"note\": \"applied for certified copy of decree\"}], \"filing_date\": null, \"as_of_date\": \"2026-06-09\", \"missing_facts\": [\"date appeal filed\"]}",
+  "seconds": 25.0
+ },
+ "pj00894": {
+  "answer": "{\"proceeding\": \"suit\", \"article\": \"113\", \"claim\": \"recovery of property rights\", \"start_event\": {\"type\": \"facts_first_known\", \"date\": \"2016-01-28\"}, \"events\": [{\"type\": \"prior_proceeding_wrong_court\", \"date\": \"2017-01-04\", \"end_date\": null, \"note\": \"case returned for lack of jurisdiction\"}], \"filing_date\": null, \"as_of_date\": \"2020-07-09\", \"missing_facts\": [\"actual filing date of the suit\", \"date possession became adverse\"]}",
+  "seconds": 22.0
+ },
+ "pj00897": {
+  "answer": "{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"first appeal to High Court\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2024-11-24\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2025-02-16\", \"end_date\": null, \"note\": \"applied for certified copy of decree\"}], \"filing_date\": \"2025-02-16\", \"as_of_date\": \"2025-03-01\", \"missing_facts\": []}",
+  "seconds": 20.7
+ }
+}
