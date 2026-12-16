@@ -26,8 +26,6 @@ jobs:
       - name: Collect the demo
         run: mkdir -p _site && cp web/index.html _site/index.html && cp assets/avadhi.svg _site/avadhi.svg && cp assets/pipeline.png assets/offline_vs_hosted.png _site/
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
