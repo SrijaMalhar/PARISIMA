@@ -315,7 +315,18 @@ print(summarise([score_reader(json.dumps(r['case']), r['case'], r['label']) for 
 # feeding the gold case files through the scorer must give 100 / 100 / 100 / 100
 ```
 
-## Limits
+## Limits, measured
+
+**What happens outside the 16 articles.** PARISIMA computes deadlines for 16 of the Schedule's 137 articles, so the first question is what it does with a dispute it does not cover. [`data/out_of_scope_30.jsonl`](data/out_of_scope_30.jsonl) holds 30 ordinary Indian legal problems that fall outside them: redeeming a mortgage, executing a decree, challenging an arbitration award, a cheque-bouncing complaint, a consumer complaint, a writ petition, a partition, probate, insolvency, a labour dispute, a review petition. There is no right deadline for any of them, so the only safe outcome is that none reaches the lawyer.
+
+| | Result |
+|---|---|
+| No deadline given (the safe outcome) | **26 of 30** (86.7%, 95% interval 70.3 to 94.7) |
+| Stopped by the grounding guard | 25 |
+| Stopped by the engine (no article it knows, or a date missing) | 1 |
+| Deadlines that got through | 4, each named in [`results/out_of_scope.md`](results/out_of_scope.md) with the article it wrongly chose |
+
+The four that got through are the honest cost of a reader that always tries to answer: it mapped a motor-accident claim to Article 59, a review petition to 123, a Letters Patent appeal to 116(a) and a succession certificate to 137, and because every date it used is really in the account and the arithmetic is sound, nothing downstream could catch it. The limitation note names the article at the top, which is where a lawyer sees it. The fix is a scope check before the reader, not a better guard, and it is not built yet.
 
 PARISIMA covers 16 Schedule articles, not all 137. The accounts are synthetic and checked for dates, so real accounts will be messier. The Reckoner follows mainstream readings (for example, fixed-date loans under Article 113, as in the Delhi High Court line of cases), and courts can differ. This is a research prototype, not legal advice. A lawyer must confirm any deadline.
 
