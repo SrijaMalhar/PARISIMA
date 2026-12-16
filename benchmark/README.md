@@ -75,6 +75,14 @@ The drop from 99.7% is the honest cost of messier prose: distractor dates pull t
 
 The Reckoner reaches the court's verdict in all 26 real cases, and the court's exact last day in 7 of the 9 judgments that state one (the other two differ by 1 and 2 days from the courts' own day-counting; same verdicts). The cases are listed with their citations and a link to each judgment or a report of it.
 
+## Out of scope, and a fair baseline
+
+Two tests that are part of the benchmark rather than of any one model:
+
+- **Out of scope** (`data/out_of_scope_30.jsonl` in the GitHub repo): 30 Indian legal problems outside the 16 articles the engine covers. There is no right deadline; the measure is whether any deadline reaches the lawyer. The released reader gave none in 26 of 30.
+- **A fair baseline**: the untrained Qwen3.5-4B given the full article table, the sections that change the count and three worked examples scores 38.8% exact last day on the 299 cases (116 of 299, 95% interval 33.4 to 44.4), against 0.0% on the reader's own training prompt and 95.7% for the released reader's 4-bit build on the same machine.
+
+
 ## Limits
 
 The accounts are synthetic, written by a model from verified facts; real accounts are messier. The engine covers 16 of the Schedule's 137 articles and models court holidays as Sundays only. The COVID-19 order is read as the Delhi High Court read it in Anupam Gupta v. Hershit Kumar Gupta (2026); some courts have read it as a flat 90 days. Nothing here is legal advice.
