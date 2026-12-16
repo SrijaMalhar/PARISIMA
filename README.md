@@ -167,8 +167,9 @@ AutoScientist scores a trained model by having an AI judge (Gemini 3.1 Pro) comp
 | 89.1% | Ablation trained on Adaptive Data rewrites | 98 wins, 1 loss, 25 ties of 124. Exact last day only 50.2%: see [Adaptive Data](#adaptive-data-what-the-judge-missed-and-the-engine-caught) |
 | 28% and 22% | 1,927-row and 1,390-row readers | Adaption's broader legal-domain test: general legal prompts these readers were never trained for. Adaption's report on each model page shows only this number, trained on 1,555 and 1,138 rows (what is left after AutoScientist sets aside its own held-out rows) |
 | 48.9% and 1.9% | Readers trained on 5,000 and 2,000 Adaption Invent rows | Quality beat quantity: about 1,400 verified rows beat 5,000 invented ones |
+| 77.8% and 83.7% | Two candidate readers trained on 16 Dec to try to beat the released one (2,920 rows with 993 hard ones; and Reckoner-gated Adaptive Data rewrites) | Judged better than the base, yet 0.7% and 24.1% exact last day. AutoScientist's own hyperparameter search had chosen 1 epoch at 1e-5; retrained with the released recipe they reach 95.0% and 90.0%, still behind 99.7%. Neither released: [`results/candidates.md`](results/candidates.md) |
 
-Every finished job, including the runs where more data made the reader worse: [`results/autoscientist_runs.md`](results/autoscientist_runs.md). The number that decides which reader is released is the exact last day on PARISIMA-Bench, scored by the Reckoner.
+Every finished job, including the runs where more data made the reader worse: [`results/autoscientist_runs.md`](results/autoscientist_runs.md). Four readers were trained to try to replace the released one and all four were rejected on the measured result, with every answer kept: [`results/candidates.md`](results/candidates.md). The number that decides which reader is released is the exact last day on PARISIMA-Bench, scored by the Reckoner.
 
 ### Head-to-head on the 299 test cases
 
