@@ -19,7 +19,7 @@ The model reads. The law counts. No deadline without the facts.
 ![Built with Adaption](https://img.shields.io/badge/built%20with-Adaption-6B4FBB)
 ![Languages](https://img.shields.io/badge/accounts%20in-EN%20%C2%B7%20HI%20%C2%B7%20MR%20%C2%B7%20TA%20%C2%B7%20TE%20%C2%B7%20KN%20%C2%B7%20BN-555)
 
-**[Open the live demo](https://srijamalhar.github.io/PARISIMA/)** &nbsp;·&nbsp; [Mirror](https://huggingface.co/spaces/Srija9632/parisima) &nbsp;·&nbsp; [Model](https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract) &nbsp;·&nbsp; [Offline GGUF](https://huggingface.co/Srija9632/parisima-reader-4b-GGUF) &nbsp;·&nbsp; [PARISIMA-Bench](https://huggingface.co/datasets/Srija9632/parisima-bench) &nbsp;·&nbsp; [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) &nbsp;·&nbsp; [Video (78 s)](assets/parisima_video.mp4) &nbsp;·&nbsp; [For judges](#for-judges-the-five-criteria-and-where-to-check-each)
+**[Open the live demo](https://srijamalhar.github.io/PARISIMA/)** &nbsp;·&nbsp; [Mirror](https://huggingface.co/spaces/Srija9632/parisima) &nbsp;·&nbsp; [Model](https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract) &nbsp;·&nbsp; [Offline GGUF](https://huggingface.co/Srija9632/parisima-reader-4b-GGUF) &nbsp;·&nbsp; [PARISIMA-Bench](https://huggingface.co/datasets/Srija9632/parisima-bench) &nbsp;·&nbsp; [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) &nbsp;·&nbsp; [Video (78 s)](assets/parisima_video.mp4) &nbsp;·&nbsp; [For judges](#for-judges-the-five-criteria-and-where-to-check-each) &nbsp;·&nbsp; [All the links](#every-link-in-one-place)
 
 </div>
 
@@ -482,6 +482,63 @@ Every feature with the Adaption id to look it up: [`docs/adaption_evidence.md`](
 | Notebooks | | [head-to-head on 299 cases](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) · [real judgments from the Kaggle Models weights](https://www.kaggle.com/code/srijamalhar/parisima-real-judgments-kaggle-models-weights) · [4-bit reader on a CPU](https://www.kaggle.com/code/srijamalhar/parisima-offline-4-bit-reader-on-a-cpu) |
 
 Both readers are LoRA adapters on `Qwen/Qwen3.5-4B` (1,927-row reader: r 32, alpha 64; 1,390-row reader: r 64, alpha 128; AutoScientist chose each recipe), released under Apache-2.0 like the base model. Use the 1,927-row reader: it is the better one on every measure (99.7% against 94.3% exact last day on 299 cases, 0 wrong deadlines after the guard). The GGUF is built from the 1,927-row reader (the first reader's build stays at tag `v1-reader-1390`). Every Kaggle model page carries the weights themselves, under Apache-2.0, and the notebooks above load them from Kaggle Models as inputs. Model cards: [`model_cards/`](model_cards/).
+
+## Every link, in one place
+
+Everything PARISIMA has published, with nothing behind a login. Open any of these without an account or a key.
+
+| | Link |
+|---|---|
+| **Live demo** (the Reckoner in your browser) | https://srijamalhar.github.io/PARISIMA/ |
+| **Mirror of the demo**, Hugging Face Space | https://huggingface.co/spaces/Srija9632/parisima |
+| **78-second video** | [`assets/parisima_video.mp4`](https://github.com/SrijaMalhar/PARISIMA/blob/main/assets/parisima_video.mp4) |
+| **Code**, this repository | https://github.com/SrijaMalhar/PARISIMA |
+| **CI**, every check on every push | https://github.com/SrijaMalhar/PARISIMA/actions |
+| **Reader, 1,927 rows** (recommended, 99.7%) | https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract |
+| **Reader, 1,390 rows** (first release, 94.3%) | https://huggingface.co/Srija9632/adaption_indian_civil_case_extraction |
+| **Offline 4-bit GGUF** (2.74 GB, runs on a laptop CPU) | https://huggingface.co/Srija9632/parisima-reader-4b-GGUF |
+| The GGUF of the first reader, kept at a tag | https://huggingface.co/Srija9632/parisima-reader-4b-GGUF/tree/v1-reader-1390 |
+| **PARISIMA-Bench** (299 cases, date-shifted split, 300-case Hard set, 26 judgments, every hosted answer) | https://huggingface.co/datasets/Srija9632/parisima-bench |
+| Training data, 1,927 verified rows | https://huggingface.co/datasets/Srija9632/adaption-indian-civil-dispute-extraction |
+| Training data, 1,390 verified rows | https://huggingface.co/datasets/Srija9632/adaption-indian-civil-case-extraction |
+| **Kaggle model**, 1,927-row reader and its GGUF | https://www.kaggle.com/models/srijamalhar/adaption_indi-6edc8fe5-4afb-4da4-b7f3-2f0db8abbb3a |
+| Kaggle model, 1,390-row reader | https://www.kaggle.com/models/srijamalhar/adaption_indi-36806449-5877-4204-b51b-3f47031b568e |
+| Kaggle model, the Adaptive Data ablation | https://www.kaggle.com/models/srijamalhar/adaption_indi-cf04d4a9-0707-4777-aad7-78e9505d5047 |
+| **Kaggle notebook**: head-to-head on the 299 cases | https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark |
+| Kaggle notebook: the 4-bit reader on a CPU | https://www.kaggle.com/code/srijamalhar/parisima-offline-4-bit-reader-on-a-cpu |
+| Kaggle notebook: real judgments, from the Kaggle Models weights | https://www.kaggle.com/code/srijamalhar/parisima-real-judgments-kaggle-models-weights |
+| Kaggle dataset: PARISIMA-Bench | https://www.kaggle.com/datasets/srijamalhar/parisima-bench-indian-limitation-deadlines |
+| Kaggle dataset: training data, 1,927 rows | https://www.kaggle.com/datasets/srijamalhar/adaption-indian-civil-dispute-extraction |
+| Kaggle dataset: training data, 1,390 rows | https://www.kaggle.com/datasets/srijamalhar/adaption-indian-civil-case-extraction |
+
+**Every measurement, as a file you can open here.** Each one is produced by a command in [Reproduce](#reproduce), and
+[`tools/verify_numbers.py`](tools/verify_numbers.py) recomputes the headline numbers from the raw answers on every push.
+
+| What it measures | File |
+|---|---|
+| The 299-case head-to-head, every system and language | [`results/headtohead_summary.md`](results/headtohead_summary.md) |
+| The 23 accounts from real judgments, answer by answer | [`results/real_judgments.md`](results/real_judgments.md) |
+| The deadline envelope on 12 systems | [`results/envelope.md`](results/envelope.md) |
+| The second count of the Act, differed against the engine | [`results/oracle_diff.md`](results/oracle_diff.md) |
+| The exhaustive sweep and the benchmark's coverage | [`results/exhaustive.md`](results/exhaustive.md) |
+| The 4-bit reader on a CPU against the hosted models | [`results/offline_vs_hosted.md`](results/offline_vs_hosted.md) |
+| Four candidate readers, tested and rejected | [`results/candidates.md`](results/candidates.md) |
+| Disputes the engine does not cover | [`results/out_of_scope.md`](results/out_of_scope.md) |
+| Leakage audit of every published training row | [`results/decontamination_audit.md`](results/decontamination_audit.md) |
+| Every AutoScientist run, from the Adaption API | [`results/autoscientist_runs.md`](results/autoscientist_runs.md) |
+| Generated rows audited against the engine | [`results/invented_label_audit.md`](results/invented_label_audit.md) |
+| What Adaption Visualize found in the data | [`results/visualize_findings.md`](results/visualize_findings.md) |
+| The benchmark frozen by SHA-256 | [`results/bench_manifest.md`](results/bench_manifest.md) |
+| Translation and data-quality checks | [`results/bench10_translation_check.md`](results/bench10_translation_check.md), [`results/data_quality_checks.md`](results/data_quality_checks.md) |
+| Every legal rule traced to its section | [`results/legal_reference_check.md`](results/legal_reference_check.md) |
+
+**The documents.** [`docs/submission.md`](docs/submission.md) (what was entered),
+[`docs/covid_order.md`](docs/covid_order.md) (the Supreme Court's COVID-19 order, applied line by line),
+[`docs/decisions.md`](docs/decisions.md) (every call made and why, dated),
+[`docs/model_size_study.md`](docs/model_size_study.md) (2B to 120B, and where the credits went),
+[`benchmark/README.md`](benchmark/README.md) (the dataset card),
+[`model_cards/`](model_cards/) (one card per released model),
+[`offline/README.md`](offline/README.md) (the GGUF build and the checks before any GPU time).
 
 ## Repository map
 
