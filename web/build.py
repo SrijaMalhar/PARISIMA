@@ -1,5 +1,5 @@
 """Builds web/index.html (the public demo) from template.html, engine.js and the repo's data."""
-import json
+import json, sys
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 real = json.load(open(R / "data/real_cases_v1.json"))
@@ -58,6 +58,10 @@ for k, v in {"__GD_STOP__": G["dangerous_stopped"], "__GD_ALL__": G["dangerous"]
              "__GW_ALL__": G["silent_wrong"], "__GW_LEFT__": G["silent_wrong"] - G["silent_wrong_stopped"], "__GB__": G["right_blocked"]}.items():
     html = html.replace(k, str(v))
 html = html.replace("__ENGINE__", (R / "web/engine.js").read_text().replace("if (typeof module !== \"undefined\") module.exports = PE;", ""))
+sys.path.insert(0, str(R / "eval"))
+from guard_words import words as guard_words
+html = html.replace("__GUARD__", (R / "web/guard.js").read_text().replace("if (typeof module !== \"undefined\") module.exports = makeGuard;", ""))
+html = html.replace("__GUARDWORDS__", json.dumps(guard_words(), ensure_ascii=False))
 html = html.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
 html = html.replace("const PRE = D.real.map((c) => ({ id: c.id, label:", "const PRE = D.real.map((c) => ({ real: true, id: c.id, label:")
 html = html.replace("label: c.name + \" (\" + c.court.replace(\" of India\", \"\").replace(\" (3 judges)\", \"\") + \", \" + c.decided.slice(0, 4) + \")\", c }))",

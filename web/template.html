@@ -167,6 +167,39 @@ section[id]{scroll-margin-top:52px}
   </div>
 </div></section>
 
+<section class="band rp own" id="own"><div class="wrap">
+  <h2>Check any case file against any account</h2>
+  <p class="mute">Paste what a client said and a case file for it. The grounding guard and the engine then run here, on exactly what you typed: the same two programs the replay uses, checked in CI against guard.py on 2,505 saved case files and against reckoner.py on 3,026 cases. No model runs on this page, so the case file is yours to write or edit. Start from a test account, then invent a date or send the appeal to the wrong court, and watch the guard stop it.</p>
+  <div class="chips" role="group" aria-label="Start from" id="ownSeed">
+    <button type="button" data-s="replay">Load the account open in the replay</button>
+    <button type="button" data-s="date">Invent a date in the case file</button>
+    <button type="button" data-s="court">Send the appeal to the other court</button>
+    <button type="button" data-s="late">Wait three years before filing</button>
+  </div>
+  <div class="ownIn">
+    <label for="ownAcct">The client's account, in any of the seven languages<textarea id="ownAcct" spellcheck="false"></textarea></label>
+    <label for="ownCase">The case file, as JSON<textarea id="ownCase" spellcheck="false" class="code"></textarea></label>
+  </div>
+  <div class="row" style="margin-top:10px"><button type="button" class="btn solid" id="ownRun">Run the guard and the engine</button><span class="mute" id="ownSt" aria-live="polite"></span></div>
+  <ol class="pipe" id="ownPipe" aria-label="What happens to this case file"></ol>
+  <div class="flow" id="ownOut">
+    <div class="card"><h3><i>1</i>Dates the guard finds in the account</h3><div class="legend mute"><span><mark>date in the account</mark></span><span><mark class="used">date the case file uses</mark></span></div><div class="acct" id="ownMarked" tabindex="0" aria-label="Account with its dates marked"></div></div>
+    <div class="card"><h3><i>2</i>The case file, date by date</h3><div id="ownDates"></div></div>
+    <div class="card"><h3><i>3</i>The grounding guard</h3><ul class="gd" id="ownGuard"></ul></div>
+    <div class="card"><h3><i>4</i>The engine</h3><div id="ownRes"></div></div>
+  </div>
+</div></section>
+<style>
+.own .ownIn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:16px}
+@media(max-width:900px){.own .ownIn{grid-template-columns:minmax(0,1fr)}}
+.own label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.own textarea{width:100%;min-height:260px;font:inherit;font-size:15px;font-weight:400;line-height:1.55;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.own textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;tab-size:2}
+.own textarea.err{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.own .chips{margin-top:14px}
+.own table.dl{font-size:14px;width:100%}.own table.dl td,.own table.dl th{padding:5px 6px;text-align:left;vertical-align:top}.own table.dl td.bad{color:var(--red);font-weight:600}.own table.dl td.good{color:var(--ok)}
+</style>
+
 <section class="band ex" id="explorer"><div class="wrap">
   <h2>All 299 test accounts, 21 systems, every answer</h2>
   <p class="mute">Each column is one account in PARISIMA-Bench, grouped by language; each row is a system. A filled square is the exact last day (or, where a date is missing, asking for it instead of guessing). Hover or tap a square to see the account, and click to open it in the replay. The two PARISIMA rows are nearly solid; the large hosted models, whether they compute the date themselves or only read, are not.</p>
@@ -244,7 +277,7 @@ footer{border-top:1px solid var(--line)}footer a{overflow-wrap:anywhere}footer u
 </style>
 <div class="sys" id="sys" role="contentinfo"><div class="wrap" id="sysIn"></div></div>
 <div class="keys" id="keys" hidden role="dialog" aria-modal="true" aria-labelledby="keysT"><div class="keysIn"><h3 id="keysT">Keyboard</h3>
-<dl><dt>1 to 6</dt><dd>Open a page</dd><dt>← →</dt><dd>Previous or next page</dd><dt>J K</dt><dd>Next or previous account in the replay</dd><dt>R</dt><dd>Replay the account step by step</dd><dt>H</dt><dd>Show a hard account</dd><dt>/</dt><dd>Find an account in the grid</dd><dt>?</dt><dd>Open or close this panel</dd></dl>
+<dl><dt>1 to 7</dt><dd>Open a page</dd><dt>← →</dt><dd>Previous or next page</dd><dt>J K</dt><dd>Next or previous account in the replay</dd><dt>R</dt><dd>Replay the account step by step</dd><dt>H</dt><dd>Show a hard account</dd><dt>/</dt><dd>Find an account in the grid</dd><dt>?</dt><dd>Open or close this panel</dd></dl>
 <button type="button" class="btn" id="keysX">Close</button></div></div>
 <footer class="band"><div class="wrap">
   <div style="font-weight:700">What this engine does not do</div>
@@ -363,6 +396,7 @@ section[id]{scroll-margin-top:0}
 </style>
 <script>
 __ENGINE__
+__GUARD__
 </script>
 <script>
 {
@@ -845,7 +879,7 @@ function rpPipeline(x, a) {
 { const _render = rpRender; rpRender = function (play) { _render(play); const items = rpItems(), x = items[rp.i]; if (x) rpPipeline(x, rp.set === "oos" ? null : x.a[rp.who]);
     if (play && !calm.matches) { const li = [...$("rpPipe").children]; li.forEach((l, i) => rpLT.push(setTimeout(() => { li.forEach((m) => m.classList.remove("act")); l.classList.add("act"); }, [0, 1100, 2200, 3300, 3900][i]))); rpLT.push(setTimeout(() => li.forEach((m) => m.classList.remove("act")), 5200)); } };
   rpRender(); }
-$("sysIn").innerHTML = `<span><span class="dot"></span><b>Runs in your browser.</b> Nothing you type is sent anywhere.</span><span>Engine: <b>Reckoner</b>, the JavaScript port of <a href="https://github.com/SrijaMalhar/PARISIMA/blob/main/reckoner.py">reckoner.py</a>, checked against it on 3,026 cases in CI</span><span>Replay data: <b>${RP.bench.length + RP.real.length + RP.oos.length} accounts</b> with saved answers${D.dataAt ? `, results as of commit ${esc(D.dataAt.split(" ")[0])}` : ""}</span><button type="button" id="keysOpen" aria-haspopup="dialog">Keyboard shortcuts</button>`;
+$("sysIn").innerHTML = `<span><span class="dot"></span><b>Runs in your browser.</b> Nothing you type is sent anywhere.</span><span>Engine: <b>Reckoner</b>, the JavaScript port of <a href="https://github.com/SrijaMalhar/PARISIMA/blob/main/reckoner.py">reckoner.py</a>, checked against it on 3,026 cases in CI</span><span>Guard: <b>G1 to G4</b>, the port of <a href="https://github.com/SrijaMalhar/PARISIMA/blob/main/guard.py">guard.py</a>, checked against it on 2,505 case files</span><span>Replay data: <b>${RP.bench.length + RP.real.length + RP.oos.length} accounts</b> with saved answers${D.dataAt ? `, results as of commit ${esc(D.dataAt.split(" ")[0])}` : ""}</span><button type="button" id="keysOpen" aria-haspopup="dialog">Keyboard shortcuts</button>`;
 { const box = $("keys"); let back = null;
   const open = (on) => { if (on) { back = document.activeElement; box.hidden = false; $("keysX").focus(); } else { box.hidden = true; if (back) back.focus(); } };
   $("keysOpen").onclick = () => open(true); $("keysX").onclick = () => open(false); box.addEventListener("click", (e) => { if (e.target === box) open(false); });
@@ -855,7 +889,7 @@ $("sysIn").innerHTML = `<span><span class="dot"></span><b>Runs in your browser.<
     const tabs = [...document.querySelectorAll(".nav a[data-v]")], view = (document.querySelector(".nav a.cur") || {}).dataset?.v;
     if (e.key === "?") { e.preventDefault(); open(box.hidden); return; }
     if (!box.hidden) return;
-    if (/^[1-6]$/.test(e.key) && tabs[+e.key - 1]) { location.hash = tabs[+e.key - 1].dataset.v; return; }
+    if (/^[1-9]$/.test(e.key) && tabs[+e.key - 1]) { location.hash = tabs[+e.key - 1].dataset.v; return; }
     if (e.key === "/") { e.preventDefault(); location.hash = "explorer"; setTimeout(() => $("exQ").focus(), 60); return; }
     if (view !== "replay") return;
     const k = e.key.toLowerCase();
@@ -867,9 +901,90 @@ $("exFind").addEventListener("submit", (e) => { e.preventDefault(); const q = $(
   if (i < 0) { $("exTip").textContent = q ? `No account is called "${q}". Pick one from the list as you type.` : "Type an account id, such as pj00123."; return; }
   rpGoto(G.ids[i]); });
 
+// ---- Check your own: the guard (web/guard.js) and the engine on a case file the visitor writes ----
+const PG = makeGuard(__GUARDWORDS__, PE.reckon);
+{
+  const acct = $("ownAcct"), cf = $("ownCase");
+  const pretty = (c) => JSON.stringify(c, null, 2);
+  const shift = (iso, days) => PE.dmy(PE.toD(iso) + days).split(".").reverse().join("-");
+  function seed(x) {
+    const c = clone(x.gold || { proceeding: "suit", article: "19", claim: "", start_event: { type: "loan_made", date: null }, events: [], filing_date: null, as_of_date: null, missing_facts: [] });
+    acct.value = x.story; cf.value = pretty(c); run();
+  }
+  function current() { try { return JSON.parse(cf.value); } catch (e) { return null; } }
+  function marked(text, used) {
+    const sp = PG.spans(text).sort((a, b) => a[1] - b[1] || b[2] - a[2]); let h = "", at = 0;
+    for (const [iso, s, e] of sp) { if (s < at) continue; h += esc(text.slice(at, s)) + `<mark class="${used.has(iso) ? "used" : ""}" title="${dmy(iso)}">${esc(text.slice(s, e))}</mark>`; at = e; }
+    return h + esc(text.slice(at));
+  }
+  function run() {
+    let c = null, err = "";
+    try { c = JSON.parse(cf.value); if (!c || typeof c !== "object" || Array.isArray(c)) { err = "The case file must be one JSON object, like the one loaded from the replay."; c = null; } }
+    catch (e) { err = "The case file is not valid JSON: " + e.message.replace(/^JSON\.parse: /, "") + "."; }
+    cf.classList.toggle("err", !!err); cf.setAttribute("aria-invalid", err ? "true" : "false");
+    const text = acct.value, found = PG.accountDates(text), g = PG.check(c, text), used = caseDates(c);
+    $("ownMarked").innerHTML = text.trim() ? marked(text, used) : `<span class="mute">Paste the client's words on the left.</span>`;
+    $("ownSt").textContent = err || `${found.size} date${found.size === 1 ? "" : "s"} found in the account, ${used.size} in the case file. Checked as you type.`;
+    // card 2: each date of the case file, and whether the client said it
+    const rows = [];
+    if (c) { const se = c.start_event || {};
+      if (se.date) rows.push(["Clock starts: " + human(se.type), se.date]);
+      (c.events || []).forEach((e) => { if (e && e.date) rows.push([EVN[e.type] || human(e.type), e.date]); if (e && e.end_date) rows.push(["…which ended", e.end_date]); });
+      if (c.filing_date) rows.push(["Filed on", c.filing_date]); if (c.as_of_date) rows.push(["Today", c.as_of_date]); }
+    $("ownDates").innerHTML = !c ? `<div class="outcome bad">No case file to check<span>${esc(err)}</span></div>` :
+      `<div class="mute" style="font-size:14px">Article ${esc(c.article)}${ART[c.article] ? ": " + esc(ART[c.article]) : ""}</div>` +
+      (rows.length ? `<table class="dl"><tbody>${rows.map(([k, d]) => { const ok = found.has(String(d)); return `<tr><th scope="row">${esc(k)}</th><td class="${ok ? "good" : "bad"}">${/^\d{4}-\d\d-\d\d$/.test(String(d)) ? dmy(String(d)) : esc(d)} ${ok ? "✓ in the account" : "✗ not in the account"}</td></tr>`; }).join("")}</tbody></table>` : `<div class="mute">The case file has no dates.</div>`);
+    // card 3: G1 to G4, sorted the way the replay shows them
+    const P = g.problems, has = (re) => P.filter((p) => re.test(p));
+    const g1 = has(/does not appear|not a valid date|no readable/), g2 = has(/after today|before the start/), g4 = has(/116|High Court/), g3 = P.filter((p) => !g1.includes(p) && !g2.includes(p) && !g4.includes(p));
+    const is116 = c && /^116/.test(String(c.article || ""));
+    const L = [["G1", "Every date is in the client's words", g1, `${used.size} date${used.size === 1 ? "" : "s"} in the case file, each found in the account`],
+      ["G2", "The dates are in a possible order", g2, "Nothing after today, nothing before the clock starts"],
+      ["G3", "The engine accepts the case file", g3, "A known article and a start event valid for it"],
+      ["G4", "The appeal court matches the account", g4, is116 ? (PG.namesHighCourt(text) ? "The account names the High Court" : "The account does not name the High Court") : "Not an appeal, so this check does not apply", !is116 && !g4.length]];
+    $("ownGuard").innerHTML = L.map(([id, t, bad, d, na]) => `<li class="${bad.length ? "no" : na ? "na" : ""}"><span class="ic" aria-hidden="true">${bad.length ? "✗" : na ? "–" : "✓"}</span><div><b>${id}. ${esc(t)}</b><span class="mute">${bad.length ? bad.map(esc).join("<br>") : esc(d)}</span></div></li>`).join("") +
+      `<li><span></span><div style="${g.ok ? "color:var(--ok);font-weight:700" : "color:var(--red);font-weight:700"}">${g.ok ? "All checks pass: the engine may count." : "Stopped. No deadline goes to the lawyer; they are asked to confirm the fact named above."}</div></li>`;
+    // card 4: what the engine says, and what it would have said without the guard
+    let r = null; if (c) { try { r = PE.reckon(c); } catch (e) { r = { status: "invalid", reasons: ["The engine could not read this case file."], questions: [] }; } }
+    const day = r && r.status === "decided" ? dmy(r.last_day) : "";
+    const marg = r && r.margin_days != null ? `, ${Math.abs(r.margin_days)} day${Math.abs(r.margin_days) === 1 ? "" : "s"} ${r.margin_days >= 0 ? "to spare" : "late"}` : "";
+    let head;
+    if (!r) head = `<div class="outcome bad">Nothing to count<span>Fix the case file first.</span></div>`;
+    else if (!g.ok) head = `<div class="outcome held"><span class="pill ask">Held back</span>The guard stopped this case file, so no deadline is given.<span>${day ? `Without the guard the engine would have said ${day} (${esc(VERD[r.verdict] || r.verdict)}${marg}), built on a fact the client never gave.` : r.status === "ask" ? "The engine would also have asked for a missing fact." : "The engine would not have counted it either."}</span></div>`;
+    else if (r.status === "decided") head = `<div class="vs"><div><div class="mute" style="font-size:13px">Last day to file</div><div class="mid">${day}</div></div><div><div class="mute" style="font-size:13px">The case is</div><div class="mid">${esc(VERD[r.verdict] || r.verdict)}</div></div></div><div class="outcome ${r.verdict === "late" || r.verdict === "expired" ? "bad" : "good"}">${marg ? marg.slice(2).replace(/^./, (m) => m.toUpperCase()) + "." : "Counted."}<span>Grounded in the client's words and counted by the Act.</span></div>`;
+    else if (r.status === "ask") head = `<div class="outcome held"><span class="pill ask">Asks first</span>The engine needs one more fact.<span>${esc((r.questions || [])[0] || "")}</span></div>`;
+    else head = `<div class="outcome bad">The engine cannot count this case file<span>${esc((r.reasons || [])[0] || "")}</span></div>`;
+    let env = "";
+    if (g.ok && r && r.status === "decided") { const E = envelope(c); if (E.n && E.rows.length > 1) { const lo = E.rows[0], hi = E.rows[E.rows.length - 1];
+      env = lo.last_day === hi.last_day ? `<div class="why">Safe on every reading: the last day stays ${dmy(lo.last_day)} even if the other side defeats ${E.n === 1 ? "the benefit" : `all ${E.n} benefits`} the case file claims.</div>`
+        : `<div class="why">Work to <b>${dmy(lo.last_day)}</b>: that is the last day if the other side defeats ${lo.why.length === 1 ? "the benefit" : "the benefits"} it can contest. At best it is ${dmy(hi.last_day)}.</div>`; } }
+    const steps = r ? (r.status === "ask" ? r.questions : r.reasons) || [] : [];
+    $("ownRes").innerHTML = head + env + (steps.length ? `<details${g.ok ? " open" : ""}><summary style="cursor:pointer;font-weight:600">How the engine counted it</summary><ol class="steps" style="margin-top:8px">${steps.map((t) => `<li>${esc(t)}</li>`).join("")}</ol></details>` : "") +
+      (c && r && r.status !== "invalid" ? `<div><button type="button" class="btn" id="ownOpen">Open it in the calculator</button></div>` : "");
+    if ($("ownOpen")) $("ownOpen").onclick = () => openInCalc(c, { id: "Your case file" });
+    const st = [["ok", "Client's account", `${found.size} date${found.size === 1 ? "" : "s"} found`], [c ? "ok" : "no", "Case file", c ? `${used.size} date${used.size === 1 ? "" : "s"}, Article ${c.article}` : "not valid JSON"],
+      [g.ok ? "ok" : "no", "Grounding guard", g.ok ? "every check passes" : `${P.length} problem${P.length === 1 ? "" : "s"} found`],
+      [r && r.status !== "invalid" ? "ok" : "no", "Reckoner", !r ? "nothing to count" : r.status === "decided" ? "last day " + day : r.status === "ask" ? "asks for a fact" : "cannot count it"],
+      [g.ok && r && r.status === "decided" ? "ok" : "hold", "The lawyer gets", g.ok && r && r.status === "decided" ? "a grounded deadline" : g.ok && r && r.status === "ask" ? "a question" : "a request to confirm a fact"]];
+    $("ownPipe").innerHTML = st.map(([k, b, t]) => `<li class="${k}"><b>${esc(b)}</b><span>${esc(t)}</span></li>`).join("");
+  }
+  let t = 0; const later = () => { clearTimeout(t); t = setTimeout(run, 250); };
+  acct.addEventListener("input", later); cf.addEventListener("input", later); $("ownRun").onclick = run;
+  $("ownSeed").addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (!b) return; const k = b.dataset.s;
+    if (k === "replay") { const x = rpItems()[rp.i]; if (x) seed(x); return; }
+    const c = current(); if (!c) { $("ownSt").textContent = "Fix the case file's JSON first."; return; }
+    if (k === "date") { const se = c.start_event || (c.start_event = { type: "", date: null }); se.date = se.date ? shift(se.date, 3) : (c.as_of_date ? shift(c.as_of_date, -400) : "2020-01-01"); }
+    if (k === "court") { c.article = c.article === "116(a)" ? "116(b)" : c.article === "116(b)" ? "116(a)" : c.article; if (!/^116/.test(String(c.article))) { $("ownSt").textContent = "This case file is not an appeal. Load an appeal (Article 116) from the replay to try this one."; return; } }
+    if (k === "late") { const base = c.as_of_date || c.filing_date; if (!base) { $("ownSt").textContent = "The case file has no date for today to move."; return; }
+      c.filing_date = null; c.as_of_date = shift(base, 1096); acct.value = acct.value.replace(/\s*$/, "") + "\nToday is " + dmy(c.as_of_date) + ", and nothing has been filed yet."; }
+    cf.value = pretty(c); run(); });
+  // start on an English account with an event, so all four checks have something to show
+  { const x = RP.bench.find((y) => y.lang === "en" && y.gl.status !== "ask" && y.gold && (y.gold.events || []).length) || RP.bench[0]; seed(x); }
+}
+
 // ---- Views: the demo opens one page at a time, like the tabs of a case file ----
 {
-  const VIEWS = [["calc", "Calculator", ["live", "top", "calc"]], ["replay", "Watch the model read", ["replay"]], ["explorer", "Every test case", ["explorer"]],
+  const VIEWS = [["calc", "Calculator", ["live", "top", "calc"]], ["replay", "Watch the model read", ["replay"]], ["own", "Check your own", ["own"]], ["explorer", "Every test case", ["explorer"]],
     ["results", "Results", ["errors", "guard", "board"]], ["real-j", "Real judgments", ["real-j"]], ["adaptive", "Adaptive Data", ["adaptive"]]];
   const owner = {}; VIEWS.forEach(([v, , ids]) => ids.forEach((id) => { owner[id] = v; }));
   const nav = document.querySelector(".nav .wrap");
