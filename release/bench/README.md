@@ -5,6 +5,28 @@ task_categories: [text-generation]
 tags: [legal, india, limitation-act, multilingual, benchmark, information-extraction]
 pretty_name: PARISIMA-Bench
 size_categories: [n<1K]
+configs:
+  - config_name: bench299
+    default: true
+    data_files:
+      - split: test
+        path: parisima_bench_299.jsonl
+  - config_name: shifted299
+    data_files:
+      - split: test
+        path: parisima_bench_shifted_299.jsonl
+  - config_name: hard300
+    data_files:
+      - split: test
+        path: hard/hard_test_300.jsonl
+  - config_name: real_accounts23
+    data_files:
+      - split: test
+        path: real_accounts.jsonl
+  - config_name: hosted_model_answers
+    data_files:
+      - split: test
+        path: hosted_model_answers.jsonl
 ---
 
 # PARISIMA-Bench: limitation deadlines for Indian civil cases
