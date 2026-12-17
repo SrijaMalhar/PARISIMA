@@ -117,6 +117,26 @@ Two tests that are part of the benchmark rather than of any one model:
 - **A fair baseline**: the untrained Qwen3.5-4B given the full article table, the sections that change the count and three worked examples scores 38.8% exact last day on the 299 cases (116 of 299, 95% interval 33.4 to 44.4), against 0.0% on the reader's own training prompt and 95.7% for the released reader's 4-bit build on the same machine.
 
 
+## How right is the gold itself
+
+Every last day in these files comes from PARISIMA's engine, `reckoner.py`, so a model that agrees with the gold 99.7%
+of the time is only as right as that engine. PARISIMA therefore ships a second, independently written count of the
+same Act, `oracle.py`, which spends countable days instead of shifting dates, and differs the two on all 5,098 gold
+case files it publishes. They agree on **5,027 (98.61%)**.
+
+The **71** they do not agree on are all one interaction: an excluded stretch (s.12(2) certified-copy time, s.14 time
+in the wrong court) meeting the Supreme Court's COVID-19 exclusion or another stretch, where the Reckoner adds
+exclusions to a date in a fixed order and so excludes a day twice (57 cases), never re-applies the order's 90-day
+floor after an exclusion pushes expiry inside the window (12 cases), or takes that floor before the exclusion (2
+cases). **3 of the 299** and **3 of the date-shifted 299** are affected, and the ids, both last days and both verdicts
+are listed in `results/oracle_diff.json` in the repository.
+
+The labels here are the Reckoner's and are left as published, so that this dataset, the notebooks and the frozen
+SHA-256 hashes agree with one another. Scores are unaffected either way: a system is scored by running the engine on
+its own case file and comparing with the label, so an engine wrong in the same way on both sides cancels, and
+re-scoring every saved answer under the second implementation returns the same figures to the case. Full audit:
+`results/oracle_diff.md`.
+
 ## Limits
 
 The accounts are synthetic, written by a model from verified facts; real accounts are messier. The engine covers 16 of the Schedule's 137 articles and models court holidays as Sundays only. The COVID-19 order is read as the Delhi High Court read it in Anupam Gupta v. Hershit Kumar Gupta (2026); some courts have read it as a flat 90 days. Nothing here is legal advice.
