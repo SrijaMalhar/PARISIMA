@@ -45,6 +45,14 @@ COURT_WHY = {"116(a)": "Article 116(a): 90 days, appeal to a High Court",
 MAX_EVENTS = 8          # 2**8 readings is already more than any real account produces
 
 
+def _d(s):
+    """A date the way an Indian court writes it."""
+    try:
+        return date.fromisoformat(s).strftime("%d.%m.%Y")
+    except Exception:
+        return str(s)
+
+
 def _variants(case):
     """Every case file the same facts allow, with the reader's own reading first."""
     events = list(case.get("events") or [])
@@ -63,9 +71,9 @@ def _variants(case):
                 t = e["type"]
                 if t in DEMOTE:
                     new_events.append(dict(e, type=DEMOTE[t][0]))
-                    why.append(f"{e.get('date')}: not relied on, {DEMOTE[t][1]}")
+                    why.append(f"the {t.replace('_', ' ')} of {_d(e.get('date'))} is not relied on: {DEMOTE[t][1]}")
                 else:
-                    why.append(f"{e.get('date')}: not relied on, {DROP[t]}")
+                    why.append(f"the {t.replace('_', ' ')} of {_d(e.get('date'))} is not relied on: {DROP[t]}")
             if art != case.get("article"):
                 why.append(COURT_WHY[art])
             out.append((dict(case, article=art, events=new_events), why))
