@@ -326,6 +326,15 @@ Oracle in place of the Reckoner, on both sides, gives the same figures to the ca
 not depend on which of two independent implementations of the Act is used to measure it**, because the reader is
 scored on the facts it extracts and not on arithmetic it never does. A system that outputs a date cannot say that.
 
+**And the envelope had already covered it.** In **all 57** cases where the Reckoner gives more time than the Act
+allows, the earliest last day [the deadline envelope](#the-deadline-envelope-every-last-day-the-act-allows-not-one)
+admits is on or before the correct one: exactly the same day in 46, earlier in 11. That is not luck. Every one of
+these errors rests on an excluded stretch under s.12(2) or s.14, and the envelope's conservative reading is precisely
+the one that withdraws that exclusion, because a client's account cannot establish that the copy was duly applied for
+or the earlier court approached in good faith. A lawyer working to the envelope would not have been misled by this bug
+for a single day. It was built as a hedge against facts the Act makes conditional, and it turns out to be a hedge
+against the engine as well.
+
 What does change is the legal correctness of 71 of the 5,098 last days. They are left as they are: the datasets on
 Hugging Face and Kaggle, the notebooks and the [frozen hashes](results/bench_manifest.md) are what this submission was
 measured on, and quietly moving 71 labels hours before a frozen deadline would make this repository disagree with
