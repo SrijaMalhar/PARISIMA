@@ -39,7 +39,9 @@ apart here for that reason.
 
 ## Ten languages
 
-The same verified 1,390 rows were also translated by Adaption's Expand job into Gujarati, Punjabi and Urdu (4,163 new rows, 42 credits). A translation changes the words of the account, not the facts, so each translated row keeps its verified case file. The grounding guard now reads dates and High Court names in all three new scripts; every translated row will be checked by the guard before it is used.
+The same verified 1,390 rows were also translated by Adaption's Expand job into Gujarati, Punjabi and Urdu (4,163 new rows, 42 credits). A translation changes the words of the account, not the facts, so each translated row keeps its verified case file. The grounding guard now reads dates and High Court names in all three new scripts; every translated row will be checked by the guard before it is used. The 10-language reader trained on those rows
+(`6e8a386b`, 13,475 rows, judged 75.1%) was **not released and never scored on the benchmark**, so no number anywhere
+in this repository rests on a translated row: every published result is on the seven languages of PARISIMA-Bench.
 
 ## A finding from Visualize
 
@@ -88,7 +90,7 @@ Translated rows keep their verified case files. Every invented row is screened b
 
 Adaption shows the same judged comparison in two forms, and this project quotes both, so they are spelled out here.
 
-- **Win rate, ties as half** (in the model cards): (wins + ties/2) / n. For the released reader: 59 wins, 13 losses, 52 ties on 124 held-out rows = **68.6%**.
+- **Win rate, ties as half** (in the model cards): (wins + ties/2) / n. For the released reader: 59 wins, 13 losses, 52 ties on 124 held-out rows = **68.5%**.
 - **Base → adapted** (on the AutoScientist results page): the share of rows where the judge preferred the base, against the share where the adapted model won or tied. Same 124 rows: 13/124 = **11%** against (59 + 52)/124 = **89%**.
 
 Both come from one Gemini-judged comparison on the dataset's own held-out rows. Neither is legal accuracy: the exact last day on PARISIMA-Bench, scored by the Reckoner, is the number that decides which reader is released.

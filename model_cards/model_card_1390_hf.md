@@ -53,7 +53,7 @@ It never computes a deadline. The **PARISIMA Reckoner**, a deterministic engine 
 | Article right / valid JSON (same 49) | 91.8% / 100% |
 | Dangerous errors (a deadline later than the law allows) | **0** |
 | With the grounding guard | 46 of 46 answers correct, 3 held for a lawyer (116(a) vs 116(b)) |
-| AutoScientist win rate against the base model | 68.6% (59 wins, 13 losses, 52 ties on 124 held-out rows) |
+| AutoScientist win rate against the base model | 68.5% (59 wins, 13 losses, 52 ties on 124 held-out rows) |
 | Base vs trained on all 299 PARISIMA-Bench cases, exact McNemar | fixed 282 cases, broke 0 (p = 2.6e-85) |
 
 How the 9 hosted models did on all 299 cases (58.2% at best), and why letting an engine count cut their dangerous errors from 201 to 33, is in the [GitHub README](https://github.com/SrijaMalhar/PARISIMA#results).

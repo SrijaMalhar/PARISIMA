@@ -21,7 +21,7 @@ plt.rcParams.update({"font.family": "Inter", "font.size": 11, "text.color": INK,
                      "xtick.color": INK2, "ytick.color": INK2})
 
 # Measured: AutoScientist judge win rate vs base (124 held-out rows each) and exact last day on the 299 test cases.
-judge = {"verified": 68.6, "rewrites": 89.1}
+judge = {"verified": 68.5, "rewrites": 89.1}
 law = {"verified": 94.3, "rewrites": 50.2}
 
 fig = plt.figure(figsize=(14, 7), dpi=200)

@@ -11,7 +11,7 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 13, "text.color"
 models = [("DeepSeek V4 Flash + engine", 58.2), ("Qwen3.5 397B", 49.8),
           ("Nemotron SEA-LION 120B", 44.1), ("Gemma 4 31B", 39.1), ("GLM 5.3 Flash", 38.1),
           ("Qwen SEA-LION v5 397B", 36.8), ("GLM 5.2", 26.8), ("Gemma 4 26B", 18.1), ("Qwen3.8 27B", 5.7)]
-wins = [("Verified data, 1,390 rows", 68.6, BLUE), ("Verified data, 1,927 rows", 65.9, BLUE),
+wins = [("Verified data, 1,390 rows", 68.5, BLUE), ("Verified data, 1,927 rows", 65.9, BLUE),
         ("Invent data, 2,000 rows", 1.9, ORANGE)]
 
 fig = plt.figure(figsize=(10.8, 13.5), dpi=100, facecolor="white")
