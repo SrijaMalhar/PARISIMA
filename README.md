@@ -52,7 +52,7 @@ PARISIMA (परिसीमा, the Act's Hindi title) answers it from the clie
 | **Harder accounts** (300-case Hard set) | With 2 to 4 legally inert distractor dates, month-only mentions and missing start dates, the same reader gets **74.7%** exact (224 of 300; 73.0% as a 4-bit build on a CPU). With the guard: 205 deadlines given, 194 right. [Details](benchmark/README.md). |
 | **Real judgments** (out of distribution) | On 23 accounts written from real court cases and never trained on, the same model agrees with the court's verdict in **8 of 23** (the untrained base: 0 of 23) and gives the exact last day in 4 of 23. It still reads the dates (filing date right in 22 of 23); what fails on real prose is choosing the article. The guard held 14 of 23 back for a lawyer. [Details](#twenty-six-real-judgments). |
 | **Accuracy, offline** | The same reader, 4-bit on a 4-thread CPU with no GPU, got the exact last day in 286 of all 299 accounts (95.7%, against 99.7% at full precision). With the guard it gave 245 deadlines and all 245 were right. |
-| **Safety** | **0 dangerous errors** on all 299 (a deadline later than the law allows). With the guard: 258 of 258 deadlines correct, 2 held for a lawyer, 0 wrong deadlines reach the lawyer. |
+| **Safety** | **0 dangerous errors** on all 299 (a deadline later than the law allows). With the guard: 258 of 258 deadlines correct, 2 held for a lawyer, 0 wrong deadlines reach the lawyer. (A second run of the same weights, scored in `results/candidates/`, gives 259 of 259; the difference is one case between two runs, not two scorers.) |
 | **Why the split matters** | Same 9 hosted models, 299 cases: **201 dangerous errors** when they computed the date, **33** when they only read and the engine counted (**−84%**). |
 | **The engine** | Agrees with **26 of 26** real court verdicts and **7 of 9** exact last days (the other two differ by 1 and 2 days, from the courts' own day-counting); 12 of 12 legal properties hold on 4,000 random case files; Python and JavaScript engines agree on 3,011 of 3,011. A second, independently written count of the Act agrees with it on 5,027 of 5,098 gold case files, and the 71 it does not are one named interaction between two exclusions. |
 | **The guard** | On 2,691 hosted-model answers: wrong deadlines **36 → 5**, dangerous ones **33 → 3**, correct files flagged **0 of 299**. |
@@ -267,7 +267,11 @@ between the earliest and the latest admissible last day is **237 days**, and the
 is told there is still time, while another reading of the same facts says the claim is already barred. The answer is
 not wrong: the reading is contestable, and nothing in a last day shows it. On the 299, of the 259 deadlines the guard
 lets through, the released reader leaves **18 silent risks**, and the envelope names each one and the condition it
-turns on (`results/envelope.json`). Across the released reader, the 4-bit build and 9 hosted models, this is a class
+turns on (`results/envelope.json`). *Why 259 here and 258 in the table above:* the envelope is measured on the
+reader's saved answers in `results/candidates/answers_parisima-1927_bench299.json`, where the guard lets 259
+deadlines through and all 259 are right; the leaderboard's guard row comes from the separate head-to-head run on a
+Kaggle T4, where it let 258 through and all 258 were right. Same weights, two runs, one case apart. Both runs are in
+the repository, so either number can be recomputed. Across the released reader, the 4-bit build and 9 hosted models, this is a class
 of risk none of the other numbers in this README counts.
 
 **Against real judgments.** On the 10 real-judgment accounts the reader decides, the gold last day lies inside the

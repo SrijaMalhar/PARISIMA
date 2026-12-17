@@ -2,6 +2,10 @@
 
 `envelope.py` writes out every last day the Act allows on the same facts, by taking away, one at a time and in every combination, the benefits the Act makes conditional on a legal test a client's account cannot settle (ss. 18, 19, 14, 12(2), 6, and which court an appeal lies to under Article 116). Only readings that still pass the grounding guard against the client's own words are kept. Produced by `python eval/envelope_eval.py`; no model and no network.
 
+The reader's answers used here are the saved ones in `results/candidates/answers_parisima-1927_bench299.json`. On that
+run the grounding guard lets 259 deadlines through; on the separate head-to-head run (`results/headtohead_results.json`)
+it let 258 through. Same weights, two runs, one case apart, both right on every deadline they gave.
+
 ## 1. How much of a deadline is conditional
 
 On the 261 held-out cases that have a decided gold answer, built from case files that are right by construction:

@@ -22,6 +22,15 @@ It has three parts: 299 synthetic accounts in 7 languages, a harder held-out set
 | `hard/hard_test_300.jsonl` | PARISIMA-Bench Hard: 300 held-out accounts written like real ones, with 2 to 4 legally inert distractor dates, month-only mentions and missing start dates (see `hard/README.md`). Never trained on by the released readers |
 | `hosted_model_answers.jsonl` | The raw answers of 9 hosted models in two modes (5,382 answers), so every leaderboard number can be re-scored |
 
+**Where `hard/` is.** Every file above is in this folder except the Hard set. Its 300 accounts ship with the published
+dataset at [`hard/hard_test_300.jsonl`](https://huggingface.co/datasets/Srija9632/parisima-bench/blob/main/hard/hard_test_300.jsonl)
+on Hugging Face (867 kB), together with the Hard training split and preference pairs that were kept out of it.
+[`eval/gguf_eval.py`](../eval/gguf_eval.py) and the candidates notebook download it from there and refuse to score
+unless it hashes to `5b15428876fc799d6745fb151eb3029eddd9db89766b2fd05c0875756dc2c32e`, so the 74.7% Hard number is
+measured against a file anyone can pin to the same bytes. The specs it was written from (`data/gold_hard.jsonl`, 1,500
+rows), the verified split (`data/hard_split_and_pairs.json`) and the builder (`tools/build_train_v2.py`) are in the
+repository.
+
 ## The deadline envelope
 
 A benchmark of last days scores one date per case. The Act allows more than one. ss. 18, 19, 14, 12(2) and 6, and
