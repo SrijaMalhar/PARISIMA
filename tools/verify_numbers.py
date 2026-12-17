@@ -63,7 +63,19 @@ for name, verdict_want, given_want in (("parisima-1927", 8, 9), ("base-4b", 0, 0
     claim(f"Real judgments, {name}: deadlines the guard let through", s.get("guard_passed", s.get("given")), given_want)
 claim("Real judgments stated in the README", True, True, "8 of 23")
 
-# 6. Hosted baseline and guard: the repository's own checkers, run as they are in CI
+# 6. The deadline envelope: the README's figures against results/envelope.json
+env = json.loads((ROOT / "results/envelope.json").read_text(encoding="utf-8"))
+g = env["gold_299"]
+rel = env["systems"]["PARISIMA 4B (released, full precision)"]
+claim("Envelope: held-out deadlines resting on a contestable benefit", g["with_a_conditional_benefit"], 68, "**68** rest on at least one benefit")
+claim("Envelope: of those, the outcome changes", g["outcome_turns_on_it"], 19, "**19** of them the outcome itself changes")
+claim("Envelope: median gap in days", g["median_spread_days"], 237.0, "**237 days**")
+claim("Envelope: silent risks left by the released reader", rel["silent_risk"], 18, "**18 silent risks**")
+claim("Envelope: deadlines the guard lets through on the 299", rel["deadlines"], 259, "259 deadlines the guard")
+claim("Envelope: gold last day inside it, real judgments", env["real_judgments"]["gold_last_day_inside_envelope"], 6, "envelope in 6")
+claim("Envelope: properties hold", subprocess.run(["python", "test_envelope.py"], cwd=ROOT, capture_output=True).returncode, 0)
+
+# 7. Hosted baseline and guard: the repository's own checkers, run as they are in CI
 for cmd, want in ((["python", "eval/hosted_ci.py"], 0), (["python", "eval/guard_eval.py"], 0)):
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     claim(" ".join(cmd) + " exits cleanly", r.returncode, want)
