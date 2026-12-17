@@ -40,7 +40,7 @@ PARISIMA (परिसीमा, the Act's Hindi title) answers it from the clie
 2. **Training works.** On 299 held-out accounts in 7 languages, the untrained Qwen3.5-4B gets the exact last day in **0 of 299**; PARISIMA 4B gets **298 of 299 (99.7%)**. The best of 9 large hosted models gets 58.2%.
 3. **Real courts.** On 23 accounts written from real Supreme Court and Delhi judgments, never trained on, the verdict goes from **0 of 23 to 8 of 23**. That is the honest gap, and no real case was wrongly told "in time": every such answer was held for a lawyer ([why](#where-the-reader-fails-on-real-judgments)).
 4. **Safe by design.** The model only reads; a rule engine that agrees with **26 of 26** real verdicts counts the days; a guard stops any deadline whose facts are not in the client's words. Offline on a laptop CPU, **245 of 245** deadlines it let through were right.
-5. **The error accuracy cannot see.** The Act makes a deadline conditional on tests a client's account cannot settle (was the acknowledgment signed? was the earlier case filed in good faith?). [The deadline envelope](#the-deadline-envelope-every-last-day-the-act-allows-not-one) computes every last day the Act allows on the same facts: **68 of 261** held-out deadlines rest on a contestable benefit, **19** change outcome, and the released reader leaves **18 silent risks** a correct date hides.
+5. **The error accuracy cannot see.** The Act makes a deadline conditional on tests a client's account cannot settle (was the acknowledgment signed? was the earlier case filed in good faith?). [The deadline envelope](#the-deadline-envelope-every-last-day-the-act-allows-not-one) computes every last day the Act allows on the same facts: **68 of 261** held-out deadlines rest on a contestable benefit, **19** change outcome, and the released reader leaves **18 silent risks** a correct date hides. In **7 of the 26 real judgments** the parties litigated one of these conditions; the courts allowed the benefit in 3 and refused it in 4.
 6. **Try it.** [Live demo](https://srijamalhar.github.io/PARISIMA/) · [78-second video](assets/parisima_video.mp4) · [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) · [frozen benchmark hashes](results/bench_manifest.md) · [decisions log](docs/decisions.md) · `python tools/verify_numbers.py` recomputes the headline numbers from the saved answers in 5 seconds
 
 ## At a glance
@@ -246,6 +246,16 @@ points below, not on the arithmetic.
   where the copy was needed and duly applied for
 At best, if every point above holds, the last day is 2022-07-22.
 ```
+
+**Real courts decide these conditions both ways.** This is not a hypothesis about what a client might contest. In
+**7 of the 26 real judgments** in `data/real_cases_v1.json` the parties litigated whether one of these very conditions
+was met, and the courts **allowed** the benefit in 3 and **refused** it in 4. *Ashok Kumar v. Kartar Singh* (Delhi High
+Court, 2017) is the case in miniature: it turned on whether a dishonoured cheque is an acknowledgment under s.18, and
+on the court's own facts the envelope runs 24.02.2014 to 02.12.2016 with the readings disagreeing, **late** on one and
+**in time** on the other. The court answered that question in the client's favour. A tool that prints 02.12.2016 and
+nothing else has already bet on the contested issue without saying so; the envelope puts the bet on the page.
+*Micrographics India* went the other way, and there the conservative reading is the court's. The seven judgments, the
+condition each turned on and what each court held are in [`results/envelope.md`](results/envelope.md).
 
 **How much of an Indian limitation deadline is conditional.** On the 261 held-out cases with a decided answer, built
 from case files that are right by construction, **68** rest on at least one benefit the other side can contest, and in

@@ -519,5 +519,125 @@
   ],
   "court_verdict": "late",
   "gold_last_day": "2006-06-21"
+ },
+ "courts_on_these_conditions": {
+  "judgments": 7,
+  "benefit_allowed": 3,
+  "benefit_refused": 4,
+  "per_case": [
+   {
+    "id": "R22",
+    "name": "Ashok Kumar v. Kartar Singh",
+    "court": "High Court of Delhi",
+    "decided": "2017-07-11",
+    "issue": "s.18: is a dishonoured cheque an acknowledgment?",
+    "holding": "allowed",
+    "what_the_court_said": "the cheque is an acknowledgment under s.18; suit within time",
+    "engine_last_day": "2016-12-02",
+    "earliest": "2014-02-24",
+    "latest": "2016-12-02",
+    "verdicts": [
+     "in_time",
+     "late"
+    ],
+    "court_verdict": "in_time"
+   },
+   {
+    "id": "R20",
+    "name": "Micrographics India v. Govt. of NCT of Delhi",
+    "court": "High Court of Delhi",
+    "decided": "2018-04-17",
+    "issue": "s.18: is a letter limiting payment an acknowledgment?",
+    "holding": "refused",
+    "what_the_court_said": "the 1999 letter denies liability and is not an acknowledgment",
+    "engine_last_day": "2000-06-26",
+    "earliest": "2000-06-26",
+    "latest": "2000-06-26",
+    "verdicts": [
+     "late"
+    ],
+    "court_verdict": "late"
+   },
+   {
+    "id": "R26",
+    "name": "Babu Lal v. Kishan Lal",
+    "court": "High Court of Delhi",
+    "decided": "2010-07-02",
+    "issue": "s.12(2): time to get the certified copy",
+    "holding": "refused",
+    "what_the_court_said": "no s.12(2) benefit because the copy was applied for after the period expired",
+    "engine_last_day": "2006-06-21",
+    "earliest": "2006-06-21",
+    "latest": "2006-06-21",
+    "verdicts": [
+     "late"
+    ],
+    "court_verdict": "late"
+   },
+   {
+    "id": "R18",
+    "name": "Harcharan Singh v. Sunil Sarin",
+    "court": "High Court of Delhi",
+    "decided": "2013-11-18",
+    "issue": "s.19: an interest payment by cheque",
+    "holding": "allowed",
+    "what_the_court_said": "barred even giving the interest payment the benefit of Section 19",
+    "engine_last_day": "1999-01-04",
+    "earliest": "1998-12-10",
+    "latest": "1999-01-04",
+    "verdicts": [
+     "late"
+    ],
+    "court_verdict": "late"
+   },
+   {
+    "id": "R07",
+    "name": "Rajinder Valecha v. Satpal",
+    "court": "Delhi High Court",
+    "decided": "2018-02-02",
+    "issue": "s.19: a cash payment with nothing in writing",
+    "holding": "refused",
+    "what_the_court_said": "the court counted from the last signed receipt, not the later cash payment",
+    "engine_last_day": "2012-02-25",
+    "earliest": "2012-02-25",
+    "latest": "2012-02-25",
+    "verdicts": [
+     "late"
+    ],
+    "court_verdict": "late"
+   },
+   {
+    "id": "R08",
+    "name": "Greatech Fashions v. S.K. Industries",
+    "court": "Delhi High Court",
+    "decided": "2025-05-27",
+    "issue": "s.19: a part payment",
+    "holding": "allowed",
+    "what_the_court_said": "the court counted from the last part payment",
+    "engine_last_day": "2024-07-19",
+    "earliest": "2023-09-06",
+    "latest": "2024-07-19",
+    "verdicts": [
+     "late"
+    ],
+    "court_verdict": "late"
+   },
+   {
+    "id": "R09",
+    "name": "Raj Kumar Tiwari HUF v. Satya Prakash Kansal",
+    "court": "Delhi High Court",
+    "decided": "2025-04-09",
+    "issue": "s.18: was there a written acknowledgment at all?",
+    "holding": "refused",
+    "what_the_court_said": "no written acknowledgment",
+    "engine_last_day": "2019-11-18",
+    "earliest": "2019-11-18",
+    "latest": "2019-11-18",
+    "verdicts": [
+     "late"
+    ],
+    "court_verdict": "late"
+   }
+  ]
  }
 }

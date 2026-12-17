@@ -73,6 +73,13 @@ claim("Envelope: median gap in days", g["median_spread_days"], 237.0, "**237 day
 claim("Envelope: silent risks left by the released reader", rel["silent_risk"], 18, "**18 silent risks**")
 claim("Envelope: deadlines the guard lets through on the 299", rel["deadlines"], 259, "259 deadlines the guard")
 claim("Envelope: gold last day inside it, real judgments", env["real_judgments"]["gold_last_day_inside_envelope"], 6, "envelope in 6")
+cc = env["courts_on_these_conditions"]
+claim("Envelope: real judgments that litigated one of these conditions", cc["judgments"], 7, "**7 of the 26 real judgments**")
+claim("Envelope: courts that allowed the benefit", cc["benefit_allowed"], 3, "allowed the benefit in 3")
+claim("Envelope: courts that refused the benefit", cc["benefit_refused"], 4, "refused it in 4")
+claim("Envelope: Ashok Kumar readings disagree",
+      sorted(next(c for c in cc["per_case"] if c["id"] == "R22")["verdicts"]), ["in_time", "late"],
+      "24.02.2014 to 02.12.2016")
 claim("Envelope: properties hold", subprocess.run(["python", "test_envelope.py"], cwd=ROOT, capture_output=True).returncode, 0)
 
 # 7. Hosted baseline and guard: the repository's own checkers, run as they are in CI
