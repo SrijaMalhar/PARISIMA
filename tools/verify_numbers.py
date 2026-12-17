@@ -82,6 +82,20 @@ claim("Envelope: Ashok Kumar readings disagree",
       "24.02.2014 to 02.12.2016")
 claim("Envelope: properties hold", subprocess.run(["python", "test_envelope.py"], cwd=ROOT, capture_output=True).returncode, 0)
 
+# 6b. The differential audit: the README's figures against results/oracle_diff.json
+od = json.loads((ROOT / "results/oracle_diff.json").read_text(encoding="utf-8"))
+claim("Audit: gold case files compared", od["compared"], 5098, "**5,098** gold case files")
+claim("Audit: the two counts agree", (od["agree"], od["agreement_pct"]), (5027, 98.61), "**5,027 (98.61%)**")
+claim("Audit: disagreements", len(od["cases"]), 71, "differ in **71**")
+claim("Audit: every cause named", sorted(od["families"]),
+      ["excluded twice", "floor applied before the exclusion", "floor not re-applied"])
+claim("Audit: the released reader scores the same under either engine",
+      (od["invariance"]["PARISIMA 4B (released)"]["reckoner"]["exact"],
+       od["invariance"]["PARISIMA 4B (released)"]["oracle"]["exact"]), (298, 298),
+      "the released reader 298 of 299 and\n0 dangerous either way")
+claim("Audit: differential properties hold",
+      subprocess.run(["python", "test_oracle.py"], cwd=ROOT, capture_output=True).returncode, 0)
+
 # 7. Hosted baseline and guard: the repository's own checkers, run as they are in CI
 for cmd, want in ((["python", "eval/hosted_ci.py"], 0), (["python", "eval/guard_eval.py"], 0)):
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)

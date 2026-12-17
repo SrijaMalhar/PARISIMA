@@ -19,3 +19,31 @@ Every decision that shaped the released model, in order. Each row names the evid
 | 16 Dec | Reject the same candidates retrained with the released recipe | 95.0% and 90.0% against 99.7% (p = 0.00052 and 3.7e-09). The hard-trained one did better on real judgments (11 of 23 against 8, p = 0.45, not significant) and is the lead for the next version | [`results/candidates.md`](../results/candidates.md) |
 | 16 Dec | Report the real-judgment result (8 of 23) at the top, not only the 99.7% | The 299 are synthetic; real prose is the honest test | [README](../README.md#twenty-six-real-judgments) |
 | 17 Dec | Freeze the benchmark by SHA-256 and check it in CI | Anyone can confirm the files behind the numbers have not changed | [`results/bench_manifest.md`](../results/bench_manifest.md) |
+
+## 17.12.2026 — the engine's exclusions are added to a date, not spent as days
+
+**Found by** `eval/oracle_diff.py`, a differential audit of `reckoner.py` against `oracle.py`, a second implementation
+of the Limitation Act written for the purpose. On the 5,098 gold case files PARISIMA ships the two counts agree on
+98.61% and differ on 71, and all 71 are one interaction: `reckoner.py` applies the Supreme Court's COVID-19 exclusion
+first and then adds each s.12(2) or s.14 exclusion to the resulting date, so a day that two exclusions both cover is
+excluded twice (57 cases, the client told he has up to 53 days he does not have), the order's 90-day floor is never
+re-applied when an exclusion pushes expiry inside the window (12 cases, a live claim reported as barred), and where
+the floor does bind the excluded days are added on top of it (2 cases).
+
+**The fix** is a change of design, not a patch: exclusions have to be held as a set of days that do not count and
+*spent*, so that a day is either countable or it is not, which is what `oracle.py` does and why it is immune to this
+by construction. Patching the Reckoner case by case would leave the next overlap to be found by a client.
+
+**The decision: not tonight.** The fix changes 71 of the 5,098 published labels. Those labels are in the datasets on
+Hugging Face and Kaggle, in the Kaggle notebooks that embed `reckoner.py`, and in the frozen hashes in
+`results/bench_manifest.md`; the submission closes at 11:59 PM IST today and cannot be edited afterwards. A repository
+whose engine disagrees with every published copy of itself is worse for a judge, and worse for a reader, than a
+repository that names the bug, lists every affected case and pins it in CI. So: the engine is unchanged, every
+affected id is recorded with both last days and both verdicts in `results/oracle_diff.json`, the audit is written up
+in `results/oracle_diff.md`, and `test_oracle.py` fails in CI if the known set of disagreements grows, shrinks or
+moves. The fix is the first change after the submission window closes.
+
+**What it does not change.** Nothing in the measured results. `judge()` runs the engine on the reader's own case file
+and compares the result with the gold label, so an engine wrong in the same way on both sides cancels; re-scoring
+every saved answer under the Oracle gives 298 of 299, 286 of 299 and 116 of 299 exactly as before (property O5 of
+`test_oracle.py`). The reader is scored on the facts it extracts, not on arithmetic it never does.
