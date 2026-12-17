@@ -2,6 +2,13 @@
 
 Written 13 Dec 2026 from `docs/judging_analysis.md` (the field as of 12 Dec) and a fresh look at what the leading public entries show. The rule for every row: close the gap with evidence a judge can open, not with a claim.
 
+**Where row 1 actually landed.** The GPU head-to-head did run in the end, so `results/cpu_headtohead.json` was never
+written: the 299-case comparison with its exact McNemar test is in [`results/headtohead_results.json`](../results/headtohead_results.json)
+and [`results/headtohead_summary.md`](../results/headtohead_summary.md), and the CPU side of it, base against trained as
+4-bit GGUF builds, is in [`results/offline_results.json`](../results/offline_results.json),
+[`results/gguf/`](../results/gguf) and [`results/offline_vs_hosted.md`](../results/offline_vs_hosted.md).
+`eval/cpu_headtohead.py` and `eval/cpu_merge.py` are kept because they are what the CPU runs were scored with.
+
 | # | Where others were ahead | Who | What PARISIMA does now | Evidence |
 |---|---|---|---|---|
 | 1 | **Base vs adapted on a held-out set, with a significance test.** Readback-Guard reports McNemar p < 1e-33 and Wilson intervals. PARISIMA's GPU head-to-head never got a GPU. | Rohit (Readback-Guard), Padmini | Moved the head-to-head to CPUs, where Kaggle has no queue: base Qwen3.5-4B and the trained reader, both 4-bit GGUF, all 299 cases, four notebooks in parallel. `eval/cpu_merge.py` gives an exact McNemar test, Wilson intervals overall and per language, dangerous errors and the guard's effect, and compares with the best hosted model case by case. | `eval/cpu_headtohead.py`, `eval/cpu_merge.py`, `eval/kaggle_cpu/`, `results/cpu_headtohead.json` when the runs finish |
