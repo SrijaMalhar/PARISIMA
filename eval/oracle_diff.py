@@ -221,8 +221,13 @@ L += ["", "That is the result worth keeping: **PARISIMA's measured accuracy does
       "## Why this is worth a file", "",
       "Every entry in a legal-reasoning benchmark has the same hidden assumption: that its own gold is right. The "
       "usual defences are a human annotator, who is one person's reading, or agreement between two models, which is "
-      "agreement about text and not about law. A second implementation of the statute is neither: it is a check that "
-      "can fail, that fails loudly, and that found something. 1.4% of PARISIMA's gold rests on an interaction "
-      "between two exclusions that no accuracy figure could ever have shown.", ""]
+      "agreement about text and not about law. A second implementation of the statute is neither: it is a check "
+      "that can fail, that fails loudly, and that found something. 1.4% of PARISIMA's gold rests on an interaction "
+      "between two exclusions that no accuracy figure could ever have shown.", "",
+      "Nor does any of it rest on this repository's own reading of the law. The operative directions of the "
+      "Supreme Court's order of 10.01.2022, in its own words, and the Delhi High Court applying them in Dr. Reddys "
+      "Laboratories (21.03.2022), are set against each finding in "
+      "[`docs/covid_order.md`](../docs/covid_order.md), which also records the one place PARISIMA is a day short "
+      "and why s.4 keeps that day away from a client.", ""]
 (ROOT / "results/oracle_diff.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 print("wrote results/oracle_diff.json and results/oracle_diff.md")
