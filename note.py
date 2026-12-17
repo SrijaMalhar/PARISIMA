@@ -125,6 +125,22 @@ def limitation_note(case, account=None, holidays=None):
                 sec, conds = CONDITIONS[t]
                 out.append(f"- **{sec}** ({EVENT_NAMES.get(t, t)}):")
                 out += [f"  - {c}" for c in conds]
+        try:
+            from envelope import envelope as _envelope
+            env = _envelope(case, account, holidays)
+        except Exception:
+            env = None
+        if env and env.get("status") == "decided" and env.get("n_readings", 0) > 1:
+            out += ["", "## If a condition does not hold", "",
+                    f"The Act allows {env['n_readings']} readings of these facts. Working to the earliest of them "
+                    f"costs nothing and cannot be beaten:", "",
+                    f"- **Earliest last day on any admissible reading: {_d(env['earliest'])}**"
+                    + (f", {env['spread_days']} days before the {_d(env['latest'])} above." if env["spread_days"] else ".")]
+            if not env["unanimous"]:
+                out.append(f"- The readings do not agree on the outcome ({', '.join(env['verdicts'])}). The case turns "
+                           f"on the conditions above, not on the arithmetic.")
+            for w in env["worst_case"]["given_up"]:
+                out.append(f"- If this does not hold: {w}")
         out += ["", "## What to do", ""]
         if v == "open":
             out.append(f"- File on or before {_d(r['last_day'])}. Do not plan to file on the last day: Section 4 helps only if the court is closed that day.")
