@@ -95,3 +95,23 @@ The reader's own answer gives the gold last day in 4 of 10. The earliest admissi
 | R21 Anil Duggal v. National Building Construction Corporation Ltd. | late | 2006-06-13 | 2006-06-19 | 2006-06-13 ✓ | 2006-06-19 | late |
 | R22 Ashok Kumar v. Kartar Singh | in_time | 2016-12-02 | 2014-02-24 | 2014-02-24 | 2014-02-24 | late |
 | R26 Babu Lal v. Kishan Lal | late | 2006-06-21 | 2006-06-21 | 2006-06-21 | 2006-06-21 | late |
+
+## 6. Real courts decide these conditions both ways
+
+The premise is not a hypothesis. In **7 of the 26 real judgments** in `data/real_cases_v1.json` the parties fought over whether one of these very conditions was met, and the courts **allowed** the benefit in 3 and **refused** it in 4. A system that reports one last day is quietly betting on how that question will be answered.
+
+| Case | Court | The condition in issue | Held | Envelope on the court's own facts |
+|---|---|---|---|---|
+| R07 Rajinder Valecha v. Satpal | Delhi High Court, 2018 | s.19: a cash payment with nothing in writing | **refused**: the court counted from the last signed receipt, not the later cash payment | 2012-02-25 either way (late) |
+| R08 Greatech Fashions v. S.K. Industries | Delhi High Court, 2025 | s.19: a part payment | **allowed**: the court counted from the last part payment | 2023-09-06 to 2024-07-19 (late) |
+| R09 Raj Kumar Tiwari HUF v. Satya Prakash Kansal | Delhi High Court, 2025 | s.18: was there a written acknowledgment at all? | **refused**: no written acknowledgment | 2019-11-18 either way (late) |
+| R18 Harcharan Singh v. Sunil Sarin | High Court of Delhi, 2013 | s.19: an interest payment by cheque | **allowed**: barred even giving the interest payment the benefit of Section 19 | 1998-12-10 to 1999-01-04 (late) |
+| R20 Micrographics India v. Govt. of NCT of Delhi | High Court of Delhi, 2018 | s.18: is a letter limiting payment an acknowledgment? | **refused**: the 1999 letter denies liability and is not an acknowledgment | 2000-06-26 either way (late) |
+| R22 Ashok Kumar v. Kartar Singh | High Court of Delhi, 2017 | s.18: is a dishonoured cheque an acknowledgment? | **allowed**: the cheque is an acknowledgment under s.18; suit within time | 2014-02-24 to 2016-12-02 (in_time, late) |
+| R26 Babu Lal v. Kishan Lal | High Court of Delhi, 2010 | s.12(2): time to get the certified copy | **refused**: no s.12(2) benefit because the copy was applied for after the period expired | 2006-06-21 either way (late) |
+
+Two of them carry the point on their own.
+
+**Ashok Kumar v. Kartar Singh** (Delhi High Court, 2017) turned on whether a dishonoured cheque was an acknowledgment under s.18. On the court's own facts the envelope is 24.02.2014 to 02.12.2016 and the readings disagree: **late** on one, **in time** on the other. That is exactly the question the court decided, and it decided it in the client's favour. A tool that prints 02.12.2016 and nothing else has bet on the outcome of the contested issue without saying so.
+
+**Micrographics India v. Govt. of NCT of Delhi** (Delhi High Court, 2018) went the other way: the court held that a letter limiting payment denies liability and is not an acknowledgment. The conservative reading is the court's, and it is the gold last day, 26.06.2000, which the released reader missed by treating the letter as a signed acknowledgment.

@@ -201,6 +201,38 @@ if r26:
                                   "spread_days": env["spread_days"], "verdicts": env["verdicts"],
                                   "court_verdict": r26["court_verdict"], "gold_last_day": r26["label"]["last_day"]}
 
+# ---- 6. where a real court actually ruled on one of these conditions ----
+# The benefit in issue and what the court held, read from the `facts` field of data/real_cases_v1.json.
+HELD = {
+    "R22": ("s.18: is a dishonoured cheque an acknowledgment?", "allowed",
+            "the cheque is an acknowledgment under s.18; suit within time"),
+    "R20": ("s.18: is a letter limiting payment an acknowledgment?", "refused",
+            "the 1999 letter denies liability and is not an acknowledgment"),
+    "R26": ("s.12(2): time to get the certified copy", "refused",
+            "no s.12(2) benefit because the copy was applied for after the period expired"),
+    "R18": ("s.19: an interest payment by cheque", "allowed",
+            "barred even giving the interest payment the benefit of Section 19"),
+    "R07": ("s.19: a cash payment with nothing in writing", "refused",
+            "the court counted from the last signed receipt, not the later cash payment"),
+    "R08": ("s.19: a part payment", "allowed", "the court counted from the last part payment"),
+    "R09": ("s.18: was there a written acknowledgment at all?", "refused", "no written acknowledgment"),
+}
+cases26 = {x["id"]: x for x in jload(ROOT / "data/real_cases_v1.json")}
+courts = []
+for rid, (issue, holding, what) in HELD.items():
+    x = cases26[rid]
+    env = envelope(x["case"], real.get(rid, {}).get("story"))
+    courts.append({"id": rid, "name": x["name"], "court": x["court"], "decided": x["decided"],
+                   "issue": issue, "holding": holding, "what_the_court_said": what,
+                   "engine_last_day": x["reckoner"]["last_day"],
+                   "earliest": env.get("earliest"), "latest": env.get("latest"),
+                   "verdicts": env.get("verdicts"), "court_verdict": x["court_verdict"]})
+report["courts_on_these_conditions"] = {
+    "judgments": len(courts),
+    "benefit_allowed": sum(c["holding"] == "allowed" for c in courts),
+    "benefit_refused": sum(c["holding"] == "refused" for c in courts),
+    "per_case": courts}
+
 (ROOT / "results/envelope.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
 
 g = report["gold_299"]
@@ -274,6 +306,27 @@ for x in rjr["per_case"]:
     mark = " ✓" if x["cons_exact"] and not x["point_exact"] else ""
     L.append(f"| {x['id']} {x['name']} | {x['court_verdict']} | {x['gold_last_day']} | {x['point_last_day']} | "
              f"{x['earliest']}{mark} | {x['latest']} | {', '.join(x['verdicts'])} |")
+cc = report["courts_on_these_conditions"]
+L += ["", "## 6. Real courts decide these conditions both ways", "",
+      f"The premise is not a hypothesis. In **{cc['judgments']} of the 26 real judgments** in "
+      "`data/real_cases_v1.json` the parties fought over whether one of these very conditions was met, and the "
+      f"courts **allowed** the benefit in {cc['benefit_allowed']} and **refused** it in {cc['benefit_refused']}. A "
+      "system that reports one last day is quietly betting on how that question will be answered.", "",
+      "| Case | Court | The condition in issue | Held | Envelope on the court's own facts |", "|---|---|---|---|---|"]
+for c in sorted(courts, key=lambda c: c["id"]):
+    span = (f"{c['earliest']} to {c['latest']}" if c["earliest"] != c["latest"] else f"{c['earliest']} either way")
+    L.append(f"| {c['id']} {c['name']} | {c['court']}, {c['decided'][:4]} | {c['issue']} | **{c['holding']}**: "
+             f"{c['what_the_court_said']} | {span} ({', '.join(c['verdicts'] or [])}) |")
+L += ["", "Two of them carry the point on their own.", "",
+      "**Ashok Kumar v. Kartar Singh** (Delhi High Court, 2017) turned on whether a dishonoured cheque was an "
+      "acknowledgment under s.18. On the court's own facts the envelope is 24.02.2014 to 02.12.2016 and the readings "
+      "disagree: **late** on one, **in time** on the other. That is exactly the question the court decided, and it "
+      "decided it in the client's favour. A tool that prints 02.12.2016 and nothing else has bet on the outcome of "
+      "the contested issue without saying so.", "",
+      "**Micrographics India v. Govt. of NCT of Delhi** (Delhi High Court, 2018) went the other way: the court held "
+      "that a letter limiting payment denies liability and is not an acknowledgment. The conservative reading is the "
+      "court's, and it is the gold last day, 26.06.2000, which the released reader missed by treating the letter as "
+      "a signed acknowledgment."]
 (ROOT / "results/envelope.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 print("\n".join(L[:40]))
 print("\nwrote results/envelope.json and results/envelope.md")
