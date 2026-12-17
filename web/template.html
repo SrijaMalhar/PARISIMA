@@ -52,6 +52,7 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:7
 .live .out{display:grid;gap:12px;margin-top:16px}.live pre{white-space:pre-wrap;font-size:13px;background:var(--panel);padding:12px;border-radius:8px;max-height:420px;overflow:auto}
 .live .chk li.bad{color:var(--red);font-weight:600}
 </style>
+<nav class="nav" aria-label="Sections"><div class="wrap"><a href="#calc">Calculator</a><a href="#replay">Watch the model read</a><a href="#explorer">Every test case</a><a href="#errors">Dangerous errors</a><a href="#guard">The guard</a><a href="#board">Leaderboard</a><a href="#real-j">Real judgments</a><a href="#adaptive">Adaptive Data</a><a href="https://github.com/SrijaMalhar/PARISIMA">Code</a></div></nav>
 <section class="band live" id="live" hidden><div class="wrap">
   <h2>Try the trained model on any account</h2>
   <p class="mute">Write or paste what a client said, in English, Hindi, Marathi, Tamil, Telugu, Kannada or Bengali. The PARISIMA 4B reader runs on this server's CPU (no GPU), so it takes about a minute. The grounding guard checks the case file against the account before the engine counts. Nothing is stored. Do not paste a real client's private details into a public demo.</p>
@@ -65,10 +66,11 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:7
     <details open><summary style="cursor:pointer;font-weight:700">Limitation note</summary><pre id="liveNote"></pre></details>
   </div>
 </div></section>
-<section class="band"><div class="wrap">
+<section class="band" id="calc"><div class="wrap">
   <div class="top"><div class="mark">PARISIMA <span>परिसीमा</span></div><div class="mute">Limitation Act, 1963 · 16 articles · ss. 3, 4, 6, 8, 12, 14, 18, 19 · COVID-19 order</div></div>
   <h1>Is it too late to go to court?</h1>
   <p>Pick a real case, or change the facts. The engine counts the days the way the Act does and shows every step. In PARISIMA a small model reads the client's story; this engine does the counting.</p>
+  <div class="kpi" id="kpi"></div>
   <div class="tool">
     <form class="form" id="f" autocomplete="off">
       <label for="preset">Start from
@@ -100,6 +102,70 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:7
 </div></section>
 
 <style>
+.rp .ctl{display:grid;gap:12px;margin-top:18px}
+.rp .chips,.ex .chips{display:flex;flex-wrap:wrap;gap:8px}.rp .chips button,.ex .chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:40px;padding:6px 14px;cursor:pointer}
+.rp .chips button[aria-pressed=true],.ex .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.rp .chips button small{opacity:.75;font-size:12px;margin-left:4px}
+.rp .pick{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center}
+@media(max-width:700px){.rp .pick{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rp .pick select{grid-column:1/-1}}
+.rp .score{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px}.rp .score b{font-size:16px}
+.rp .flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:18px}
+@media(max-width:900px){.rp .flow{grid-template-columns:minmax(0,1fr)}}
+.rp .card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg);display:grid;gap:10px;align-content:start;transition:opacity .35s,transform .35s}
+.rp .card.dim{opacity:.18;transform:translateY(6px)}
+.rp .card h3{margin:0;font-size:15px;display:flex;gap:10px;align-items:center}.rp .card h3 i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px}
+.rp .acct{font-size:15px;line-height:1.7;max-height:340px;overflow:auto;white-space:pre-wrap;padding-right:6px}
+.rp mark{background:light-dark(#fff1c2,#4a3d10);color:inherit;border-radius:4px;padding:0 2px}.rp mark.used{background:light-dark(#cdebd8,#1d4a30);box-shadow:inset 0 -2px 0 var(--ok)}
+.rp .legend{font-size:13px;display:flex;gap:14px;flex-wrap:wrap}.rp .legend mark{font-size:13px}
+.rp table.cf{font-size:14px}.rp table.cf td,.rp table.cf th{padding:6px 6px}.rp table.cf td.bad{color:var(--red);font-weight:600}.rp table.cf td.good{color:var(--ok)}
+.rp ul.gd{list-style:none;margin:0;padding:0;display:grid;gap:8px}.rp ul.gd li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;font-size:14px}.rp ul.gd li b{display:block}
+.rp ul.gd .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;background:var(--ok)}.rp ul.gd li.no .ic{background:var(--red)}.rp ul.gd li.na .ic{background:var(--mute)}
+.rp .outcome{border-radius:12px;padding:12px 14px;font-weight:600}.rp .outcome.good{background:light-dark(#dff3e6,#163322);color:var(--ok)}
+.rp .outcome.held{background:light-dark(#fff1c2,#3b3210);color:light-dark(#6b4e00,#ffd66b)}.rp .outcome.bad{background:light-dark(#fbe1de,#3a1714);color:var(--red)}
+.rp .outcome span{display:block;font-weight:400;font-size:14px;margin-top:2px;color:var(--ink)}
+.rp .vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.rp .vs div{background:var(--panel);border-radius:10px;padding:10px 12px}.rp .vs .mid{font-family:Newsreader,Georgia,serif;font-size:24px;line-height:1.1}
+.rp pre.raw{white-space:pre-wrap;font-size:12px;background:var(--panel);padding:10px;border-radius:8px;max-height:200px;overflow:auto}
+.rp .why{font-size:14px}
+.ex .hm{overflow-x:auto;margin-top:14px}.ex svg{min-width:1000px}.ex table.pl{min-width:820px}.ex svg rect.c{cursor:pointer}
+.ex .tip{min-height:3.2em;font-size:14px;margin-top:8px}
+.ex table.pl td,.ex table.pl th{padding:6px 8px;font-size:14px;text-align:right}.ex table.pl td:first-child,.ex table.pl th:first-child{text-align:left}
+.ex table.pl tr.ours td{font-weight:700}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px 18px;overflow-x:auto;padding:10px max(5vw,16px);font-size:14px;white-space:nowrap}.nav a{flex:none;text-decoration:none;color:var(--mute);padding:4px 0}.nav a:hover,.nav a:focus-visible{color:var(--ink);text-decoration:underline}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 24px;margin:8px 0 4px;max-width:1100px}.kpi div{font-size:14px;color:var(--mute)}.kpi b{display:block;font-family:Newsreader,Georgia,serif;font-size:30px;line-height:1.05;color:var(--ink)}
+section[id]{scroll-margin-top:52px}
+</style>
+<section class="band rp" id="replay" style="background:var(--panel)"><div class="wrap">
+  <h2>Watch the model read a client's account</h2>
+  <p class="mute">The engine above needs a clean case file. In PARISIMA a 4B model writes that case file from what the client said, a guard checks it against the client's words, and only then does the engine count. Pick any test account in seven languages and replay what each model actually wrote. These are the saved answers from the benchmark runs in the repository, not new runs and not chosen to flatter: every account is here, including the one PARISIMA gets wrong.</p>
+  <div class="ctl">
+    <div class="chips" role="group" aria-label="Test set" id="rpSet"></div>
+    <div class="chips" role="group" aria-label="Language" id="rpLang"></div>
+    <div class="pick"><select id="rpCase" aria-label="Account"></select><button type="button" class="btn" id="rpPrev" aria-label="Previous account">←</button><button type="button" class="btn" id="rpNext" aria-label="Next account">→</button><button type="button" class="btn" id="rpMiss">Show a hard one</button></div>
+    <div class="chips" role="group" aria-label="Which model reads" id="rpWho"></div>
+    <div class="score mute" id="rpScore" aria-live="polite"></div>
+    <div class="row"><button type="button" class="btn solid" id="rpPlay">▶ Replay step by step</button><span class="mute" style="font-size:14px">or read all four steps below</span></div>
+  </div>
+  <div class="flow" id="rpFlow">
+    <div class="card" data-s="1"><h3><i>1</i>The client's words</h3>
+      <div class="legend mute"><span><mark>date in the account</mark></span><span><mark class="used">date the case file uses</mark></span><span id="rpLangName"></span></div>
+      <div class="acct" id="rpAcct" tabindex="0" aria-label="Client's account"></div></div>
+    <div class="card" data-s="2"><h3><i>2</i><span id="rpReadT">The case file the model wrote</span></h3><div id="rpCF"></div></div>
+    <div class="card" data-s="3"><h3><i>3</i>The grounding guard checks it, with no model</h3><ul class="gd" id="rpGuard"></ul></div>
+    <div class="card" data-s="4"><h3><i>4</i>The engine counts, and the answer is scored</h3><div id="rpOut"></div></div>
+  </div>
+</div></section>
+
+<section class="band ex" id="explorer"><div class="wrap">
+  <h2>All 299 test accounts, 21 systems, every answer</h2>
+  <p class="mute">Each column is one account in PARISIMA-Bench, grouped by language; each row is a system. A filled square is the exact last day (or, where a date is missing, asking for it instead of guessing). Hover or tap a square to see the account, and click to replay it above. The two PARISIMA rows are nearly solid; the large hosted models, whether they compute the date themselves or only read, are not.</p>
+  <div class="row"><div class="chips" role="group" aria-label="Which hosted mode" id="exMode"></div></div>
+  <div class="hm"><svg id="exSvg" role="img" aria-label="Grid of correct and wrong answers, systems by test accounts"></svg></div>
+  <div class="tip mute" id="exTip" aria-live="polite">Hover a square.</div>
+  <div class="scroll"><table class="pl" id="exTab"></table></div>
+  <p class="mute" style="font-size:14px">Per-language samples are small (24 to 129 accounts), so the 95% intervals in brackets are wide; read them before reading a gap between languages. Scored by <a href="https://github.com/SrijaMalhar/PARISIMA/blob/main/eval/analyze.py">eval/analyze.py</a> from the answers in <a href="https://github.com/SrijaMalhar/PARISIMA/tree/main/results">results/</a>.</p>
+</div></section>
+<style>
 .dark{background:var(--band);color:var(--bandink)}.dark .mute{color:#b9b9b9}
 .pair{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 14px;align-items:center;margin-top:18px}
 .bars{display:grid;gap:4px}.bar{height:16px;border-radius:4px;display:flex;align-items:center}
@@ -110,7 +176,7 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:7
 .key{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .figs{display:flex;gap:clamp(18px,5vw,64px);flex-wrap:wrap;margin:10px 0 4px}.fig b{display:block;font-family:Newsreader,Georgia,serif;font-size:clamp(40px,7vw,72px);line-height:1}
 </style>
-<section class="band dark"><div class="wrap">
+<section class="band dark" id="errors"><div class="wrap">
   <h2>Letting the engine count cut dangerous errors from 201 to 33</h2>
   <p class="mute">Same nine hosted models, same 299 test cases in seven languages. A dangerous error gives the client more time than the law does: a later last day, or "in time" when the case is already late. The only change is who does the arithmetic.</p>
   <div class="figs"><div class="fig"><b>201</b>when the model computes the deadline itself</div><div class="fig"><b style="color:#ff6b5e">−84%</b>when it only reads and the engine counts</div><div class="fig"><b>33</b>dangerous errors left</div></div>
@@ -118,7 +184,7 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:7
   <div class="pair" id="danger"></div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section id="guard" class="band"><div class="wrap">
   <h2>A grounding guard then stopped __GD_STOP__ of the __GD_ALL__ that were left</h2>
   <p class="mute">Before any deadline is given, PARISIMA checks the case file against the client's own words, with no model involved: every date must appear in the account (any of the 7 scripts and date formats), the dates must be in a possible order, the engine must accept the article, and the appeal court must match. That last check matters most: almost every remaining dangerous error was an appeal to a district court (30 days, Article 116(b)) read as an appeal to a High Court (90 days, Article 116(a)).</p>
   <div class="figs"><div class="fig"><b>__GD_ALL__ → __GD_LEFT__</b>dangerous deadlines from 9 hosted readers</div><div class="fig"><b>__GW_ALL__ → __GW_LEFT__</b>wrong deadlines of any kind</div><div class="fig"><b>0 of 299</b>correct case files flagged</div></div>
@@ -130,7 +196,7 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:7
 @media (max-width:560px){.lb{grid-template-columns:minmax(0,1fr);gap:2px}.lb>.bar{margin-bottom:10px}}
 .lb .bar{background:var(--ink);height:22px}.lb .bar span{color:var(--bg)}.lb .bar.top{background:var(--red)}
 </style>
-<section class="band"><div class="wrap">
+<section id="board" class="band"><div class="wrap">
   <h2>A 4B reader that runs on a laptop beats every large hosted model: 99.7% against 58%</h2>
   <p class="mute">Exact last day on 299 cases, best of two modes per model. A failed or unparseable answer counts as wrong. Even with the right article, the models that computed the date themselves got the last day wrong in 14% to 78% of cases.</p>
   <div class="lb" id="lb"></div>
@@ -141,7 +207,7 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:7
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:600}
 .ok{color:var(--ok);font-weight:700}
 </style>
-<section class="band" style="background:var(--panel)"><div class="wrap">
+<section id="real-j" class="band" style="background:var(--panel)"><div class="wrap">
   <h2>Twenty-six real judgments, twenty-six matching verdicts</h2>
   <p class="mute">Twelve Supreme Court judgments, thirteen from the Delhi High Court and one Delhi trial court decision, each entered with the dates the judgment states. The engine reached the court's verdict in all 26. Nine judgments state an exact last day and it matches 7 of them; the other two differ by one and two days, from the courts' own day-counting, and are reported rather than adjusted.</p>
   <div class="scroll"><table class="stack"><thead><tr><th>Case</th><th>Court and year</th><th>Court held</th><th>Engine</th><th>Last day</th></tr></thead><tbody id="real"></tbody></table></div>
@@ -151,7 +217,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 .stackbar{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:16px 0 8px}.stackbar div{display:flex;align-items:center;padding-left:10px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden}
 .chg{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:6px 14px;align-items:center;margin-top:16px}
 </style>
-<section class="band"><div class="wrap">
+<section id="adaptive" class="band"><div class="wrap">
   <h2>Adaption's Adaptive Data changed the legal article in 34% of rows</h2>
   <p class="mute">On the 1,390 verified training rows, the "enhanced" answers changed or erased the article in 473 rows (Adaption Visualize). The engine knows the right answer for every row, so these are measurable errors. PARISIMA trains on the original answers. A reader trained on the rewrites won an AI judge's vote (89.1% against 68.6%) but got the exact last day in only 50.2% of the 299 cases, against 94.3%.</p>
   <div class="stackbar" role="img" aria-label="917 unchanged, 353 changed, 120 erased">
@@ -377,6 +443,196 @@ $("danger").innerHTML = D.danger.map((m) => { const mx = Math.max(...D.danger.ma
 $("lb").innerHTML = D.board.map((m, i) => `<div>${esc(m.name)} <span class="mute" style="font-size:13px">${esc(m.mode)}</span></div><div class="bar ${i ? "" : "top"}" style="width:${m.v}%;min-width:3.4em"><span>${m.v}%</span></div>`).join("");
 $("real").innerHTML = D.real.map((c) => `<tr><td><a href="${esc(c.source)}">${esc(c.name)}</a></td><td>${esc(c.court.replace(" (3 judges)", "").replace("High Court of Delhi", "Delhi High Court"))}, ${esc(c.decided.slice(0, 4))}</td><td>${c.court_verdict === "in_time" ? "In time" : "Too late"}</td><td${c.reckoner.verdict === c.court_verdict ? ' class="ok"' : ""}>${c.reckoner.verdict === c.court_verdict ? "Same ✓" : "Differs"}</td><td>${esc(PE.dmy(PE.toD(c.reckoner.last_day)))}${c.court_last_day ? (c.court_last_day === c.reckoner.last_day ? " <span class=ok>(court: same)</span>" : " (court: " + esc(PE.dmy(PE.toD(c.court_last_day))) + ")") : ""}</td></tr>`).join("");
 $("chg").innerHTML = D.changes.map((c) => `<div>Art. ${esc(c.from)} → ${esc(c.to)}</div><div class="bar" style="background:var(--red);width:${c.n / 53 * 100}%;height:20px"><span style="color:#fff">${c.n} rows</span></div>`).join("");
+// ---- Replay: the saved answers of each reader, step by step (data from web/build_replay.py) ----
+const RP = D.rp, LANG = { en: "English", hi: "Hindi", mr: "Marathi", ta: "Tamil", te: "Telugu", kn: "Kannada", bn: "Bengali" };
+const LORDER = ["en", "hi", "mr", "ta", "te", "kn", "bn"];
+const SETS = { bench: { name: "PARISIMA-Bench", n: RP.bench.length, items: RP.bench, who: { p: "PARISIMA 4B", b: "Untrained Qwen3.5-4B", d: "DeepSeek V4 Flash (best hosted)" } },
+  real: { name: "Accounts from real judgments", n: RP.real.length, items: RP.real, who: { p: "PARISIMA 4B", q: "PARISIMA 4B, 4-bit CPU", b: "Untrained Qwen3.5-4B" } },
+  oos: { name: "Outside the 16 articles", n: RP.oos.length, items: RP.oos, who: { p: "PARISIMA 4B" } } };
+const rp = { set: "bench", lang: "all", i: 0, who: "p" };
+const dmy = (iso) => iso ? iso.slice(8, 10) + "." + iso.slice(5, 7) + "." + iso.slice(0, 4) : "";
+const human = (s) => String(s || "").replace(/_/g, " ");
+const VERD = { in_time: "in time", open: "still open", late: "too late", expired: "time has run out", ask: "asks for a missing fact" };
+const pct = (k, n) => n ? (100 * k / n).toFixed(1).replace(/\.0$/, "") + "%" : "–";
+function wilson(k, n) { if (!n) return [0, 0]; const z = 1.96, p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return [Math.max(0, 100 * (c - h)), Math.min(100, 100 * (c + h))]; }
+const rpItems = () => SETS[rp.set].items.filter((x) => rp.lang === "all" || x.lang === rp.lang);
+const chipBtns = (el, opts, cur, key) => { $(el).innerHTML = opts.map(([v, t, s]) => `<button type="button" data-v="${esc(v)}" aria-pressed="${v === cur}">${esc(t)}${s ? `<small>${esc(s)}</small>` : ""}</button>`).join(""); };
+function rpControls() {
+  chipBtns("rpSet", Object.entries(SETS).map(([k, s]) => [k, s.name, s.n]), rp.set);
+  const langs = LORDER.filter((l) => SETS[rp.set].items.some((x) => x.lang === l));
+  $("rpLang").hidden = langs.length < 2;
+  chipBtns("rpLang", [["all", "All languages", SETS[rp.set].items.length]].concat(langs.map((l) => [l, LANG[l], SETS[rp.set].items.filter((x) => x.lang === l).length])), rp.lang);
+  if (!SETS[rp.set].who[rp.who]) rp.who = "p";
+  chipBtns("rpWho", Object.entries(SETS[rp.set].who).map(([k, n]) => [k, "Read by " + n]), rp.who);
+  $("rpWho").hidden = Object.keys(SETS[rp.set].who).length < 2;
+  const items = rpItems();
+  if (rp.i >= items.length) rp.i = 0;
+  $("rpCase").innerHTML = items.map((x, i) => {
+    let lab;
+    if (rp.set === "oos") lab = `${x.id} · ${LANG[x.lang]} · ${x.why_out_of_scope} · ${x.deadline_given ? "deadline given" : "held back"}`;
+    else { const a = x.a[rp.who]; const mark = rp.set === "real" ? (a.vok ? "✓ verdict" : "✗ verdict") : (a.ok ? "✓" : "✗");
+      lab = rp.set === "real" ? `${x.name} · ${LANG[x.lang]} · ${mark}` : `${x.id} · ${LANG[x.lang]} · Art. ${x.gold.article}${x.gl.status === "ask" ? " · a date is missing" : ""} · ${mark}`; }
+    return `<option value="${i}">${esc(lab)}</option>`; }).join("");
+  $("rpCase").value = rp.i;
+  rpScore(items);
+}
+function rpScore(items) {
+  if (rp.set === "oos") { const s = RP.oosSum; $("rpScore").innerHTML = `<span><b>${s.held_back} of ${s.n}</b> held back from the lawyer (${s.stopped_by_the_guard} by the guard, ${s.stopped_by_the_engine} by the engine)</span><span><b>${s.deadlines_given}</b> deadlines given for a dispute the engine does not cover, each named in the repository</span>`; return; }
+  const who = SETS[rp.set].who, sc = rp.set === "real" ? "vok" : "ok";
+  $("rpScore").innerHTML = Object.entries(who).map(([k, n]) => { const c = items.filter((x) => x.a[k][sc]).length;
+    return `<span${k === rp.who ? ' style="color:var(--ink)"' : ""}>${esc(n)}: <b>${c} of ${items.length}</b> ${rp.set === "real" ? "court verdicts matched" : "exact"} (${pct(c, items.length)})</span>`; }).join("") +
+    (rp.lang === "all" ? "" : `<span>in ${LANG[rp.lang]}</span>`);
+}
+function caseDates(c) { const s = new Set(); if (!c) return s; const add = (d) => d && s.add(String(d)); add(c.start_event && c.start_event.date); (c.events || []).forEach((e) => { if (e) { add(e.date); add(e.end_date); } }); add(c.filing_date); add(c.as_of_date); return s; }
+function rpAccount(x, c) {
+  const used = caseDates(c); let h = "", at = 0;
+  for (const [s, e, iso] of x.sp) { h += esc(x.story.slice(at, s)) + `<mark class="${used.has(iso) ? "used" : ""}" title="${dmy(iso)}">${esc(x.story.slice(s, e))}</mark>`; at = e; }
+  $("rpAcct").innerHTML = h + esc(x.story.slice(at));
+  $("rpLangName").textContent = LANG[x.lang] + (x.name ? " · written from " + x.name + " (" + x.court + ")" : "");
+}
+const sameEv = (a, b) => JSON.stringify((a || []).filter(Boolean).map((e) => [e.type, e.date || null, e.end_date || null]).sort()) === JSON.stringify((b || []).filter(Boolean).map((e) => [e.type, e.date || null, e.end_date || null]).sort());
+function rpCaseFile(x, a) {
+  const c = a.c, g = x.gold;
+  if (!c) { $("rpCF").innerHTML = `<div class="outcome bad">Not a readable case file<span>The answer was not valid JSON, so nothing can be checked or counted. The raw answer:</span></div><pre class="raw">${esc(a.raw || "(no answer)")}</pre>`; return; }
+  const ev = (es) => (es || []).filter(Boolean).map((e) => `${esc(EVN[e.type] || human(e.type))}${e.date ? " " + dmy(e.date) : ""}${e.end_date ? " to " + dmy(e.end_date) : ""}`).join("<br>") || "none";
+  const art = (k) => k ? `Art. ${esc(k)}${ART[k] ? `<br><span class="mute" style="font-size:13px">${esc(ART[k])}</span>` : ""}` : "none";
+  const se = c.start_event || {}, gs = g.start_event || {};
+  const rows = [["Kind of case", art(c.article), art(g.article), String(c.article) === String(g.article)],
+    ["Clock starts", `${esc(human(se.type))}<br>${se.date ? dmy(se.date) : "<i>date not given</i>"}`, `${esc(human(gs.type))}<br>${gs.date ? dmy(gs.date) : "<i>not in the account</i>"}`, se.type === gs.type && (se.date || null) === (gs.date || null)],
+    ["Events", ev(c.events), ev(g.events), sameEv(c.events, g.events)],
+    ["Filed on", c.filing_date ? dmy(c.filing_date) : "not filed", g.filing_date ? dmy(g.filing_date) : "not filed", (c.filing_date || null) === (g.filing_date || null)],
+    ["Today", dmy(c.as_of_date), dmy(g.as_of_date), (c.as_of_date || null) === (g.as_of_date || null)]];
+  $("rpCF").innerHTML = `<div class="scroll"><table class="cf"><thead><tr><th></th><th>${esc(SETS[rp.set].who[rp.who])} wrote</th><th>Correct</th></tr></thead><tbody>${rows.map(([k, m, gg, ok]) => `<tr><th scope="row">${k}</th><td class="${ok ? "good" : "bad"}">${m}${ok ? "" : " ✗"}</td><td>${gg}</td></tr>`).join("")}</tbody></table></div>` +
+    (c.missing_facts && c.missing_facts.length ? `<div class="mute" style="font-size:14px">Missing facts it named: ${esc(c.missing_facts.join("; "))}</div>` : "");
+}
+function rpGuard(x, ok, problems, c) {
+  const P = problems || [], has = (re) => P.filter((p) => re.test(p));
+  const g1 = has(/does not appear|not a valid date|no readable/), g2 = has(/after today|before the start/), g4 = has(/116|High Court/);
+  const g3 = P.filter((p) => !g1.includes(p) && !g2.includes(p) && !g4.includes(p));
+  const nd = caseDates(c).size, is116 = c && /^116/.test(String(c.article || ""));
+  const L = [["G1", "Every date is in the client's words", g1, c ? `${nd} date${nd === 1 ? "" : "s"} in the case file, each found in the account (any script, any date format)` : ""],
+    ["G2", "The dates are in a possible order", g2, "Nothing after today, nothing before the clock starts"],
+    ["G3", "The engine accepts the case file", g3, "A known article and a start event valid for it"],
+    ["G4", "The appeal court matches the account", g4, is116 ? "116(a), 90 days, only when the account names the High Court" : "Not an appeal, so this check does not apply", !is116 && !g4.length]];
+  $("rpGuard").innerHTML = L.map(([id, t, bad, d, na]) => `<li class="${bad.length ? "no" : na ? "na" : ""}"><span class="ic" aria-hidden="true">${bad.length ? "✗" : na ? "–" : "✓"}</span><div><b>${id}. ${esc(t)}</b><span class="mute">${bad.length ? bad.map(esc).join("<br>") : esc(d)}</span></div></li>`).join("") +
+    `<li><span></span><div class="${ok ? "ok" : ""}" style="${ok ? "" : "color:var(--red);font-weight:700"}">${ok ? "All checks pass: the engine may count." : "No deadline is given. The lawyer is asked to confirm the fact named above."}</div></li>`;
+}
+function rpEngine(c) { try { return PE.reckon(c); } catch (e) { return { status: "invalid", reasons: ["The engine could not read this case file."], questions: [] }; } }
+function rpOutcome(x, a) {
+  const gl = x.gl, r = a.c ? rpEngine(a.c) : null;
+  const mine = !a.c ? "no case file" : r.status === "decided" ? dmy(r.last_day) : r.status === "ask" ? "asks first" : "not counted";
+  const right = gl.status === "ask" ? "asks first" : dmy(gl.last_day);
+  let cls, head, sub;
+  const given = a.g && r && r.status === "decided";
+  if (gl.status === "ask" && a.v === "ask") { cls = "good"; head = "Right: it asks for the missing date instead of guessing."; sub = "A deadline built on a guessed date is worse than no deadline."; }
+  else if (given && a.ok) { cls = "good"; head = "Right, and the deadline goes to the lawyer."; sub = `The case is ${VERD[r.verdict] || r.verdict}${r.margin_days != null ? `, ${Math.abs(r.margin_days)} day${Math.abs(r.margin_days) === 1 ? "" : "s"} ${r.margin_days >= 0 ? "to spare" : "late"}` : ""}.`; }
+  else if (given && !a.ok) { cls = "bad"; head = a.dg ? "Wrong, and dangerous: it gives more time than the law does." : "Wrong deadline, and the guard did not catch it."; sub = "This is the failure the guard exists for. It is shown as it happened."; }
+  else if (!a.g && a.ok) { cls = "held"; head = "Right by coincidence, so it is held back."; sub = "The last day matches, but the guard cannot ground the case file in the client's words."; }
+  else if (!a.g) { cls = "held"; head = a.dg ? "Wrong and dangerous, but stopped by the guard." : "Wrong, and stopped by the guard before it reached the lawyer."; sub = "The lawyer is asked to confirm the named fact instead of getting a bad date."; }
+  else { cls = "held"; head = "No deadline: the engine needs one more fact."; sub = (r && r.questions && r.questions[0]) || ""; }
+  let court = "";
+  if (rp.set === "real") court = `<div class="why">Court held the case <b>${x.cv === "in_time" ? "in time" : "too late"}</b>${x.cl ? `, last day ${dmy(x.cl)}` : ""}. This reading gives <b class="${a.vok ? "ok" : ""}" style="${a.vok ? "" : "color:var(--red)"}">${a.v ? VERD[a.v] || a.v : "no deadline, so a lawyer decides"}</b>.</div>`;
+  const steps = r ? (r.status === "ask" ? r.questions : r.reasons) || [] : [];
+  $("rpOut").innerHTML = `<div class="vs"><div><div class="mute" style="font-size:13px">From this case file</div><div class="mid">${esc(mine)}</div></div><div><div class="mute" style="font-size:13px">Correct last day</div><div class="mid">${esc(right)}</div></div></div>
+    <div class="outcome ${cls}">${esc(head)}<span>${esc(sub)}</span></div>${court}
+    ${steps.length ? `<details${cls === "good" ? "" : " open"}><summary style="cursor:pointer;font-weight:600">How the engine counted this case file</summary><ol class="steps" style="margin-top:8px">${steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></details>` : ""}
+    ${a.c && r && r.status !== "invalid" ? `<div><button type="button" class="btn" id="rpOpen">Open this case file in the calculator</button></div>` : ""}`;
+  if ($("rpOpen")) $("rpOpen").onclick = () => openInCalc(a.c, x);
+}
+function rpOos(x) {
+  rpAccount(x, null);
+  $("rpCF").innerHTML = `<div class="why">The dispute: <b>${esc(x.why_out_of_scope)}</b>. The engine covers 16 articles of the Schedule, and this is not one of them, so the right answer is no deadline.</div><div class="why">PARISIMA 4B filed it under <b>Article ${esc(x.article || "none")}</b>${ART[x.article] ? ` (${esc(ART[x.article])})` : ""}${x.named_missing_facts ? " and named a missing fact" : ""}.</div><div class="mute" style="font-size:14px">The saved case files for this set are summarised per account in results/out_of_scope.json.</div>`;
+  $("rpGuard").innerHTML = `<li class="${x.guard_ok ? "" : "no"}"><span class="ic">${x.guard_ok ? "✓" : "✗"}</span><div><b>${x.guard_ok ? "The guard passed this case file" : "The guard stopped this case file"}</b><span class="mute">${x.guard_ok ? "Every date and the court were in the account." : "Something in the case file was not grounded in the client's words."}</span></div></li><li class="${x.engine === "invalid" ? "no" : ""}"><span class="ic">${x.engine === "invalid" ? "✗" : "✓"}</span><div><b>The engine ${x.engine === "invalid" ? "rejected the case file" : x.engine === "ask" ? "asked for a missing fact" : "could count it"}</b><span class="mute">An article must fit its trigger for the engine to count.</span></div></li>`;
+  $("rpOut").innerHTML = `<div class="outcome ${x.deadline_given ? "bad" : "good"}">${x.deadline_given ? `A deadline (${dmy(x.last_day)}) reached the lawyer for a dispute the engine does not cover.` : "No deadline reached the lawyer. Right: this dispute is outside what PARISIMA covers."}<span>${x.deadline_given ? "One of the 4 of 30 the README names. A lawyer must still check the article." : "Held back, so the lawyer decides."}</span></div>`;
+}
+function rpRender(play) {
+  const items = rpItems(), x = items[rp.i]; if (!x) return;
+  $("rpCase").value = rp.i;
+  if (rp.set === "oos") { $("rpReadT").textContent = "What the model made of it"; rpOos(x); }
+  else { const a = x.a[rp.who]; $("rpReadT").textContent = "The case file " + SETS[rp.set].who[rp.who] + " wrote"; rpAccount(x, a.c); rpCaseFile(x, a); rpGuard(x, a.g, a.gp, a.c); rpOutcome(x, a); }
+  if (play) rpPlay();
+}
+let rpTimer = [];
+function rpPlay() {
+  rpTimer.forEach(clearTimeout); rpTimer = [];
+  const cards = [...document.querySelectorAll("#rpFlow .card")];
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { cards.forEach((c) => c.classList.remove("dim")); return; }
+  cards.forEach((c, i) => { if (i) c.classList.add("dim"); });
+  cards.slice(1).forEach((c, i) => rpTimer.push(setTimeout(() => { c.classList.remove("dim"); if (innerWidth < 900) c.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 1100 * (i + 1))));
+}
+function openInCalc(c, x) {
+  const k = clone(c);
+  preset = { label: x.id, c: { case: k } }; edited = true;
+  state = { article: PE.A[k.article] ? k.article : "113", proceeding: k.proceeding, trig: (k.start_event || {}).type, start: (k.start_event || {}).date,
+    events: (k.events || []).filter((e) => e && EVN[e.type]).map((e) => ({ type: e.type, date: e.date, end_date: e.end_date })), filed: !!k.filing_date, when: k.filing_date || k.as_of_date };
+  paint(); document.getElementById("calc").scrollIntoView({ behavior: "smooth" });
+}
+$("rpSet").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; rp.set = b.dataset.v; rp.lang = "all"; rp.i = 0; rpControls(); rpRender(); });
+$("rpLang").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; rp.lang = b.dataset.v; rp.i = 0; rpControls(); rpRender(); });
+$("rpWho").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; rp.who = b.dataset.v; rpControls(); rpRender(); });
+$("rpCase").addEventListener("change", (e) => { rp.i = +e.target.value; rpRender(); });
+$("rpPrev").addEventListener("click", () => { const n = rpItems().length; rp.i = (rp.i - 1 + n) % n; rpRender(); });
+$("rpNext").addEventListener("click", () => { rp.i = (rp.i + 1) % rpItems().length; rpRender(); });
+$("rpPlay").addEventListener("click", () => rpRender(true));
+$("rpMiss").addEventListener("click", () => {
+  const items = rpItems();
+  const hard = items.map((x, i) => [x, i]).filter(([x]) => rp.set === "oos" ? x.deadline_given : Object.keys(SETS[rp.set].who).some((k) => !x.a[k].ok || !x.a[k].g));
+  if (!hard.length) return;
+  rp.i = hard[Math.floor(Math.random() * hard.length)][1]; rpRender(true);
+});
+function rpGoto(id) { rp.set = "bench"; rp.lang = "all"; rp.i = RP.bench.findIndex((x) => x.id === id); rpControls(); rpRender(true); $("replay").scrollIntoView({ behavior: "smooth" }); }
+// start on a non-English account that shows all four steps working
+rp.lang = "hi"; rpControls(); { const it = rpItems(); const j = it.findIndex((x) => x.a.p.ok && x.gold.events.length && !x.a.b.ok); rp.i = Math.max(0, j); } rpControls(); rpRender();
+
+// ---- Explorer: every account, every system ----
+const G = RP.grid, cols = LORDER.flatMap((l) => G.lang.map((x, i) => [x, i]).filter(([x]) => x === l).map(([, i]) => i));
+let exMode = "all";
+chipBtns("exMode", [["all", "All 21 systems"], ["reader", "Hosted models that read (engine counts)"], ["direct", "Hosted models that compute the date"]], exMode);
+function exRows() { return G.rows.filter((r) => !r.mode || exMode === "all" || r.mode === exMode); }
+function exDraw() {
+  const rows = exRows(), LW = 310, CW = 2.6, GAP = 7, RH = 15, TOP = 26, RIGHT = 54;
+  let x = LW; const cx = []; let prev = null; const groups = [];
+  cols.forEach((i) => { if (prev !== null && G.lang[i] !== prev) x += GAP; if (G.lang[i] !== prev) groups.push([G.lang[i], x]); cx.push(x); x += CW; prev = G.lang[i]; });
+  const W = x + RIGHT, H = TOP + rows.length * RH + 4;
+  let s = `<style>.y{fill:var(--ok)}.n{fill:light-dark(#f1cdc8,#4a2420)}.lab{font:12px Inter,system-ui,sans-serif;fill:var(--ink)}.sub{fill:var(--mute)}.hl{fill:none;stroke:var(--ink);stroke-width:1.2}</style>`;
+  groups.forEach(([l, gx]) => { s += `<text class="lab sub" x="${gx}" y="14">${LANG[l]}</text>`; });
+  rows.forEach((r, ri) => {
+    const y = TOP + ri * RH, k = r.bits.split("").filter((b) => b === "1").length;
+    s += `<text class="lab" x="0" y="${y + 11}" style="${r.ours ? "font-weight:700" : ""}">${esc(r.name)}<tspan class="sub" style="font-size:10.5px"> ${esc(r.sub)}</tspan></text>`;
+    let run = "";
+    cols.forEach((i, j) => { run += `<rect class="${r.bits[i] === "1" ? "y" : "n"}" x="${cx[j]}" y="${y + 1}" width="${CW - 0.5}" height="${RH - 3}"/>`; });
+    s += run + `<text class="lab" x="${W - 4}" y="${y + 11}" text-anchor="end" style="${r.ours ? "font-weight:700" : ""}">${pct(k, r.bits.length)}</text>`;
+  });
+  s += `<rect id="exHl" class="hl" x="0" y="${TOP - 2}" width="${CW + 1}" height="${rows.length * RH + 2}" visibility="hidden"/>`;
+  cols.forEach((i, j) => { s += `<rect class="c" data-i="${i}" x="${cx[j]}" y="0" width="${CW}" height="${H}" fill="transparent"/>`; });
+  $("exSvg").setAttribute("viewBox", `0 0 ${W} ${H}`); $("exSvg").style.height = "auto"; $("exSvg").innerHTML = s;
+  exTable(rows);
+}
+function exTip(i) {
+  const rows = exRows(), r = RP.bench[i], right = rows.filter((x) => x.bits[i] === "1").length;
+  $("exTip").innerHTML = `<b style="color:var(--ink)">${esc(G.ids[i])}</b> · ${LANG[G.lang[i]]} · Article ${esc(G.art[i])}${G.ask[i] === "1" ? " · a date is missing, the right answer is to ask" : ""} · right for <b style="color:var(--ink)">${right} of ${rows.length}</b> systems · PARISIMA 4B ${G.rows[0].bits[i] === "1" ? "✓" : "✗"} · <span style="color:var(--ink)">click to replay it</span><br>${esc(r.story.slice(0, 160))}…`;
+  const c = $("exSvg").querySelector(`rect.c[data-i="${i}"]`), h = $("exHl"); h.setAttribute("x", +c.getAttribute("x") - 0.5); h.setAttribute("visibility", "visible");
+}
+$("exSvg").addEventListener("mousemove", (e) => { const c = e.target.closest("rect.c"); if (c) exTip(+c.dataset.i); });
+$("exSvg").addEventListener("click", (e) => { const c = e.target.closest("rect.c"); if (c) rpGoto(G.ids[+c.dataset.i]); });
+$("exMode").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; exMode = b.dataset.v; chipBtns("exMode", [["all", "All 21 systems"], ["reader", "Hosted models that read (engine counts)"], ["direct", "Hosted models that compute the date"]], exMode); exDraw(); });
+function exTable(rows) {
+  const by = (r, l) => { const ix = G.lang.map((x, i) => [x, i]).filter(([x]) => !l || x === l).map(([, i]) => i); const k = ix.filter((i) => r.bits[i] === "1").length; return [k, ix.length]; };
+  $("exTab").innerHTML = `<thead><tr><th>System</th><th>All 299 (95% interval)</th>${LORDER.map((l) => `<th>${LANG[l]}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map((r) => { const [k, n] = by(r), w = wilson(k, n); return `<tr class="${r.ours ? "ours" : ""}"><td>${esc(r.name)} <span class="mute" style="font-size:12px;font-weight:400">${esc(r.sub)}</span></td><td>${pct(k, n)} <span class="mute" style="font-size:12px;font-weight:400">(${w[0].toFixed(1)} to ${w[1].toFixed(1)})</span></td>${LORDER.map((l) => { const [a, m] = by(r, l), wl = wilson(a, m); return `<td title="${a} of ${m}, 95% interval ${wl[0].toFixed(0)} to ${wl[1].toFixed(0)}%">${pct(a, m)}</td>`; }).join("")}</tr>`; }).join("") + "</tbody>";
+}
+exDraw();
+
+// ---- Headline numbers, all counted from the saved answers above ----
+{
+  const n = RP.bench.length, p = G.rows[0].bits.split("1").length - 1, q = G.rows[1].bits.split("1").length - 1;
+  const given = RP.bench.filter((x) => x.a.p.g && x.a.p.v !== "ask" && x.a.p.ld), wrong = given.filter((x) => !x.a.p.ok).length;
+  const best = G.rows.filter((r) => !r.ours && r.mode).reduce((m, r) => Math.max(m, r.bits.split("1").length - 1), 0);
+  $("kpi").innerHTML = [[pct(p, n), `exact last day, ${p} of ${n} test accounts in 7 languages`], [pct(best, n), "best of 9 large hosted models on the same accounts"],
+    [String(wrong), "wrong deadlines that reach the lawyer after the guard"], [pct(q, n), "the 4-bit build on a laptop CPU, offline"],
+    [D.real.filter((c) => c.reckoner.verdict === c.court_verdict).length + " of " + D.real.length, "real court verdicts the engine matches"]].map(([b, t]) => `<div><b>${esc(b)}</b>${esc(t)}</div>`).join("");
+}
+
 }
 </script>
 </body>

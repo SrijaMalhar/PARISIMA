@@ -43,7 +43,8 @@ samples = []
 for lang in ("en", "hi", "mr", "ta", "te", "kn", "bn"):
     pick = next(t for t in tests if t["lang"] == lang and t["label"]["status"] != "ask")
     samples.append({"lang": lang, "story": pick["story"]})
-data = {"real": [{kk: v for kk, v in r.items() if kk != "c"} for r in realD], "examples": examples, "board": board, "danger": danger, "changes": changes,
+from build_replay import build as build_replay
+data = {"rp": build_replay(), "real": [{kk: v for kk, v in r.items() if kk != "c"} for r in realD], "examples": examples, "board": board, "danger": danger, "changes": changes,
         "samples": samples}
 G = json.load(open(R / "results/guard_eval.json"))["total"]
 assert G["dangerous"] == 33 and G["silent_wrong"] == 36
@@ -52,7 +53,7 @@ for k, v in {"__GD_STOP__": G["dangerous_stopped"], "__GD_ALL__": G["dangerous"]
              "__GW_ALL__": G["silent_wrong"], "__GW_LEFT__": G["silent_wrong"] - G["silent_wrong_stopped"], "__GB__": G["right_blocked"]}.items():
     html = html.replace(k, str(v))
 html = html.replace("__ENGINE__", (R / "web/engine.js").read_text().replace("if (typeof module !== \"undefined\") module.exports = PE;", ""))
-html = html.replace("__DATA__", json.dumps(data, ensure_ascii=False))
+html = html.replace("__DATA__", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
 html = html.replace("const PRE = D.real.map((c) => ({ id: c.id, label:", "const PRE = D.real.map((c) => ({ real: true, id: c.id, label:")
 html = html.replace("label: c.name + \" (\" + c.court.replace(\" of India\", \"\").replace(\" (3 judges)\", \"\") + \", \" + c.decided.slice(0, 4) + \")\", c }))",
                     "label: c.name + \" (\" + c.court.replace(\" of India\", \"\").replace(\" (3 judges)\", \"\") + \", \" + c.decided.slice(0, 4) + \")\", c: c }))")
