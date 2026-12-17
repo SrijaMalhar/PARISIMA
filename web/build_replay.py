@@ -57,12 +57,12 @@ def gl(label):
     return {k: label.get(k) for k in ("status", "last_day", "verdict", "margin_days")}
 
 
-def answer(text, gold, story, kind="reader"):
+def answer(text, gold, story, kind="reader", secs=None):
     o = parse_json(text) if text else None
     j = judge(kind, text, gold)
     g = check(o, story) if o is not None else {"ok": False, "problems": ["no readable case file"]}
     return {"c": slim(o), "raw": None if o is not None else (text or "")[:400], "g": g["ok"], "gp": g["problems"],
-            "ok": bool(j["last_day_ok"]), "dg": bool(j.get("dangerous")), "ld": j["last_day"], "v": j["verdict"], "why": j.get("cause")}
+            "ok": bool(j["last_day_ok"]), "dg": bool(j.get("dangerous")), "ld": j["last_day"], "v": j["verdict"], "why": j.get("cause"), "s": secs}
 
 
 def build():
@@ -75,7 +75,7 @@ def build():
     bench = []
     for t in test:
         bench.append({"id": t["id"], "lang": t["lang"], "story": t["story"], "sp": spans(t["story"]), "gold": slim(t["case"]), "gl": gl(t["label"]),
-                      "a": {"p": answer(P[t["id"]]["answer"], t, t["story"]), "b": answer(B[t["id"]]["answer"], t, t["story"]),
+                      "a": {"p": answer(P[t["id"]]["answer"], t, t["story"], secs=P[t["id"]].get("seconds")), "b": answer(B[t["id"]]["answer"], t, t["story"], secs=B[t["id"]].get("seconds")),
                             "d": answer(DS.get(t["id"], ""), t, t["story"])}})
     q_ok = [judge("reader", Q[t["id"]]["answer"], t)["last_day_ok"] for t in test]
     n = lambda k: sum(x["a"][k]["ok"] for x in bench)
@@ -110,7 +110,7 @@ def build():
         g = {"case": r["case"], "label": r["label"]}
         a = {}
         for k, ans in RA.items():
-            x = answer(ans.get(r["id"], {}).get("answer", ""), g, r["story"])
+            x = answer(ans.get(r["id"], {}).get("answer", ""), g, r["story"], secs=ans.get(r["id"], {}).get("seconds"))
             x["vok"] = x["v"] == r["court_verdict"]
             a[k] = x
         realrows.append({"id": r["id"], "lang": r["lang"], "name": r["name"], "court": r["court"], "cv": r["court_verdict"], "cl": r.get("court_last_day"),

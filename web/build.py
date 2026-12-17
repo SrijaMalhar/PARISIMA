@@ -44,7 +44,12 @@ for lang in ("en", "hi", "mr", "ta", "te", "kn", "bn"):
     pick = next(t for t in tests if t["lang"] == lang and t["label"]["status"] != "ask")
     samples.append({"lang": lang, "story": pick["story"]})
 from build_replay import build as build_replay
-data = {"rp": build_replay(), "real": [{kk: v for kk, v in r.items() if kk != "c"} for r in realD], "examples": examples, "board": board, "danger": danger, "changes": changes,
+import subprocess
+try:
+    DATA_AT = subprocess.run(["git", "log", "-1", "--format=%h %cs", "--", "results", "data"], cwd=R, capture_output=True, text=True).stdout.strip()
+except Exception:
+    DATA_AT = ""
+data = {"dataAt": DATA_AT, "rp": build_replay(), "real": [{kk: v for kk, v in r.items() if kk != "c"} for r in realD], "examples": examples, "board": board, "danger": danger, "changes": changes,
         "samples": samples}
 G = json.load(open(R / "results/guard_eval.json"))["total"]
 assert G["dangerous"] == 33 and G["silent_wrong"] == 36
