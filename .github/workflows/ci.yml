@@ -32,3 +32,5 @@ jobs:
         run: python eval/guard_eval.py
       - name: Benchmark files match their frozen SHA-256
         run: python tools/bench_manifest.py --check
+      - name: Headline numbers recomputed from the saved answers
+        run: python tools/verify_numbers.py
