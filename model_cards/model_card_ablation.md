@@ -118,7 +118,7 @@ Exact last day counts every case; an unparseable answer is wrong. Dangerous erro
 
 ### Real judgments: 23 accounts written from Supreme Court and Delhi court cases, never trained on
 
-Scored by `eval/real_judgments_score.py`; every answer, account by account, is in [`results/real_judgments.md`](results/real_judgments.md).
+Scored by `eval/real_judgments_score.py`; every answer, account by account, is in [`results/real_judgments.md`](../results/real_judgments.md).
 
 | Model | Verdict agrees with the court | Exact last day | Right article | Held back by the guard | Wrong deadlines let through |
 |---|---|---|---|---|---|
