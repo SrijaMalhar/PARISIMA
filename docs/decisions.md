@@ -47,3 +47,26 @@ moves. The fix is the first change after the submission window closes.
 and compares the result with the gold label, so an engine wrong in the same way on both sides cancels; re-scoring
 every saved answer under the Oracle gives 298 of 299, 286 of 299 and 116 of 299 exactly as before (property O5 of
 `test_oracle.py`). The reader is scored on the facts it extracts, not on arithmetic it never does.
+
+## 17.12.2026 — enumerate the boundaries instead of sampling more
+
+**Why.** The differential audit found its 71 disagreements in gold, which is a sample: it can say nothing about the
+configurations it does not contain, and 1.4% is the rate at which a sample misses things. `test_properties.py`
+already generates 4,000 random case files, and random case files find the errors that are common, not the errors
+that are rare and catastrophic. In limitation law those are the same list, because they all live within a few days
+of a statutory edge.
+
+**What.** `eval/exhaustive_diff.py` enumerates every case file in a bounded domain: all 16 articles, 16 start dates
+placed on the statutory boundaries, and every arrangement of up to two events from the 7 the schema allows, at three
+offsets and three durations — 31,744 case files, each counted by both implementations. Three legal invariants hold
+on all of them under both counts (0 breaks in 190,464 checks). The two counts differ in 3,823 (12.0%), every one
+attributed to a named cause, and two of those causes do not appear in the gold at all: the window's own last days
+treated as inside it, and an s.14 stretch outside the run added in full.
+
+**Also a coverage map.** The same enumeration says what the benchmark does not contain: 262 of 448 legally distinct
+shapes appear in no gold file PARISIMA publishes, and 75 more are represented by five cases or fewer. That is the
+honest limit of a 99.7%, and the list in `results/exhaustive.json` is what the next version of PARISIMA-Bench should
+be built from.
+
+**Not in CI.** The sweep takes about five minutes, against eleven seconds for `test_oracle.py`, which pins the same
+disagreements over the gold. CI runs the pinned test on every push; the sweep is a one-command reproduce.

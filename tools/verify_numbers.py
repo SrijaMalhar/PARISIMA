@@ -96,6 +96,19 @@ claim("Audit: the released reader scores the same under either engine",
 claim("Audit: differential properties hold",
       subprocess.run(["python", "test_oracle.py"], cwd=ROOT, capture_output=True).returncode, 0)
 
+# 6c. The exhaustive sweep: results/exhaustive.json against the README
+ex = json.loads((ROOT / "results/exhaustive.json").read_text(encoding="utf-8"))
+claim("Sweep: case files enumerated", ex["cases_enumerated"], 31744, "**31,744 case\nfiles**")
+claim("Sweep: all of them decided", ex["cases_decided"], 31744)
+claim("Sweep: invariant breaks", sum(ex["invariant_breaks"].values()), 0, "**0 breaks in 190,464 checks**")
+claim("Sweep: the two counts differ", ex["disagreements_total"], 3823, "differ in 3,823 (12.0%)")
+claim("Sweep: every disagreement attributed", "unexplained" in ex["disagreements"], False)
+claim("Sweep: shapes in the bounded domain", ex["coverage"]["shapes_in_the_bounded_domain"], 448, "reaches **448** shapes")
+claim("Sweep: shapes the gold reaches", ex["coverage"]["shapes_in_the_gold"], 186, "gold case files reach **186**")
+claim("Sweep: shapes bench 299 reaches", ex["coverage"]["shapes_in_bench_299"], 90, "299 reaches **90**")
+claim("Sweep: shapes no gold file reaches", ex["coverage"]["shapes_the_gold_never_reaches"], 262, "**262 of 448 shapes appear in no gold")
+claim("Sweep: shapes with five cases or fewer", len(ex["coverage"]["thin_shapes_in_the_gold"]), 75, "75 more are represented by five cases or fewer")
+
 # 7. Hosted baseline and guard: the repository's own checkers, run as they are in CI
 for cmd, want in ((["python", "eval/hosted_ci.py"], 0), (["python", "eval/guard_eval.py"], 0)):
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
