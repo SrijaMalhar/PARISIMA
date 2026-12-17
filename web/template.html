@@ -6,7 +6,7 @@
 <title>PARISIMA deadline engine</title>
 <meta name="description" content="An interactive limitation-deadline calculator for Indian civil cases under the Limitation Act, 1963. Pick one of 26 real Supreme Court and Delhi court cases or edit the facts, and the engine shows the last day to file, whether the case is in time, a timeline and every legal step. Below it, charts compare nine hosted AI models on 299 test cases and show how letting a rule engine do the date arithmetic cuts dangerous errors.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#141414,#ececec);--mute:light-dark(#5b5b5b,#a7a7a7);--line:light-dark(#e3e3e3,#2c2d31);--panel:light-dark(#f4f4f2,#1a1b1e);--red:light-dark(#c8261b,#ff6b5e);--band:light-dark(#141414,#000000);--bandink:#f2f2f2;--ok:light-dark(#156b3a,#5fd38d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -73,11 +73,13 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:7
     <details open><summary style="cursor:pointer;font-weight:700">Limitation note</summary><pre id="liveNote"></pre></details>
   </div>
 </div></section>
-<section class="band" id="calc"><div class="wrap">
-  <div class="top"><div class="mark">PARISIMA <span>परिसीमा</span></div><div class="mute">Limitation Act, 1963 · 16 articles · ss. 3, 4, 6, 8, 12, 14, 18, 19 · COVID-19 order</div></div>
+<section class="band mast" id="top"><div class="wrap">
+  <div class="top"><div class="mark">PARISIMA <span>परिसीमा</span></div><div class="mute">The Limitation Act, 1963: 16 articles, sections 3 to 19, and the Supreme Court's COVID-19 order</div></div>
   <h1>Is it too late to go to court?</h1>
   <p>Pick a real case, or change the facts. The engine counts the days the way the Act does and shows every step. In PARISIMA a small model reads the client's story; this engine does the counting.</p>
   <div class="kpi" id="kpi"></div>
+</div></section>
+<section class="band" id="calc"><div class="wrap">
   <div class="tool">
     <form class="form" id="f" autocomplete="off">
       <label for="preset">Start from
@@ -188,7 +190,7 @@ section[id]{scroll-margin-top:52px}
   <h2>Letting the engine count cut dangerous errors from 201 to 33</h2>
   <p class="mute">Same nine hosted models, same 299 test cases in seven languages. A dangerous error gives the client more time than the law does: a later last day, or "in time" when the case is already late. The only change is who does the arithmetic.</p>
   <div class="figs"><div class="fig"><b>201</b>when the model computes the deadline itself</div><div class="fig"><b style="color:#ff6b5e">−84%</b>when it only reads and the engine counts</div><div class="fig"><b>33</b>dangerous errors left</div></div>
-  <div class="key"><span><i style="background:#ff6b5e"></i>Model computes the deadline</span><span><i style="background:#f2f2f2"></i>Model reads, engine counts</span></div>
+  <div class="key"><span><i class="b1"></i>Model computes the deadline</span><span><i class="b2"></i>Model reads, engine counts</span></div>
   <div class="pair" id="danger"></div>
 </div></section>
 
@@ -249,6 +251,81 @@ footer{border-top:1px solid var(--line)}footer a{overflow-wrap:anywhere}footer u
   <p class="mute" style="margin-top:14px">Built by Srija Malhar for the Adaptive Intelligence Challenge by Adaption, hosted on HackCulture. Reader: <a href="https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract">Srija9632/adaption_indian_civil_dispute_extract</a> (4-bit build: <a href="https://huggingface.co/Srija9632/parisima-reader-4b-GGUF">parisima-reader-4b-GGUF</a>; first reader: <a href="https://huggingface.co/Srija9632/adaption_indian_civil_case_extraction">adaption_indian_civil_case_extraction</a>). Benchmark: <a href="https://huggingface.co/datasets/Srija9632/parisima-bench">Srija9632/parisima-bench</a>. Code and every measurement: <a href="https://github.com/SrijaMalhar/PARISIMA">github.com/SrijaMalhar/PARISIMA</a>.</p>
 </div></footer>
 
+<style id="skin">
+/* Court paper: blue-black ink, ledger-green ruled sheets, red tape, rubber-stamp verdicts */
+:root{--bg:light-dark(#ffffff,#10142a);--ink:light-dark(#1b2350,#e4e7f3);--mute:light-dark(#5a6079,#a3a9c4);--line:light-dark(#d5dccb,#2a3156);
+--panel:light-dark(#eef2e6,#171d3a);--sheet:light-dark(#fbfcf8,#141a35);--rule:light-dark(#cfd9c2,#262d52);--red:light-dark(#a3191d,#ff7a6e);--ok:light-dark(#1f6a45,#6fd39b);
+--band:light-dark(#1b2350,#0b0e20);--bandink:#eef0f8;--tape:#a3191d;--stamp:light-dark(#4a3a8a,#b9a8ff);--serif:"Zilla Slab",Rockwell,"Roboto Slab",Georgia,serif;--sans:Mukta,"Noto Sans",system-ui,sans-serif}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;letter-spacing:.005em}
+h1,h2,.big,.fig b,.kpi b,.mark,.rp .vs .mid{font-family:var(--serif)}
+h1{font-size:clamp(40px,6.2vw,78px);font-weight:700;line-height:.98;letter-spacing:-.015em;max-width:14ch}
+h2{font-size:clamp(28px,3.3vw,42px);font-weight:600;line-height:1.08;letter-spacing:-.005em;max-width:24ch}
+p{max-width:66ch}
+.band{padding-block:clamp(36px,5vw,88px)}
+/* masthead */
+.mast{background:var(--band);color:var(--bandink);padding-bottom:clamp(70px,8vw,120px)}
+.mast .top .mute,.mast p{color:#c3c8e0}
+.mast .top{border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:12px;margin-bottom:clamp(22px,3vw,40px)}
+#calc{padding-top:0}#calc .tool{margin-top:calc(-1 * clamp(56px,6vw,96px));position:relative}
+.mark{font-size:24px;font-weight:700;letter-spacing:0}.mark span{color:#ff8a7e;font-family:var(--sans);font-weight:600;margin-left:6px}
+.mast h1::after{content:"";display:block;width:84px;height:6px;background:var(--tape);margin-top:18px;transform:skewX(-14deg)}
+.kpi{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;margin-top:18px!important}
+.kpi div{color:#c3c8e0!important;font-size:14px;line-height:1.35}.kpi b{color:#fff!important;font-size:clamp(28px,3vw,38px)!important;font-weight:700;margin-bottom:4px}
+/* the working sheet */
+.tool{background:var(--sheet);margin-top:0;border:1px solid var(--line);border-radius:6px 6px 18px 6px;padding:clamp(14px,2.4vw,30px);box-shadow:0 1px 0 var(--line),0 24px 50px -30px rgba(10,14,40,.6)}
+.form{background:var(--panel);border-radius:4px;border-left:4px solid var(--ink)}
+label{font-weight:600;font-size:14px;color:var(--ink)}
+select,input[type=date]{border-radius:4px;border-color:var(--rule);background:var(--bg);transition:border-color .15s,box-shadow .15s}
+select:hover,input[type=date]:hover{border-color:var(--ink)}
+.btn{border-radius:4px;transition:background .15s,color .15s,transform .08s}.btn:hover{background:var(--ink);color:var(--bg)}.btn:active{transform:translateY(1px)}
+.btn.solid{background:var(--tape);border-color:var(--tape);color:#fff}.btn.solid:hover{background:#7f1215}
+.seg{border-radius:4px;border-color:var(--rule)}.seg button{transition:background .2s,color .2s}
+.big{font-weight:700;letter-spacing:-.01em}
+/* the rubber stamp */
+.pill{font-family:var(--serif);text-transform:uppercase;letter-spacing:.09em;font-size:17px;padding:5px 14px 3px;border-radius:5px;border:3px double currentColor;background:transparent!important;transform:rotate(-4deg);display:inline-block;mix-blend-mode:multiply}
+@media (prefers-color-scheme:dark){.pill{mix-blend-mode:normal}}:root[data-theme=dark] .pill{mix-blend-mode:normal}
+.pill.in{color:var(--ok)}.pill.out{color:var(--red)}.pill.ask{color:var(--stamp)}
+.pill.thump{animation:thump .42s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes thump{0%{transform:rotate(-14deg) scale(1.9);opacity:0}55%{transform:rotate(-3deg) scale(.94);opacity:1}100%{transform:rotate(-4deg) scale(1)}}
+#last.flip{animation:flip .38s ease both}@keyframes flip{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+#tl.draw line{stroke-dasharray:2000;animation:draw 1s ease-out both}#tl.draw circle,#tl.draw path,#tl.draw text{animation:pop .4s ease both;animation-delay:calc(.25s + var(--d,0) * 90ms)}#tl.draw rect{animation:pop .6s ease both .2s}
+@keyframes draw{from{stroke-dashoffset:2000}to{stroke-dashoffset:0}}@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#tl text,#tl circle,#tl path{transform-box:fill-box}
+ol.steps li{padding-left:4px}ol.steps li::marker{font-family:var(--serif);font-weight:700;color:var(--tape)}
+.court{border:0;border-left:4px solid var(--stamp);border-radius:0;background:var(--panel)}
+.note{border-radius:4px}.env{border-left-color:var(--tape);border-radius:0 4px 4px 0}
+/* replay: the client's letter on ruled paper */
+.rp{background:var(--panel)!important}
+.rp .card{border-radius:3px;background:var(--sheet);box-shadow:0 1px 0 var(--line);border-color:var(--line);transition:opacity .45s ease,transform .45s ease,filter .45s ease}
+.rp .card.dim{opacity:.22;filter:saturate(.2);transform:translateY(10px)}
+.rp .card h3{font-family:var(--serif);font-size:19px;font-weight:600;gap:12px}
+.rp .card h3 i{background:none;color:var(--tape);width:auto;height:auto;font-family:var(--serif);font-size:30px;font-weight:700;line-height:1}
+.rp .acct{line-height:30px;background:repeating-linear-gradient(transparent 0 29px,var(--rule) 29px 30px);background-attachment:local;padding:0 6px 0 14px;border-left:2px solid light-dark(#e7a3a0,#6a2b2b);font-size:16px}
+.rp mark{background:light-dark(#fff0b3,#47400f);transition:background .3s,box-shadow .3s}.rp mark.used{background:light-dark(#d4ecd9,#1d4a30)}
+.rp.playing mark{background:transparent;box-shadow:none}.rp.playing mark.lit{background:light-dark(#fff0b3,#47400f)}.rp.playing mark.used.lit{background:light-dark(#d4ecd9,#1d4a30);box-shadow:inset 0 -2px 0 var(--ok)}
+.rp .chips button,.ex .chips button{border-radius:4px;transition:background .18s,color .18s,border-color .18s}.rp .chips button:hover,.ex .chips button:hover{border-color:var(--ink)}
+.rp .chips button[aria-pressed=true],.ex .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+.rp ul.gd .ic{border-radius:3px}.rp.playing ul.gd li{opacity:0;transform:translateX(-6px)}.rp ul.gd li.on{opacity:1;transform:none;transition:opacity .3s,transform .3s}
+.rp .outcome{border-radius:3px}.rp .vs div{border-radius:3px}
+.rp .stamp2{float:right;margin:-2px 0 6px 10px}
+/* explorer, charts, tables */
+.ex svg .y{fill:var(--ok)}.ex svg .n{fill:light-dark(#efd3cf,#3f2224)}
+.ex .hm svg{transition:clip-path 1.2s cubic-bezier(.3,.7,.2,1)}.ex .hm.pre svg{clip-path:inset(0 100% 0 0)}
+.dark{background:var(--band)!important}.dark .mute{color:#c3c8e0!important}
+.b1{background:#ff8a7e!important}.b2{background:#eef0f8!important}
+.bar{border-radius:2px!important;transition:clip-path .9s cubic-bezier(.3,.7,.2,1);transition-delay:calc(var(--i,0) * 45ms)}
+.grow .bar{clip-path:inset(0 100% 0 0)}.grow.on .bar{clip-path:inset(-2px -5em -2px 0)}
+.lb .bar{background:var(--ink)}.lb .bar.top{background:var(--tape)!important}
+.stackbar{border-radius:3px}
+th{font-family:var(--sans);font-weight:600}
+.nav{background:var(--band);border-bottom-color:rgba(255,255,255,.12)}.nav a{position:relative;font-weight:500;color:#b9bfdc}.nav a:hover,.nav a:focus-visible{color:#fff}
+.nav a.cur{color:#fff}.nav a.cur::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--tape)}
+footer{background:var(--panel)}
+[hidden]{display:none!important}
+.lb .mute{display:block;line-height:1.2;margin-top:1px}
+::selection{background:light-dark(#fde3a7,#47400f)}
+@media (prefers-reduced-motion:reduce){.grow .bar,.ex .hm.pre svg{clip-path:none!important}.rp.playing mark{background:light-dark(#fff0b3,#47400f)}.rp.playing ul.gd li{opacity:1;transform:none}}
+</style>
 <script>
 __ENGINE__
 </script>
@@ -256,6 +333,7 @@ __ENGINE__
 {
 const D = __DATA__;
 const $ = (id) => document.getElementById(id);
+var calm = matchMedia("(prefers-reduced-motion: reduce)");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ART = { "14": "Price of goods delivered, no credit period (3 years)", "15": "Price of goods sold on a fixed credit period (3 years)", "18": "Price of work done (3 years)", "19": "Money lent, no repayment date (3 years)", "21": "Money lent, payable on demand (3 years)", "22": "Money deposited, payable on demand (3 years)", "52": "Arrears of rent (3 years)", "54": "Specific performance of a contract (3 years)", "55": "Compensation for breach of contract (3 years)", "59": "Cancelling a deed or instrument (3 years)", "65": "Possession of property (12 years)", "113": "Any other suit (3 years)", "116(a)": "Appeal to a High Court (90 days)", "116(b)": "Appeal to another court (30 days)", "123": "Setting aside an ex parte decree (30 days)", "137": "Any other application (3 years)" };
 const TRIG = { goods_delivered: "Goods delivered on", credit_period_expired: "Credit period ended on", work_done: "Work done on", loan_made: "Loan made on", demand_made: "Demand made on", rent_became_due: "Rent fell due on", date_fixed_for_performance: "Date fixed for performance", refusal_noticed: "Refusal became known on", contract_broken: "Contract broken on", facts_first_known: "Facts first known on", possession_became_adverse: "Possession became adverse on", right_to_sue_accrued: "Right to sue accrued on", decree_date: "Decree passed on", knowledge_of_decree: "Decree first known on", right_to_apply_accrued: "Right to apply accrued on" };
@@ -269,6 +347,7 @@ $("preset").innerHTML = PRE.map((p, i) => `<option value="${i}">${esc(p.label)}<
 $("art").innerHTML = Object.entries(ART).map(([k, v]) => `<option value="${esc(k)}">Art. ${esc(k)}: ${esc(v)}</option>`).join("");
 $("newev").innerHTML = Object.entries(EVN).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
 function load(i) {
+  tlAnim = true;
   preset = PRE[i]; edited = false;
   const k = clone(preset.c.case);
   state = { article: k.article, proceeding: k.proceeding, trig: k.start_event.type, start: k.start_event.date, events: k.events.map((e) => ({ type: e.type, date: e.date, end_date: e.end_date })), filed: !!k.filing_date, when: k.filing_date || k.as_of_date };
@@ -296,16 +375,19 @@ function caseFile() {
     filing_date: state.filed ? (state.when || null) : null, as_of_date: state.when || today(), missing_facts: [] };
 }
 const long = (iso) => { const d = new Date(iso + "T00:00:00Z"); return d.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); };
+function stampIt(el, txt, cls) { const same = el.textContent === txt && el.className.replace(" thump", "") === cls; el.textContent = txt; if (same) return; el.className = cls; void el.offsetWidth; el.classList.add("thump"); }
+function flipIt(el, txt) { if (el.textContent === txt) return; el.textContent = txt; el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip"); }
+let tlAnim = true, tlT = 0;
 function run() {
   const r = PE.reckon(caseFile());
   const V = { in_time: ["In time", "in"], open: ["Still open", "in"], late: ["Too late", "out"], expired: ["Time has run out", "out"] };
   if (r.status === "decided") {
-    $("lbl").textContent = "Last day to file"; $("last").textContent = long(r.last_day);
-    const v = V[r.verdict] || ["", "ask"]; $("verdict").textContent = v[0]; $("verdict").className = "pill " + v[1];
+    $("lbl").textContent = "Last day to file";
+    const v = V[r.verdict] || ["", "ask"]; stampIt($("verdict"), v[0], "pill " + v[1]); flipIt($("last"), long(r.last_day));
     $("margin").textContent = r.margin_days == null ? "" : r.margin_days >= 0 ? `${r.margin_days} day${r.margin_days === 1 ? "" : "s"} to spare` : `${-r.margin_days} day${r.margin_days === -1 ? "" : "s"} late`;
   } else {
-    $("lbl").textContent = r.status === "ask" ? "The engine needs one more fact" : "These facts do not fit"; $("last").textContent = r.status === "ask" ? "It asks, it does not guess" : "Check the kind of case";
-    $("verdict").textContent = r.status === "ask" ? "Missing fact" : "Not counted"; $("verdict").className = "pill ask"; $("margin").textContent = "";
+    $("lbl").textContent = r.status === "ask" ? "The engine needs one more fact" : "These facts do not fit"; flipIt($("last"), r.status === "ask" ? "It asks, it does not guess" : "Check the kind of case");
+    stampIt($("verdict"), r.status === "ask" ? "Missing fact" : "Not counted", "pill ask"); $("margin").textContent = "";
   }
   $("steps").innerHTML = (r.status === "ask" ? r.questions : r.reasons).map((s) => `<li>${esc(s)}</li>`).join("");
   drawTL(r);
@@ -387,6 +469,7 @@ function drawTL(r) {
     s += `<text x="${cx}" y="${t1}" text-anchor="middle" font-size="12" font-weight="${p.big ? 700 : 500}" fill="${p.c}">${esc(p.t)}</text><text x="${cx}" y="${t2}" text-anchor="middle" font-size="12" fill="${ink}" opacity=".75">${esc(d)}</text>`;
   });
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
+  if (tlAnim && !calm.matches) { tlAnim = false; svg.classList.remove("draw"); [...svg.children].forEach((el, i) => el.style.setProperty("--d", i)); void svg.getBoundingClientRect(); svg.classList.add("draw"); clearTimeout(tlT); tlT = setTimeout(() => svg.classList.remove("draw"), 1800); }
 }
 function save() { try { localStorage.setItem("PARISIMA-demo", JSON.stringify({ p: $("preset").value, state, edited })); } catch (e) {} }
 function touched() { edited = true; run(); save(); }
@@ -578,7 +661,7 @@ function rpOutcome(x, a) {
   if (rp.set === "real") court = `<div class="why">Court held the case <b>${x.cv === "in_time" ? "in time" : "too late"}</b>${x.cl ? `, last day ${dmy(x.cl)}` : ""}. This reading gives <b class="${a.vok ? "ok" : ""}" style="${a.vok ? "" : "color:var(--red)"}">${a.v ? VERD[a.v] || a.v : "no deadline, so a lawyer decides"}</b>.</div>`;
   const steps = r ? (r.status === "ask" ? r.questions : r.reasons) || [] : [];
   $("rpOut").innerHTML = `<div class="vs"><div><div class="mute" style="font-size:13px">From this case file</div><div class="mid">${esc(mine)}</div></div><div><div class="mute" style="font-size:13px">Correct last day</div><div class="mid">${esc(right)}</div></div></div>
-    <div class="outcome ${cls}">${esc(head)}<span>${esc(sub)}</span></div>${court}
+    <div class="outcome ${cls}"><span class="pill ${cls === "good" ? "in" : cls === "bad" ? "out" : "ask"} thump stamp2">${cls === "good" ? "Right" : cls === "bad" ? "Wrong" : "Held back"}</span>${esc(head)}<span>${esc(sub)}</span></div>${court}
     ${steps.length ? `<details${cls === "good" ? "" : " open"}><summary style="cursor:pointer;font-weight:600">How the engine counted this case file</summary><ol class="steps" style="margin-top:8px">${steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></details>` : ""}
     ${a.c && r && r.status !== "invalid" ? `<div><button type="button" class="btn" id="rpOpen">Open this case file in the calculator</button></div>` : ""}`;
   if ($("rpOpen")) $("rpOpen").onclick = () => openInCalc(a.c, x);
@@ -594,7 +677,20 @@ function rpRender(play) {
   $("rpCase").value = rp.i;
   if (rp.set === "oos") { $("rpReadT").textContent = "What the model made of it"; rpOos(x); }
   else { const a = x.a[rp.who]; $("rpReadT").textContent = "The case file " + SETS[rp.set].who[rp.who] + " wrote"; rpAccount(x, a.c); rpCaseFile(x, a); rpGuard(x, a.g, a.gp, a.c); rpOutcome(x, a); }
-  if (play) rpPlay();
+  rpLight(play);
+}
+let rpLT = [];
+function rpLight(full) {
+  rpLT.forEach(clearTimeout); rpLT = [];
+  const sec = $("replay"); if (calm.matches) { sec.classList.remove("playing"); return; }
+  sec.classList.add("playing");
+  const marks = [...sec.querySelectorAll("#rpAcct mark")], ticks = [...sec.querySelectorAll("#rpGuard li")];
+  marks.forEach((m) => m.classList.remove("lit")); ticks.forEach((l) => l.classList.remove("on"));
+  const gap = full ? 260 : 90, g0 = full ? 2400 : marks.length * gap + 150;
+  marks.forEach((m, i) => rpLT.push(setTimeout(() => { m.classList.add("lit"); if (full && i === 0) m.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 120 + i * gap)));
+  ticks.forEach((l, i) => rpLT.push(setTimeout(() => l.classList.add("on"), g0 + i * (full ? 320 : 110))));
+  rpLT.push(setTimeout(() => sec.classList.remove("playing"), g0 + ticks.length * (full ? 320 : 110) + 400));
+  if (full) rpPlay();
 }
 let rpTimer = [];
 function rpPlay() {
@@ -609,7 +705,7 @@ function openInCalc(c, x) {
   preset = { label: x.id, c: { case: k } }; edited = true;
   state = { article: PE.A[k.article] ? k.article : "113", proceeding: k.proceeding, trig: (k.start_event || {}).type, start: (k.start_event || {}).date,
     events: (k.events || []).filter((e) => e && EVN[e.type]).map((e) => ({ type: e.type, date: e.date, end_date: e.end_date })), filed: !!k.filing_date, when: k.filing_date || k.as_of_date };
-  paint(); document.getElementById("calc").scrollIntoView({ behavior: "smooth" });
+  tlAnim = true; paint(); document.getElementById("calc").scrollIntoView({ behavior: "smooth" });
 }
 $("rpSet").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; rp.set = b.dataset.v; rp.lang = "all"; rp.i = 0; rpControls(); rpRender(); });
 $("rpLang").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; rp.lang = b.dataset.v; rp.i = 0; rpControls(); rpRender(); });
@@ -638,7 +734,7 @@ function exDraw() {
   let x = LW; const cx = []; let prev = null; const groups = [];
   cols.forEach((i) => { if (prev !== null && G.lang[i] !== prev) x += GAP; if (G.lang[i] !== prev) groups.push([G.lang[i], x]); cx.push(x); x += CW; prev = G.lang[i]; });
   const W = x + RIGHT, H = TOP + rows.length * RH + 4;
-  let s = `<style>.y{fill:var(--ok)}.n{fill:light-dark(#f1cdc8,#4a2420)}.lab{font:12px Inter,system-ui,sans-serif;fill:var(--ink)}.sub{fill:var(--mute)}.hl{fill:none;stroke:var(--ink);stroke-width:1.2}</style>`;
+  let s = `<style>.y{fill:var(--ok)}.n{fill:light-dark(#f1cdc8,#4a2420)}.lab{font:13px Mukta,system-ui,sans-serif;fill:var(--ink)}.sub{fill:var(--mute)}.hl{fill:none;stroke:var(--ink);stroke-width:1.2}</style>`;
   groups.forEach(([l, gx]) => { s += `<text class="lab sub" x="${gx}" y="14">${LANG[l]}</text>`; });
   rows.forEach((r, ri) => {
     const y = TOP + ri * RH, k = r.bits.split("").filter((b) => b === "1").length;
@@ -676,6 +772,28 @@ exDraw();
     [String(wrong), "wrong deadlines that reach the lawyer after the guard"], [pct(q, n), "the 4-bit build on a laptop CPU, offline"],
     [D.real.filter((c) => c.reckoner.verdict === c.court_verdict).length + " of " + D.real.length, "real court verdicts the engine matches"]].map(([b, t]) => `<div><b>${esc(b)}</b>${esc(t)}</div>`).join("");
 }
+
+// ---- Motion: every movement answers something the reader did, or shows a number arriving ----
+const once = (el, f, th = 0.25) => { if (!el) return; if (calm.matches || !("IntersectionObserver" in window)) { f(); return; } const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.disconnect(); f(); } }), { threshold: th }); io.observe(el); };
+function countUp(el) {
+  const txt = el.textContent, parts = txt.split(/(\d[\d,]*(?:\.\d+)?)/);
+  if (parts.length < 2 || calm.matches) return;
+  const nums = parts.map((p, i) => i % 2 ? { v: parseFloat(p.replace(/,/g, "")), dec: (p.split(".")[1] || "").length, comma: p.includes(",") } : null);
+  const t0 = performance.now(), dur = 1100;
+  const fmt = (n, x) => { let s = n.toFixed(x.dec); if (x.comma) s = Number(s).toLocaleString("en-IN"); return s; };
+  const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = parts.map((p, i) => i % 2 ? fmt(nums[i].v * e, nums[i]) : p).join("");
+    if (k < 1) requestAnimationFrame(step); else el.textContent = txt; };
+  requestAnimationFrame(step);
+}
+document.querySelectorAll(".kpi").forEach((k) => once(k, () => k.querySelectorAll("b").forEach(countUp)));
+document.querySelectorAll(".figs").forEach((k) => once(k, () => k.querySelectorAll("b").forEach(countUp), 0.5));
+["danger", "lb", "chg"].forEach((id) => { const el = $(id); if (!el) return; el.classList.add("grow"); el.querySelectorAll(".bar").forEach((b, i) => b.style.setProperty("--i", i)); once(el, () => el.classList.add("on")); });
+{ const hm = document.querySelector(".ex .hm"); if (hm && !calm.matches) { hm.classList.add("pre"); once(hm, () => hm.classList.remove("pre"), 0.2); } }
+// the section you are reading is marked in the menu
+{ const links = [...document.querySelectorAll(".nav a[href^='#']")], map = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+  if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && map.has(e.target.id)) { links.forEach((a) => a.classList.remove("cur")); map.get(e.target.id).classList.add("cur"); } }), { rootMargin: "-45% 0px -50% 0px" });
+    map.forEach((a, id) => { const s = document.getElementById(id); if (s) io.observe(s); }); } }
 
 }
 </script>
