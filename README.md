@@ -19,7 +19,7 @@ The model reads. The law counts. No deadline without the facts.
 ![Built with Adaption](https://img.shields.io/badge/built%20with-Adaption-6B4FBB)
 ![Languages](https://img.shields.io/badge/accounts%20in-EN%20%C2%B7%20HI%20%C2%B7%20MR%20%C2%B7%20TA%20%C2%B7%20TE%20%C2%B7%20KN%20%C2%B7%20BN-555)
 
-**[Open the live demo](https://srijamalhar.github.io/PARISIMA/)** &nbsp;·&nbsp; [Mirror](https://huggingface.co/spaces/Srija9632/parisima) &nbsp;·&nbsp; [Model](https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract) &nbsp;·&nbsp; [Offline GGUF](https://huggingface.co/Srija9632/parisima-reader-4b-GGUF) &nbsp;·&nbsp; [PARISIMA-Bench](https://huggingface.co/datasets/Srija9632/parisima-bench) &nbsp;·&nbsp; [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) &nbsp;·&nbsp; [For judges](#for-judges-the-five-criteria-and-where-to-check-each)
+**[Open the live demo](https://srijamalhar.github.io/PARISIMA/)** &nbsp;·&nbsp; [Mirror](https://huggingface.co/spaces/Srija9632/parisima) &nbsp;·&nbsp; [Model](https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract) &nbsp;·&nbsp; [Offline GGUF](https://huggingface.co/Srija9632/parisima-reader-4b-GGUF) &nbsp;·&nbsp; [PARISIMA-Bench](https://huggingface.co/datasets/Srija9632/parisima-bench) &nbsp;·&nbsp; [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) &nbsp;·&nbsp; [Video (78 s)](assets/parisima_video.mp4) &nbsp;·&nbsp; [For judges](#for-judges-the-five-criteria-and-where-to-check-each)
 
 </div>
 
@@ -33,6 +33,14 @@ PARISIMA (परिसीमा, the Act's Hindi title) answers it from the clie
 <img src="assets/demo.gif" alt="The PARISIMA demo stepping through real and example cases: a COVID-19 extension, certified-copy time, time spent in the wrong court, a signed acknowledgment, an oral promise that does not help, and a missing date where it asks instead of guessing" width="92%" />
 <br /><sub>The demo runs the real Reckoner in your browser: 26 real Supreme Court and Delhi court cases, every step explained.</sub>
 </div>
+
+## In 60 seconds
+
+1. **The problem.** Every Indian civil case must first clear the Limitation Act. A single wrong day ends the case, and about 5 crore cases are pending.
+2. **Training works.** On 299 held-out accounts in 7 languages, the untrained Qwen3.5-4B gets the exact last day in **0 of 299**; PARISIMA 4B gets **298 of 299 (99.7%)**. The best of 9 large hosted models gets 58.2%.
+3. **Real courts.** On 23 accounts written from real Supreme Court and Delhi judgments, never trained on, the verdict goes from **0 of 23 to 8 of 23**. That is the honest gap, and no real case was wrongly told "in time": every such answer was held for a lawyer ([why](#where-the-reader-fails-on-real-judgments)).
+4. **Safe by design.** The model only reads; a rule engine that agrees with **26 of 26** real verdicts counts the days; a guard stops any deadline whose facts are not in the client's words. Offline on a laptop CPU, **245 of 245** deadlines it let through were right.
+5. **Try it.** [Live demo](https://srijamalhar.github.io/PARISIMA/) · [78-second video](assets/parisima_video.mp4) · [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) · [frozen benchmark hashes](results/bench_manifest.md) · [decisions log](docs/decisions.md)
 
 ## At a glance
 
@@ -144,6 +152,18 @@ Even when a hosted model picked the right article, computing the date itself gav
 
 **How to read this.** This is the honest counterweight to the 99.7%: on real legal prose, which no reader was trained on, the released reader agrees with the court in about a third of cases. The untrained base writes no usable case file at all (0 of 23), so the training is what makes the real accounts readable. The readers find the dates (filing date right in 22 of 23) and fail on choosing the article and the event that starts the clock, which real judgments describe in ways the synthetic accounts do not. The intervals of all four trained readers overlap, so the 4-bit build's 10 against 8 is not a real difference. The guard did its job on most of the misses: it held back 14 of the released reader's 23 answers for a lawyer, and of the 9 deadlines it let through, 4 were exact and 5 were wrong. Those 5 are the open problem, and the reason PARISIMA always tells the lawyer to confirm. Every answer, account by account, is in [`results/real_judgments.md`](results/real_judgments.md); the base, 1,390 and ablation rows were run on Kaggle from the weights on Kaggle Models ([notebook](https://www.kaggle.com/code/srijamalhar/parisima-real-judgments-kaggle-models-weights)).
 <!-- REALJUDGMENTS:END -->
+
+#### Where the reader fails on real judgments
+
+All 15 misses of the released reader, sorted by what reached the lawyer (from the account-by-account table in [`results/real_judgments.md`](results/real_judgments.md)):
+
+| What happened | Accounts | Count |
+|---|---|---|
+| The case file was rejected by the engine, so no deadline was given | R01, R04, R08, R10, R12, R13, R14, R15, R23, R24, R25 | 11 |
+| A wrong verdict was held back by the guard for a lawyer | R05 (open, court: late), R09 (in time, court: late) | 2 |
+| A wrong verdict got through, in the safe direction (said late, court: in time) | R16, R22 | 2 |
+
+So on real judgments no account the court found late reached the lawyer as "in time" or "still open": the two answers of that kind (R05, R09) were both held back. The main failure is the article: the reader picked the wrong one in 11 of 23. All four insolvency applications (R12 to R15, Article 137) were read as another article, and all four were rejected by the engine before any deadline. The dates themselves are read well (filing date right in 22 of 23). Two right verdicts came with a last day a few days later than the court's (R20, R21), which is why the note always asks the lawyer to confirm the start date. The fix is training accounts written in real judgment prose, especially for Article 137 and Section 14 exclusions. There is a first sign it works: a candidate trained with 993 harder, messier accounts agreed with the court in 11 of 23 against 8, but that is not significant on 23 accounts (p = 0.45) and it was worse on the 299 (95.0%), so it was not released ([`results/candidates.md`](results/candidates.md)). The number above is the one we stand behind.
 
 ### How the engine is checked
 
@@ -308,6 +328,7 @@ python eval/guard_eval.py                    # the guard on 2,691 hosted-model a
 python eval/scale_bench.py                   # throughput of the Reckoner, guard and note
 node eval/crosscheck_js_py.js                # Python vs JavaScript engines
 python eval/analyze.py                       # dangerous errors, error causes, per language
+python tools/bench_manifest.py --check       # every benchmark file matches its frozen SHA-256
 python gen_cases.py 100 --seed 7 --out /tmp/cases.jsonl
 python -c "import json,sys; sys.path[:0]=['.','eval']; from score import *; \
 rows=[json.loads(l) for l in open('data/gold_cases_3000.jsonl')]; \

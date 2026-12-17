@@ -1,0 +1,96 @@
+{
+ "note": "SHA-256 of every PARISIMA-Bench file. Check with: python tools/bench_manifest.py --check",
+ "files": [
+  {
+   "file": "data/test_ids_299.json",
+   "sha256": "c9335b4d3bbf3de99d03188c3cf3ceab814307bd3ca427efbcaffc9dac994c85",
+   "bytes": 3289,
+   "rows": 299,
+   "what": "the 299 held-out case ids"
+  },
+  {
+   "file": "data/test_299.jsonl",
+   "sha256": "70b10dd419f2d34ce3e7443a1bbf40551f240d157469365b6894bc507857f528",
+   "bytes": 593895,
+   "rows": 299,
+   "what": "the 299 held-out accounts with gold case files"
+  },
+  {
+   "file": "data/test_shifted.jsonl",
+   "sha256": "93ce8fa4e99b947cf6203c24ba3472654696ba5c38899e4321dcb3e6e9382e68",
+   "bytes": 586228,
+   "rows": 299,
+   "what": "the date-shifted metamorphic split"
+  },
+  {
+   "file": "data/gold_hard.jsonl",
+   "sha256": "7ad0e59487afa2f847a5a9aa600ae16801811f678e28f4f6964f283e6a3fc205",
+   "bytes": 2362585,
+   "rows": 1500,
+   "what": "Hard-set gold case files"
+  },
+  {
+   "file": "data/real_cases_v1.json",
+   "sha256": "8d6b43e1c5f95de984d0bb34130473c117e117963bdad54209e31dbfc5ab21c4",
+   "bytes": 41189,
+   "rows": 26,
+   "what": "26 real judgments, the court's facts and verdicts"
+  },
+  {
+   "file": "data/real_accounts.jsonl",
+   "sha256": "56d08fba26b62c2021d1bc93a5e31a8283ece493f2d31ae477ea347312721aa2",
+   "bytes": 29397,
+   "rows": 23,
+   "what": "23 client accounts written from real judgments"
+  },
+  {
+   "file": "data/out_of_scope_30.jsonl",
+   "sha256": "b3798cea69e7dc41bc36bce89ca006cc5b0dc004107b64a03738203f7a900a5e",
+   "bytes": 8485,
+   "rows": 30,
+   "what": "30 disputes beyond the 16 articles"
+  },
+  {
+   "file": "data/gold_cases_3000.jsonl",
+   "sha256": "9453da829f2ccbe9242df1cc90dbaa4c1bf5a57395fcd717c4e7354210c68bb8",
+   "bytes": 3598366,
+   "rows": 3000,
+   "what": "all 3,000 gold case files (test ids are a subset)"
+  },
+  {
+   "file": "release/bench/parisima_bench_299.jsonl",
+   "sha256": "70b10dd419f2d34ce3e7443a1bbf40551f240d157469365b6894bc507857f528",
+   "bytes": 593895,
+   "rows": 299,
+   "what": "PARISIMA-Bench as released on Hugging Face and Kaggle"
+  },
+  {
+   "file": "release/bench/parisima_bench_shifted_299.jsonl",
+   "sha256": "93ce8fa4e99b947cf6203c24ba3472654696ba5c38899e4321dcb3e6e9382e68",
+   "bytes": 586228,
+   "rows": 299,
+   "what": "released date-shifted split"
+  },
+  {
+   "file": "release/bench/parisima_real_cases_26.json",
+   "sha256": "8d6b43e1c5f95de984d0bb34130473c117e117963bdad54209e31dbfc5ab21c4",
+   "bytes": 41189,
+   "rows": 26,
+   "what": "released real judgments"
+  },
+  {
+   "file": "release/bench/real_accounts.jsonl",
+   "sha256": "56d08fba26b62c2021d1bc93a5e31a8283ece493f2d31ae477ea347312721aa2",
+   "bytes": 29397,
+   "rows": 23,
+   "what": "released real-judgment accounts"
+  },
+  {
+   "file": "release/bench/hosted_model_answers.jsonl",
+   "sha256": "3a3fab8d02a2c4bfe612a166581472622a3f571d73650921d768647530f2a734",
+   "bytes": 1844789,
+   "rows": 5382,
+   "what": "every hosted-model answer behind the baseline table"
+  }
+ ]
+}
