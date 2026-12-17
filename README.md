@@ -334,7 +334,12 @@ every copy of it. Instead every affected id is listed with both last days and bo
 [`test_oracle.py`](test_oracle.py) pins the set in CI: 5 properties, including that the two engines agree on every one
 of the **4,095** gold case files that contain no excluded stretch, so a disagreement cannot appear elsewhere in the
 gold unnoticed. Full audit: [`results/oracle_diff.md`](results/oracle_diff.md), one command:
-`python eval/oracle_diff.py`.
+`python eval/oracle_diff.py`. None of the five findings rests on this repository's own reading of the law:
+[`docs/covid_order.md`](docs/covid_order.md) sets each one against the operative directions of the Supreme Court's
+order of 10.01.2022 in its own words, and against the Delhi High Court applying them in *Dr. Reddys Laboratories*
+(21.03.2022). It also records the one place PARISIMA is a day short — the floor is 89 days from 01.03.2022 where the
+court counted 90 — and why s.4 carries every such case to 30.05.2022 anyway, which is the court's own date, so the
+error never reaches a client.
 
 ### Every case file in a bounded space, and what the benchmark never contains
 
@@ -454,6 +459,7 @@ Both readers are LoRA adapters on `Qwen/Qwen3.5-4B` (1,927-row reader: r 32, alp
 | `oracle.py` | A second, independent count of the same Act, written to be differed against the Reckoner |
 | `test_oracle.py` | The differential test: 5 properties pinning what the two counts do and do not disagree about |
 | `eval/exhaustive_diff.py` | The exhaustive sweep: 31,744 enumerated case files, both counts, and what the benchmark never contains |
+| `docs/covid_order.md` | What each audit finding rests on: the Supreme Court's order in its own words, and a High Court applying it |
 | `test_envelope.py` | 6 legal properties of the envelope, on the 299 accounts and all 3,000 gold case files |
 | `eval/envelope_eval.py` | The envelope measured on 12 systems and the real judgments (`results/envelope.md`) |
 | `note.py` | The limitation note |

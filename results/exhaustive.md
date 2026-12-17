@@ -48,5 +48,7 @@ So **262 of 448** legally distinct shapes are absent from every gold file PARISI
 
 ## Why a sweep and not more sampling
 
-Random case files, which `test_properties.py` already generates 4,000 of, find the errors that are common. Enumeration over a domain chosen for its boundaries finds the errors that are rare and catastrophic, which in limitation law is the same list: every one of the four causes above lives within a few days of a statutory edge. The domain is bounded, so this is not a proof about the Act; it is the small-scope claim that if a counting error survives two independent implementations and 31,744 case files built on the edges, it is not in this part of the Act.
+Random case files, which `test_properties.py` already generates 4,000 of, find the errors that are common. Enumeration over a domain chosen for its boundaries finds the errors that are rare and catastrophic, which in limitation law is the same list: every one of the five causes above lives within a few days of a statutory edge. The domain is bounded, so this is not a proof about the Act; it is the small-scope claim that if a counting error survives two independent implementations and 31,744 case files built on the edges, it is not in this part of the Act.
+
+Each of the five causes is set against the words of the Supreme Court's order and of s.14 in [`docs/covid_order.md`](../docs/covid_order.md), so that none of them rests on this repository's own reading of the law.
 
