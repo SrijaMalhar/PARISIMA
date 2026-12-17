@@ -54,9 +54,9 @@ model-index:
 |---|---|---|
 | **PARISIMA-Bench**, 299 held-out synthetic accounts, 7 languages: exact last day | **99.7%** (298 of 299; 95% CI 98.1 to 99.9) | Base Qwen3.5-4B 0.0%. Best of 9 large hosted models: DeepSeek V4 Flash 58.2% (CI 52.5 to 63.6) |
 | Same 299, paired exact McNemar test | fixed 298 cases, broke 0 (p = 3.9e-90) | vs DeepSeek V4 Flash: 124 only this model right, 0 only DeepSeek (p = 9.4e-38) |
-| With the grounding guard | 258 deadlines given, **all 258 right**, 0 dangerous | |
-| Every date moved by 400 to 2,400 days (105 accounts) | 99.0% before, 98.1% after | |
-| One irrelevant dated sentence added (129 English accounts) | 100.0% before, 100.0% after | |
+| With the grounding guard | 258 deadlines given, **all 258 right**, 0 dangerous | This model's 4-bit GGUF on a CPU: 245 given, all 245 right. Untrained base Qwen3.5-4B: 0 deadlines given at all (10 of its 299 answers were not readable as a case file) |
+| Every date moved by 400 to 2,400 days (105 accounts) | 99.0% before, 98.1% after | 1,390-row reader: 94.3% before and after. Ablation on Adaptive Data rewrites: 47.6% → 49.5%. Untrained base: 0.0% either way |
+| One irrelevant dated sentence added (129 English accounts) | 100.0% before, 100.0% after | 1,390-row reader: 93.0% before and after. Ablation on Adaptive Data rewrites: 48.1% → 54.3%. Untrained base: 0.0% either way |
 | **Real judgments**: 23 accounts written from Supreme Court and Delhi High Court cases | **verdict agrees with the court in 8 of 23** (34.8%, CI 18.8 to 55.1); exact last day 4 of 23 | Untrained base Qwen3.5-4B: 0 of 23 (no usable case file). 1,390-row reader: 7 of 23. This model's 4-bit GGUF on a CPU: 10 of 23 verdicts, 8 of 23 exact (within the noise of 23 accounts) |
 
 **A fair baseline.** The 0.0% above is the untrained base model given the prompt this reader was trained on. Told the rules instead (all 16 articles with their periods and triggers, the sections that change the count, three worked examples from the training rows), the same base model reaches **38.8%** exact last day on the same 299 accounts, and this reader's 4-bit build reaches 95.7% on the same machine: 175 cases only the trained reader gets right against 5 the other way, exact McNemar p = 2e-45.
@@ -158,7 +158,7 @@ Built by Srija Malhar for the Adaptive Intelligence Challenge by Adaption, hoste
 
 ## Training report from Adaption AutoScientist
 
-![Training metrics](training-metrics.png)
+![Training metrics](https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract/resolve/main/training-metrics.png)
 
 ```json
 {
@@ -177,4 +177,4 @@ Built by Srija Malhar for the Adaptive Intelligence Challenge by Adaption, hoste
 
 Trained on 1,555 rows (legal, 100%). Win rate against the base model on Adaption's broader legal-domain test: 28%.
 
-![Win rates](win-rates.png)
+![Win rates](https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract/resolve/main/win-rates.png)
