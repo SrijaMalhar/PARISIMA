@@ -47,6 +47,13 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:7
 .court b.ok{color:var(--ok)}.court b.no{color:var(--red)}
 </style>
 <style>
+.env{border-left:4px solid var(--red);background:var(--panel);border-radius:0 12px 12px 0;padding:12px 14px;display:grid;gap:8px;font-size:15px}
+.env .rng{position:relative;height:30px;margin:14px 8px 12px}.env .rng i{position:absolute;top:13px;height:4px;background:light-dark(#f1b8b1,#6a2a24);border-radius:2px}
+.env .rng b{position:absolute;top:6px;width:4px;height:18px;border-radius:2px;background:var(--ink)}.env .rng b.lo{background:var(--red)}
+.env .rng span{position:absolute;top:-14px;font-size:12px;white-space:nowrap;transform:translateX(-50%);color:var(--mute)}
+.env ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:14px}.env .k{font-weight:700}
+</style>
+<style>
 .live textarea{width:100%;min-height:170px;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .live .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.live .chips button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;cursor:pointer}
 .live .out{display:grid;gap:12px;margin-top:16px}.live pre{white-space:pre-wrap;font-size:13px;background:var(--panel);padding:12px;border-radius:8px;max-height:420px;overflow:auto}
@@ -91,6 +98,7 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:7
     </form>
     <div class="res" aria-live="polite">
       <div><div class="mute" id="lbl">Last day to file</div><div class="big" id="last"></div><div class="row" style="margin-top:8px"><span class="pill" id="verdict"></span><span class="mute" id="margin"></span></div></div>
+      <div class="env" id="env" hidden></div>
       <svg id="tl" height="190" role="img" aria-label="Timeline of the case"></svg>
       <div><div style="font-weight:700;margin-bottom:6px">How the engine got there</div><ol class="steps" id="steps"></ol></div>
       <div class="court" id="court" hidden></div>
@@ -410,6 +418,7 @@ function run() {
   }
   $("steps").innerHTML = (r.status === "ask" ? r.questions : r.reasons).map((s) => `<li>${esc(s)}</li>`).join("");
   drawTL(r);
+  drawEnv(caseFile(), r);
   $("note").textContent = noteText(caseFile(), r);
   const c = preset.c, ct = $("court");
   if (preset.real) {
@@ -552,6 +561,41 @@ $("danger").innerHTML = D.danger.map((m) => { const mx = Math.max(...D.danger.ma
 $("lb").innerHTML = D.board.map((m, i) => `<div>${esc(m.name)} <span class="mute" style="font-size:13px">${esc(m.mode)}</span></div><div class="bar ${i ? "" : "top"}" style="width:${m.v}%;min-width:3.4em"><span>${m.v}%</span></div>`).join("");
 $("real").innerHTML = D.real.map((c) => `<tr><td><a href="${esc(c.source)}">${esc(c.name)}</a></td><td>${esc(c.court.replace(" (3 judges)", "").replace("High Court of Delhi", "Delhi High Court"))}, ${esc(c.decided.slice(0, 4))}</td><td>${c.court_verdict === "in_time" ? "In time" : "Too late"}</td><td${c.reckoner.verdict === c.court_verdict ? ' class="ok"' : ""}>${c.reckoner.verdict === c.court_verdict ? "Same ✓" : "Differs"}</td><td>${esc(PE.dmy(PE.toD(c.reckoner.last_day)))}${c.court_last_day ? (c.court_last_day === c.reckoner.last_day ? " <span class=ok>(court: same)</span>" : " (court: " + esc(PE.dmy(PE.toD(c.court_last_day))) + ")") : ""}</td></tr>`).join("");
 $("chg").innerHTML = D.changes.map((c) => `<div>Art. ${esc(c.from)} → ${esc(c.to)}</div><div class="bar" style="background:var(--red);width:${c.n / 53 * 100}%;height:20px"><span style="color:#fff">${c.n} rows</span></div>`).join("");
+// ---- The deadline envelope (envelope.py): every last day the Act allows once each conditional benefit is withdrawn ----
+var ENV_DEMOTE = { acknowledgment_signed: ["acknowledgment_unsigned_or_oral", "s.18 needs a written acknowledgment signed by the party liable, before time ran out"],
+  part_payment_with_written_record: ["part_payment_without_written_record", "s.19 needs the payment recorded in the payer's own writing"] };
+var ENV_DROP = { prior_proceeding_wrong_court: "s.14 needs due diligence and good faith in a court unable to entertain the case",
+  certified_copy_applied: "s.12(2) excludes copy time only where the copy was needed and duly applied for",
+  legal_disability: "s.6 needs the disability to exist when the period would have started" };
+function envelope(c) {
+  const ev = c.events || [], sw = ev.map((e, i) => i).filter((i) => ENV_DEMOTE[ev[i].type] || ENV_DROP[ev[i].type]).slice(0, 8), rows = [];
+  for (let m = 0; m < 1 << sw.length; m++) {
+    const why = [], es = [];
+    ev.forEach((e, i) => { const j = sw.indexOf(i); if (j < 0 || !(m >> j & 1)) { es.push(e); return; }
+      if (ENV_DEMOTE[e.type]) { es.push(Object.assign({}, e, { type: ENV_DEMOTE[e.type][0] })); why.push([e, ENV_DEMOTE[e.type][1]]); } else why.push([e, ENV_DROP[e.type]]); });
+    let r; try { r = PE.reckon(Object.assign({}, c, { events: es })); } catch (x) { continue; }
+    if (r.status === "decided" && r.last_day) rows.push({ last_day: r.last_day, verdict: r.verdict, why });
+  }
+  rows.sort((a, b) => a.last_day < b.last_day ? -1 : a.last_day > b.last_day ? 1 : 0);
+  return { n: sw.length, rows };
+}
+function drawEnv(c, r) {
+  const box = $("env"), E = r.status === "decided" ? envelope(c) : { n: 0, rows: [] };
+  if (!E.n || E.rows.length < 2) { box.hidden = true; return; }
+  const lo = E.rows[0], hi = E.rows[E.rows.length - 1], span = PE.toD(hi.last_day) - PE.toD(lo.last_day);
+  const dm = (iso) => PE.dmy(PE.toD(iso)), verdicts = [...new Set(E.rows.map((x) => x.verdict))];
+  const V = { in_time: "in time", open: "still open", late: "too late", expired: "time has run out" };
+  box.hidden = false;
+  if (!span && verdicts.length === 1) { box.innerHTML = `<div><span class="k">Safe on every reading.</span> The last day is ${dm(lo.last_day)} whether or not the ${E.n === 1 ? "benefit below holds" : E.n + " benefits below hold"}, so the other side cannot move it by contesting them.</div><ul>${E.rows[E.rows.length - 1].why.map(([e, w]) => `<li>${esc(w)}</li>`).join("")}</ul>`; return; }
+  const filed = c.filing_date || c.as_of_date, a = PE.toD(lo.last_day), b = PE.toD(hi.last_day), f = filed ? PE.toD(filed) : null;
+  const x0 = Math.min(a, f || a), x1 = Math.max(b, f || b), pos = (d) => (x1 === x0 ? 50 : 4 + 92 * (d - x0) / (x1 - x0)).toFixed(1) + "%";
+  box.innerHTML = `<div><span class="k">Work to ${dm(lo.last_day)}.</span> That is the earliest last day these facts allow if the other side defeats ${lo.why.length === 1 ? "the point" : "the points"} below. At best, if ${lo.why.length === 1 ? "it holds" : "they all hold"}, the last day is ${dm(hi.last_day)}: ${span} days later.</div>
+    <div class="rng" aria-hidden="true"><i style="left:${pos(a)};width:calc(${pos(b)} - ${pos(a)})"></i><b class="lo" style="left:${pos(a)}"></b><span style="left:${pos(a)};transform:none">earliest ${dm(lo.last_day)}</span><b style="left:${pos(b)}"></b><span style="left:${pos(b)};top:26px;transform:translateX(-100%)">at best ${dm(hi.last_day)}</span>${f ? `<b style="left:${pos(f)};background:var(--ok);height:12px;top:9px"></b>` : ""}</div>
+    ${verdicts.length > 1 ? `<div class="k" style="color:var(--red)">The outcome turns on these points, not on the arithmetic: ${verdicts.map((v) => V[v] || v).join(" on one reading, ")} on another.</div>` : ""}
+    <ul>${lo.why.map(([e, w]) => `<li>${esc(EVN[e.type] || e.type)}${e.date ? " (" + dm(e.date) + ")" : ""}: ${esc(w)}.</li>`).join("")}</ul>
+    <div class="mute" style="font-size:13px">${E.rows.length} readings of the same facts, from <a href="https://github.com/SrijaMalhar/PARISIMA/blob/main/envelope.py">envelope.py</a>. ${f ? "Green mark: " + (c.filing_date ? "filed" : "today") + "." : ""}</div>`;
+}
+
 // ---- Replay: the saved answers of each reader, step by step (data from web/build_replay.py) ----
 const RP = D.rp, LANG = { en: "English", hi: "Hindi", mr: "Marathi", ta: "Tamil", te: "Telugu", kn: "Kannada", bn: "Bengali" };
 const LORDER = ["en", "hi", "mr", "ta", "te", "kn", "bn"];
