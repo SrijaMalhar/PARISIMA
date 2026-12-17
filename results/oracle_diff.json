@@ -931,5 +931,12 @@
     "guard_right": 96
    }
   }
+ },
+ "envelope_covers_the_engines_error": {
+  "engine_gives_more_time": 57,
+  "envelope_earliest_on_or_before_the_correct_day": 57,
+  "exactly_the_correct_day": 46,
+  "earlier_than_the_correct_day": 11,
+  "no_envelope": 0
  }
 }

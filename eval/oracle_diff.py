@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "eval")]
 from oracle import count, PANDEMIC                      # noqa: E402
+from envelope import envelope                           # noqa: E402
 from reckoner import reckon                             # noqa: E402
 from score import parse_json                            # noqa: E402
 from guard import check                                 # noqa: E402
@@ -131,6 +132,28 @@ for who, path in (("PARISIMA 4B (released)", "results/candidates/answers_parisim
     a = jload(path)
     report["invariance"][who] = {k: rescore(a, e) for k, e in engines.items()}
 
+# --- does the deadline envelope already cover the engine's own error? ------
+# Where the Reckoner gives more time than the Act allows, the earliest reading
+# the envelope admits withdraws the very benefit the double exclusion rests on.
+by_id = {}
+for name, path in CORPORA:
+    for x in rows(path):
+        by_id[(name, x["id"])] = x
+cov = {"engine_gives_more_time": 0, "envelope_earliest_on_or_before_the_correct_day": 0,
+       "exactly_the_correct_day": 0, "earlier_than_the_correct_day": 0, "no_envelope": 0}
+for c in report["cases"]:
+    if c.get("days", 0) >= 0:
+        continue
+    cov["engine_gives_more_time"] += 1
+    env = envelope(by_id[(c["corpus"], c["id"])]["case"])
+    e = env.get("earliest")
+    if e is None:
+        cov["no_envelope"] += 1
+    elif e <= c["oracle_last_day"]:
+        cov["envelope_earliest_on_or_before_the_correct_day"] += 1
+        cov["exactly_the_correct_day" if e == c["oracle_last_day"] else "earlier_than_the_correct_day"] += 1
+report["envelope_covers_the_engines_error"] = cov
+
 (ROOT / "results/oracle_diff.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
 print(json.dumps({k: v for k, v in report.items() if k != "cases"}, indent=1))
 print(f"{len(report['cases'])} disagreements")
@@ -205,6 +228,16 @@ for who, v in inv.items():
     r_, o_ = v["reckoner"], v["oracle"]
     L.append(f"| {who} | {r_['exact']} / {r_['of']} | {o_['exact']} / {o_['of']} | {r_['dangerous']} / "
              f"{o_['dangerous']} | {r_['guard_given']} / {r_['guard_right']} |")
+ec = report["envelope_covers_the_engines_error"]
+L += ["", f"And the deadline envelope had already covered it. In **all {ec['engine_gives_more_time']}** of the cases "
+      "where the Reckoner gives more time than the Act allows, the earliest last day the envelope admits is on or "
+      f"before the Oracle's: exactly the same day in {ec['exactly_the_correct_day']}, earlier in "
+      f"{ec['earlier_than_the_correct_day']}. The reason is not luck. Every one of these errors rests on an excluded "
+      "stretch under s.12(2) or s.14, and the envelope's conservative reading is the one that withdraws that "
+      "exclusion, because a client's account cannot establish that the copy was duly applied for or the earlier "
+      "court approached in good faith. A lawyer working to the envelope would not have been misled by this bug for a "
+      "single day. The envelope was built as a hedge against facts the Act makes conditional; it turns out to be a "
+      "hedge against the engine as well.", ""]
 L += ["", "That is the result worth keeping: **PARISIMA's measured accuracy does not depend on which of the two "
       "independent implementations of the Act is used to measure it**, because the reader is scored on the facts it "
       "extracts and not on arithmetic it never does. The same cannot be said of a system that outputs a date.", "",

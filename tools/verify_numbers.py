@@ -96,6 +96,13 @@ claim("Audit: the released reader scores the same under either engine",
 claim("Audit: differential properties hold",
       subprocess.run(["python", "test_oracle.py"], cwd=ROOT, capture_output=True).returncode, 0)
 
+ec = od["envelope_covers_the_engines_error"]
+claim("Audit: cases where the engine gives more time than the Act allows", ec["engine_gives_more_time"], 57,
+      "In **all 57** cases where the Reckoner gives more time")
+claim("Audit: the envelope's earliest reading covers every one of them",
+      (ec["envelope_earliest_on_or_before_the_correct_day"], ec["exactly_the_correct_day"],
+       ec["earlier_than_the_correct_day"]), (57, 46, 11), "exactly the same day in 46, earlier in 11")
+
 # 6c. The exhaustive sweep: results/exhaustive.json against the README
 ex = json.loads((ROOT / "results/exhaustive.json").read_text(encoding="utf-8"))
 claim("Sweep: case files enumerated", ex["cases_enumerated"], 31744, "**31,744 case\nfiles**")

@@ -150,8 +150,13 @@ def lines(env):
 
 
 if __name__ == "__main__":
-    case = json.loads(sys.argv[1])
-    account = sys.argv[2] if len(sys.argv) > 2 else None
+    # A case file as the first argument, or on standard input like reckoner.py
+    # and oracle.py: `python envelope.py < case.json`, optionally with the
+    # client's own account as the next argument so the guard can see it.
+    if len(sys.argv) > 1:
+        case, account = json.loads(sys.argv[1]), (sys.argv[2] if len(sys.argv) > 2 else None)
+    else:
+        case, account = json.load(sys.stdin), None
     env = envelope(case, account)
     print("\n".join(lines(env)))
     print()
