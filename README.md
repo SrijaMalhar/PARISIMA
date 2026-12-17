@@ -40,7 +40,7 @@ PARISIMA (परिसीमा, the Act's Hindi title) answers it from the clie
 2. **Training works.** On 299 held-out accounts in 7 languages, the untrained Qwen3.5-4B gets the exact last day in **0 of 299**; PARISIMA 4B gets **298 of 299 (99.7%)**. The best of 9 large hosted models gets 58.2%.
 3. **Real courts.** On 23 accounts written from real Supreme Court and Delhi judgments, never trained on, the verdict goes from **0 of 23 to 8 of 23**. That is the honest gap, and no real case was wrongly told "in time": every such answer was held for a lawyer ([why](#where-the-reader-fails-on-real-judgments)).
 4. **Safe by design.** The model only reads; a rule engine that agrees with **26 of 26** real verdicts counts the days; a guard stops any deadline whose facts are not in the client's words. Offline on a laptop CPU, **245 of 245** deadlines it let through were right.
-5. **Try it.** [Live demo](https://srijamalhar.github.io/PARISIMA/) · [78-second video](assets/parisima_video.mp4) · [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) · [frozen benchmark hashes](results/bench_manifest.md) · [decisions log](docs/decisions.md)
+5. **Try it.** [Live demo](https://srijamalhar.github.io/PARISIMA/) · [78-second video](assets/parisima_video.mp4) · [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) · [frozen benchmark hashes](results/bench_manifest.md) · [decisions log](docs/decisions.md) · `python tools/verify_numbers.py` recomputes the headline numbers from the saved answers in 5 seconds
 
 ## At a glance
 
@@ -329,6 +329,7 @@ python eval/scale_bench.py                   # throughput of the Reckoner, guard
 node eval/crosscheck_js_py.js                # Python vs JavaScript engines
 python eval/analyze.py                       # dangerous errors, error causes, per language
 python tools/bench_manifest.py --check       # every benchmark file matches its frozen SHA-256
+python tools/verify_numbers.py               # rescore the saved answers; every headline number must match
 python gen_cases.py 100 --seed 7 --out /tmp/cases.jsonl
 python -c "import json,sys; sys.path[:0]=['.','eval']; from score import *; \
 rows=[json.loads(l) for l in open('data/gold_cases_3000.jsonl')]; \

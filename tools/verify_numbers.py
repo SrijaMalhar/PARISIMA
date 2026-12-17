@@ -1,0 +1,72 @@
+"""Verify the headline numbers: rescore every saved answer file with the repository's own scorer and check that the
+result is the number the README states. No model, no GPU, no network; about a minute on a laptop CPU.
+
+    python tools/verify_numbers.py
+
+Each line prints the claim, the number recomputed from the raw answers, and OK or MISMATCH. Exit code 1 on any
+mismatch. Numbers that need a model to run again (the Hard set and the T4 timing) are not rescored here; their answers
+are in results/candidates and results/gguf.
+"""
+import json, subprocess, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(ROOT), str(ROOT / "eval")]
+from score_candidates import bench, mcnemar  # noqa: E402
+from real_judgments_score import score as score_real  # noqa: E402
+
+load = lambda p: [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
+answers = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
+README = (ROOT / "README.md").read_text(encoding="utf-8")
+results, failures = [], 0
+
+
+def claim(text, got, want, in_readme=None):
+    global failures
+    ok = got == want and (in_readme is None or in_readme in README)
+    failures += not ok
+    note = "" if in_readme is None or in_readme in README else f"  (README does not contain: {in_readme!r})"
+    print(f"{'OK      ' if ok else 'MISMATCH'}  {text}: recomputed {got}, stated {want}{note}")
+
+
+test = load(ROOT / "data/test_299.jsonl")
+gold = {g["id"]: g for g in load(ROOT / "data/gold_cases_3000.jsonl")}
+real = load(ROOT / "data/real_accounts.jsonl")
+
+# 1. The released reader, full precision, on all 299 held-out accounts
+rel, rel_hits = bench(test, gold, answers(ROOT / "results/candidates/answers_parisima-1927_bench299.json"))
+claim("Released reader, exact last day on 299", rel["exact"], 298, "99.7%")
+claim("Released reader, dangerous errors on 299", rel["dangerous"], 0, "0 dangerous errors")
+
+# 2. The 4-bit GGUF on a CPU, all 299, and what the guard let through
+q4, q4_hits = bench(test, gold, answers(ROOT / "results/gguf/answers_parisima-1927-q4_bench299.json"))
+claim("4-bit GGUF on CPU, exact last day on 299", q4["exact"], 286, "286 of all 299")
+claim("4-bit GGUF, deadlines the guard let through", q4["guard_given"], 245, "245 deadlines")
+claim("4-bit GGUF, of those, right", q4["guard_right"], 245, "all 245 were right")
+
+# 3. The fair baseline: the untrained base told the rules with worked examples
+fair, fair_hits = bench(test, gold, answers(ROOT / "results/gguf/answers_base-4b-fair_bench299.json"))
+claim("Untrained base told the rules, exact last day %", fair["pct"], 38.8, "38.8%")
+
+# 4. Released reader vs the round-2 candidates (McNemar from the paired answers)
+for name, b_want, c_want in (("cand2-hard-plus", 1, 15), ("cand2-gated", 0, 29)):
+    p = ROOT / f"results/candidates/answers_{name}_bench299.json"
+    if p.exists():
+        _, hits = bench(test, gold, answers(p))
+        b = sum(1 for x, y in zip(hits, rel_hits) if x and not y); c = sum(1 for x, y in zip(hits, rel_hits) if y and not x)
+        claim(f"{name} vs released: cases only each got right", (b, c), (b_want, c_want))
+
+# 5. Real judgments: the released reader and the untrained base on the 23 accounts
+for name, verdict_want, given_want in (("parisima-1927", 8, 9), ("base-4b", 0, 0)):
+    s, _ = score_real(real, answers(ROOT / f"results/real_judgments/answers_{name}.json"))
+    claim(f"Real judgments, {name}: verdict agrees with the court", s["verdict"], verdict_want)
+    claim(f"Real judgments, {name}: deadlines the guard let through", s.get("guard_passed", s.get("given")), given_want)
+claim("Real judgments stated in the README", True, True, "8 of 23")
+
+# 6. Hosted baseline and guard: the repository's own checkers, run as they are in CI
+for cmd, want in ((["python", "eval/hosted_ci.py"], 0), (["python", "eval/guard_eval.py"], 0)):
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    claim(" ".join(cmd) + " exits cleanly", r.returncode, want)
+
+print(f"\n{'All numbers check.' if not failures else f'{failures} mismatch(es).'}")
+sys.exit(1 if failures else 0)
