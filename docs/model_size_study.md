@@ -1,6 +1,14 @@
 # Does a bigger model read case files better?
 
-Launched 12 Dec 2026 on Adaption AutoScientist. Every run uses the same verified data (`indian_civil_case_extraction`, 1,390 rows, original completions, no augmentation), so the only thing that changes is the base model.
+Launched 12 Dec 2026 on Adaption AutoScientist, and **not a clean size ablation**: the runs were launched as the
+verified data grew, so they do not all train on the same rows. Taken from the API by `eval/autoscientist_runs.py`
+([`results/autoscientist_runs.md`](../results/autoscientist_runs.md), which is written from Adaption and cannot drift):
+gpt-oss 120B (`e5dcc7b8`) trained on `indian_civil_case_extraction`, 1,390 rows, answers as uploaded; Qwen3.5-2B
+(`a8879d9d`) and Gemma-3-4B (`4934ac9a`) on `indian_civil_dispute_extraction`, 1,927 rows, answers as uploaded; and
+Qwen3-4B-Base (`f624a128`) on those same 1,927 rows but with Adaption's **Adaptive Data rewrites** as the answers. The
+released 4B readers trained on 1,390 and 1,927 rows respectively, both as uploaded. So the table below compares base
+models under recipes AutoScientist chose for each, not one variable at a time, and the 53.8% on Qwen3-4B-Base in
+particular carries the rewrite ablation with it. It is reported that way rather than tidied up.
 
 | Base model | Size | Recipe AutoScientist chose | Outcome (final, 16 Dec) |
 |---|---|---|---|
@@ -12,13 +20,22 @@ Launched 12 Dec 2026 on Adaption AutoScientist. Every run uses the same verified
 | Llama 3.3 70B Instruct | 70B | LoRA r 64, 5 epochs | never produced a model; dropped |
 | gpt-oss 120B | 120B | LoRA r 4, alpha 8, 1 epoch, lr 5e-5, q/v projections only | **trained** (`e5dcc7b8`): `adaption_gpt_oss_120b_indian_civil_case_extrac_e5dcc7b8` |
 
-Six runs produced a model; the 20B and 70B never did, and are reported as dropped rather than pending. The 120B adapter cannot be scored on the free hardware used for every other number here (a 120B model does not fit a Kaggle T4 or a laptop), which is itself the point of the study: the 4B reader is the one a lawyer can run offline. If the other runs finish before the deadline they are added here; if they do not, this table says so rather than implying a result.
+Six runs produced a model; the 20B and 70B never did, and are reported as dropped rather than pending. The 120B adapter cannot be scored on the free hardware used for every other number here (a 120B model does not fit a Kaggle T4 or a laptop), which is itself the point of the study: the 4B reader is the one a lawyer can run offline. The other runs did finish, and what each produced is in the Outcome column above; what none of them has is a benchmark score, for the reason given under "The question it answers".
 
 ## The question it answers
 
 If the 4B reader matches the 70B and 120B models on the exact-last-day score, a lawyer can run PARISIMA on a laptop without sending a client's account to a cloud model. If the larger models are clearly better, the gap is reported here as it is.
 
-Each adapter will be scored with the same head-to-head notebook (`eval/parisima_headtohead_kaggle.ipynb`): exact last day, article accuracy and dangerous errors, all after the grounding guard. Results go in the table above when the runs finish.
+Each adapter would be scored with the same head-to-head notebook (`eval/parisima_headtohead_kaggle.ipynb`): exact last
+day, article accuracy and dangerous errors, all after the grounding guard. **Only the 4B row was scored that way.** The
+free GPU hours went to the released reader instead: the 299-case head-to-head against 9 hosted models, PARISIMA-Bench
+Hard, the 23 real-judgment accounts, the metamorphic and distractor splits, and the 4-bit CPU build. What the other
+five trained adapters have is Adaption's own judged win rate on that dataset's held-out rows, in
+[`results/autoscientist_runs.md`](../results/autoscientist_runs.md): 2B 86.5%, Gemma-3-4B 100.0%, Qwen3-4B-Base 53.8%,
+gpt-oss 120B 44.8%. That judge is not the benchmark: it compares the trained model with the base model on held-out rows
+of the same training distribution, so a 100% judged win rate is not a last day a lawyer can file on, and the 44.8% on
+the 120B is not evidence that a 120B model reads worse. Neither number belongs next to the 99.7%, and they are kept
+apart here for that reason.
 
 ## Ten languages
 
