@@ -44,6 +44,18 @@ It has three parts: 299 synthetic accounts in 7 languages, a harder held-out set
 | `hard/hard_test_300.jsonl` | PARISIMA-Bench Hard: 300 held-out accounts written like real ones, with 2 to 4 legally inert distractor dates, month-only mentions and missing start dates (see `hard/README.md`). Never trained on by the released readers |
 | `hosted_model_answers.jsonl` | The raw answers of 9 hosted models in two modes (5,382 answers), so every leaderboard number can be re-scored |
 
+## The deadline envelope
+
+A benchmark of last days scores one date per case. The Act allows more than one. ss. 18, 19, 14, 12(2) and 6, and
+Article 116, each give time only if a legal test is met that a client's account cannot settle, so the same facts
+support a range of last days. `envelope.py` in the repository computes that range and names the condition behind it.
+
+On the 261 cases here with a decided gold answer, **68 rest on at least one contestable benefit** and in **19** the
+outcome changes between admissible readings (median gap 237 days, largest 4,353). Any system scored on this benchmark
+can also be scored on the risk it leaves behind: a *silent risk* is a future deadline the system gives while another
+admissible reading says the claim is already barred. The released PARISIMA reader leaves 18 of them in the 259
+deadlines its guard lets through. Method and every system's count: `results/envelope.md` in the repository.
+
 ## How the 299 cases were made
 
 Structure first, story second. A rule engine (the PARISIMA Reckoner) sampled each case file and computed its label, so every label is correct by construction. Qwen3.5-397B then wrote the client's account from the case file, and a case was kept only if every date appeared in the account exactly as written.

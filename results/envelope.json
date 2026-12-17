@@ -1,0 +1,523 @@
+{
+ "gold_299": {
+  "cases": 261,
+  "with_a_conditional_benefit": 68,
+  "outcome_turns_on_it": 19,
+  "median_spread_days": 237.0,
+  "max_spread_days": 4353,
+  "gold_inside_the_envelope": 261,
+  "examples": [
+   "pj00012",
+   "pj00033",
+   "pj00123",
+   "pj00288",
+   "pj00291",
+   "pj00294"
+  ]
+ },
+ "systems": {
+  "PARISIMA 4B (released, full precision)": {
+   "deadlines": 259,
+   "dangerous_point": 0,
+   "dangerous_conservative": 0,
+   "exact_point": 259,
+   "exact_conservative": 203,
+   "exact_either": 259,
+   "contested": 67,
+   "outcome_contested": 18,
+   "silent_risk": 18,
+   "gold_inside_envelope": 259,
+   "median_days_given_up_when_right": 342.5,
+   "right_answers_unchanged": 203,
+   "right_answers_moved": 56
+  },
+  "PARISIMA 4B, 4-bit on a CPU": {
+   "deadlines": 245,
+   "dangerous_point": 0,
+   "dangerous_conservative": 0,
+   "exact_point": 245,
+   "exact_conservative": 197,
+   "exact_either": 245,
+   "contested": 59,
+   "outcome_contested": 15,
+   "silent_risk": 15,
+   "gold_inside_envelope": 245,
+   "median_days_given_up_when_right": 398.0,
+   "right_answers_unchanged": 197,
+   "right_answers_moved": 48
+  },
+  "Qwen3.5-4B base, told the rules": {
+   "deadlines": 99,
+   "dangerous_point": 2,
+   "dangerous_conservative": 2,
+   "exact_point": 96,
+   "exact_conservative": 66,
+   "exact_either": 96,
+   "contested": 42,
+   "outcome_contested": 12,
+   "silent_risk": 12,
+   "gold_inside_envelope": 96,
+   "median_days_given_up_when_right": 448.5,
+   "right_answers_unchanged": 66,
+   "right_answers_moved": 30
+  },
+  "hosted: deepseek-v4-flash": {
+   "deadlines": 152,
+   "dangerous_point": 0,
+   "dangerous_conservative": 0,
+   "exact_point": 151,
+   "exact_conservative": 122,
+   "exact_either": 151,
+   "contested": 35,
+   "outcome_contested": 9,
+   "silent_risk": 9,
+   "gold_inside_envelope": 151,
+   "median_days_given_up_when_right": 435,
+   "right_answers_unchanged": 122,
+   "right_answers_moved": 29
+  },
+  "hosted: gemma-4-26b-a4b-it": {
+   "deadlines": 1,
+   "dangerous_point": 0,
+   "dangerous_conservative": 0,
+   "exact_point": 1,
+   "exact_conservative": 0,
+   "exact_either": 1,
+   "contested": 1,
+   "outcome_contested": 0,
+   "silent_risk": 0,
+   "gold_inside_envelope": 1,
+   "median_days_given_up_when_right": 435,
+   "right_answers_unchanged": 0,
+   "right_answers_moved": 1
+  },
+  "hosted: gemma-4-31b-it": {
+   "deadlines": 40,
+   "dangerous_point": 0,
+   "dangerous_conservative": 0,
+   "exact_point": 40,
+   "exact_conservative": 30,
+   "exact_either": 40,
+   "contested": 13,
+   "outcome_contested": 4,
+   "silent_risk": 4,
+   "gold_inside_envelope": 40,
+   "median_days_given_up_when_right": 132.5,
+   "right_answers_unchanged": 30,
+   "right_answers_moved": 10
+  },
+  "hosted: glm-5.2": {
+   "deadlines": 66,
+   "dangerous_point": 2,
+   "dangerous_conservative": 2,
+   "exact_point": 64,
+   "exact_conservative": 52,
+   "exact_either": 64,
+   "contested": 14,
+   "outcome_contested": 5,
+   "silent_risk": 5,
+   "gold_inside_envelope": 64,
+   "median_days_given_up_when_right": 132.5,
+   "right_answers_unchanged": 52,
+   "right_answers_moved": 12
+  },
+  "hosted: glm-5.3-flash": {
+   "deadlines": 89,
+   "dangerous_point": 0,
+   "dangerous_conservative": 0,
+   "exact_point": 89,
+   "exact_conservative": 74,
+   "exact_either": 89,
+   "contested": 20,
+   "outcome_contested": 4,
+   "silent_risk": 4,
+   "gold_inside_envelope": 89,
+   "median_days_given_up_when_right": 341,
+   "right_answers_unchanged": 74,
+   "right_answers_moved": 15
+  },
+  "hosted: nemotron-SEA-LION-v4.8-120b-a12b": {
+   "deadlines": 30,
+   "dangerous_point": 1,
+   "dangerous_conservative": 1,
+   "exact_point": 29,
+   "exact_conservative": 24,
+   "exact_either": 29,
+   "contested": 8,
+   "outcome_contested": 2,
+   "silent_risk": 2,
+   "gold_inside_envelope": 29,
+   "median_days_given_up_when_right": 435,
+   "right_answers_unchanged": 24,
+   "right_answers_moved": 5
+  },
+  "hosted: qwen-SEA-LION-v5-397b-a17b-plus": {
+   "deadlines": 85,
+   "dangerous_point": 0,
+   "dangerous_conservative": 0,
+   "exact_point": 85,
+   "exact_conservative": 70,
+   "exact_either": 85,
+   "contested": 21,
+   "outcome_contested": 3,
+   "silent_risk": 3,
+   "gold_inside_envelope": 85,
+   "median_days_given_up_when_right": 537,
+   "right_answers_unchanged": 70,
+   "right_answers_moved": 15
+  },
+  "hosted: qwen3.5-397b": {
+   "deadlines": 126,
+   "dangerous_point": 0,
+   "dangerous_conservative": 0,
+   "exact_point": 125,
+   "exact_conservative": 103,
+   "exact_either": 125,
+   "contested": 28,
+   "outcome_contested": 5,
+   "silent_risk": 5,
+   "gold_inside_envelope": 125,
+   "median_days_given_up_when_right": 441.5,
+   "right_answers_unchanged": 103,
+   "right_answers_moved": 22
+  },
+  "hosted: qwen3.8-27b": {
+   "deadlines": 7,
+   "dangerous_point": 0,
+   "dangerous_conservative": 0,
+   "exact_point": 7,
+   "exact_conservative": 6,
+   "exact_either": 7,
+   "contested": 2,
+   "outcome_contested": 0,
+   "silent_risk": 0,
+   "gold_inside_envelope": 7,
+   "median_days_given_up_when_right": 14,
+   "right_answers_unchanged": 6,
+   "right_answers_moved": 1
+  }
+ },
+ "silent_risks_released_reader": [
+  {
+   "id": "pj00012",
+   "deadline_given": "2022-07-22",
+   "verdict_given": "in_time",
+   "earliest_admissible": "2022-05-30",
+   "verdict_then": "late",
+   "days": 53
+  },
+  {
+   "id": "pj00033",
+   "deadline_given": "2028-12-06",
+   "verdict_given": "in_time",
+   "earliest_admissible": "2025-12-13",
+   "verdict_then": "late",
+   "days": 1089
+  },
+  {
+   "id": "pj00123",
+   "deadline_given": "2026-02-18",
+   "verdict_given": "open",
+   "earliest_admissible": "2025-12-19",
+   "verdict_then": "expired",
+   "days": 61
+  },
+  {
+   "id": "pj00288",
+   "deadline_given": "2038-04-07",
+   "verdict_given": "in_time",
+   "earliest_admissible": "2026-05-07",
+   "verdict_then": "late",
+   "days": 4353
+  },
+  {
+   "id": "pj00291",
+   "deadline_given": "2020-01-07",
+   "verdict_given": "in_time",
+   "earliest_admissible": "2019-12-19",
+   "verdict_then": "late",
+   "days": 19
+  },
+  {
+   "id": "pj00294",
+   "deadline_given": "2028-12-05",
+   "verdict_given": "open",
+   "earliest_admissible": "2026-08-31",
+   "verdict_then": "expired",
+   "days": 827
+  },
+  {
+   "id": "pj00324",
+   "deadline_given": "2027-01-04",
+   "verdict_given": "open",
+   "earliest_admissible": "2026-08-28",
+   "verdict_then": "expired",
+   "days": 129
+  },
+  {
+   "id": "pj00330",
+   "deadline_given": "2017-08-23",
+   "verdict_given": "open",
+   "earliest_admissible": "2016-03-31",
+   "verdict_then": "expired",
+   "days": 510
+  },
+  {
+   "id": "pj00378",
+   "deadline_given": "2019-07-23",
+   "verdict_given": "in_time",
+   "earliest_admissible": "2016-07-25",
+   "verdict_then": "late",
+   "days": 1093
+  },
+  {
+   "id": "pj00543",
+   "deadline_given": "2015-10-03",
+   "verdict_given": "in_time",
+   "earliest_admissible": "2015-01-09",
+   "verdict_then": "late",
+   "days": 267
+  },
+  {
+   "id": "pj00579",
+   "deadline_given": "2023-04-27",
+   "verdict_given": "open",
+   "earliest_admissible": "2018-05-28",
+   "verdict_then": "expired",
+   "days": 1795
+  },
+  {
+   "id": "pj00600",
+   "deadline_given": "2022-07-04",
+   "verdict_given": "open",
+   "earliest_admissible": "2022-05-30",
+   "verdict_then": "expired",
+   "days": 35
+  },
+  {
+   "id": "pj00603",
+   "deadline_given": "2016-10-04",
+   "verdict_given": "in_time",
+   "earliest_admissible": "2016-09-14",
+   "verdict_then": "late",
+   "days": 20
+  },
+  {
+   "id": "pj00624",
+   "deadline_given": "2019-10-07",
+   "verdict_given": "in_time",
+   "earliest_admissible": "2019-08-09",
+   "verdict_then": "late",
+   "days": 59
+  },
+  {
+   "id": "pj00774",
+   "deadline_given": "2028-02-15",
+   "verdict_given": "open",
+   "earliest_admissible": "2025-02-28",
+   "verdict_then": "expired",
+   "days": 1082
+  },
+  {
+   "id": "pj00786",
+   "deadline_given": "2019-09-13",
+   "verdict_given": "in_time",
+   "earliest_admissible": "2018-11-07",
+   "verdict_then": "late",
+   "days": 310
+  },
+  {
+   "id": "pj00834",
+   "deadline_given": "2027-01-22",
+   "verdict_given": "in_time",
+   "earliest_admissible": "2025-12-30",
+   "verdict_then": "late",
+   "days": 388
+  },
+  {
+   "id": "pj00843",
+   "deadline_given": "2027-12-11",
+   "verdict_given": "in_time",
+   "earliest_admissible": "2026-06-18",
+   "verdict_then": "late",
+   "days": 541
+  }
+ ],
+ "all_systems": {
+  "dangerous_point": 5,
+  "dangerous_conservative": 5
+ },
+ "real_judgments": {
+  "decided": 10,
+  "gold_last_day_inside_envelope": 6,
+  "court_verdict_among_the_readings": 7,
+  "exact_point": 4,
+  "exact_conservative": 5,
+  "recovered_by_the_conservative_reading": [
+   "R20",
+   "R21"
+  ],
+  "per_case": [
+   {
+    "id": "R05",
+    "name": "Bharat Sanchar Nigam Ltd. v. Nortel Networks India Pvt. Ltd.",
+    "court_verdict": "late",
+    "gold_last_day": "2017-08-04",
+    "point_last_day": "2025-02-28",
+    "earliest": "2025-02-28",
+    "latest": "2025-02-28",
+    "verdicts": [
+     "open"
+    ],
+    "gold_inside": false,
+    "point_exact": false,
+    "cons_exact": false
+   },
+   {
+    "id": "R06",
+    "name": "Usha Devi v. Ram Kumar Singh",
+    "court_verdict": "late",
+    "gold_last_day": "1993-01-16",
+    "point_last_day": "1993-01-16",
+    "earliest": "1993-01-16",
+    "latest": "1993-01-16",
+    "verdicts": [
+     "late"
+    ],
+    "gold_inside": true,
+    "point_exact": true,
+    "cons_exact": true
+   },
+   {
+    "id": "R16",
+    "name": "M/s R.K. Goel Abhey Kumar Jain v. Municipal Corporation of Delhi",
+    "court_verdict": "in_time",
+    "gold_last_day": "2023-10-30",
+    "point_last_day": "2016-09-12",
+    "earliest": "2016-09-12",
+    "latest": "2016-09-12",
+    "verdicts": [
+     "late"
+    ],
+    "gold_inside": false,
+    "point_exact": false,
+    "cons_exact": false
+   },
+   {
+    "id": "R17",
+    "name": "Satish Kumar v. Reena Bhoumik",
+    "court_verdict": "in_time",
+    "gold_last_day": "2007-11-15",
+    "point_last_day": "2007-11-15",
+    "earliest": "2007-11-15",
+    "latest": "2007-11-15",
+    "verdicts": [
+     "in_time"
+    ],
+    "gold_inside": true,
+    "point_exact": true,
+    "cons_exact": true
+   },
+   {
+    "id": "R18",
+    "name": "Harcharan Singh v. Sunil Sarin",
+    "court_verdict": "late",
+    "gold_last_day": "1999-01-04",
+    "point_last_day": "1999-01-04",
+    "earliest": "1998-12-10",
+    "latest": "1999-01-04",
+    "verdicts": [
+     "late"
+    ],
+    "gold_inside": true,
+    "point_exact": true,
+    "cons_exact": false
+   },
+   {
+    "id": "R19",
+    "name": "Jagat Ram v. Varinder Prakash",
+    "court_verdict": "late",
+    "gold_last_day": "1979-09-05",
+    "point_last_day": "1944-09-18",
+    "earliest": "1944-09-18",
+    "latest": "1944-09-18",
+    "verdicts": [
+     "late"
+    ],
+    "gold_inside": false,
+    "point_exact": false,
+    "cons_exact": false
+   },
+   {
+    "id": "R20",
+    "name": "Micrographics India v. Govt. of NCT of Delhi",
+    "court_verdict": "late",
+    "gold_last_day": "2000-06-26",
+    "point_last_day": "2002-01-22",
+    "earliest": "2000-06-26",
+    "latest": "2002-01-22",
+    "verdicts": [
+     "late"
+    ],
+    "gold_inside": true,
+    "point_exact": false,
+    "cons_exact": true
+   },
+   {
+    "id": "R21",
+    "name": "Anil Duggal v. National Building Construction Corporation Ltd.",
+    "court_verdict": "late",
+    "gold_last_day": "2006-06-13",
+    "point_last_day": "2006-06-19",
+    "earliest": "2006-06-13",
+    "latest": "2006-06-19",
+    "verdicts": [
+     "late"
+    ],
+    "gold_inside": true,
+    "point_exact": false,
+    "cons_exact": true
+   },
+   {
+    "id": "R22",
+    "name": "Ashok Kumar v. Kartar Singh",
+    "court_verdict": "in_time",
+    "gold_last_day": "2016-12-02",
+    "point_last_day": "2014-02-24",
+    "earliest": "2014-02-24",
+    "latest": "2014-02-24",
+    "verdicts": [
+     "late"
+    ],
+    "gold_inside": false,
+    "point_exact": false,
+    "cons_exact": false
+   },
+   {
+    "id": "R26",
+    "name": "Babu Lal v. Kishan Lal",
+    "court_verdict": "late",
+    "gold_last_day": "2006-06-21",
+    "point_last_day": "2006-06-21",
+    "earliest": "2006-06-21",
+    "latest": "2006-06-21",
+    "verdicts": [
+     "late"
+    ],
+    "gold_inside": true,
+    "point_exact": true,
+    "cons_exact": true
+   }
+  ]
+ },
+ "babu_lal_R26": {
+  "earliest": "2006-06-21",
+  "latest": "2006-06-21",
+  "spread_days": 0,
+  "verdicts": [
+   "late"
+  ],
+  "court_verdict": "late",
+  "gold_last_day": "2006-06-21"
+ }
+}
