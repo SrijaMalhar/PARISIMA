@@ -147,7 +147,7 @@ section[id]{scroll-margin-top:52px}
 </style>
 <section class="band rp" id="replay" style="background:var(--panel)"><div class="wrap">
   <h2>Watch the model read a client's account</h2>
-  <p class="mute">The engine above needs a clean case file. In PARISIMA a 4B model writes that case file from what the client said, a guard checks it against the client's words, and only then does the engine count. Pick any test account in seven languages and replay what each model actually wrote. These are the saved answers from the benchmark runs in the repository, not new runs and not chosen to flatter: every account is here, including the one PARISIMA gets wrong.</p>
+  <p class="mute">The calculator needs a clean case file. In PARISIMA a 4B model writes that case file from what the client said, a guard checks it against the client's words, and only then does the engine count. Pick any test account in seven languages and replay what each model actually wrote. These are the saved answers from the benchmark runs in the repository, not new runs and not chosen to flatter: every account is here, including the one PARISIMA gets wrong.</p>
   <div class="ctl">
     <div class="chips" role="group" aria-label="Test set" id="rpSet"></div>
     <div class="chips" role="group" aria-label="Language" id="rpLang"></div>
@@ -168,7 +168,7 @@ section[id]{scroll-margin-top:52px}
 
 <section class="band ex" id="explorer"><div class="wrap">
   <h2>All 299 test accounts, 21 systems, every answer</h2>
-  <p class="mute">Each column is one account in PARISIMA-Bench, grouped by language; each row is a system. A filled square is the exact last day (or, where a date is missing, asking for it instead of guessing). Hover or tap a square to see the account, and click to replay it above. The two PARISIMA rows are nearly solid; the large hosted models, whether they compute the date themselves or only read, are not.</p>
+  <p class="mute">Each column is one account in PARISIMA-Bench, grouped by language; each row is a system. A filled square is the exact last day (or, where a date is missing, asking for it instead of guessing). Hover or tap a square to see the account, and click to open it in the replay. The two PARISIMA rows are nearly solid; the large hosted models, whether they compute the date themselves or only read, are not.</p>
   <div class="row"><div class="chips" role="group" aria-label="Which hosted mode" id="exMode"></div></div>
   <div class="hm"><svg id="exSvg" role="img" aria-label="Grid of correct and wrong answers, systems by test accounts"></svg></div>
   <div class="tip mute" id="exTip" aria-live="polite">Hover a square.</div>
@@ -322,6 +322,18 @@ th{font-family:var(--sans);font-weight:600}
 .nav a.cur{color:#fff}.nav a.cur::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--tape)}
 footer{background:var(--panel)}
 [hidden]{display:none!important}
+.off{display:none!important}
+.enter{animation:vin .45s ease both}.enter-r{animation:vr .5s cubic-bezier(.2,.8,.2,1) both}.enter-l{animation:vl .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vin{from{opacity:0}to{opacity:1}}@keyframes vr{from{opacity:0;transform:translateX(42px)}to{opacity:1;transform:none}}@keyframes vl{from{opacity:0;transform:translateX(-42px)}to{opacity:1;transform:none}}
+.nav .wrap{position:relative;gap:2px;padding-block:0}.nav a{display:flex;align-items:center;gap:8px;padding:14px 12px 13px;font-size:15px}.nav a b{font-family:var(--serif);font-size:14px;color:#8f96bd;font-weight:700}
+.nav a{text-decoration:none!important}.nav a.cur b{color:#ff8a7e}.nav a.cur::after{display:none}.nav a.ext{margin-left:auto;color:#8f96bd}
+.nav .ink{position:absolute;left:0;bottom:0;height:3px;background:var(--tape);width:0;transition:transform .35s cubic-bezier(.3,.8,.2,1),width .35s cubic-bezier(.3,.8,.2,1)}
+.pager{padding:0 max(5vw,16px) clamp(30px,4vw,56px)}.pager .wrap{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.pager a{text-decoration:none;display:grid;gap:2px;padding:10px 16px;border:1px solid var(--line);border-radius:4px;min-width:min(260px,45%);transition:border-color .2s,background .2s,transform .2s}
+.pager a:hover{border-color:var(--ink);background:var(--panel)}.pager a.next{text-align:right;margin-left:auto}.pager a.next:hover{transform:translateX(3px)}.pager a.prev:hover{transform:translateX(-3px)}
+.pager small{color:var(--mute);font-size:13px}.pager a{font-family:var(--serif);font-weight:600;font-size:18px}
+section[id]{scroll-margin-top:0}
+
 .lb .mute{display:block;line-height:1.2;margin-top:1px}
 ::selection{background:light-dark(#fde3a7,#47400f)}
 @media (prefers-reduced-motion:reduce){.grow .bar,.ex .hm.pre svg{clip-path:none!important}.rp.playing mark{background:light-dark(#fff0b3,#47400f)}.rp.playing ul.gd li{opacity:1;transform:none}}
@@ -705,7 +717,7 @@ function openInCalc(c, x) {
   preset = { label: x.id, c: { case: k } }; edited = true;
   state = { article: PE.A[k.article] ? k.article : "113", proceeding: k.proceeding, trig: (k.start_event || {}).type, start: (k.start_event || {}).date,
     events: (k.events || []).filter((e) => e && EVN[e.type]).map((e) => ({ type: e.type, date: e.date, end_date: e.end_date })), filed: !!k.filing_date, when: k.filing_date || k.as_of_date };
-  tlAnim = true; paint(); document.getElementById("calc").scrollIntoView({ behavior: "smooth" });
+  tlAnim = true; goView("calc"); paint();
 }
 $("rpSet").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; rp.set = b.dataset.v; rp.lang = "all"; rp.i = 0; rpControls(); rpRender(); });
 $("rpLang").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; rp.lang = b.dataset.v; rp.i = 0; rpControls(); rpRender(); });
@@ -720,7 +732,7 @@ $("rpMiss").addEventListener("click", () => {
   if (!hard.length) return;
   rp.i = hard[Math.floor(Math.random() * hard.length)][1]; rpRender(true);
 });
-function rpGoto(id) { rp.set = "bench"; rp.lang = "all"; rp.i = RP.bench.findIndex((x) => x.id === id); rpControls(); rpRender(true); $("replay").scrollIntoView({ behavior: "smooth" }); }
+function rpGoto(id) { rp.set = "bench"; rp.lang = "all"; rp.i = RP.bench.findIndex((x) => x.id === id); rpControls(); goView("replay"); rpRender(true); }
 // start on a non-English account that shows all four steps working
 rp.lang = "hi"; rpControls(); { const it = rpItems(); const j = it.findIndex((x) => x.a.p.ok && x.gold.events.length && !x.a.b.ok); rp.i = Math.max(0, j); } rpControls(); rpRender();
 
@@ -790,10 +802,51 @@ document.querySelectorAll(".kpi").forEach((k) => once(k, () => k.querySelectorAl
 document.querySelectorAll(".figs").forEach((k) => once(k, () => k.querySelectorAll("b").forEach(countUp), 0.5));
 ["danger", "lb", "chg"].forEach((id) => { const el = $(id); if (!el) return; el.classList.add("grow"); el.querySelectorAll(".bar").forEach((b, i) => b.style.setProperty("--i", i)); once(el, () => el.classList.add("on")); });
 { const hm = document.querySelector(".ex .hm"); if (hm && !calm.matches) { hm.classList.add("pre"); once(hm, () => hm.classList.remove("pre"), 0.2); } }
-// the section you are reading is marked in the menu
-{ const links = [...document.querySelectorAll(".nav a[href^='#']")], map = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
-  if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && map.has(e.target.id)) { links.forEach((a) => a.classList.remove("cur")); map.get(e.target.id).classList.add("cur"); } }), { rootMargin: "-45% 0px -50% 0px" });
-    map.forEach((a, id) => { const s = document.getElementById(id); if (s) io.observe(s); }); } }
+// ---- Views: the demo opens one page at a time, like the tabs of a case file ----
+{
+  const VIEWS = [["calc", "Calculator", ["live", "top", "calc"]], ["replay", "Watch the model read", ["replay"]], ["explorer", "Every test case", ["explorer"]],
+    ["results", "Results", ["errors", "guard", "board"]], ["real-j", "Real judgments", ["real-j"]], ["adaptive", "Adaptive Data", ["adaptive"]]];
+  const owner = {}; VIEWS.forEach(([v, , ids]) => ids.forEach((id) => { owner[id] = v; }));
+  const nav = document.querySelector(".nav .wrap");
+  nav.innerHTML = VIEWS.map(([v, t], i) => `<a href="#${v}" data-v="${v}" role="tab"><b>${i + 1}</b>${esc(t)}</a>`).join("") + `<a class="ext" href="https://github.com/SrijaMalhar/PARISIMA">Code on GitHub</a><i class="ink" aria-hidden="true"></i>`;
+  nav.setAttribute("role", "tablist");
+  const foot = document.querySelector("footer");
+  VIEWS.forEach(([v], i) => {
+    const ids = VIEWS[i][2], last = document.getElementById(ids[ids.length - 1]); if (!last) return;
+    const nx = VIEWS[i + 1], pv = VIEWS[i - 1];
+    const pager = document.createElement("div"); pager.className = "pager"; pager.dataset.view = v;
+    pager.innerHTML = `<div class="wrap">${pv ? `<a href="#${pv[0]}" class="prev"><small>Previous</small>${esc(pv[1])}</a>` : "<span></span>"}${nx ? `<a href="#${nx[0]}" class="next"><small>Next</small>${esc(nx[1])}</a>` : ""}</div>`;
+    last.after(pager);
+  });
+  let cur = null;
+  const order = (v) => VIEWS.findIndex((x) => x[0] === v);
+  function show(v, push) {
+    if (!VIEWS.some((x) => x[0] === v)) v = "calc";
+    const dir = cur === null ? 0 : Math.sign(order(v) - order(cur));
+    document.querySelectorAll("body > section, body > .pager").forEach((s) => {
+      const mine = (s.classList.contains("pager") ? s.dataset.view : owner[s.id]) === v;
+      if (s.id === "live" && s.dataset.live !== "1") { s.hidden = true; return; }
+      s.classList.toggle("off", !mine);
+      if (mine && cur !== v && !calm.matches) { s.classList.remove("enter-l", "enter-r", "enter"); void s.offsetWidth; s.classList.add(dir < 0 ? "enter-l" : dir > 0 ? "enter-r" : "enter"); }
+    });
+    nav.querySelectorAll("a[data-v]").forEach((a) => { const on = a.dataset.v === v; a.classList.toggle("cur", on); a.setAttribute("aria-selected", on); if (on) moveInk(a); });
+    if (cur !== null && cur !== v) window.scrollTo({ top: 0, behavior: calm.matches ? "auto" : "instant" in document.documentElement.style ? "instant" : "auto" });
+    cur = v;
+    if (push && location.hash !== "#" + v) history.replaceState(null, "", "#" + v);
+    if (v === "calc") run();
+  }
+  function moveInk(a) { const ink = nav.querySelector(".ink"); ink.style.width = a.offsetWidth + "px"; ink.style.transform = `translateX(${a.offsetLeft}px)`; a.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+  window.goView = (v) => show(v, true);
+  const fromHash = () => { const h = decodeURIComponent(location.hash.slice(1)); return owner[h] || (VIEWS.some((x) => x[0] === h) ? h : "calc"); };
+  addEventListener("hashchange", () => show(fromHash()));
+  addEventListener("resize", () => { const a = nav.querySelector("a.cur"); if (a) moveInk(a); });
+  addEventListener("keydown", (e) => { if (e.target.closest("input,select,textarea") || e.altKey || e.ctrlKey || e.metaKey) return; const i = order(cur);
+    if (e.key === "ArrowRight" && VIEWS[i + 1]) location.hash = VIEWS[i + 1][0]; if (e.key === "ArrowLeft" && VIEWS[i - 1]) location.hash = VIEWS[i - 1][0]; });
+  if (!$("live").hidden) $("live").dataset.live = "1";
+  new MutationObserver(() => { if (!$("live").hidden) { $("live").dataset.live = "1"; $("live").classList.toggle("off", cur !== "calc"); } }).observe($("live"), { attributes: true, attributeFilter: ["hidden"] });
+  show(fromHash());
+}
+
 
 }
 </script>
