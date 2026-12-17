@@ -139,8 +139,8 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 .ok{color:var(--ok);font-weight:700}
 </style>
 <section class="band" style="background:var(--panel)"><div class="wrap">
-  <h2>Eleven real judgments, eleven matches</h2>
-  <p class="mute">Six Supreme Court and five Delhi High Court cases, entered with the dates in each judgment. The engine reached the court's verdict every time, and the exact last day in all six judgments that state one, including a COVID-19 extension to 11.10.2023.</p>
+  <h2>Twenty-six real judgments, twenty-six matching verdicts</h2>
+  <p class="mute">Twelve Supreme Court judgments, thirteen from the Delhi High Court and one Delhi trial court decision, each entered with the dates the judgment states. The engine reached the court's verdict in all 26. Nine judgments state an exact last day and it matches 7 of them; the other two differ by one and two days, from the courts' own day-counting, and are reported rather than adjusted.</p>
   <div class="scroll"><table class="stack"><thead><tr><th>Case</th><th>Court and year</th><th>Court held</th><th>Engine</th><th>Last day</th></tr></thead><tbody id="real"></tbody></table></div>
 </div></section>
 
@@ -370,7 +370,7 @@ try { const s = JSON.parse(localStorage.getItem("PARISIMA-demo") || "null"); if 
 if (boot >= 0) { $("preset").value = boot; load(boot); }
 $("danger").innerHTML = D.danger.map((m) => { const mx = 96; return `<div>${esc(m.name)}</div><div class="bars"><div class="bar b1" style="width:${Math.max(m.direct / mx * 100, 1)}%"><span>${m.direct}</span></div><div class="bar b2" style="width:${Math.max(m.reader / mx * 100, 1)}%"><span>${m.reader}</span></div></div>`; }).join("");
 $("lb").innerHTML = D.board.map((m, i) => `<div>${esc(m.name)} <span class="mute" style="font-size:13px">${esc(m.mode)}</span></div><div class="bar ${i ? "" : "top"}" style="width:${m.v}%;min-width:3.4em"><span>${m.v}%</span></div>`).join("");
-$("real").innerHTML = D.real.map((c) => `<tr><td><a href="${esc(c.source)}">${esc(c.name)}</a></td><td>${esc(c.court.replace(" (3 judges)", ""))}, ${esc(c.decided.slice(0, 4))}</td><td>${c.court_verdict === "in_time" ? "In time" : "Too late"}</td><td class="ok">${c.reckoner.verdict === c.court_verdict ? "Same ✓" : "Differs"}</td><td>${esc(PE.dmy(PE.toD(c.reckoner.last_day)))}${c.court_last_day ? (c.court_last_day === c.reckoner.last_day ? " <span class=ok>(court: same)</span>" : " (court: " + esc(PE.dmy(PE.toD(c.court_last_day))) + ")") : ""}</td></tr>`).join("");
+$("real").innerHTML = D.real.map((c) => `<tr><td><a href="${esc(c.source)}">${esc(c.name)}</a></td><td>${esc(c.court.replace(" (3 judges)", ""))}, ${esc(c.decided.slice(0, 4))}</td><td>${c.court_verdict === "in_time" ? "In time" : "Too late"}</td><td${c.reckoner.verdict === c.court_verdict ? ' class="ok"' : ""}>${c.reckoner.verdict === c.court_verdict ? "Same ✓" : "Differs"}</td><td>${esc(PE.dmy(PE.toD(c.reckoner.last_day)))}${c.court_last_day ? (c.court_last_day === c.reckoner.last_day ? " <span class=ok>(court: same)</span>" : " (court: " + esc(PE.dmy(PE.toD(c.court_last_day))) + ")") : ""}</td></tr>`).join("");
 $("chg").innerHTML = D.changes.map((c) => `<div>Art. ${esc(c.from)} → ${esc(c.to)}</div><div class="bar" style="background:var(--red);width:${c.n / 53 * 100}%;height:20px"><span style="color:#fff">${c.n} rows</span></div>`).join("");
 }
 </script>
