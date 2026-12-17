@@ -21,6 +21,7 @@ import json
 import random
 from datetime import date, timedelta
 
+import gen_cases
 from gen_cases import fmt, sample
 
 # (key, text, where): where = "before" the start event, or "after" it (and before today).

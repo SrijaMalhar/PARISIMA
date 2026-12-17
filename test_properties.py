@@ -5,7 +5,7 @@ Run: python test_properties.py
 """
 import random
 from datetime import date, timedelta
-from reckoner import ARTICLES, COVID_FROM, reckon
+from reckoner import ARTICLES, DEBT_ARTICLES, COVID_FROM, reckon
 
 R = random.Random(20261212)
 N = 4000
