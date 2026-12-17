@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:08,000
+Every civil case in India has a deadline. File one day late and the court must dismiss it, even if the other side never objects.
+
+2
+00:00:08,000 --> 00:00:16,000
+About five crore cases are pending, and the first question in every new one is the same. Is the clock still running?
+
+3
+00:00:16,000 --> 00:00:23,000
+PARISIMA answers it from the client's own words, in seven languages of India.
+
+4
+00:00:23,000 --> 00:00:34,000
+The whole design is one split. A four billion parameter model only reads. It writes down the facts. A deterministic engine, the Reckoner, counts the days the way the Limitation Act does.
+
+5
+00:00:34,000 --> 00:00:46,000
+That split is the result. Nine large hosted models made two hundred and one dangerous errors when they computed the date themselves. The same models, on the same cases, made thirty three when they only read and the engine counted.
+
+6
+00:00:46,000 --> 00:00:56,000
+Trained with Adaption AutoScientist on nineteen hundred verified rows, the reader goes from zero exact deadlines out of two hundred and ninety nine, to two hundred and ninety eight.
+
+7
+00:00:56,000 --> 00:01:05,000
+A grounding guard refuses to give any deadline whose dates are not in the client's words. Across the whole test set, not one error reached the lawyer.
+
+8
+00:01:05,000 --> 00:01:16,000
+Then we audited ourselves. A second, independent implementation of the Act counted all five thousand and ninety eight gold cases, disagreed with our own engine on seventy one, and we published every one of them.
+
+9
+00:01:16,000 --> 00:01:26,000
+And the deadline envelope gives a lawyer what a single date cannot. Every last day the Act allows, and the condition the case actually turns on.
+
+10
+00:01:26,000 --> 00:01:36,000
+It runs offline on a laptop, so a privileged account never leaves the office. PARISIMA. The model reads. The law counts. No deadline without the facts.
