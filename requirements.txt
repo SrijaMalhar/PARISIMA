@@ -1,0 +1,41 @@
+# Nothing in this file is needed to run PARISIMA's engine, its tests, or any number in the README.
+#
+#   python test_reckoner.py  test_properties.py  test_schedule.py  test_guard_note.py
+#   python test_envelope.py  test_oracle.py
+#   python eval/guard_eval.py  eval/envelope_eval.py  eval/oracle_diff.py  eval/exhaustive_diff.py
+#   python tools/verify_numbers.py  tools/bench_manifest.py --check
+#
+# all run on a clean Python 3.12 with the standard library alone, which is why CI installs nothing
+# (.github/workflows/ci.yml) and why the live demo needs no install at all. The packages below are
+# only for the optional extras, grouped by what they are for. Versions are deliberately not pinned:
+# every published number was produced in the Kaggle and Colab images of December 2026, and the
+# notebooks in eval/ and offline/ install what they need themselves.
+
+# Running the reader on a GPU (eval/real_judgments_run.py, eval/tests/smoke_headtohead.py,
+# offline/merge_adapter.py). Not needed to re-score the saved answers.
+torch
+transformers
+peft
+
+# Fetching weights for the CPU head-to-head (eval/cpu_headtohead.py)
+huggingface_hub
+
+# Redrawing the figures in assets/ and docs/ (assets/src/adaptive_data_chart.py)
+matplotlib
+
+# The live Docker Space that serves the real 4-bit reader (release/live_space/app.py)
+fastapi
+httpx
+pydantic
+
+# Checking the demo and the Space in a browser (tools/check_demo.py, offline/tests/test_live_space.py)
+playwright
+
+# Re-rendering the video and the LinkedIn cards (docs/video/, docs/linkedin/)
+cairocffi
+
+# Reading Adaption's API to rewrite results/autoscientist_runs.md (eval/autoscientist_runs.py)
+adaption
+
+# Checking that the Kaggle notebooks still parse (tools/check_notebooks.py)
+ipython

@@ -580,6 +580,11 @@ Everything PARISIMA has published, with nothing behind a login. Open any of thes
 
 ## Reproduce
 
+Nothing to install. Every command below, and every check CI runs, works on a clean Python 3.12 with the standard
+library alone: `reckoner.py`, `guard.py`, `note.py`, `envelope.py` and `oracle.py` import nothing from outside it.
+[`requirements.txt`](requirements.txt) exists only to say what the optional extras need (a GPU run, redrawing a
+figure, the Docker Space), grouped by what each one is for.
+
 ```bash
 python test_reckoner.py                      # engine checks
 python test_properties.py                    # 12 legal properties on 4,000 random cases
