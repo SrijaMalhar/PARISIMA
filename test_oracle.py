@@ -12,8 +12,11 @@ removes one or moves a date in one fails here instead of passing quietly.
   O2  the ids where they differ are exactly the recorded set, with the same
       two last days and the same two verdicts
   O3  every disagreement has a named cause; none is unexplained
-  O4  a case file with no excluded stretch (s.12(2), s.14) is counted
-      identically by both: the divergence is confined to that interaction
+  O4  a gold case file with no excluded stretch (s.12(2), s.14) is counted
+      identically by both, so a disagreement cannot appear in the rest of the
+      gold unnoticed. That is a fact about the gold and not about the Act:
+      results/exhaustive.md sweeps a bounded space of case files and finds a
+      fourth cause the gold does not contain
   O5  the reader's measured score is the same under either engine, so no
       published number depends on which count is used
 

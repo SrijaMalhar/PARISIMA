@@ -173,6 +173,11 @@ def count(case: dict, holidays=None) -> dict:
     # Walk the events in date order. A fresh start under s.18 or s.19 moves the
     # anchor and drops the exclusions already spent; later stretches are added
     # to the run from the new anchor.
+    # A5 reads s.6 against "the time from which the prescribed period is to be
+    # reckoned", and PARISIMA reads that as the original start even where s.18 or
+    # s.19 later begins a fresh period. The Reckoner reads it the same way, so
+    # the two implementations differ on counting and not on the assumption.
+    origin = anchor
     stretches, disability_to = [], None
     for e in events:
         when, kind = _day(e["date"]), e["type"]
@@ -198,7 +203,7 @@ def count(case: dict, holidays=None) -> dict:
             if when <= _last_day(anchor, period, stretches):
                 stretches.append((when, ends))
         elif kind == "legal_disability":
-            if when <= anchor:                            # A5: it must exist when time would start
+            if when <= origin:                            # A5: it must exist when time would start
                 disability_to = ends
 
     end = _last_day(anchor, period, stretches)

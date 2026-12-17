@@ -332,9 +332,42 @@ measured on, and quietly moving 71 labels hours before a frozen deadline would m
 every copy of it. Instead every affected id is listed with both last days and both verdicts in
 `results/oracle_diff.json`, the fix is written up in [`docs/decisions.md`](docs/decisions.md), and
 [`test_oracle.py`](test_oracle.py) pins the set in CI: 5 properties, including that the two engines agree on every one
-of the **4,095** case files with no excluded stretch, so the divergence is confined to that interaction and cannot
-spread unnoticed. Full audit: [`results/oracle_diff.md`](results/oracle_diff.md), one command:
+of the **4,095** gold case files that contain no excluded stretch, so a disagreement cannot appear elsewhere in the
+gold unnoticed. Full audit: [`results/oracle_diff.md`](results/oracle_diff.md), one command:
 `python eval/oracle_diff.py`.
+
+### Every case file in a bounded space, and what the benchmark never contains
+
+Gold is a sample. It says nothing about the configurations it happens not to contain, and the interaction above
+appears in only 1.4% of it. So [`eval/exhaustive_diff.py`](eval/exhaustive_diff.py) stops sampling and enumerates
+**every case file in a bounded domain**: all 16 articles, 16 start dates chosen to sit on the statutory boundaries
+(a period wholly before the Supreme Court's window, one expiring on its first day, one expiring deep inside it, one
+starting inside it, one anchored on the window's own last day, one wholly after, three 29 Februaries), and every
+arrangement of up to two events from the 7 the schema allows, at three offsets and three durations. **31,744 case
+files**, each counted by both implementations.
+
+- **The invariants hold everywhere.** A last day is never a Sunday (s.4), filing on the last day is in time, filing
+  the day after is late: **0 breaks in 190,464 checks**, under both counts.
+- **The two counts differ in 3,823 (12.0%)**, against 1.4% of the gold. The gold's rate was a property of how the
+  gold was sampled, not of the engine. Aim at the statutory edges and the same interaction is everywhere.
+- **Two more causes the gold does not contain at all**, and every one of the 3,823 is attributed to a named cause,
+  with no unexplained remainder. A decree dated 28.02.2022, the final day of the excluded window, has its thirty days
+  running from 01.03.2022 anyway, so limitation never expires inside the window and the order's 90-day floor has
+  nothing to bite on; the Reckoner applies it because the start date falls inside the window, and hands the appellant
+  60 days no court would give him (124 case files). And s.14 excludes only time that was running, so a proceeding
+  that ended before the period began cannot lengthen it; the Reckoner checks only that the stretch started before the
+  last day, and adds it in full (687). No benchmark that does not deliberately anchor a case on 28.02.2022, or place
+  a prior proceeding before the event that starts time, can find either, and PARISIMA's does neither.
+- **Coverage, which a benchmark cannot ask of itself.** Call the *shape* of a case its article, where the period sits
+  relative to the window, and which of the three conditional benefits are in play. The domain reaches **448** shapes;
+  all 5,098 gold case files reach **186**; PARISIMA-Bench 299 reaches **90**. **262 of 448 shapes appear in no gold
+  file PARISIMA publishes**, and 75 more are represented by five cases or fewer. The gaps are not random: they are
+  the combinations, and almost anything anchored inside the window. 99.7% on the 299 says nothing about them, and
+  [`results/exhaustive.json`](results/exhaustive.json) lists every missing shape so the next version of the benchmark
+  can be built from them.
+
+Full sweep: [`results/exhaustive.md`](results/exhaustive.md), one command: `python eval/exhaustive_diff.py` (about
+five minutes, no model and no network).
 
 ## Limitation note: what a lawyer keeps on file
 
@@ -420,6 +453,7 @@ Both readers are LoRA adapters on `Qwen/Qwen3.5-4B` (1,927-row reader: r 32, alp
 | `envelope.py` | The deadline envelope: every last day the Act allows on the same facts, and the condition each one turns on |
 | `oracle.py` | A second, independent count of the same Act, written to be differed against the Reckoner |
 | `test_oracle.py` | The differential test: 5 properties pinning what the two counts do and do not disagree about |
+| `eval/exhaustive_diff.py` | The exhaustive sweep: 31,744 enumerated case files, both counts, and what the benchmark never contains |
 | `test_envelope.py` | 6 legal properties of the envelope, on the 299 accounts and all 3,000 gold case files |
 | `eval/envelope_eval.py` | The envelope measured on 12 systems and the real judgments (`results/envelope.md`) |
 | `note.py` | The limitation note |
@@ -460,6 +494,7 @@ python tools/verify_numbers.py               # rescore the saved answers; every 
 python test_envelope.py                      # 6 legal properties of the deadline envelope
 python test_oracle.py                        # 5 differential properties against the second implementation
 python eval/oracle_diff.py                   # the audit itself: results/oracle_diff.md
+python eval/exhaustive_diff.py               # 31,744 enumerated case files and the coverage map (5 min)
 python eval/envelope_eval.py                 # the envelope on 12 systems and the real judgments
 python gen_cases.py 100 --seed 7 --out /tmp/cases.jsonl
 python -c "import json,sys; sys.path[:0]=['.','eval']; from score import *; \
