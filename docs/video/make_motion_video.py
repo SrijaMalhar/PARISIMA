@@ -51,7 +51,7 @@ def s_title(cx, t):
     p = prog(t, 1.6, 1.2)
     cx.set_source_rgba(*rgb(OX)); cx.rectangle(80, 590, 560 * p, 10); cx.fill()
     rise(cx, t, 2.2, 80, 700, "PARISIMA  ·  limitation deadlines for Indian civil cases", 34, False, STONE)
-    rise(cx, t, 2.6, 80, 750, "7 Indian languages, 10 in training  ·  Limitation Act, 1963", 34, False, STONE)
+    rise(cx, t, 2.6, 80, 750, "7 Indian languages  ·  Limitation Act, 1963", 34, False, STONE)
 
 def s_problem(cx, t):
     bg(cx, MIST); kicker(cx, t, "The problem")
@@ -62,7 +62,7 @@ def s_problem(cx, t):
     rise(cx, t, 3.3, 80, 660, "must dismiss the case.", 46, True)
     rise(cx, t, 3.8, 80, 740, "Section 3, Limitation Act. Even if no one objects.", 32, False, SLATE)
 
-STEPS = [("Client's account", "7 Indian languages today, 10 in training"), ("4B reader", "trained with Adaption AutoScientist"),
+STEPS = [("Client's account", "English, Hindi, Marathi, Tamil, Telugu, Kannada, Bengali"), ("4B reader", "trained with Adaption AutoScientist"),
          ("Grounding guard", "every date checked against the account"), ("Reckoner", "counts the days the way the Act does"),
          ("Limitation note", "last day, every step, what to do next")]
 def s_pipeline(cx, t):
@@ -103,9 +103,9 @@ def s_danger(cx, t):
 
 def s_proof(cx, t):
     bg(cx, MIST); kicker(cx, t, "Checked against real courts")
-    items = [(11, "11 / 11", "real Supreme Court and Delhi High Court verdicts matched"),
-             (None, "33 → 3", "deadlines past the legal limit, guard on"),
-             (None, "0", "wrong deadlines shown offline"),
+    items = [(26, "26 / 26", "real Supreme Court and Delhi court verdicts matched by the engine"),
+             (None, "33 → 3", "deadlines past the legal limit from hosted readers, guard on"),
+             (None, "245/245", "deadlines given offline by the 4-bit reader were right"),
              (None, "0 / 299", "correct case files wrongly flagged")]
     for i, (_, big, small) in enumerate(items):
         st = 0.3 + i * 0.8
@@ -114,33 +114,45 @@ def s_proof(cx, t):
         y = 270 + i * 175
         rrect(cx, 80, y - 85, 920 * p, 140, 20, WHITE)
         if i == 0:
-            n = round(11 * ease_io((t - st) / 1.0))
-            big = f"{n} / 11"
+            n = round(26 * ease_io((t - st) / 1.0))
+            big = f"{n} / 26"
         text(cx, 115, y + 5, big, 64, True, OX, p)
         lines = lines_of(cx, small, 28, 520)
         for k, ln in enumerate(lines[:2]):
             text(cx, 440, y - 22 + k * 36, ln, 28, False, SLATE, p)
 
-BOARD = [("PARISIMA 4B, offline CPU", 95.9), ("DeepSeek V4 Flash + engine", 59.2), ("DeepSeek V4 Flash", 44.9),
-         ("Nemotron SEA-LION 120B", 40.8), ("Qwen3.5-397B", 38.8), ("GLM-5.3-flash", 32.7), ("Gemma-4-31B", 30.6)]
+def s_train(cx, t):
+    bg(cx, INK); kicker(cx, t, "What training changed", BRASS)
+    rise(cx, t, 0.3, 80, 230, "Exact last day, 299 held-out cases", 36, True, WHITE)
+    for i, (label, v, col) in enumerate([("Qwen3.5-4B, untrained", 0.0, STONE), ("PARISIMA 4B, trained", 99.7, BRASS)]):
+        p = ease_io((t - 0.8 - i * 0.9) / 1.6)
+        y = 330 + i * 190
+        text(cx, 80, y, label, 32, i == 1, WHITE if i else STONE, clamp((t - 0.6 - i * 0.9) / 0.4))
+        rrect(cx, 80, y + 24, max(6, 760 * v / 100 * p), 70, 12, col)
+        if p > 0.05 or i == 0: text(cx, 80 + max(6, 760 * v / 100 * p) + 20, y + 76, f"{v * p:.1f}%", 48, True, WHITE, max(p, clamp((t - 0.8) / 0.4)))
+    rise(cx, t, 3.6, 80, 790, "298 cases fixed, 0 broken  ·  McNemar p = 3.9e-90", 30, False, STONE)
+    rise(cx, t, 4.2, 80, 850, "On 23 accounts from real judgments: 0 of 23 \u2192 8 of 23 verdicts", 30, False, STONE)
+
+BOARD = [("PARISIMA 4B", 99.7), ("PARISIMA 4B, offline CPU", 95.7), ("DeepSeek V4 Flash + engine", 58.2),
+         ("Qwen3.5-397B", 49.8), ("Nemotron SEA-LION 120B", 44.1), ("Gemma-4-31B", 39.1), ("GLM-5.3-flash", 38.1)]
 def s_board(cx, t):
     bg(cx, MIST); kicker(cx, t, "A laptop model beats the giants")
-    rise(cx, t, 0.3, 80, 220, "Exact last day, same 49 cases, 7 languages", 34, True)
+    rise(cx, t, 0.3, 80, 220, "Exact last day, all 299 held-out cases, 7 languages", 34, True)
     for i, (name, v) in enumerate(BOARD):
         p = ease_io((t - 0.8 - i * 0.18) / 1.2)
         y = 290 + i * 86
-        text(cx, 80, y + 36, name, 26 if i else 28, i == 0, OX if i == 0 else SLATE, clamp((t - 0.6 - i * 0.18) / 0.4))
+        text(cx, 80, y + 36, name, 26 if i > 1 else 28, i < 2, OX if i < 2 else SLATE, clamp((t - 0.6 - i * 0.18) / 0.4))
         wbar = 380 * v / 100 * p
-        rrect(cx, 470, y + 8, wbar, 42, 8, OX if i == 0 else (0x9A, 0x92, 0x8A))
-        if p > 0.05: text(cx, 470 + wbar + 14, y + 39, f"{v * p:.1f}%", 28, True, OX if i == 0 else INK, p)
+        rrect(cx, 470, y + 8, wbar, 42, 8, OX if i < 2 else (0x9A, 0x92, 0x8A))
+        if p > 0.05: text(cx, 470 + wbar + 14, y + 39, f"{v * p:.1f}%", 28, True, OX if i < 2 else INK, p)
 
 def s_adaption(cx, t):
     bg(cx, MIST); kicker(cx, t, "Built on Adaption")
-    rows = [("Invent", "new accounts in all 22 official languages of India, every row screened"),
-            ("Expand", "22,631 verified accounts translated, 3 new languages"),
-            ("Adaptive Data + Blueprint", "PARISIMA's safety rules applied to the training data"),
+    rows = [("Forge + Blueprint", "the Limitation Act itself read into training data, under PARISIMA's rules"),
+            ("Invent + Expand", "sets in all 22 scheduled languages and 22,631 translated rows, every label audited"),
             ("Visualize", "found rewrites changed the legal article in 34% of rows"),
-            ("AutoScientist", "models from 2B to 120B trained on the same verified data")]
+            ("AutoScientist", "21 runs, a 2B to 120B size study, and the released 4B reader"),
+            ("The finding", "the AI judge preferred a model 44 points worse; the engine caught it")]
     for i, (a, b) in enumerate(rows):
         st = 0.2 + i * 0.6
         p = prog(t, st, 0.6)
@@ -184,12 +196,13 @@ def s_end(cx, t):
 SCENES = [
     (5.0, s_title, [(0.0, "In India, a civil case filed even one day late is dismissed.")]),
     (8.5, s_problem, [(0.0, "Nearly 5 crore cases are pending, and every one must first clear the Limitation Act."), (4.6, "Getting the last day right is the first job in every new matter.")]),
-    (15.0, s_pipeline, [(0.0, "A client describes the dispute in any of 7 Indian languages, with 10 in the next version."), (3.2, "A 4 billion parameter model, trained with Adaption, reads it into a case file."), (7.0, "A guard checks every date against the client's own words."),
+    (15.0, s_pipeline, [(0.0, "A client describes the dispute in any of 7 Indian languages."), (3.2, "A 4 billion parameter model, trained with Adaption, reads it into a case file."), (7.0, "A guard checks every date against the client's own words."),
                         (10.2, "Then a rule engine counts the days the way the Act does,"), (12.8, "and writes the note a lawyer keeps on file.")]),
     (8.0, s_danger, [(0.0, "When AI models do the date arithmetic themselves, they make 201 dangerous errors."), (4.6, "When they only read, and the engine counts: 33.")]),
-    (5.0, s_proof, [(0.0, "The engine matches 26 of 26 real Supreme Court and High Court verdicts.")]),
-    (10.0, s_board, [(0.0, "And running offline on an ordinary laptop processor, PARISIMA got the exact last day in 96% of test cases."), (6.4, "The best large hosted model got 59.")]),
-    (8.0, s_adaption, [(0.0, "Built end to end on Adaption: Invent, Expand, Visualize and AutoScientist,"), (4.2, "with training data in all 22 official languages of India.")]),
+    (6.0, s_proof, [(0.0, "The engine matches 26 of 26 real Supreme Court and Delhi court verdicts."), (3.2, "And a guard stops wrong deadlines before a lawyer sees them.")]),
+    (8.0, s_train, [(0.0, "Training is what makes it work: the untrained 4B model gets 0 of 299 last days right."), (4.0, "After training on 1,927 engine-verified rows: 298 of 299.")]),
+    (10.0, s_board, [(0.0, "On all 299 held-out cases the 4B reader gets the exact last day in 99.7%, and 95.7% offline on a laptop CPU."), (6.4, "The best of nine large hosted models got 58.2%.")]),
+    (8.0, s_adaption, [(0.0, "Built end to end on Adaption: Forge, Invent, Expand, Visualize and AutoScientist,"), (4.2, "and every model chosen on the exact last day, not on a judge's preference.")]),
     (5.0, s_offline, [(0.0, "A client's account never leaves the lawyer's machine.")]),
     (4.5, s_end, [(0.0, "PARISIMA. Open weights on Hugging Face and Kaggle.")]),
 ]
@@ -232,6 +245,7 @@ if __name__ == "__main__":
                                "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
         n = int(TOTAL * FPS)
         for i in range(n):
-            ff.stdin.write(bytes(frame_at(i / FPS).get_data()))
+            surf = frame_at(i / FPS); surf.flush()
+            ff.stdin.write(bytes(surf.get_data())); surf.finish()
         ff.stdin.close(); ff.wait()
         print("frames", n, "seconds", TOTAL, "exit", ff.returncode)

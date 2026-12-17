@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use PARISIMA, PARISIMA-Bench or the Reckoner, please cite it as below."
+title: "PARISIMA: limitation deadlines for Indian civil cases from the client's own words"
+type: software
+authors:
+  - name: "Srija Malhar"
+repository-code: "https://github.com/SrijaMalhar/PARISIMA"
+url: "https://srijamalhar.github.io/PARISIMA/"
+license: Apache-2.0
+date-released: "2026-12-17"
+keywords:
+  - legal-ai
+  - limitation-act
+  - india
+  - information-extraction
+  - adaption
+  - qwen
