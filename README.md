@@ -65,6 +65,28 @@ PARISIMA (परिसीमा, the Act's Hindi title) answers it from the clie
 
 > The chart is the 4-bit offline build, on all 299 cases. The same reader at full precision gets 99.7% (298 of 299, exact McNemar against the untrained base p = 3.9e-90), run in the public [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark). All 299 accounts are synthetic, written by the same pipeline as the training data; the out-of-distribution check is the [real judgments](#twenty-six-real-judgments).
 
+## The demo, page by page
+
+**[srijamalhar.github.io/PARISIMA](https://srijamalhar.github.io/PARISIMA/)** runs the real Reckoner in the browser:
+no account, no key, no model to download, and nothing sent anywhere. Six pages, every one of them built on the measured
+answers in this repository. A [mirror on Hugging Face Spaces](https://huggingface.co/spaces/Srija9632/parisima) serves
+the same page.
+
+<table>
+<tr>
+<td width="50%"><a href="https://srijamalhar.github.io/PARISIMA/#calc"><img src="assets/demo/calc.png" alt="The calculator: Article 19, loan made 25.10.2018, filed 09.10.2023, the verdict stamped IN TIME with 2 days to spare, a timeline showing the excluded COVID-19 period, and the three steps the engine took" /></a><br /><sub><b>1. Calculator.</b> Pick the kind of case, enter the dates, and the engine counts as you type. The timeline shows the Supreme Court's excluded COVID-19 period, and every step is written out in words. Loaded here: <i>Anupam Gupta v. Hershit Kumar Gupta</i> (Delhi High Court, 2026), one of the 26 judgments the engine agrees with.</sub></td>
+<td width="50%"><a href="https://srijamalhar.github.io/PARISIMA/#replay"><img src="assets/demo/replay.png" alt="Watch the model read: a Hindi client account with four dates highlighted, the case file PARISIMA 4B wrote next to the correct one, the grounding guard's checks all passing, and the last day 18.02.2026" /></a><br /><sub><b>2. Watch the model read.</b> The reader's real saved answer on a Hindi account, replayed in four steps: the client's words with each date it used, the case file it wrote against the correct one, the grounding guard's four checks, then the Reckoner's count. The untrained base and the best hosted model are scored on the same 40 accounts at the top.</sub></td>
+</tr>
+<tr>
+<td width="50%"><a href="https://srijamalhar.github.io/PARISIMA/#explorer"><img src="assets/demo/explorer.png" alt="Every test case: a grid of 299 accounts by 21 systems grouped by language, the two PARISIMA rows nearly solid green and the hosted models mostly pink, with per-language accuracy below" /></a><br /><sub><b>3. Every test case.</b> All 299 accounts against all 21 systems as one grid, grouped by language. A filled square is an exact last day. Hover a square to read the account; click it to open that account in the replay.</sub></td>
+<td width="50%"><a href="https://srijamalhar.github.io/PARISIMA/#results"><img src="assets/demo/results.png" alt="Results: dangerous errors fall from 201 to 33, a drop of 84 percent, with a bar for each of the nine hosted models computing the date itself against only reading it" /></a><br /><sub><b>4. Results.</b> The result the whole design rests on: the same nine hosted models on the same 299 cases make <b>201</b> dangerous errors when they compute the deadline and <b>33</b> when they only read and the engine counts. Dangerous errors, the guard and the leaderboard are all on this page.</sub></td>
+</tr>
+<tr>
+<td width="50%"><a href="https://srijamalhar.github.io/PARISIMA/#real-j"><img src="assets/demo/real-j.png" alt="Real judgments: twenty-six real judgments, twenty-six matching verdicts, listed with court, year, what the court held, whether the engine agrees and the last day" /></a><br /><sub><b>5. Real judgments.</b> Twelve Supreme Court judgments, thirteen from the Delhi High Court and one trial court decision, each entered with the dates the judgment states. Every row links to the judgment itself, so the engine can be checked against the source.</sub></td>
+<td width="50%" align="center"><a href="https://srijamalhar.github.io/PARISIMA/"><img width="270" src="assets/demo/phone.png" alt="The demo on a phone: the same calculator and verdict stamp laid out in one column" /></a><br /><sub><b>On a phone.</b> The same six pages in one column, which is where a lawyer checking a date between hearings actually is. Page 6, <b>Adaptive Data</b>, is the ablation: what the AI judge preferred and what the Reckoner found.</sub></td>
+</tr>
+</table>
+
 ## For judges: the five criteria, and where to check each
 
 No account, key or install is needed for the demo, the engine or the tests.
