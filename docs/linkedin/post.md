@@ -18,7 +18,7 @@ The numbers, on 299 held-out accounts:
 
 Two things I learned that I did not expect.
 
-1. The AI judge was confidently wrong. AutoScientist's own judge preferred the model trained on rewritten data, 89.1% against 68.6%. On the real measure, the exact last day, that model scored 50.2% against 94.3%. Adaption Visualize showed why: the rewrites had changed the legal article in 34% of rows. I released the model the judge liked less.
+1. The AI judge was confidently wrong. AutoScientist's own judge preferred the model trained on rewritten data, 89.1% against 68.5%. On the real measure, the exact last day, that model scored 50.2% against 94.3%. Adaption Visualize showed why: the rewrites had changed the legal article in 34% of rows. I released the model the judge liked less.
 
 2. One date is not the answer. The Act gives time only when a condition is met: an acknowledgment restarts the clock if it was written and signed, time in the wrong court is excluded if the case was filed in good faith. A client's account cannot settle any of that. So I made PARISIMA compute every last day the Act allows on the same facts. On the held-out set, 68 of 261 deadlines rest on a condition the other side can contest, and in 19 the outcome itself changes: in time on one reading, barred on another. A lawyer now gets the earliest date that cannot be argued away, and the condition the case turns on.
 

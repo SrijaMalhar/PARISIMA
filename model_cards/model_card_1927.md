@@ -128,7 +128,7 @@ The Delhi High Court also held the suit barred: the part payment restarted the c
 
 **Why Adaption's report below says 1,555 rows.** AutoScientist sets aside part of the uploaded rows for its own validation and judge test (182 rows) and trains on the rest: 1,555 of the 1,927.
 
-**Adaptive Data, measured.** The training set also carries Adaption's Adaptive Data rewrites (`enhanced_completion`). An AI judge preferred a model trained on the rewrites (89.1% win rate against 68.6% for the verified answers), but the Reckoner shows the rewrites changed the legal outcome in 690 of the 1,927 rows (35.8%), and that model scored 50.2% exact last day against 94.3%. So this model was trained on the verified answers. [Chart and row-level audit](https://github.com/SrijaMalhar/PARISIMA#adaptive-data-what-the-judge-missed-and-the-engine-caught).
+**Adaptive Data, measured.** The training set also carries Adaption's Adaptive Data rewrites (`enhanced_completion`). An AI judge preferred a model trained on the rewrites (89.1% win rate against 68.5% for the verified answers), but the Reckoner shows the rewrites changed the legal outcome in 690 of the 1,927 rows (35.8%), and that model scored 50.2% exact last day against 94.3%. So this model was trained on the verified answers. [Chart and row-level audit](https://github.com/SrijaMalhar/PARISIMA#adaptive-data-what-the-judge-missed-and-the-engine-caught).
 
 ## Training
 

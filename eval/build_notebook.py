@@ -269,9 +269,9 @@ for name in raw:
         results[name][f"mcnemar_vs_{other}"] = {"only_this_right": x, "only_other_right": y, "p": pv}
 
 # The ablation question: does Adaption's LLM-judged win rate agree with exact correctness?
-# AutoScientist's judge (Gemini 3.1 Pro) gave the verified 1,390 model 68.6% and the model trained on the
+# AutoScientist's judge (Gemini 3.1 Pro) gave the verified 1,390 model 68.5% and the model trained on the
 # Adaptive Data rewrites 89.1%, although the rewrites changed or erased the legal article in 473 of 1,390 rows (34%).
-JUDGE_WIN_RATE = {"PARISIMA 4B, verified 1,390": 68.6}
+JUDGE_WIN_RATE = {"PARISIMA 4B, verified 1,390": 68.5}
 for name in raw:
     if name.startswith("Ablation"):
         JUDGE_WIN_RATE[name] = 89.1

@@ -16,7 +16,7 @@ but on Adaptive Data's "enhanced" completions instead of the engine-verified one
 
 | | Verified completions (main model) | Adaptive Data rewrites (this model) |
 |---|---|---|
-| AutoScientist judged win rate vs base Qwen3.5-4B | 68.6% (59 wins, 13 losses, 52 ties of 124) | 89.1% (98 wins, 1 loss, 25 ties of 124) |
+| AutoScientist judged win rate vs base Qwen3.5-4B | 68.5% (59 wins, 13 losses, 52 ties of 124) | 89.1% (98 wins, 1 loss, 25 ties of 124) |
 | Exact last day on PARISIMA-Bench (299 cases) | 94.3% (282 of 299, 95% interval 91.1 to 96.4) | 50.2% (150 of 299, 95% interval 44.5 to 55.8) |
 | Cases only one model got right (exact McNemar) | 132 | 0 (p = 3.7e-40) |
 | Adaption quality grade of the training data | A (9.0) | B (8.7) |

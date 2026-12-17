@@ -116,6 +116,17 @@ claim("Sweep: shapes bench 299 reaches", ex["coverage"]["shapes_in_bench_299"], 
 claim("Sweep: shapes no gold file reaches", ex["coverage"]["shapes_the_gold_never_reaches"], 262, "**262 of 448 shapes appear in no gold")
 claim("Sweep: shapes with five cases or fewer", len(ex["coverage"]["thin_shapes_in_the_gold"]), 75, "75 more are represented by five cases or fewer")
 
+# 6d. AutoScientist's judged win rates, recomputed from the wins, losses and ties the app reports
+# (win rate = (wins + ties/2) / rows, the definition in docs/model_size_study.md)
+for name, (w, l, ties, want, in_readme) in {
+    "1,390-row reader, first release": (59, 13, 52, 68.5, "**68.5%**"),
+    "1,927-row reader, released": (83, 25, 74, 65.9, "**65.9%**"),
+    "Ablation on Adaptive Data rewrites": (98, 1, 25, 89.1, "89.1%"),
+    "1,927 rows on the rewrites, not released": (144, 2, 36, 89.0, "89.0%"),
+}.items():
+    n = w + l + ties
+    claim(f"AutoScientist judged win rate, {name}", round((w + ties / 2) / n * 100, 1), want, in_readme)
+
 # 7. Hosted baseline and guard: the repository's own checkers, run as they are in CI
 for cmd, want in ((["python", "eval/hosted_ci.py"], 0), (["python", "eval/guard_eval.py"], 0)):
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
