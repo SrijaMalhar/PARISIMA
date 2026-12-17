@@ -1,5 +1,5 @@
 """Runs every cell of the head-to-head notebook on CPU with a stand-in model, to catch runtime errors before Kaggle."""
-import json, sys, os, hashlib, re
+import json, sys, os, hashlib
 sys.path.insert(0, os.getcwd())
 import matplotlib; matplotlib.use("Agg")
 import torch, transformers, peft

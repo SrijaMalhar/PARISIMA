@@ -1,4 +1,3 @@
-from datetime import date
 from reckoner import reckon
 
 def run(case, **kw):

@@ -105,6 +105,8 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:7
 .bars{display:grid;gap:4px}.bar{height:16px;border-radius:4px;display:flex;align-items:center}
 .bar span{font-size:13px;font-weight:700;padding-left:6px;white-space:nowrap}
 .b1{background:#ff6b5e;color:#1a0503}.b2{background:#f2f2f2;color:#111}
+.bar.out span{position:relative;left:100%;color:var(--bandink)}
+@media (max-width:560px){.pair{grid-template-columns:minmax(0,1fr);gap:2px}.pair>.bars{margin-bottom:10px}}
 .key{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .figs{display:flex;gap:clamp(18px,5vw,64px);flex-wrap:wrap;margin:10px 0 4px}.fig b{display:block;font-family:Newsreader,Georgia,serif;font-size:clamp(40px,7vw,72px);line-height:1}
 </style>
@@ -125,6 +127,7 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:7
 
 <style>
 .lb{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px 14px;align-items:center;margin-top:18px}
+@media (max-width:560px){.lb{grid-template-columns:minmax(0,1fr);gap:2px}.lb>.bar{margin-bottom:10px}}
 .lb .bar{background:var(--ink);height:22px}.lb .bar span{color:var(--bg)}.lb .bar.top{background:var(--red)}
 </style>
 <section class="band"><div class="wrap">
@@ -477,9 +480,11 @@ const tlObs = new ResizeObserver(() => run()); tlObs.observe($("tl"));
 let boot = 9;
 try { const s = JSON.parse(localStorage.getItem("PARISIMA-demo") || "null"); if (s && PRE[+s.p]) { $("preset").value = s.p; preset = PRE[+s.p]; state = s.state; edited = s.edited; paint(); boot = -1; } } catch (e) {}
 if (boot >= 0) { $("preset").value = boot; load(boot); }
-$("danger").innerHTML = D.danger.map((m) => { const mx = 96; return `<div>${esc(m.name)}</div><div class="bars"><div class="bar b1" style="width:${Math.max(m.direct / mx * 100, 1)}%"><span>${m.direct}</span></div><div class="bar b2" style="width:${Math.max(m.reader / mx * 100, 1)}%"><span>${m.reader}</span></div></div>`; }).join("");
+// A bar too short to hold its number shows the number just past its end instead of clipping it.
+const dbar = (cls, n, mx) => { const w = Math.max(n / mx * 100, 1); return `<div class="bar ${cls}${w < 8 ? " out" : ""}" style="width:${w}%"><span>${n}</span></div>`; };
+$("danger").innerHTML = D.danger.map((m) => { const mx = Math.max(...D.danger.map((d) => d.direct)); return `<div>${esc(m.name)}</div><div class="bars">${dbar("b1", m.direct, mx)}${dbar("b2", m.reader, mx)}</div>`; }).join("");
 $("lb").innerHTML = D.board.map((m, i) => `<div>${esc(m.name)} <span class="mute" style="font-size:13px">${esc(m.mode)}</span></div><div class="bar ${i ? "" : "top"}" style="width:${m.v}%;min-width:3.4em"><span>${m.v}%</span></div>`).join("");
-$("real").innerHTML = D.real.map((c) => `<tr><td><a href="${esc(c.source)}">${esc(c.name)}</a></td><td>${esc(c.court.replace(" (3 judges)", ""))}, ${esc(c.decided.slice(0, 4))}</td><td>${c.court_verdict === "in_time" ? "In time" : "Too late"}</td><td${c.reckoner.verdict === c.court_verdict ? ' class="ok"' : ""}>${c.reckoner.verdict === c.court_verdict ? "Same ✓" : "Differs"}</td><td>${esc(PE.dmy(PE.toD(c.reckoner.last_day)))}${c.court_last_day ? (c.court_last_day === c.reckoner.last_day ? " <span class=ok>(court: same)</span>" : " (court: " + esc(PE.dmy(PE.toD(c.court_last_day))) + ")") : ""}</td></tr>`).join("");
+$("real").innerHTML = D.real.map((c) => `<tr><td><a href="${esc(c.source)}">${esc(c.name)}</a></td><td>${esc(c.court.replace(" (3 judges)", "").replace("High Court of Delhi", "Delhi High Court"))}, ${esc(c.decided.slice(0, 4))}</td><td>${c.court_verdict === "in_time" ? "In time" : "Too late"}</td><td${c.reckoner.verdict === c.court_verdict ? ' class="ok"' : ""}>${c.reckoner.verdict === c.court_verdict ? "Same ✓" : "Differs"}</td><td>${esc(PE.dmy(PE.toD(c.reckoner.last_day)))}${c.court_last_day ? (c.court_last_day === c.reckoner.last_day ? " <span class=ok>(court: same)</span>" : " (court: " + esc(PE.dmy(PE.toD(c.court_last_day))) + ")") : ""}</td></tr>`).join("");
 $("chg").innerHTML = D.changes.map((c) => `<div>Art. ${esc(c.from)} → ${esc(c.to)}</div><div class="bar" style="background:var(--red);width:${c.n / 53 * 100}%;height:20px"><span style="color:#fff">${c.n} rows</span></div>`).join("");
 }
 </script>

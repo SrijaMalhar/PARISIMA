@@ -13,7 +13,6 @@ Every answer goes through the same Reckoner, scorer, dangerous-error analysis an
 else in the repo. Writes results/stack_eval.json.
 """
 import json
-import math
 import os
 import sys
 
