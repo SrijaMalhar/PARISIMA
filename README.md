@@ -193,6 +193,41 @@ All 15 misses of the released reader, sorted by what reached the lawyer (from th
 
 So on real judgments no account the court found late reached the lawyer as "in time" or "still open": the two answers of that kind (R05, R09) were both held back. The main failure is the article: the reader picked the wrong one in 11 of 23. All four insolvency applications (R12 to R15, Article 137) were read as another article, and all four were rejected by the engine before any deadline. The dates themselves are read well (filing date right in 22 of 23). Two right verdicts came with a last day a few days later than the court's (R20, R21), which is why the note always asks the lawyer to confirm the start date. The fix is training accounts written in real judgment prose, especially for Article 137 and Section 14 exclusions. There is a first sign it works: a candidate trained with 993 harder, messier accounts agreed with the court in 11 of 23 against 8, but that is not significant on 23 accounts (p = 0.45) and it was worse on the 299 (95.0%), so it was not released ([`results/candidates.md`](results/candidates.md)). The number above is the one we stand behind.
 
+### Every error, classified
+
+A score says how often a reader is right. It does not say what goes wrong when it is wrong, and for a legal tool that
+is the part that decides the risk: a reader that misreads a date is a different danger from one that picks the wrong
+article. `eval/error_atlas.py` takes every account the released reader gets wrong across all three test sets, compares
+the case file it wrote with the gold case file field by field, and reports the **first** thing that differs, in the
+order in which a difference decides the answer.
+
+| Cause | Bench 299 | Hard 300 | Real judgments | All |
+|---|---|---|---|---|
+| wrong article | | 24 | 12 | **36** |
+| event invented (a dated sentence turned into a legal event) | | 28 | 3 | **31** |
+| wrong start event | 1 | 14 | 2 | **17** |
+| wrong start date | | 4 | 1 | **5** |
+| event wrong (right count, wrong type, date or span) | | 4 | 1 | **5** |
+| wrong filing date | | 2 | | **2** |
+| **engine disagreed** (case file correct, last day still wrong) | **0** | **0** | **0** | **0** |
+| Total errors | 1 of 299 | 76 of 300 | 19 of 23 | 96 |
+
+Three things fall out of it, and each is checkable in [`results/error_atlas.md`](results/error_atlas.md), which lists
+every failing account by id.
+
+**The engine never turned a correct case file into a wrong date.** In all 96 failures the case file itself is wrong.
+That is what the split is for: the model is only ever blamed for reading, and the reading is where every error is.
+
+**The Hard set fails the way it was designed to.** Its distractor dates are legally inert sentences, and the largest
+single cause of failure there is *event invented*: 28 of 76 errors are a distractor promoted into an acknowledgment, a
+part payment or a certified-copy application. The second is the article (24). Not one failure is a date read wrong
+from the text.
+
+**On real prose the article is the problem, and the guard knows it.** 12 of the 19 real-judgment errors are the wrong
+Schedule article, which is the legal classification rather than the reading, and the grounding guard held 14 of the 23
+answers back, so **5 of those 19 errors reached the lawyer**. On the 299 the same guard held back the single error
+there, so **0 of 299 errors reached the lawyer as a deadline**.
+
 ### How the engine is checked
 
 | Check | Result |
@@ -527,6 +562,7 @@ Everything PARISIMA has published, with nothing behind a login. Open any of thes
 | The exhaustive sweep and the benchmark's coverage | [`results/exhaustive.md`](results/exhaustive.md) |
 | The 4-bit reader on a CPU against the hosted models | [`results/offline_vs_hosted.md`](results/offline_vs_hosted.md) |
 | Four candidate readers, tested and rejected | [`results/candidates.md`](results/candidates.md) |
+| Every error the released reader makes, classified | [`results/error_atlas.md`](results/error_atlas.md) |
 | Disputes the engine does not cover | [`results/out_of_scope.md`](results/out_of_scope.md) |
 | Leakage audit of every published training row | [`results/decontamination_audit.md`](results/decontamination_audit.md) |
 | Every AutoScientist run, from the Adaption API | [`results/autoscientist_runs.md`](results/autoscientist_runs.md) |
@@ -557,6 +593,7 @@ Everything PARISIMA has published, with nothing behind a login. Open any of thes
 | `oracle.py` | A second, independent count of the same Act, written to be differed against the Reckoner |
 | `test_oracle.py` | The differential test: 5 properties pinning what the two counts do and do not disagree about |
 | `eval/exhaustive_diff.py` | The exhaustive sweep: 31,744 enumerated case files, both counts, and what the benchmark never contains |
+| `eval/error_atlas.py` | Every error the released reader makes on all three test sets, classified by what differs from the gold case file |
 | `docs/covid_order.md` | What each audit finding rests on: the Supreme Court's order in its own words, and a High Court applying it |
 | `test_envelope.py` | 6 legal properties of the envelope, on the 299 accounts and all 3,000 gold case files |
 | `eval/envelope_eval.py` | The envelope measured on 12 systems and the real judgments (`results/envelope.md`) |

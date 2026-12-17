@@ -127,6 +127,25 @@ for name, (w, l, ties, want, in_readme) in {
     n = w + l + ties
     claim(f"AutoScientist judged win rate, {name}", round((w + ties / 2) / n * 100, 1), want, in_readme)
 
+# 6e. The error atlas: every failure classified, recomputed from the same saved answers
+import subprocess as _sp
+_sp.run([sys.executable, "eval/error_atlas.py"], cwd=ROOT, capture_output=True, text=True)
+atlas = json.loads((ROOT / "results/error_atlas.json").read_text(encoding="utf-8"))
+by_set = {s["set"].split(",")[0] + ("|hard" if "Hard" in s["set"] else ""): s for s in atlas["sets"]}
+by_set = {s["set"]: s for s in atlas["sets"]}
+bench299 = next(s for s in atlas["sets"] if s["n"] == 299)
+real23 = next(s for s in atlas["sets"] if s["n"] == 23)
+claim("Atlas: errors on the 299", bench299["errors_total"], 1, "| Total errors | 1 of 299")
+claim("Atlas: errors that reached the lawyer on the 299",
+      bench299["guard"]["errors_that_reached_the_lawyer"], 0, "**0 of 299 errors reached the lawyer")
+claim("Atlas: errors on the 23 real accounts", real23["errors_total"], 19, "19 of 23")
+claim("Atlas: of those, reached the lawyer",
+      real23["guard"]["errors_that_reached_the_lawyer"], 5, "**5 of those 19 errors reached the lawyer**")
+claim("Atlas: wrong article across all three sets", atlas["by_cause_all_sets"]["wrong article"], 36)
+claim("Atlas: distractors promoted into legal events", atlas["by_cause_all_sets"]["event invented"], 31)
+claim("Atlas: case file correct but last day wrong", atlas["by_cause_all_sets"].get("engine disagreed", 0), 0,
+      "In all 96 failures the case file itself is wrong")
+
 # 7. Hosted baseline and guard: the repository's own checkers, run as they are in CI
 for cmd, want in ((["python", "eval/hosted_ci.py"], 0), (["python", "eval/guard_eval.py"], 0)):
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
