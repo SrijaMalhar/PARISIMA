@@ -19,7 +19,7 @@ The model reads. The law counts. No deadline without the facts.
 ![Built with Adaption](https://img.shields.io/badge/built%20with-Adaption-6B4FBB)
 ![Languages](https://img.shields.io/badge/accounts%20in-EN%20%C2%B7%20HI%20%C2%B7%20MR%20%C2%B7%20TA%20%C2%B7%20TE%20%C2%B7%20KN%20%C2%B7%20BN-555)
 
-**[Open the live demo](https://srijamalhar.github.io/PARISIMA/)** &nbsp;·&nbsp; [Mirror](https://huggingface.co/spaces/Srija9632/parisima) &nbsp;·&nbsp; [Model](https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract) &nbsp;·&nbsp; [Offline GGUF](https://huggingface.co/Srija9632/parisima-reader-4b-GGUF) &nbsp;·&nbsp; [PARISIMA-Bench](https://huggingface.co/datasets/Srija9632/parisima-bench) &nbsp;·&nbsp; [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) &nbsp;·&nbsp; [Video (78 s)](assets/parisima_video.mp4) &nbsp;·&nbsp; [For judges](#for-judges-the-five-criteria-and-where-to-check-each) &nbsp;·&nbsp; [All the links](#every-link-in-one-place)
+**[Open the live demo](https://srijamalhar.github.io/PARISIMA/)** &nbsp;·&nbsp; [Mirror](https://huggingface.co/spaces/Srija9632/parisima) &nbsp;·&nbsp; [Model](https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract) &nbsp;·&nbsp; [Offline GGUF](https://huggingface.co/Srija9632/parisima-reader-4b-GGUF) &nbsp;·&nbsp; [PARISIMA-Bench](https://huggingface.co/datasets/Srija9632/parisima-bench) &nbsp;·&nbsp; [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) &nbsp;·&nbsp; [Video (78 s)](assets/parisima_video.mp4) &nbsp;·&nbsp; [For judges](#for-judges-the-five-criteria-and-where-to-check-each) &nbsp;·&nbsp; [Open the project](#open-the-project)
 
 </div>
 
@@ -49,12 +49,12 @@ PARISIMA (परिसीमा, the Act's Hindi title) answers it from the clie
 | | |
 |---|---|
 | **Accuracy, all 299 test cases** (synthetic, held out) | Base Qwen3.5-4B: **0.0%** exact last day. PARISIMA 4B: **99.7%** (1,927 verified rows) and **94.3%** (1,390 verified rows). The trained model fixed 298 cases and broke 0 (exact McNemar p = 3.9e-90). Best of 9 large hosted models on the same 299: 58.2% (95% CI 52.5 to 63.6). All 38 "ask" cases answered by asking, in every language. |
-| **Harder accounts** (300-case Hard set) | With 2 to 4 legally inert distractor dates, month-only mentions and missing start dates, the same reader gets **74.7%** exact (224 of 300; 73.0% as a 4-bit build on a CPU). With the guard: 205 deadlines given, 194 right. [Details](benchmark/README.md). |
-| **Real judgments** (out of distribution) | On 23 accounts written from real court cases and never trained on, the same model agrees with the court's verdict in **8 of 23** (the untrained base: 0 of 23) and gives the exact last day in 4 of 23. It still reads the dates (filing date right in 22 of 23); what fails on real prose is choosing the article. The guard held 14 of 23 back for a lawyer. [Details](#twenty-six-real-judgments). |
+| **Harder accounts** (Hard set, 300 cases) | Distractor dates, month-only mentions, missing start dates: **74.7%** exact (73.0% as a 4-bit CPU build). Guard: 205 given, 194 right. [Details](benchmark/README.md). |
+| **Real judgments** (out of distribution) | 23 accounts from real courts, never trained on: verdict agrees in **8 of 23** (base: 0 of 23), exact last day 4 of 23. Filing date right in 22; what fails is the article. Guard held 14 of 23 back. [Details](#twenty-six-real-judgments). |
 | **Accuracy, offline** | The same reader, 4-bit on a 4-thread CPU with no GPU, got the exact last day in 286 of all 299 accounts (95.7%, against 99.7% at full precision). With the guard it gave 245 deadlines and all 245 were right. |
 | **Safety** | **0 dangerous errors** on all 299 (a deadline later than the law allows). With the guard: 258 of 258 deadlines correct, 2 held for a lawyer, 0 wrong deadlines reach the lawyer. (A second run of the same weights, scored in `results/candidates/`, gives 259 of 259; the difference is one case between two runs, not two scorers.) |
-| **Why the split matters** | Same 9 hosted models, 299 cases: **201 dangerous errors** when they computed the date, **33** when they only read and the engine counted (**−84%**). |
-| **The engine** | Agrees with **26 of 26** real court verdicts and **7 of 9** exact last days (the other two differ by 1 and 2 days, from the courts' own day-counting); 12 of 12 legal properties hold on 4,000 random case files; Python and JavaScript engines agree on 3,011 of 3,011. A second, independently written count of the Act agrees with it on 5,027 of 5,098 gold case files, and the 71 it does not are one named interaction between two exclusions. |
+| **Why the split matters** | Same 9 hosted models, 299 cases: **201 → 33** dangerous errors (**−84%**) when they only read and the engine counts. |
+| **The engine** | Agrees with **26 of 26** real verdicts and **7 of 9** exact last days (other two differ by 1 and 2 days); 12 of 12 legal properties on 4,000 random files; Python and JavaScript agree on 3,011 of 3,011. A second, independent count of the Act agrees on **5,027 of 5,098** (98.61%); all 71 disagreements named. |
 | **The guard** | On 2,691 hosted-model answers: wrong deadlines **36 → 5**, dangerous ones **33 → 3**, correct files flagged **0 of 299**. |
 | **Privacy** | One 2.74 GB file. The client's privileged account never leaves the lawyer's laptop. |
 | **Scale** | Engine, guard and note together: **0.4 ms a case**, about 6 hours on one core for every pending case in India. |
@@ -74,19 +74,19 @@ the same page.
 
 <table>
 <tr>
-<td width="50%"><a href="https://srijamalhar.github.io/PARISIMA/#calc"><img src="assets/demo/calc.png" alt="The calculator: Article 19, loan made 25.10.2018, filed 09.10.2023, the verdict stamped IN TIME with 2 days to spare, a timeline showing the excluded COVID-19 period, and the three steps the engine took" /></a><br /><sub><b>1. Calculator.</b> Pick the kind of case, enter the dates, and the engine counts as you type. The timeline shows the Supreme Court's excluded COVID-19 period, and every step is written out in words. Loaded here: <i>Anupam Gupta v. Hershit Kumar Gupta</i> (Delhi High Court, 2026), one of the 26 judgments the engine agrees with.</sub></td>
-<td width="50%"><a href="https://srijamalhar.github.io/PARISIMA/#replay"><img src="assets/demo/replay.png" alt="Watch the model read: a Hindi client account with four dates highlighted, the case file PARISIMA 4B wrote next to the correct one, the grounding guard's checks all passing, and the last day 18.02.2026" /></a><br /><sub><b>2. Watch the model read.</b> The reader's real saved answer on a Hindi account, replayed in four steps: the client's words with each date it used, the case file it wrote against the correct one, the grounding guard's four checks, then the Reckoner's count. The untrained base and the best hosted model are scored on the same 40 accounts at the top.</sub></td>
+<td width="50%"><a href="https://srijamalhar.github.io/PARISIMA/#calc"><img src="assets/demo/calc.png" alt="The calculator: Article 19, loan made 25.10.2018, filed 09.10.2023, the verdict stamped IN TIME with 2 days to spare, a timeline showing the excluded COVID-19 period, and the three steps the engine took" /></a><br /><sub><b>1. Calculator.</b> Pick the kind of case, enter the dates, and the engine counts as you type.</sub></td>
+<td width="50%"><a href="https://srijamalhar.github.io/PARISIMA/#replay"><img src="assets/demo/replay.png" alt="Watch the model read: a Hindi client account with four dates highlighted, the case file PARISIMA 4B wrote next to the correct one, the grounding guard's checks all passing, and the last day 18.02.2026" /></a><br /><sub><b>2. Watch the model read.</b> The reader's real saved answer on a Hindi account, replayed in four steps: the client's words with each date it used, the case file it wrote against the correct one, the grounding guard's four checks, then the Reckoner's count.</sub></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://srijamalhar.github.io/PARISIMA/#own"><img src="assets/demo/own.png" alt="Check your own: a client's account and a JSON case file side by side, with buttons to invent a date, send the appeal to the other court, or wait three years before filing" /></a><br /><sub><b>3. Check your own.</b> Paste any account and any case file, or start from a test account and break it. The grounding guard and the Reckoner run on exactly what you typed, as you type: invent a date and G1 stops it, send a District Court appeal to Article 116(a) and G4 stops it, and the page shows the deadline that would have gone out without the guard. The browser guard agrees with guard.py on all 2,505 saved case files, checked in CI.</sub></td>
-<td width="50%"><a href="https://srijamalhar.github.io/PARISIMA/#explorer"><img src="assets/demo/explorer.png" alt="Every test case: a grid of 299 accounts by 21 systems grouped by language, the two PARISIMA rows nearly solid green and the hosted models mostly pink, with per-language accuracy below" /></a><br /><sub><b>4. Every test case.</b> All 299 accounts against all 21 systems as one grid, grouped by language. A filled square is an exact last day. Hover a square to read the account; click it to open that account in the replay.</sub></td>
+<td width="50%"><a href="https://srijamalhar.github.io/PARISIMA/#own"><img src="assets/demo/own.png" alt="Check your own: a client's account and a JSON case file side by side, with buttons to invent a date, send the appeal to the other court, or wait three years before filing" /></a><br /><sub><b>3. Check your own.</b> Paste any account and any case file, or start from a test account and break it.</sub></td>
+<td width="50%"><a href="https://srijamalhar.github.io/PARISIMA/#explorer"><img src="assets/demo/explorer.png" alt="Every test case: a grid of 299 accounts by 21 systems grouped by language, the two PARISIMA rows nearly solid green and the hosted models mostly pink, with per-language accuracy below" /></a><br /><sub><b>4. Every test case.</b> All 299 accounts against all 21 systems as one grid, grouped by language.</sub></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://srijamalhar.github.io/PARISIMA/#results"><img src="assets/demo/results.png" alt="Results: dangerous errors fall from 201 to 33, a drop of 84 percent, with a bar for each of the nine hosted models computing the date itself against only reading it" /></a><br /><sub><b>5. Results.</b> The result the whole design rests on: the same nine hosted models on the same 299 cases make <b>201</b> dangerous errors when they compute the deadline and <b>33</b> when they only read and the engine counts. Dangerous errors, the guard and the leaderboard are all on this page.</sub></td>
-<td width="50%"><a href="https://srijamalhar.github.io/PARISIMA/#real-j"><img src="assets/demo/real-j.png" alt="Real judgments: twenty-six real judgments, twenty-six matching verdicts, listed with court, year, what the court held, whether the engine agrees and the last day" /></a><br /><sub><b>6. Real judgments.</b> Twelve Supreme Court judgments, thirteen from the Delhi High Court and one trial court decision, each entered with the dates the judgment states. Every row links to the judgment itself, so the engine can be checked against the source.</sub></td>
+<td width="50%"><a href="https://srijamalhar.github.io/PARISIMA/#results"><img src="assets/demo/results.png" alt="Results: dangerous errors fall from 201 to 33, a drop of 84 percent, with a bar for each of the nine hosted models computing the date itself against only reading it" /></a><br /><sub><b>5. Results.</b> The result the whole design rests on: the same nine hosted models on the same 299 cases make <b>201</b> dangerous errors when they compute the deadline and <b>33</b> when they only read and the engine counts.</sub></td>
+<td width="50%"><a href="https://srijamalhar.github.io/PARISIMA/#real-j"><img src="assets/demo/real-j.png" alt="Real judgments: twenty-six real judgments, twenty-six matching verdicts, listed with court, year, what the court held, whether the engine agrees and the last day" /></a><br /><sub><b>6. Real judgments.</b> Twelve Supreme Court judgments, thirteen from the Delhi High Court and one trial court decision, each entered with the dates the judgment states.</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center"><a href="https://srijamalhar.github.io/PARISIMA/"><img width="270" src="assets/demo/phone.png" alt="The demo on a phone: the same calculator and verdict stamp laid out in one column" /></a><br /><sub><b>On a phone.</b> The same seven pages in one column, which is where a lawyer checking a date between hearings actually is. Page 7, <b>Adaptive Data</b>, is the ablation: what the AI judge preferred and what the Reckoner found.</sub></td>
+<td width="50%" align="center"><a href="https://srijamalhar.github.io/PARISIMA/"><img width="270" src="assets/demo/phone.png" alt="The demo on a phone: the same calculator and verdict stamp laid out in one column" /></a><br /><sub><b>On a phone.</b> The same seven pages in one column, which is where a lawyer checking a date between hearings actually is.</sub></td>
 <td width="50%"></td>
 </tr>
 </table>
@@ -103,15 +103,15 @@ No account, key or install is needed for the demo, the engine or the tests.
 | **Use of Adaptive Data, AutoScientist and Visualize** | Every Adaption tool used for a reason, and measured: an AI judge preferred the Adaptive Data model (89.1% vs 68.5%), and the Reckoner showed why that was the wrong call (rewrites changed the legal outcome in 35.8% of rows; 50.2% vs 94.3% exact); AutoScientist trained 21 runs, all listed, including a 2B to 120B size study; Forge reads the Act itself into training data. | [Adaptive Data](#adaptive-data-what-the-judge-missed-and-the-engine-caught), [Adaption, used for real](#adaption-used-for-real), [`docs/model_size_study.md`](docs/model_size_study.md) |
 | **Open release and reproducibility** | Weights on Hugging Face and Kaggle, a 4-bit GGUF, both training sets, PARISIMA-Bench with every hosted-model answer, model cards, CI on every push, and one command per number. Two independent implementations of the statute are differed against each other on every push. | [Released openly](#released-openly), [Reproduce](#reproduce), [CI](https://github.com/SrijaMalhar/PARISIMA/actions), [`results/oracle_diff.md`](results/oracle_diff.md) |
 
-## How it works
+## Architecture
 
 <div align="center">
 <img src="assets/pipeline.png" alt="The PARISIMA pipeline: the client's account goes to the 4B reader, the only model, which writes a case file; the grounding guard checks it against the account with no model; the Reckoner counts the days with no model; the lawyer gets the last day, the verdict and a note. If a check fails, no deadline is given and the lawyer is asked to confirm the named fact." width="100%" />
 </div>
 
-Language models are good at reading messy text and bad at date arithmetic. So the model only extracts facts, and the Reckoner, a plain Python rule engine for 16 Schedule articles and sections 3, 4, 6/8, 12, 14, 18 and 19 (plus the Supreme Court's COVID-19 order), does every calculation. If a needed date is missing, it answers `ask` and names the fact instead of guessing. The same hosted model, DeepSeek V4 Flash, got the exact last day right **58.2%** of the time as a reader feeding the Reckoner, against **47.5%** when it computed the deadline itself.
+A 4B model only extracts facts; a plain-Python engine, the **Reckoner**, does every calculation; a **grounding guard** refuses any deadline whose dates are not in the client's own words. Same hosted model DeepSeek V4 Flash: **58.2%** exact last day as a reader feeding the engine, **47.5%** when it computed the date itself.
 
-**Why this is hard.** The Schedule has 137 articles with periods from 10 days to 30 years, and the starting point changes with the facts. Signed acknowledgments and part payments restart the clock (ss. 18, 19), time in the wrong court is excluded (s. 14), time to get a certified copy is excluded for appeals (s. 12), and 15.03.2020 to 28.02.2022 is excluded by the Supreme Court. One wrong digit is a dismissed case.
+**Why this is hard.** 137 articles, periods from 10 days to 30 years; acknowledgments and part payments restart the clock (ss. 18, 19); time in the wrong court is excluded (s. 14); certified-copy time for appeals (s. 12); and 15.03.2020 to 28.02.2022 excluded by the Supreme Court. One wrong digit is a dismissed case.
 
 ## Data: structure first, story second
 
@@ -127,7 +127,7 @@ Every training and test case is built backwards from a correct answer:
 
 **Leakage check, every row.** All 3,317 published training rows were compared with the 299 test accounts: 0 identical accounts, no training account with more than 20% of its word 8-grams in the test set (the highest is 15.8%), and the only identical case files are four dateless "ask" skeletons that repeat inside the gold set itself ([`results/decontamination_audit.md`](results/decontamination_audit.md)).
 
-**Experiments beyond the 7 languages.** The verified rows were also translated by Adaption Expand into Hindi, Bengali, Tamil, Marathi, Telugu, Gujarati, Punjabi and Urdu (22,631 new rows), and Adaption Invent wrote sets in all 22 languages of the Eighth Schedule. Neither went into a released reader: readers trained on translations lost to the base model in AutoScientist's judging (17% to 33%, [`results/autoscientist_runs.md`](results/autoscientist_runs.md)), and invented labels failed the row checker (below). A translation changes the words, not the facts, so each row keeps its verified case file; the guard reads all the new scripts, and in the translated benchmark 100 of 100 sampled rows kept every date ([`results/bench10_translation_check.md`](results/bench10_translation_check.md)).
+**Beyond the 7 languages.** Verified rows were also translated by Adaption Expand (22,631 rows in 8 more languages) and Invent wrote sets in all 22 Schedule languages. Neither went into a released reader: translated readers lost to the base model (17% to 33%, [`results/autoscientist_runs.md`](results/autoscientist_runs.md)) and invented labels failed the row checker.
 
 ## Results
 
@@ -153,9 +153,9 @@ Label mix: 88 in_time, 61 late, 61 open, 51 expired, 38 ask. Always guessing the
 
 ### Letting the engine count makes errors safer
 
-`eval/analyze.py` looks past accuracy at the errors that hurt a client. A **dangerous error** gives more time than the law does: a later last day, or "in time" when the case is already late. Same nine models, same 299 cases:
+Same 9 hosted models, same 299 cases: **201** dangerous errors when they compute the deadline themselves, **33** when they only read and the Reckoner counts. A dangerous error is a later last day than the law gives, or "in time" when the case is late.
 
-| | Model computes the deadline | Model reads, engine counts |
+| Model computes the deadline | Model reads, engine counts |
 |---|---|---|
 | Dangerous errors, all 9 models | 201 | **33** (−84%) |
 
@@ -248,172 +248,35 @@ Almost every dangerous error was the same mistake: an appeal to a district court
 
 ## The deadline envelope: every last day the Act allows, not one
 
-A case file can record that an acknowledgment was signed. It cannot record that the acknowledgment meets **s.18**,
-which asks for writing, a signature of the party liable, and a date before time ran out. The Act is full of benefits
-like that, and each one is a legal test the client's account does not settle:
+A benchmark of last days scores one date per case. **The Act allows more than one.** ss. 18, 19, 14, 12(2), 6 and Article 116 each give time only if a legal test is met that a client's account cannot settle, so the same facts admit a range of last days. `envelope.py` writes out every one of them and names the condition it turns on; the `grounding guard` throws out any reading whose dates are not in the client's words.
 
-| Benefit | What the Act also requires |
-|---|---|
-| s.18 acknowledgment restarts time | in writing, signed by the party liable, before the period ran out |
-| s.19 part payment restarts time | the payment recorded in the payer's own writing |
-| s.14 time in the wrong court is excluded | due diligence and good faith, in a court unable to entertain the case |
-| s.12(2) certified-copy time is excluded | the copy needed for the appeal and duly applied for |
-| s.6 disability extends time | the disability existing when the period would have started |
-| Art. 116 appeal: 90 days | the appeal lying to a High Court, not to any other court (30 days) |
+**How much of a deadline is conditional.** On the 261 held-out cases with a decided answer, **68** rest on at least one contestable benefit; in **19** of them the outcome itself changes between admissible readings (median gap 237 days, max 4,353).
 
-`envelope.py` withdraws each of those benefits, one at a time and in every combination, keeps the readings that still
-pass the grounding guard against the client's own words, and runs the Reckoner on each. The lawyer gets the earliest
-last day any admissible reading allows, the latest, and the condition that separates them. No model is involved, and
-the Reckoner is not changed: this reads it.
+**The error accuracy cannot see: *silent risk*.** A deadline in the future that another admissible reading says is already barred. The released reader leaves **18 silent risks** in the 259 deadlines its guard allows, each named with the condition it turns on (`results/envelope.json`). *Why 259 here and 258 elsewhere: two runs of the same weights, one case apart.*
 
-```
-Work to 2022-05-30. That is the earliest last day any reading of these facts allows
-(2 readings, 53 days between the earliest and the latest).
-The readings do not agree on the outcome (in_time, late), so the case turns on the
-points below, not on the arithmetic.
-  If this does not hold: 2021-10-08: not relied on, s.12(2) excludes copy time only
-  where the copy was needed and duly applied for
-At best, if every point above holds, the last day is 2022-07-22.
-```
+**Not hypothetical.** In **7 of the 26 real judgments** in `data/real_cases_v1.json` the parties litigated whether one of these conditions was met, and the courts **allowed** the benefit in 3 (R08, R18, R22) and **refused** it in 4 (R07, R09, R20, R26). *Ashok Kumar* v. *Kartar Singh*: envelope on the court's own facts runs 24.02.2014 to 02.12.2016 with the readings split between "in time" and "late", which is exactly the question the court decided. The seven judgments and the condition each turned on are in [`results/envelope.md`](results/envelope.md).
 
-**Real courts decide these conditions both ways.** This is not a hypothesis about what a client might contest. In
-**7 of the 26 real judgments** in `data/real_cases_v1.json` the parties litigated whether one of these very conditions
-was met, and the courts **allowed** the benefit in 3 and **refused** it in 4. *Ashok Kumar v. Kartar Singh* (Delhi High
-Court, 2017) is the case in miniature: it turned on whether a dishonoured cheque is an acknowledgment under s.18, and
-on the court's own facts the envelope runs 24.02.2014 to 02.12.2016 with the readings disagreeing, **late** on one and
-**in time** on the other. The court answered that question in the client's favour. A tool that prints 02.12.2016 and
-nothing else has already bet on the contested issue without saying so; the envelope puts the bet on the page.
-*Micrographics India* went the other way, and there the conservative reading is the court's. The seven judgments, the
-condition each turned on and what each court held are in [`results/envelope.md`](results/envelope.md).
+**Against real judgments.** On the 10 real-judgment accounts the reader decides, the gold last day lies inside the envelope in 6, the court's verdict is among the admissible readings in 7, and the earliest admissible reading gives the gold last day in 5 of 10 against the reader's own 4: it recovers *Micrographics India* and *Anil Duggal*, loses *Harcharan Singh* by 25 days. Ten cases is a direction, not a result.
 
-**How much of an Indian limitation deadline is conditional.** On the 261 held-out cases with a decided answer, built
-from case files that are right by construction, **68** rest on at least one benefit the other side can contest, and in
-**19** of them the outcome itself changes: in time under one admissible reading, late under another. The median gap
-between the earliest and the latest admissible last day is **237 days**, and the largest is 4,353.
+**Checked.** `python test_envelope.py` holds 6 legal properties on the 299 accounts and all 3,000 gold case files (2,938 + 762 + 1,945 checks). Full measurement: [`results/envelope.md`](results/envelope.md).
 
-**The error accuracy cannot see.** A *silent risk* is a case where PARISIMA gives a date in the future, so the lawyer
-is told there is still time, while another reading of the same facts says the claim is already barred. The answer is
-not wrong: the reading is contestable, and nothing in a last day shows it. On the 299, of the 259 deadlines the guard
-lets through, the released reader leaves **18 silent risks**, and the envelope names each one and the condition it
-turns on (`results/envelope.json`). *Why 259 here and 258 in the table above:* the envelope is measured on the
-reader's saved answers in `results/candidates/answers_parisima-1927_bench299.json`, where the guard lets 259
-deadlines through and all 259 are right; the leaderboard's guard row comes from the separate head-to-head run on a
-Kaggle T4, where it let 258 through and all 258 were right. Same weights, two runs, one case apart. Both runs are in
-the repository, so either number can be recomputed. Across the released reader, the 4-bit build and 9 hosted models, this is a class
-of risk none of the other numbers in this README counts.
-
-**Against real judgments.** On the 10 real-judgment accounts the reader decides, the gold last day lies inside the
-envelope in 6, and the court's verdict is among the admissible readings in 7. The earliest admissible reading gives
-the gold last day in 5 of 10 against the reader's own 4: it recovers **Micrographics India** (the reader treated a
-1999 letter as a signed acknowledgment) and **Anil Duggal** (a 2003 payment as recorded in the payer's writing), and
-loses Harcharan Singh, where the same withdrawal moves a correct date 25 days early. Ten cases make that a direction,
-not a result.
-
-**Checked.** `python test_envelope.py` holds 6 legal properties over the 299 accounts and all 3,000 gold case files
-(2,938 + 762 + 1,945 checks): the point answer is always in the envelope, so a conservative deadline can never promise
-more time than PARISIMA's own answer; every reading passes the guard, so no date, event or court the client never
-mentioned enters it; withdrawing a benefit never lengthens a period; and where the account names a High Court the
-30-day reading of Article 116 is not admissible at all. Full measurement: [`results/envelope.md`](results/envelope.md),
-one command: `python eval/envelope_eval.py`.
 
 ## Two counts of the same Act: auditing the gold itself
 
-Every number above is measured against gold case files whose last day comes from `reckoner.py`. A reader that agrees
-with the Reckoner 99.7% of the time is only as right as the Reckoner: if the engine were wrong in a corner of the Act,
-the gold would be wrong in the same corner and no accuracy figure would move. **Nothing in a benchmark tests its own
-gold.** The usual answers are a human annotator, who is one person's reading, or agreement between two models, which
-is agreement about text and not about law.
+Every number in this README is measured against gold case files whose last day comes from `reckoner.py`. A reader that agrees with the Reckoner 99.7% of the time is only as right as the Reckoner. So PARISIMA ships a **second, independent implementation of the Limitation Act**, `oracle.py`, written to spend countable days instead of shifting dates, and differs the two engines on all 5,098 gold case files.
 
-So PARISIMA ships a second implementation of the statute. [`oracle.py`](oracle.py) counts the same Act by a different
-route: where the Reckoner computes a date and patches it with arithmetic, the Oracle walks the calendar one day at a
-time from the day after time started and stops when the prescribed number of **countable** days has been spent,
-treating every excluded stretch (s.12(2), s.14, the Supreme Court's COVID-19 order) as days that simply do not count.
-A period is not a date plus three years; it is a run of countable days, and an exclusion removes days from the run
-rather than moving a date. The two share the Act's text and PARISIMA's six published assumptions A1-A6, which are a
-lawyer's reading of ambiguous points and not implementation detail. They share no function, no control flow and no
-date arithmetic.
+They agree on **5,027 of 5,098 (98.61%)**, and every one of the 71 disagreements is the same named interaction between two exclusions: 57 where a day both cover is excluded twice, 12 where the SC order's 90-day floor is never re-applied, 2 where the floor is applied before the exclusion. 57 give **more** time than the Act allows (so a client told they had time when they did not), 14 give less. Each is tied to the words of the SC order of 10.01.2022 and *Dr. Reddys Laboratories* v. *Controller General of Patents* (Del HC, 21.03.2022, para 12), worked out in [`docs/covid_order.md`](docs/covid_order.md).
 
-**It found something.** On all **5,098** gold case files PARISIMA ships, the two counts agree on status, last day and
-verdict in **5,027 (98.61%)** and differ in **71**: 41 of the 3,000, 24 of the Hard set, and 3 each of the 299 and the
-date-shifted 299. Every one of the 71 is the same thing, an excluded stretch meeting another exclusion, and the
-Reckoner adds exclusions to a date in a fixed order, so a day that two of them cover is excluded twice:
+**No published number moves, because accuracy is engine-invariant.** The reader is scored on the facts it extracts and not on arithmetic it never does, so re-scored under the second implementation the released reader is still **298/299 with 0 dangerous**, the 4-bit build still 286/299 with 7 dangerous, and the untrained base still 116/299 with 14 dangerous. A system that outputs a date cannot claim this.
 
-| What goes wrong | Cases | What the client is told |
-|---|---|---|
-| Excluded stretches overlap each other or the Supreme Court's window, so days are excluded twice | 57 | more time than the Act allows, up to 53 days of it |
-| The exclusion pushes expiry inside that window, and the order's 90-day floor is never re-applied | 12 | a live claim reported as barred |
-| The 90-day floor is taken first and the excluded days are added on top of it | 2 | more time than the order allows |
-
-In `pj00012` a district-court appeal has a certified copy applied for on 08.10.2021 and ready on 30.11.2021 — 54 days
-that all fall inside 15.03.2020 to 28.02.2022, which the Supreme Court had already excluded. The Reckoner takes the
-order's floor, 29.05.2022, and adds the 54 days on top: 22.07.2022. Counted as days, those days were not counting
-anyway, and the last day is 30.05.2022. In `pj00074` the error runs the other way: 443 days in a court without
-jurisdiction push expiry to 06.05.2020, inside the window, and the Reckoner never looks again, so a suit the order
-keeps alive until 30.05.2022 is reported barred.
-
-**No published number moves.** `judge()` runs the engine on the reader's *own case file* and compares the result with
-the gold label, so an engine wrong in the same way on both sides cancels. Re-scoring every saved answer with the
-Oracle in place of the Reckoner, on both sides, gives the same figures to the case: the released reader 298 of 299 and
-0 dangerous either way, the 4-bit build 286 of 299, the untrained base 116 of 299. **PARISIMA's measured accuracy does
-not depend on which of two independent implementations of the Act is used to measure it**, because the reader is
-scored on the facts it extracts and not on arithmetic it never does. A system that outputs a date cannot say that.
-
-**And the envelope had already covered it.** In **all 57** cases where the Reckoner gives more time than the Act
-allows, the earliest last day [the deadline envelope](#the-deadline-envelope-every-last-day-the-act-allows-not-one)
-admits is on or before the correct one: exactly the same day in 46, earlier in 11. That is not luck. Every one of
-these errors rests on an excluded stretch under s.12(2) or s.14, and the envelope's conservative reading is precisely
-the one that withdraws that exclusion, because a client's account cannot establish that the copy was duly applied for
-or the earlier court approached in good faith. A lawyer working to the envelope would not have been misled by this bug
-for a single day. It was built as a hedge against facts the Act makes conditional, and it turns out to be a hedge
-against the engine as well.
-
-What does change is the legal correctness of 71 of the 5,098 last days. They are left as they are: the datasets on
-Hugging Face and Kaggle, the notebooks and the [frozen hashes](results/bench_manifest.md) are what this submission was
-measured on, and quietly moving 71 labels hours before a frozen deadline would make this repository disagree with
-every copy of it. Instead every affected id is listed with both last days and both verdicts in
-`results/oracle_diff.json`, the fix is written up in [`docs/decisions.md`](docs/decisions.md), and
-[`test_oracle.py`](test_oracle.py) pins the set in CI: 5 properties, including that the two engines agree on every one
-of the **4,095** gold case files that contain no excluded stretch, so a disagreement cannot appear elsewhere in the
-gold unnoticed. Full audit: [`results/oracle_diff.md`](results/oracle_diff.md), one command:
-`python eval/oracle_diff.py`. None of the five findings rests on this repository's own reading of the law:
-[`docs/covid_order.md`](docs/covid_order.md) sets each one against the operative directions of the Supreme Court's
-order of 10.01.2022 in its own words, and against the Delhi High Court applying them in *Dr. Reddys Laboratories*
-(21.03.2022). It also records the one place PARISIMA is a day short — the floor is 89 days from 01.03.2022 where the
-court counted 90 — and why s.4 carries every such case to 30.05.2022 anyway, which is the court's own date, so the
-error never reaches a client.
+**The envelope had already covered the bug.** In all 57 cases where the engine gives more time than the Act allows, the envelope's earliest admissible reading is on or before the correct last day (exactly equal in 46, earlier in 11). A lawyer working to the envelope would not have been misled for a single day. Full numbers in [`results/oracle_diff.md`](results/oracle_diff.md).
 
 ### Every case file in a bounded space, and what the benchmark never contains
 
-Gold is a sample. It says nothing about the configurations it happens not to contain, and the interaction above
-appears in only 1.4% of it. So [`eval/exhaustive_diff.py`](eval/exhaustive_diff.py) stops sampling and enumerates
-**every case file in a bounded domain**: all 16 articles, 16 start dates chosen to sit on the statutory boundaries
-(a period wholly before the Supreme Court's window, one expiring on its first day, one expiring deep inside it, one
-starting inside it, one anchored on the window's own last day, one wholly after, three 29 Februaries), and every
-arrangement of up to two events from the 7 the schema allows, at three offsets and three durations. **31,744 case
-files**, each counted by both implementations.
+`eval/exhaustive_diff.py` enumerates **31,744 case files** (16 articles × 16 boundary start dates × every arrangement of ≤2 events at 3 offsets/3 spans) and runs both engines on each. **Zero invariant breaks in 190,464 property checks.** The two counts disagree on 3,823 (12.0%) and every disagreement is attributed to one of five named causes.
 
-- **The invariants hold everywhere.** A last day is never a Sunday (s.4), filing on the last day is in time, filing
-  the day after is late: **0 breaks in 190,464 checks**, under both counts.
-- **The two counts differ in 3,823 (12.0%)**, against 1.4% of the gold. The gold's rate was a property of how the
-  gold was sampled, not of the engine. Aim at the statutory edges and the same interaction is everywhere.
-- **Two more causes the gold does not contain at all**, and every one of the 3,823 is attributed to a named cause,
-  with no unexplained remainder. A decree dated 28.02.2022, the final day of the excluded window, has its thirty days
-  running from 01.03.2022 anyway, so limitation never expires inside the window and the order's 90-day floor has
-  nothing to bite on; the Reckoner applies it because the start date falls inside the window, and hands the appellant
-  60 days no court would give him (124 case files). And s.14 excludes only time that was running, so a proceeding
-  that ended before the period began cannot lengthen it; the Reckoner checks only that the stretch started before the
-  last day, and adds it in full (687). No benchmark that does not deliberately anchor a case on 28.02.2022, or place
-  a prior proceeding before the event that starts time, can find either, and PARISIMA's does neither.
-- **Coverage, which a benchmark cannot ask of itself.** Call the *shape* of a case its article, where the period sits
-  relative to the window, and which of the three conditional benefits are in play. The domain reaches **448** shapes;
-  all 5,098 gold case files reach **186**; PARISIMA-Bench 299 reaches **90**. **262 of 448 shapes appear in no gold
-  file PARISIMA publishes**, and 75 more are represented by five cases or fewer. The gaps are not random: they are
-  the combinations, and almost anything anchored inside the window. 99.7% on the 299 says nothing about them, and
-  [`results/exhaustive.json`](results/exhaustive.json) lists every missing shape so the next version of the benchmark
-  can be built from them.
+**Coverage map.** The bounded space has **448 legal shapes** (article × restart-condition × court-position). The gold set reaches **186**, PARISIMA-Bench 299 reaches **90**, **262 shapes appear in no gold file** and 75 more have five cases or fewer. The gaps are listed shape by shape in [`results/exhaustive.md`](results/exhaustive.md). This turns coverage from a claim into a map: what a 99.7% number covers, and what it does not.
 
-Full sweep: [`results/exhaustive.md`](results/exhaustive.md), one command: `python eval/exhaustive_diff.py` (about
-five minutes, no model and no network).
 
 ## Limitation note: what a lawyer keeps on file
 
@@ -475,48 +338,57 @@ Every feature with the Adaption id to look it up: [`docs/adaption_evidence.md`](
 
 ## Released openly
 
-| What | Hugging Face | Kaggle |
+Weights, datasets and notebooks on both platforms. All links in **[Open the project](#open-the-project)**.
+
+Both readers are LoRA adapters on `Qwen/Qwen3.5-4B` (1,927-row: r 32, alpha 64; 1,390-row: r 64, alpha 128; AutoScientist chose each recipe), released under Apache-2.0 like the base model. Use the 1,927-row reader: it is better on every measure (99.7% vs 94.3% exact, 0 wrong deadlines after the guard). The GGUF is built from it; the 1,390 build stays at tag `v1-reader-1390`. Every Kaggle model page carries the weights themselves, loaded as notebook inputs. Model cards: [`model_cards/`](model_cards/).
+
+
+## Open the project
+
+Everything PARISIMA has published, with nothing behind a login. Each row has an **Open** button that goes straight to the page.
+
+### Live
+
+| Site | What it is | |
 |---|---|---|
-| Reader, 1,390 verified rows (first release) | [Srija9632/adaption_indian_civil_case_extraction](https://huggingface.co/Srija9632/adaption_indian_civil_case_extraction) | [model](https://www.kaggle.com/models/srijamalhar/adaption_indi-36806449-5877-4204-b51b-3f47031b568e) |
-| **Reader, 1,927 verified rows (recommended, 99.7%)** | [Srija9632/adaption_indian_civil_dispute_extract](https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract) | [model](https://www.kaggle.com/models/srijamalhar/adaption_indi-6edc8fe5-4afb-4da4-b7f3-2f0db8abbb3a) |
-| Offline GGUF of the 1,927-row reader (4-bit, 2.74 GB) | [Srija9632/parisima-reader-4b-GGUF](https://huggingface.co/Srija9632/parisima-reader-4b-GGUF) | [model, GGUF variation](https://www.kaggle.com/models/srijamalhar/adaption_indi-6edc8fe5-4afb-4da4-b7f3-2f0db8abbb3a) · [CPU notebook that runs it](https://www.kaggle.com/code/srijamalhar/parisima-offline-4-bit-reader-on-a-cpu) |
-| Ablation: reader trained on Adaptive Data rewrites | | [model](https://www.kaggle.com/models/srijamalhar/adaption_indi-cf04d4a9-0707-4777-aad7-78e9505d5047) |
-| PARISIMA-Bench (299 cases, date-shifted split, 300-case Hard set, 26 judgments with 23 client accounts, every hosted answer) | [Srija9632/parisima-bench](https://huggingface.co/datasets/Srija9632/parisima-bench) | [dataset](https://www.kaggle.com/datasets/srijamalhar/parisima-bench-indian-limitation-deadlines) |
-| Training data, 1,390 and 1,927 rows | [1,390](https://huggingface.co/datasets/Srija9632/adaption-indian-civil-case-extraction) · [1,927](https://huggingface.co/datasets/Srija9632/adaption-indian-civil-dispute-extraction) | [1,390](https://www.kaggle.com/datasets/srijamalhar/adaption-indian-civil-case-extraction) · [1,927](https://www.kaggle.com/datasets/srijamalhar/adaption-indian-civil-dispute-extraction) |
-| Notebooks | | [head-to-head on 299 cases](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) · [real judgments from the Kaggle Models weights](https://www.kaggle.com/code/srijamalhar/parisima-real-judgments-kaggle-models-weights) · [4-bit reader on a CPU](https://www.kaggle.com/code/srijamalhar/parisima-offline-4-bit-reader-on-a-cpu) |
+| Live demo | The real Reckoner and the grounding guard, in your browser. Seven pages, no account, no model to download. | [**Open ↗**](https://srijamalhar.github.io/PARISIMA/) |
+| Hugging Face Space | Mirror of the live demo. | [**Open ↗**](https://huggingface.co/spaces/Srija9632/parisima) |
+| 78-second video | The whole system in under a minute and a half. | [**Open ↗**](https://github.com/SrijaMalhar/PARISIMA/blob/main/assets/parisima_video.mp4) |
 
-Both readers are LoRA adapters on `Qwen/Qwen3.5-4B` (1,927-row reader: r 32, alpha 64; 1,390-row reader: r 64, alpha 128; AutoScientist chose each recipe), released under Apache-2.0 like the base model. Use the 1,927-row reader: it is the better one on every measure (99.7% against 94.3% exact last day on 299 cases, 0 wrong deadlines after the guard). The GGUF is built from the 1,927-row reader (the first reader's build stays at tag `v1-reader-1390`). Every Kaggle model page carries the weights themselves, under Apache-2.0, and the notebooks above load them from Kaggle Models as inputs. Model cards: [`model_cards/`](model_cards/).
+### Hugging Face
 
-## Every link, in one place
+| Site | What it is | |
+|---|---|---|
+| Reader, 1,927 rows | The released reader. 99.7% exact last day. | [**Open ↗**](https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract) |
+| Reader, 1,390 rows | The first reader. 94.3% exact last day. | [**Open ↗**](https://huggingface.co/Srija9632/adaption_indian_civil_case_extraction) |
+| Offline 4-bit GGUF | The same reader as one 2.74 GB file that runs on a laptop CPU. | [**Open ↗**](https://huggingface.co/Srija9632/parisima-reader-4b-GGUF) |
+| GGUF, v1-reader-1390 tag | The 1,390-row build kept at its own tag. | [**Open ↗**](https://huggingface.co/Srija9632/parisima-reader-4b-GGUF/tree/v1-reader-1390) |
+| PARISIMA-Bench | 299 cases, date-shifted split, 300-case Hard set, 26 judgments, every hosted answer. | [**Open ↗**](https://huggingface.co/datasets/Srija9632/parisima-bench) |
+| Training data, 1,927 rows | Every verified row the released reader was trained on. | [**Open ↗**](https://huggingface.co/datasets/Srija9632/adaption-indian-civil-dispute-extraction) |
+| Training data, 1,390 rows | The verified rows the first reader was trained on. | [**Open ↗**](https://huggingface.co/datasets/Srija9632/adaption-indian-civil-case-extraction) |
 
-Everything PARISIMA has published, with nothing behind a login. Open any of these without an account or a key.
+### Kaggle
 
-| | Link |
-|---|---|
-| **Live demo** (the Reckoner in your browser) | https://srijamalhar.github.io/PARISIMA/ |
-| **Mirror of the demo**, Hugging Face Space | https://huggingface.co/spaces/Srija9632/parisima |
-| **78-second video** | [`assets/parisima_video.mp4`](https://github.com/SrijaMalhar/PARISIMA/blob/main/assets/parisima_video.mp4) |
-| **Code**, this repository | https://github.com/SrijaMalhar/PARISIMA |
-| **CI**, every check on every push | https://github.com/SrijaMalhar/PARISIMA/actions |
-| **Reader, 1,927 rows** (recommended, 99.7%) | https://huggingface.co/Srija9632/adaption_indian_civil_dispute_extract |
-| **Reader, 1,390 rows** (first release, 94.3%) | https://huggingface.co/Srija9632/adaption_indian_civil_case_extraction |
-| **Offline 4-bit GGUF** (2.74 GB, runs on a laptop CPU) | https://huggingface.co/Srija9632/parisima-reader-4b-GGUF |
-| The GGUF of the first reader, kept at a tag | https://huggingface.co/Srija9632/parisima-reader-4b-GGUF/tree/v1-reader-1390 |
-| **PARISIMA-Bench** (299 cases, date-shifted split, 300-case Hard set, 26 judgments, every hosted answer) | https://huggingface.co/datasets/Srija9632/parisima-bench |
-| Training data, 1,927 verified rows | https://huggingface.co/datasets/Srija9632/adaption-indian-civil-dispute-extraction |
-| Training data, 1,390 verified rows | https://huggingface.co/datasets/Srija9632/adaption-indian-civil-case-extraction |
-| **Kaggle model**, 1,927-row reader and its GGUF | https://www.kaggle.com/models/srijamalhar/adaption_indi-6edc8fe5-4afb-4da4-b7f3-2f0db8abbb3a |
-| Kaggle model, 1,390-row reader | https://www.kaggle.com/models/srijamalhar/adaption_indi-36806449-5877-4204-b51b-3f47031b568e |
-| Kaggle model, the Adaptive Data ablation | https://www.kaggle.com/models/srijamalhar/adaption_indi-cf04d4a9-0707-4777-aad7-78e9505d5047 |
-| **Kaggle notebook**: head-to-head on the 299 cases | https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark |
-| Kaggle notebook: the 4-bit reader on a CPU | https://www.kaggle.com/code/srijamalhar/parisima-offline-4-bit-reader-on-a-cpu |
-| Kaggle notebook: real judgments, from the Kaggle Models weights | https://www.kaggle.com/code/srijamalhar/parisima-real-judgments-kaggle-models-weights |
-| Kaggle dataset: PARISIMA-Bench | https://www.kaggle.com/datasets/srijamalhar/parisima-bench-indian-limitation-deadlines |
-| Kaggle dataset: training data, 1,927 rows | https://www.kaggle.com/datasets/srijamalhar/adaption-indian-civil-dispute-extraction |
-| Kaggle dataset: training data, 1,390 rows | https://www.kaggle.com/datasets/srijamalhar/adaption-indian-civil-case-extraction |
+| Site | What it is | |
+|---|---|---|
+| Model, 1,927-row reader | The released reader and its GGUF, as a Kaggle Model. | [**Open ↗**](https://www.kaggle.com/models/srijamalhar/adaption_indi-6edc8fe5-4afb-4da4-b7f3-2f0db8abbb3a) |
+| Model, 1,390-row reader | The first reader as a Kaggle Model. | [**Open ↗**](https://www.kaggle.com/models/srijamalhar/adaption_indi-36806449-5877-4204-b51b-3f47031b568e) |
+| Model, Adaptive Data ablation | The ablation reader trained on Adaption's rewrites. | [**Open ↗**](https://www.kaggle.com/models/srijamalhar/adaption_indi-cf04d4a9-0707-4777-aad7-78e9505d5047) |
+| Notebook, head-to-head | The 299-case head-to-head, exact McNemar, Wilson intervals. | [**Open ↗**](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) |
+| Notebook, 4-bit on a CPU | The same reader as a 4-bit GGUF, on a CPU, 95.7% exact. | [**Open ↗**](https://www.kaggle.com/code/srijamalhar/parisima-offline-4-bit-reader-on-a-cpu) |
+| Notebook, real judgments | Loads the Kaggle Models weights and runs them on the 23 real accounts. | [**Open ↗**](https://www.kaggle.com/code/srijamalhar/parisima-real-judgments-kaggle-models-weights) |
+| Dataset, PARISIMA-Bench | Same files as the Hugging Face dataset. | [**Open ↗**](https://www.kaggle.com/datasets/srijamalhar/parisima-bench-indian-limitation-deadlines) |
+| Dataset, training 1,927 | Same rows as the Hugging Face dataset. | [**Open ↗**](https://www.kaggle.com/datasets/srijamalhar/adaption-indian-civil-dispute-extraction) |
+| Dataset, training 1,390 | Same rows as the Hugging Face dataset. | [**Open ↗**](https://www.kaggle.com/datasets/srijamalhar/adaption-indian-civil-case-extraction) |
 
-**Every measurement, as a file you can open here.** Each one is produced by a command in [Reproduce](#reproduce), and
-[`tools/verify_numbers.py`](tools/verify_numbers.py) recomputes the headline numbers from the raw answers on every push.
+### GitHub
+
+| Site | What it is | |
+|---|---|---|
+| This repository | Code, data, benchmarks, model cards, docs. | [**Open ↗**](https://github.com/SrijaMalhar/PARISIMA) |
+| CI runs | Every check on every push. | [**Open ↗**](https://github.com/SrijaMalhar/PARISIMA/actions) |
+
+### Every measurement, as a file you can open here
 
 | What it measures | File |
 |---|---|
@@ -536,13 +408,9 @@ Everything PARISIMA has published, with nothing behind a login. Open any of thes
 | Translation and data-quality checks | [`results/bench10_translation_check.md`](results/bench10_translation_check.md), [`results/data_quality_checks.md`](results/data_quality_checks.md) |
 | Every legal rule traced to its section | [`results/legal_reference_check.md`](results/legal_reference_check.md) |
 
-**The documents.** [`docs/submission.md`](docs/submission.md) (what was entered),
-[`docs/covid_order.md`](docs/covid_order.md) (the Supreme Court's COVID-19 order, applied line by line),
-[`docs/decisions.md`](docs/decisions.md) (every call made and why, dated),
-[`docs/model_size_study.md`](docs/model_size_study.md) (2B to 120B, and where the credits went),
-[`benchmark/README.md`](benchmark/README.md) (the dataset card),
-[`model_cards/`](model_cards/) (one card per released model),
-[`offline/README.md`](offline/README.md) (the GGUF build and the checks before any GPU time).
+### Documents
+
+[`docs/submission.md`](docs/submission.md) · [`docs/covid_order.md`](docs/covid_order.md) · [`docs/decisions.md`](docs/decisions.md) · [`docs/model_size_study.md`](docs/model_size_study.md) · [`benchmark/README.md`](benchmark/README.md) · [`model_cards/`](model_cards/) · [`offline/README.md`](offline/README.md)
 
 ## Repository map
 
@@ -584,10 +452,7 @@ Everything PARISIMA has published, with nothing behind a login. Open any of thes
 
 ## Reproduce
 
-Nothing to install. Every command below, and every check CI runs, works on a clean Python 3.12 with the standard
-library alone: `reckoner.py`, `guard.py`, `note.py`, `envelope.py` and `oracle.py` import nothing from outside it.
-[`requirements.txt`](requirements.txt) exists only to say what the optional extras need (a GPU run, redrawing a
-figure, the Docker Space), grouped by what each one is for.
+Nothing to install. Every command below runs on a clean Python 3.12 with the standard library alone (`reckoner.py`, `guard.py`, `note.py`, `envelope.py`, `oracle.py` import nothing from outside it). [`requirements.txt`](requirements.txt) lists only the optional extras (GPU run, redrawing a figure, the Docker Space).
 
 ```bash
 python test_reckoner.py                      # engine checks
@@ -645,6 +510,10 @@ PARISIMA covers 16 Schedule articles, not all 137. The accounts are synthetic an
 Built by **Srija Malhar** for the Adaptive Intelligence Challenge by Adaption, hosted on HackCulture. The case law comes from the published judgments of the Supreme Court of India and the Delhi High Court; the statute is the Limitation Act, 1963. Avadhi (अवधि, "a set period of time") is PARISIMA's mascot.
 
 ## Head-to-head results
+
+Every table below is also in [`results/headtohead_summary.md`](results/headtohead_summary.md), where each row links to the raw answers; collapsed here to keep this page short.
+
+<details><summary><b>Expand: every table, every system, every language</b></summary>
 
 <!-- HEADTOHEAD:START -->
 ### PARISIMA 4B on the 299-case benchmark (Kaggle T4, greedy decoding)
@@ -746,6 +615,8 @@ Scored by `eval/real_judgments_score.py`; every answer, account by account, is i
 | Ablation: Adaptive Data rewrites | 5 of 23 (9.7 to 41.9) | 2 of 23 | 9 of 23 | 20 | 2 |
 
 <!-- HEADTOHEAD:END -->
+
+</details>
 
 ## License
 

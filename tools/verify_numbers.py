@@ -67,11 +67,11 @@ claim("Real judgments stated in the README", True, True, "8 of 23")
 env = json.loads((ROOT / "results/envelope.json").read_text(encoding="utf-8"))
 g = env["gold_299"]
 rel = env["systems"]["PARISIMA 4B (released, full precision)"]
-claim("Envelope: held-out deadlines resting on a contestable benefit", g["with_a_conditional_benefit"], 68, "**68** rest on at least one benefit")
+claim("Envelope: held-out deadlines resting on a contestable benefit", g["with_a_conditional_benefit"], 68, "**68**")
 claim("Envelope: of those, the outcome changes", g["outcome_turns_on_it"], 19, "**19** of them the outcome itself changes")
-claim("Envelope: median gap in days", g["median_spread_days"], 237.0, "**237 days**")
+claim("Envelope: median gap in days", g["median_spread_days"], 237.0, "median gap 237 days")
 claim("Envelope: silent risks left by the released reader", rel["silent_risk"], 18, "**18 silent risks**")
-claim("Envelope: deadlines the guard lets through on the 299", rel["deadlines"], 259, "259 deadlines the guard")
+claim("Envelope: deadlines the guard lets through on the 299", rel["deadlines"], 259, "259 deadlines its guard allows")
 claim("Envelope: gold last day inside it, real judgments", env["real_judgments"]["gold_last_day_inside_envelope"], 6, "envelope in 6")
 cc = env["courts_on_these_conditions"]
 claim("Envelope: real judgments that litigated one of these conditions", cc["judgments"], 7, "**7 of the 26 real judgments**")
@@ -84,37 +84,37 @@ claim("Envelope: properties hold", subprocess.run(["python", "test_envelope.py"]
 
 # 6b. The differential audit: the README's figures against results/oracle_diff.json
 od = json.loads((ROOT / "results/oracle_diff.json").read_text(encoding="utf-8"))
-claim("Audit: gold case files compared", od["compared"], 5098, "**5,098** gold case files")
-claim("Audit: the two counts agree", (od["agree"], od["agreement_pct"]), (5027, 98.61), "**5,027 (98.61%)**")
-claim("Audit: disagreements", len(od["cases"]), 71, "differ in **71**")
+claim("Audit: gold case files compared", od["compared"], 5098, "5,098 gold case files")
+claim("Audit: the two counts agree", (od["agree"], od["agreement_pct"]), (5027, 98.61), "**5,027 of 5,098 (98.61%)**")
+claim("Audit: disagreements", len(od["cases"]), 71, "71 disagreements")
 claim("Audit: every cause named", sorted(od["families"]),
       ["excluded twice", "floor applied before the exclusion", "floor not re-applied"])
 claim("Audit: the released reader scores the same under either engine",
       (od["invariance"]["PARISIMA 4B (released)"]["reckoner"]["exact"],
        od["invariance"]["PARISIMA 4B (released)"]["oracle"]["exact"]), (298, 298),
-      "the released reader 298 of 299 and\n0 dangerous either way")
+      "still **298/299 with 0 dangerous**")
 claim("Audit: differential properties hold",
       subprocess.run(["python", "test_oracle.py"], cwd=ROOT, capture_output=True).returncode, 0)
 
 ec = od["envelope_covers_the_engines_error"]
 claim("Audit: cases where the engine gives more time than the Act allows", ec["engine_gives_more_time"], 57,
-      "In **all 57** cases where the Reckoner gives more time")
+      "In all 57 cases where the engine gives more time")
 claim("Audit: the envelope's earliest reading covers every one of them",
       (ec["envelope_earliest_on_or_before_the_correct_day"], ec["exactly_the_correct_day"],
-       ec["earlier_than_the_correct_day"]), (57, 46, 11), "exactly the same day in 46, earlier in 11")
+       ec["earlier_than_the_correct_day"]), (57, 46, 11), "exactly equal in 46, earlier in 11")
 
 # 6c. The exhaustive sweep: results/exhaustive.json against the README
 ex = json.loads((ROOT / "results/exhaustive.json").read_text(encoding="utf-8"))
-claim("Sweep: case files enumerated", ex["cases_enumerated"], 31744, "**31,744 case\nfiles**")
+claim("Sweep: case files enumerated", ex["cases_enumerated"], 31744, "**31,744 case files**")
 claim("Sweep: all of them decided", ex["cases_decided"], 31744)
-claim("Sweep: invariant breaks", sum(ex["invariant_breaks"].values()), 0, "**0 breaks in 190,464 checks**")
-claim("Sweep: the two counts differ", ex["disagreements_total"], 3823, "differ in 3,823 (12.0%)")
+claim("Sweep: invariant breaks", sum(ex["invariant_breaks"].values()), 0, "**Zero invariant breaks in 190,464 property checks.**")
+claim("Sweep: the two counts differ", ex["disagreements_total"], 3823, "disagree on 3,823 (12.0%)")
 claim("Sweep: every disagreement attributed", "unexplained" in ex["disagreements"], False)
-claim("Sweep: shapes in the bounded domain", ex["coverage"]["shapes_in_the_bounded_domain"], 448, "reaches **448** shapes")
-claim("Sweep: shapes the gold reaches", ex["coverage"]["shapes_in_the_gold"], 186, "gold case files reach **186**")
+claim("Sweep: shapes in the bounded domain", ex["coverage"]["shapes_in_the_bounded_domain"], 448, "**448 legal shapes**")
+claim("Sweep: shapes the gold reaches", ex["coverage"]["shapes_in_the_gold"], 186, "gold set reaches **186**")
 claim("Sweep: shapes bench 299 reaches", ex["coverage"]["shapes_in_bench_299"], 90, "299 reaches **90**")
-claim("Sweep: shapes no gold file reaches", ex["coverage"]["shapes_the_gold_never_reaches"], 262, "**262 of 448 shapes appear in no gold")
-claim("Sweep: shapes with five cases or fewer", len(ex["coverage"]["thin_shapes_in_the_gold"]), 75, "75 more are represented by five cases or fewer")
+claim("Sweep: shapes no gold file reaches", ex["coverage"]["shapes_the_gold_never_reaches"], 262, "**262 shapes appear in no gold file**")
+claim("Sweep: shapes with five cases or fewer", len(ex["coverage"]["thin_shapes_in_the_gold"]), 75, "75 more have five cases or fewer")
 
 # 6d. AutoScientist's judged win rates, recomputed from the wins, losses and ties the app reports
 # (win rate = (wins + ties/2) / rows, the definition in docs/model_size_study.md)
