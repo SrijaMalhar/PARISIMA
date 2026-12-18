@@ -214,6 +214,8 @@ Even on the right article, hosted models computing the date got the last day wro
 | Ablation: trained on Adaptive Data rewrites | 5 of 23 | 9.7 to 41.9 | 2 of 23 | 9 of 23 | 22 of 23 | 20 | 2 (0) |
 
 **How to read this.** The honest counterweight to the 99.7%: on real legal prose, never trained on, the released reader agrees with the court in about a third of cases. The untrained base writes no usable case file at all (0 of 23), so training is what makes real accounts readable. The readers find the dates (filing right in 22 of 23) and fail on the article and the event that starts the clock. All four trained readers' intervals overlap. The guard held back 14 of 23, and of the 9 deadlines let through, 4 were exact and 5 wrong — the open problem, and the reason PARISIMA always asks the lawyer to confirm. Full account-by-account answers: [`results/real_judgments.md`](results/real_judgments.md).
+
+**Fresh frontier check, 18 Dec.** Re-ran the same 23 accounts against the newest **DeepSeek V4.1 Flash** (`deepseek-v4.1-flash-1017`, reasoning, 16k-token budget). It ties PARISIMA on verdict (**8 of 23 both**), and is better on raw article classification (17 of 23 vs 12), but after the grounding guard it lets **3 dangerous deadlines** through against PARISIMA's **2**. The 4B reader still wins on safety, runs offline on one laptop, and costs nothing per call. Full table and answers: [`results/hosted_refresh.md`](results/hosted_refresh.md).
 <!-- REALJUDGMENTS:END -->
 
 #### Where the reader fails on real judgments
