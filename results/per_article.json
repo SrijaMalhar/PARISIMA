@@ -1,0 +1,210 @@
+{
+ "reader": "PARISIMA 4B, verified 1,927 rows (released)",
+ "sets": [
+  {
+   "set": "PARISIMA-Bench, 299 accounts, 7 languages",
+   "rows": [
+    {
+     "article": "116(b)",
+     "description": "Appeal, trial court → High Court",
+     "n": 28,
+     "exact": 28,
+     "article_right": 28
+    },
+    {
+     "article": "123",
+     "description": "Set aside an ex-parte decree",
+     "n": 28,
+     "exact": 28,
+     "article_right": 28
+    },
+    {
+     "article": "113",
+     "description": "Other suits (residuary)",
+     "n": 22,
+     "exact": 22,
+     "article_right": 22
+    },
+    {
+     "article": "65",
+     "description": "Possession based on title",
+     "n": 22,
+     "exact": 22,
+     "article_right": 22
+    },
+    {
+     "article": "18",
+     "description": "Enforce a mortgage by sale",
+     "n": 22,
+     "exact": 22,
+     "article_right": 22
+    },
+    {
+     "article": "19",
+     "description": "Money lent, no repayment date",
+     "n": 20,
+     "exact": 20,
+     "article_right": 20
+    },
+    {
+     "article": "54",
+     "description": "Specific performance of a contract",
+     "n": 20,
+     "exact": 19,
+     "article_right": 20
+    },
+    {
+     "article": "14",
+     "description": "Compensation for wrongful act",
+     "n": 18,
+     "exact": 18,
+     "article_right": 18
+    },
+    {
+     "article": "116(a)",
+     "description": "Appeal, trial court → District Court",
+     "n": 18,
+     "exact": 18,
+     "article_right": 18
+    },
+    {
+     "article": "22",
+     "description": "Money lent on the condition of a writing",
+     "n": 17,
+     "exact": 17,
+     "article_right": 17
+    },
+    {
+     "article": "59",
+     "description": "Cancel or set aside an instrument",
+     "n": 17,
+     "exact": 17,
+     "article_right": 17
+    },
+    {
+     "article": "21",
+     "description": "Money lent on a demand",
+     "n": 16,
+     "exact": 16,
+     "article_right": 15
+    },
+    {
+     "article": "55",
+     "description": "Breach of contract, undated",
+     "n": 15,
+     "exact": 15,
+     "article_right": 15
+    },
+    {
+     "article": "52",
+     "description": "Price of goods sold on credit",
+     "n": 14,
+     "exact": 14,
+     "article_right": 14
+    },
+    {
+     "article": "137",
+     "description": "Any other application (residuary)",
+     "n": 14,
+     "exact": 14,
+     "article_right": 14
+    },
+    {
+     "article": "15",
+     "description": "Compensation for a ship's loss",
+     "n": 8,
+     "exact": 8,
+     "article_right": 8
+    }
+   ],
+   "total": 299,
+   "exact_total": 298,
+   "article_right_total": 298
+  },
+  {
+   "set": "23 accounts from real judgments",
+   "rows": [
+    {
+     "article": "113",
+     "description": "Other suits (residuary)",
+     "n": 6,
+     "exact": 2,
+     "article_right": 4
+    },
+    {
+     "article": "137",
+     "description": "Any other application (residuary)",
+     "n": 5,
+     "exact": 0,
+     "article_right": 1
+    },
+    {
+     "article": "19",
+     "description": "Money lent, no repayment date",
+     "n": 3,
+     "exact": 0,
+     "article_right": 1
+    },
+    {
+     "article": "18",
+     "description": "Enforce a mortgage by sale",
+     "n": 2,
+     "exact": 0,
+     "article_right": 2
+    },
+    {
+     "article": "59",
+     "description": "Cancel or set aside an instrument",
+     "n": 1,
+     "exact": 0,
+     "article_right": 0
+    },
+    {
+     "article": "54",
+     "description": "Specific performance of a contract",
+     "n": 1,
+     "exact": 1,
+     "article_right": 1
+    },
+    {
+     "article": "14",
+     "description": "Compensation for wrongful act",
+     "n": 1,
+     "exact": 0,
+     "article_right": 1
+    },
+    {
+     "article": "65",
+     "description": "Possession based on title",
+     "n": 1,
+     "exact": 0,
+     "article_right": 0
+    },
+    {
+     "article": "55",
+     "description": "Breach of contract, undated",
+     "n": 1,
+     "exact": 0,
+     "article_right": 0
+    },
+    {
+     "article": "22",
+     "description": "Money lent on the condition of a writing",
+     "n": 1,
+     "exact": 0,
+     "article_right": 0
+    },
+    {
+     "article": "116(a)",
+     "description": "Appeal, trial court → District Court",
+     "n": 1,
+     "exact": 1,
+     "article_right": 1
+    }
+   ],
+   "total": 23,
+   "exact_total": 4,
+   "article_right_total": 11
+  }
+ ]
+}

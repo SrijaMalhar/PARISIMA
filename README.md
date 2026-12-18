@@ -151,6 +151,16 @@ Intervals are Wilson 95% intervals over all 299 cases, the same as for the 4B mo
 
 Label mix: 88 in_time, 61 late, 61 open, 51 expired, 38 ask. Always guessing the most common verdict scores 29.4%. Full numbers are in `results/baseline_bench299.json` and the method is in `results/README_baseline.txt`. The baseline cost about $25 of Adaption inference.
 
+### Every article, not only the average
+
+The released reader is right on the exact last day in **15 of the 16 Schedule articles** PARISIMA-Bench 299 covers, and picks the right article in **15 of 16** too. The single miss on Article 54 is one case where the start event was read as "notice refusal" instead of "specific-performance refusal". Full table: [`results/per_article.md`](results/per_article.md).
+
+| Article | What it is | Accounts | Exact last day |
+|---|---|---|---|
+| 14, 15, 18, 19, 22, 52, 55, 59, 65, 113, 116(a), 116(b), 123, 137 | 14 of the 16 covered articles | 230 | **230 of 230 (100%)** |
+| **21** | Money lent on a demand | 16 | 16/16 (100%) |
+| **54** | Specific performance of a contract | 20 | **19/20 (95%)** |
+
 ### Letting the engine count makes errors safer
 
 `eval/analyze.py` looks past accuracy at the errors that hurt a client. A **dangerous error** gives more time than the law does: a later last day, or "in time" when the case is already late. Same nine models, same 299 cases:
@@ -557,6 +567,7 @@ Everything PARISIMA has published, with nothing behind a login. Open any of thes
 |---|---|
 | The 299-case head-to-head, every system and language | [`results/headtohead_summary.md`](results/headtohead_summary.md) |
 | The 23 accounts from real judgments, answer by answer | [`results/real_judgments.md`](results/real_judgments.md) |
+| The released reader, exact last day article by article | [`results/per_article.md`](results/per_article.md) |
 | The deadline envelope on 12 systems | [`results/envelope.md`](results/envelope.md) |
 | The second count of the Act, differed against the engine | [`results/oracle_diff.md`](results/oracle_diff.md) |
 | The exhaustive sweep and the benchmark's coverage | [`results/exhaustive.md`](results/exhaustive.md) |
@@ -593,6 +604,7 @@ Everything PARISIMA has published, with nothing behind a login. Open any of thes
 | `oracle.py` | A second, independent count of the same Act, written to be differed against the Reckoner |
 | `test_oracle.py` | The differential test: 5 properties pinning what the two counts do and do not disagree about |
 | `eval/exhaustive_diff.py` | The exhaustive sweep: 31,744 enumerated case files, both counts, and what the benchmark never contains |
+| `eval/per_article.py` | The released reader's exact last day and chosen article, counted article by article |
 | `eval/error_atlas.py` | Every error the released reader makes on all three test sets, classified by what differs from the gold case file |
 | `docs/covid_order.md` | What each audit finding rests on: the Supreme Court's order in its own words, and a High Court applying it |
 | `test_envelope.py` | 6 legal properties of the envelope, on the 299 accounts and all 3,000 gold case files |
