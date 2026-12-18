@@ -122,6 +122,126 @@
    "article_right_total": 298
   },
   {
+   "set": "PARISIMA-Bench Hard, 300 accounts with distractor dates",
+   "rows": [
+    {
+     "article": "113",
+     "description": "Other suits (residuary)",
+     "n": 26,
+     "exact": 13,
+     "article_right": 15
+    },
+    {
+     "article": "22",
+     "description": "Money lent on the condition of a writing",
+     "n": 26,
+     "exact": 15,
+     "article_right": 25
+    },
+    {
+     "article": "59",
+     "description": "Cancel or set aside an instrument",
+     "n": 25,
+     "exact": 16,
+     "article_right": 24
+    },
+    {
+     "article": "52",
+     "description": "Price of goods sold on credit",
+     "n": 25,
+     "exact": 19,
+     "article_right": 25
+    },
+    {
+     "article": "116(a)",
+     "description": "Appeal, trial court → District Court",
+     "n": 24,
+     "exact": 15,
+     "article_right": 16
+    },
+    {
+     "article": "137",
+     "description": "Any other application (residuary)",
+     "n": 23,
+     "exact": 19,
+     "article_right": 22
+    },
+    {
+     "article": "15",
+     "description": "Compensation for a ship's loss",
+     "n": 21,
+     "exact": 17,
+     "article_right": 19
+    },
+    {
+     "article": "54",
+     "description": "Specific performance of a contract",
+     "n": 20,
+     "exact": 16,
+     "article_right": 20
+    },
+    {
+     "article": "116(b)",
+     "description": "Appeal, trial court → High Court",
+     "n": 18,
+     "exact": 18,
+     "article_right": 18
+    },
+    {
+     "article": "14",
+     "description": "Compensation for wrongful act",
+     "n": 15,
+     "exact": 12,
+     "article_right": 15
+    },
+    {
+     "article": "18",
+     "description": "Enforce a mortgage by sale",
+     "n": 15,
+     "exact": 11,
+     "article_right": 15
+    },
+    {
+     "article": "123",
+     "description": "Set aside an ex-parte decree",
+     "n": 15,
+     "exact": 11,
+     "article_right": 14
+    },
+    {
+     "article": "19",
+     "description": "Money lent, no repayment date",
+     "n": 14,
+     "exact": 13,
+     "article_right": 12
+    },
+    {
+     "article": "65",
+     "description": "Possession based on title",
+     "n": 13,
+     "exact": 12,
+     "article_right": 12
+    },
+    {
+     "article": "21",
+     "description": "Money lent on a demand",
+     "n": 11,
+     "exact": 8,
+     "article_right": 11
+    },
+    {
+     "article": "55",
+     "description": "Breach of contract, undated",
+     "n": 9,
+     "exact": 9,
+     "article_right": 9
+    }
+   ],
+   "total": 300,
+   "exact_total": 224,
+   "article_right_total": 272
+  },
+  {
    "set": "23 accounts from real judgments",
    "rows": [
     {

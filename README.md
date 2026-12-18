@@ -153,7 +153,7 @@ Label mix: 88 in_time, 61 late, 61 open, 51 expired, 38 ask. Always guessing the
 
 ### Every article, not only the average
 
-The released reader is right on the exact last day in **15 of the 16 Schedule articles** PARISIMA-Bench 299 covers, and picks the right article in **15 of 16** too. The single miss on Article 54 is one case where the start event was read as "notice refusal" instead of "specific-performance refusal". Full table: [`results/per_article.md`](results/per_article.md).
+The released reader is right on the exact last day in **15 of the 16 Schedule articles** PARISIMA-Bench 299 covers, and picks the right article in **15 of 16** too. The single miss on Article 54 is one case where the start event was read as "notice refusal" instead of "specific-performance refusal". On the 300-case Hard set, with its distractor dates, the reader still picks the right article in **272 of 300**, which means its weakness there is reading the relevant date, not the legal classification. Full table for all three sets: [`results/per_article.md`](results/per_article.md).
 
 | Article | What it is | Accounts | Exact last day |
 |---|---|---|---|
