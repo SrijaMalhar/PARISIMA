@@ -30,7 +30,7 @@ Every civil case in India must first clear the **Limitation Act, 1963**. File on
 PARISIMA (परिसीमा, the Act's Hindi title) answers it from the client's own words. A small model reads the account and writes down the facts. A deterministic engine, the **Reckoner**, counts the days the way the Act does. A **grounding guard** refuses to give any deadline unless every date and the court named are really in the client's words. The lawyer gets the last day, every step of the count, and a note for the file.
 
 <div align="center">
-<img src="assets/demo.gif" alt="The PARISIMA demo stepping through real and example cases: a COVID-19 extension, certified-copy time, time spent in the wrong court, a signed acknowledgment, an oral promise that does not help, and a missing date where it asks instead of guessing" width="92%" />
+<img src="assets/demo/tour.gif" alt="A tour of the PARISIMA demo: the calculator, a replay of the model reading a Hindi account, the guard stopping an invented date, the 299-case grid, the results and the real judgments" width="92%" />
 <br /><sub>The demo runs the real Reckoner in your browser: 26 real Supreme Court and Delhi court cases, every step explained.</sub>
 </div>
 
