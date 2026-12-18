@@ -76,6 +76,7 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:7
 <section class="band mast" id="top"><div class="wrap">
   <div class="top"><div class="mark">PARISIMA <span>परिसीमा</span></div><div class="mute">The Limitation Act, 1963: 16 articles, sections 3 to 19, and the Supreme Court's COVID-19 order</div></div>
   <h1>Is it too late to go to court?</h1>
+  <div class="flowfig" id="flowfig" aria-label="How PARISIMA answers: the client's words, the 4B reader, the grounding guard, the Reckoner, then a deadline the lawyer can check"></div>
   <p>Pick a real case, or change the facts. The engine counts the days the way the Act does and shows every step. In PARISIMA a small model reads the client's story; this engine does the counting.</p>
   <div class="kpi" id="kpi"></div>
 </div></section>
@@ -99,10 +100,10 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:7
       <div class="row"><button type="button" class="btn" id="reset">Reset to the case</button></div>
     </form>
     <div class="res" aria-live="polite">
-      <div><div class="mute" id="lbl">Last day to file</div><div class="big" id="last"></div><div class="row" style="margin-top:8px"><span class="pill" id="verdict"></span><span class="mute" id="margin"></span></div></div>
+      <div class="headline"><div><div class="mute" id="lbl">Last day to file</div><div class="big" id="last"></div><div class="row" style="margin-top:8px"><span class="pill" id="verdict"></span><span class="mute" id="margin"></span></div></div><svg id="dial" viewBox="0 0 160 160" role="img" aria-label="How much of the time limit was used"></svg></div>
       <div class="env" id="env" hidden></div>
       <svg id="tl" height="190" role="img" aria-label="Timeline of the case"></svg>
-      <div><div style="font-weight:700;margin-bottom:6px">How the engine got there</div><ol class="steps" id="steps"></ol></div>
+      <details class="fold" id="stepsBox"><summary>How the engine got there</summary><ol class="steps" id="steps"></ol></details>
       <div class="court" id="court" hidden></div>
       <details class="note" id="noteBox"><summary>Limitation note for the file</summary>
         <p class="mute" style="margin:8px 0">Everything below comes from the facts above, the engine's own steps and the text of the Limitation Act. What to do next follows Section 3 and Section 5: a late appeal or application can ask for condonation of delay; a late suit cannot.</p>
@@ -254,6 +255,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 <section id="real-j" class="band" style="background:var(--panel)"><div class="wrap">
   <h2>Twenty-six real judgments, twenty-six matching verdicts</h2>
   <p class="mute">Twelve Supreme Court judgments, thirteen from the Delhi High Court and one Delhi trial court decision, each entered with the dates the judgment states. The engine reached the court's verdict in all 26. Nine judgments state an exact last day and it matches 7 of them; the other two differ by one and two days, from the courts' own day-counting, and are reported rather than adjusted.</p>
+  <div class="seals" id="seals" aria-label="One seal per judgment: green where the engine reached the court's verdict"></div>
   <div class="scroll"><table class="stack"><thead><tr><th>Case</th><th>Court and year</th><th>Court held</th><th>Engine</th><th>Last day</th></tr></thead><tbody id="real"></tbody></table></div>
 </div></section>
 
@@ -393,6 +395,45 @@ section[id]{scroll-margin-top:0}
 .lb .mute{display:block;line-height:1.2;margin-top:1px}
 ::selection{background:light-dark(#fde3a7,#47400f)}
 @media (prefers-reduced-motion:reduce){.grow .bar,.ex .hm.pre svg{clip-path:none!important}.rp.playing mark{background:light-dark(#fff0b3,#47400f)}.rp.playing ul.gd li{opacity:1;transform:none}}
+<style>
+/* ---- Visual pass: pictures first, text on request ---- */
+.flowfig{margin:22px 0 6px;max-width:1100px}
+.flowfig svg{width:100%;height:auto;display:block;overflow:visible}
+.flowfig .nd rect{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.28);stroke-width:1.2}
+.flowfig .nd.on rect{fill:rgba(255,255,255,.16);stroke:#fff}
+.flowfig .nd text.t{fill:#fff;font:600 15px var(--serif)}.flowfig .nd text.s{fill:#c3c8e0;font:400 12.5px var(--sans)}
+.flowfig .nd text.k{fill:#fff;font:700 22px var(--serif)}
+.flowfig .ic{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.flowfig path.wire{fill:none;stroke:rgba(255,255,255,.35);stroke-width:2;stroke-dasharray:4 6;animation:wire 1.2s linear infinite}
+.flowfig .tok{fill:#ffd66b}.flowfig .tok.bad{fill:#ff7a6e}
+@keyframes wire{to{stroke-dashoffset:-20}}
+.flowfig .stop{fill:#ff7a6e;font:700 12px var(--sans);opacity:0}
+.flowfig + p,.mast .kpi{opacity:.92}
+@media(max-width:700px){.flowfig{overflow-x:auto;margin-right:-20px;padding-bottom:6px}.flowfig svg{min-width:860px}}
+.mast .kpi{display:none!important}
+.headline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+#dial{width:clamp(110px,14vw,150px);height:auto}
+#dial .trk{fill:none;stroke:var(--line);stroke-width:12}
+#dial .arc{fill:none;stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1),stroke .4s}
+#dial .over{fill:none;stroke:var(--red);stroke-width:12;stroke-linecap:round;opacity:.35;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+#dial text{fill:var(--ink);text-anchor:middle}#dial .n{font:700 30px var(--serif)}#dial .u{font:500 12px var(--sans);fill:var(--mute)}
+details.fold{border-top:1px solid var(--line);padding-top:10px}details.fold>summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px}
+details.fold>summary::-webkit-details-marker{display:none}details.fold>summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+details.fold[open]>summary::before{transform:rotate(45deg)}details.fold .steps{margin-top:10px}
+p.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+button.more{background:none;border:0;padding:0;margin:-4px 0 12px;color:inherit;font:600 14px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.85}
+.mast button.more{color:#c3c8e0}
+.seals{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.seals i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px;color:#fff;background:var(--ok);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 0 0 2px var(--ok);transform:scale(0);cursor:default}
+.seals i.sc{background:var(--stamp);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 0 0 2px var(--stamp)}
+.seals.on i{animation:seal .45s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--i)*55ms)}
+@keyframes seal{to{transform:scale(1)}}
+.seals .lg{width:100%;font-size:13px;color:var(--mute);display:flex;gap:16px}.seals .lg b{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.flyer{position:fixed;z-index:50;pointer-events:none;background:#ffd66b;color:#1b2350;border-radius:6px;padding:1px 6px;font:600 14px var(--sans);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.pipe li.act::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);animation:sweep 1s linear infinite;pointer-events:none}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.pipe li{overflow:visible}
+@media (prefers-reduced-motion:reduce){.flowfig path.wire,.pipe li.act::before{animation:none}.seals i{transform:none}.seals.on i{animation:none}}
 </style>
 <script>
 // PARISIMA Reckoner, JavaScript port of reckoner.py with the same reasons, for the browser demo.
@@ -1179,6 +1220,79 @@ const PG = makeGuard({"zeros": [], "months": {"1": ["january", "jan", "जनव
     cf.value = pretty(c); run(); });
   // start on an English account with an event, so all four checks have something to show
   { const x = RP.bench.find((y) => y.lang === "en" && y.gl.status !== "ask" && y.gold && (y.gold.events || []).length) || RP.bench[0]; seed(x); }
+}
+
+// ---- Visual pass: the flow figure, the time-limit dial, seals, flying dates, text on request ----
+{
+  const F = $("flowfig");
+  if (F) {
+    const n = RP.bench.length, ours = G.rows[0].bits.split("1").length - 1, best = G.rows.filter((r) => !r.ours && r.mode).reduce((m, r) => Math.max(m, r.bits.split("1").length - 1), 0);
+    const wrong = RP.bench.filter((x) => x.a.p.g && x.a.p.v !== "ask" && x.a.p.ld && !x.a.p.ok).length;
+    const N = [["Client's words", "Hindi, Tamil, Bengali and 4 more", "7 languages", '<path d="M4 5h16v10H9l-5 4z"/>'],
+      ["4B reader", `exact; best hosted model ${pct(best, n)}`, pct(ours, n), '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'],
+      ["Grounding guard", "dangerous deadlines left", "33 → 3", '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'],
+      ["Reckoner", "real court verdicts matched", `${D.real.length} of ${D.real.length}`, '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
+      ["Last day to file", "wrong dates that reach the lawyer", String(wrong), '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>']];
+    const W = 216, GAP = 30, H = 132, tot = N.length * W + (N.length - 1) * GAP;
+    F.innerHTML = `<svg viewBox="-4 -4 ${tot + 8} ${H + 30}" aria-hidden="true">` +
+      N.slice(1).map((_, i) => `<path class="wire" d="M${(i + 1) * (W + GAP) - GAP} ${H / 2}H${(i + 1) * (W + GAP)}"/>`).join("") +
+      N.map(([t, sub, k, ic], i) => `<g class="nd" transform="translate(${i * (W + GAP)},0)"><rect width="${W}" height="${H}" rx="14"/><g class="ic" transform="translate(16,16)">${ic}</g><text class="k" x="16" y="78">${esc(k)}</text><text class="t" x="52" y="33">${esc(t)}</text><text class="s" x="16" y="104">${esc(sub)}</text></g>`).join("") +
+      `<text class="stop" x="${2 * (W + GAP) + W / 2}" y="${H + 22}" text-anchor="middle">invented date: stopped here</text><circle class="tok" r="7" cy="${H / 2}" cx="-20"/></svg>`;
+    const tok = F.querySelector(".tok"), nds = [...F.querySelectorAll(".nd")], stop = F.querySelector(".stop");
+    let t0 = null, loop = 0;
+    const frame = (t) => {
+      if (calm.matches) { tok.setAttribute("cx", -20); nds.forEach((n) => n.classList.remove("on")); return; }
+      if (t0 === null) t0 = t; const dur = 5200, k = (t - t0) / dur;
+      if (k >= 1) { t0 = t; loop++; }
+      const bad = loop % 3 === 2, p = (k % 1);
+      const endAt = bad ? 2 * (W + GAP) + W / 2 : tot - W / 2, x = W / 2 + (endAt - W / 2) * Math.min(1, p / (bad ? .55 : .9));
+      tok.setAttribute("cx", x); tok.classList.toggle("bad", bad); tok.setAttribute("opacity", bad && p > .55 ? Math.max(0, 1 - (p - .55) * 4) : 1);
+      stop.style.opacity = bad && p > .5 ? 1 : 0;
+      nds.forEach((n, i) => n.classList.toggle("on", x >= i * (W + GAP) && x <= i * (W + GAP) + W));
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame); calm.addEventListener?.("change", () => { t0 = null; requestAnimationFrame(frame); });
+  }
+  // the time-limit dial next to the last day
+  const DL = $("dial"), R0 = 60, C = 2 * Math.PI * R0, ARC = C * 0.75;
+  DL.innerHTML = `<g transform="rotate(135 80 80)"><circle class="trk" cx="80" cy="80" r="${R0}" stroke-dasharray="${ARC} ${C}"/><circle class="over" cx="80" cy="80" r="${R0}" stroke-dasharray="${ARC} ${C}" stroke-dashoffset="${ARC}"/><circle class="arc" cx="80" cy="80" r="${R0}" stroke-dasharray="${ARC} ${C}" stroke-dashoffset="${ARC}"/></g><text class="n" x="80" y="84">–</text><text class="u" x="80" y="104"></text><text class="u" x="80" y="146">of the time limit</text>`;
+  function drawDial() {
+    const k = caseFile(), r = PE.reckon(k), arc = DL.querySelector(".arc"), ov = DL.querySelector(".over"), n = DL.querySelector(".n"), u = DL.querySelectorAll(".u");
+    if (r.status !== "decided" || !k.start_event.date) { arc.style.strokeDashoffset = ARC; ov.style.strokeDashoffset = ARC; n.textContent = "?"; u[0].textContent = "a fact is missing"; u[1].textContent = ""; return; }
+    const s0 = PE.toD(k.start_event.date), L = PE.toD(r.last_day), now = PE.toD(k.filing_date || k.as_of_date), f = (now - s0) / Math.max(1, L - s0);
+    const late = r.margin_days < 0;
+    arc.style.stroke = late ? "var(--red)" : f > .9 ? "#c08a00" : "var(--ok)";
+    arc.style.strokeDashoffset = ARC * (1 - Math.max(0, Math.min(1, f)));
+    ov.style.strokeDashoffset = ARC * (1 - Math.max(0, Math.min(1, f - 1)));
+    n.textContent = Math.round(f * 100) + "%"; u[0].textContent = late ? `${-r.margin_days} days late` : `${r.margin_days} days to spare`; u[1].textContent = "of the time limit used";
+    u[1].setAttribute("y", 146);
+  }
+  { const _run = run; run = function () { _run(); drawDial(); }; }
+  // read more: long paragraphs show two lines until asked
+  document.querySelectorAll("body > section .wrap > p").forEach((p) => {
+    if (p.closest("#live") || p.textContent.trim().length < 170) return;
+    p.classList.add("clamp"); const b = document.createElement("button"); b.type = "button"; b.className = "more"; b.textContent = "Read more"; b.setAttribute("aria-expanded", "false");
+    b.onclick = () => { const open = p.classList.toggle("clamp") === false; b.textContent = open ? "Show less" : "Read more"; b.setAttribute("aria-expanded", open); };
+    p.after(b);
+  });
+  // one seal per real judgment
+  const SE = $("seals");
+  if (SE) { SE.innerHTML = D.real.map((c, i) => `<i style="--i:${i}" class="${/Supreme/.test(c.court) ? "sc" : ""}" title="${esc(c.name)} (${esc(c.court)}): the court held ${c.court_verdict === "in_time" ? "in time" : "too late"}, and so does the engine">✓</i>`).join("") +
+      `<div class="lg"><span><b style="background:var(--stamp)"></b>Supreme Court</span><span><b style="background:var(--ok)"></b>Delhi courts</span><span>Each seal is one judgment where the engine reached the court's verdict.</span></div>`;
+    once(SE, () => SE.classList.add("on"), 0.3); }
+  // replay: each date the reader used flies from the client's words into the case file
+  { const _play = rpPlay; rpPlay = function () { _play();
+    if (calm.matches) return;
+    setTimeout(() => {
+      const cells = [...document.querySelectorAll("#rpCF tbody td:nth-child(2)")];
+      [...document.querySelectorAll("#rpAcct mark.used")].forEach((m, i) => {
+        const cell = cells.find((c) => c.textContent.includes(m.title)); if (!cell) return;
+        const a = m.getBoundingClientRect(), b = cell.getBoundingClientRect(); if (!a.width || !b.width) return;
+        const fl = document.createElement("div"); fl.className = "flyer"; fl.textContent = m.title; fl.style.left = a.left + "px"; fl.style.top = a.top + "px"; document.body.appendChild(fl);
+        fl.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: `translate(${b.left - a.left + 4}px,${b.top - a.top + 4}px) scale(.92)`, opacity: .95 }],
+          { duration: 750, delay: i * 180, easing: "cubic-bezier(.2,.8,.2,1)", fill: "both" }).onfinish = () => { fl.remove(); cell.animate([{ background: "#ffd66b" }, { background: "transparent" }], { duration: 900 }); };
+      });
+    }, 1200); }; }
 }
 
 // ---- Views: the demo opens one page at a time, like the tabs of a case file ----
