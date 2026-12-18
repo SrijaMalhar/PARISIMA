@@ -146,6 +146,18 @@ claim("Atlas: distractors promoted into legal events", atlas["by_cause_all_sets"
 claim("Atlas: case file correct but last day wrong", atlas["by_cause_all_sets"].get("engine disagreed", 0), 0,
       "In all 96 failures the case file itself is wrong")
 
+# 6f. Per-article: full accuracy on 15 of 16 articles, one miss on Article 54
+import subprocess as _sp2
+_sp2.run([sys.executable, "eval/per_article.py"], cwd=ROOT, capture_output=True, text=True)
+pa = json.loads((ROOT / "results/per_article.json").read_text(encoding="utf-8"))
+bench = next(s for s in pa["sets"] if s["total"] == 299)
+perfect = sum(1 for r in bench["rows"] if r["exact"] == r["n"])
+claim("Per-article: articles with every case exact on the 299", perfect, 15,
+      "**15 of the 16 Schedule articles**")
+art54 = next(r for r in bench["rows"] if r["article"] == "54")
+claim("Per-article: Article 54 is the one miss", (art54["exact"], art54["n"]), (19, 20),
+      "**19/20 (95%)**")
+
 # 7. Hosted baseline and guard: the repository's own checkers, run as they are in CI
 for cmd, want in ((["python", "eval/hosted_ci.py"], 0), (["python", "eval/guard_eval.py"], 0)):
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
