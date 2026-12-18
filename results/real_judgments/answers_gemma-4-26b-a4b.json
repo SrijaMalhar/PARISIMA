@@ -1,0 +1,94 @@
+{
+  "R01": {
+    "answer": "```json\n{\n  \"proceeding\": \"suit\",\n  \"article\": \"59\",\n  \"claim\": \"Cancel sale deed and recover agricultural land\",\n  \"start_event\": {\n    \"type\": \"facts_first_known\",\n    \"date\": null\n  },\n  \"events\": [],\n  \"filing_date\": \"2014-12-15\",\n  \"as_of_date\": \"2014-12-15\",\n  \"missing_facts\": [\n    \"Specific date in 2009 when fraud was discovered\",\n    \"Specific dates of demands made to Arvindbhai\"\n  ]\n}\n```",
+    "seconds": 15.0
+  },
+  "R04": {
+    "answer": "```json\n{\n  \"proceeding\": \"suit\",\n  \"article\": \"113\",\n  \"claim\": \"Refund of excess interest and commission and accounts\",\n  \"start_event\": {\n    \"type\": \"facts_first_known\",\n    \"date\": null\n  },\n  \"events\": [],\n  \"filing_date\": \"2005-02-23\",\n  \"as_of_date\": \"2005-02-23\",\n  \"missing_facts\": [\n    \"Day in July 2000\",\n    \"Day in July 2002\",\n    \"Day in September 2002\",\n    \"Day in March 2003\"\n  ]\n}\n```",
+    "seconds": 29.1
+  },
+  "R05": {
+    "answer": "",
+    "seconds": 31.8
+  },
+  "R06": {
+    "answer": "```json\n{\n  \"proceeding\": \"suit\",\n  \"article\": \"54\",\n  \"claim\": \"Specific performance of agreement to sell Purulia Road plot\",\n  \"start_event\": {\n    \"type\": \"date_fixed_for_performance\",\n    \"date\": \"1990-01-16\"\n  },\n  \"events\": [\n    {\n      \"type\": \"part_payment_with_written_record\",\n      \"date\": null,\n      \"end_date\": null,\n      \"note\": \"Advance paid in December 1989\"\n    }\n  ],\n  \"filing_date\": \"1993-09-06\",\n  \"as_of_date\": \"1993-09-06\",\n  \"missing_facts\": [\n    \"Specific day for the agreement and advance payment in December 1989\"\n  ]\n}\n```",
+    "seconds": 21.2
+  },
+  "R07": {
+    "answer": "```json\n{\n  \"proceeding\": \"suit\",\n  \"article\": \"19\",\n  \"claim\": \"Recovery of money lent to Satpal\",\n  \"start_event\": {\n    \"type\": \"loan_made\",\n    \"date\": null\n  },\n  \"events\": [\n    {\n      \"type\": \"acknowledgment_signed\",\n      \"date\": \"2009-02-25\",\n      \"end_date\": null,\n      \"note\": \"Signed receipt confirming 15 lakh was due\"\n    },\n    {\n      \"type\": \"part_payment_without_written_record\",\n      \"date\": \"2010-04-06\",\n      \"end_date\": null,\n      \"note\": \"Paid 1 lakh in cash without writing\"\n    },\n    {\n      \"type\": \"part_payment_with_written_record\",\n      \"date\": \"2015-12-25\",\n      \"end_date\": null,\n      \"note\": \"3 lakh cheque paid from wife's account\"\n    }\n  ],\n  \"filing_date\": \"2016-02-16\",\n  \"as_of_date\": \"2016-02-16\",\n  \"missing_facts\": [\n    \"exact date of the first loan in November 2003\",\n    \"total amount of money lent\"\n  ]\n}\n```",
+    "seconds": 20.7
+  },
+  "R09": {
+    "answer": "```json\n{\n  \"proceeding\": \"suit\",\n  \"article\": \"113\",\n  \"claim\": \"Recovery of money lent to Satya Prakash Kansal\",\n  \"start_event\": {\n    \"type\": \"loan_made\",\n    \"date\": \"2016-11-18\"\n  },\n  \"events\": [\n    {\n      \"type\": \"acknowledgment_unsigned_or_oral\",\n      \"date\": null,\n      \"end_date\": null,\n      \"note\": \"Spoken promise in November 2018\"\n    },\n    {\n      \"type\": \"acknowledgment_unsigned_or_oral\",\n      \"date\": null,\n      \"end_date\": null,\n      \"note\": \"Spoken promise in May 2019\"\n    }\n  ],\n  \"filing_date\": \"2020-10-05\",\n  \"as_of_date\": \"2020-10-05\",\n  \"missing_facts\": [\n    \"Specific day in November 2018\",\n    \"Specific day in May 2019\"\n  ]\n}\n```",
+    "seconds": 20.1
+  },
+  "R08": {
+    "answer": "",
+    "seconds": 26.7
+  },
+  "R10": {
+    "answer": "```json\n{\n  \"proceeding\": \"suit\",\n  \"article\": \"1\",\n  \"claim\": \"Recovery of Rs 1 crore loan amount\",\n  \"start_event\": {\n    \"type\": \"loan_made\",\n    \"date\": \"2018-10-25\"\n  },\n  \"events\": [],\n  \"filing_date\": \"2023-10-09\",\n  \"as_of_date\": \"2023-10-09\",\n  \"missing_facts\": [\n    \"repayment date\",\n    \"article not explicitly mentioned\"\n  ]\n}\n```",
+    "seconds": 25.3
+  },
+  "R12": {
+    "answer": "```json\n{\n  \"proceeding\": \"application\",\n  \"article\": null,\n  \"claim\": \"Insolvency application under Section 7 of the IBC\",\n  \"start_event\": {\n    \"type\": \"right_to_sue_accrued\",\n    \"date\": \"2011-07-08\"\n  },\n  \"events\": [],\n  \"filing_date\": \"2018-03-21\",\n  \"as_of_date\": \"2018-03-21\",\n  \"missing_facts\": [\n    \"Limitation Act article\"\n  ]\n}\n```",
+    "seconds": 20.9
+  },
+  "R13": {
+    "answer": "```json\n{\n  \"proceeding\": \"application\",\n  \"article\": \"7\",\n  \"claim\": \"Recovery under Section 7 of the Insolvency and Bankruptcy Code\",\n  \"start_event\": {\n    \"type\": \"right_to_apply_accrued\",\n    \"date\": \"2016-11-01\"\n  },\n  \"events\": [],\n  \"filing_date\": \"2019-10-10\",\n  \"as_of_date\": \"2019-10-10\",\n  \"missing_facts\": []\n}\n```",
+    "seconds": 19.2
+  },
+  "R15": {
+    "answer": "```json\n{\"proceeding\": \"application\", \"article\": \"149\", \"claim\": \"Recovery of 6.7 crore rupees from borrower company\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2001-12-24\"}, \"events\": [], \"filing_date\": \"2017-07-21\", \"as_of_date\": \"2017-07-21\", \"missing_facts\": [\"Specific date of bank merger\"]}\n```",
+    "seconds": 20.8
+  },
+  "R16": {
+    "answer": "```json\n{\n  \"proceeding\": \"suit\",\n  \"article\": null,\n  \"claim\": \"Recovery of 14.5 lakh rupees for road repair work\",\n  \"start_event\": {\n    \"type\": \"work_done\",\n    \"date\": \"2013-09-20\"\n  },\n  \"events\": [\n    {\n      \"type\": \"acknowledgment_signed\",\n      \"date\": \"2018-11-12\",\n      \"end_date\": null,\n      \"note\": \"Corporation certified and accepted final bill\"\n    }\n  ],\n  \"filing_date\": \"2023-03-14\",\n  \"as_of_date\": \"2023-03-14\",\n  \"missing_facts\": [\n    \"Limitation Act article\"\n  ]\n}\n```",
+    "seconds": 24.5
+  },
+  "R18": {
+    "answer": "```json\n{\n  \"proceeding\": \"suit\",\n  \"article\": \"15\",\n  \"claim\": \"Recovery of Rs 5 lakh loan and interest\",\n  \"start_event\": {\n    \"type\": \"credit_period_expired\",\n    \"date\": \"1995-12-10\"\n  },\n  \"events\": [\n    {\n      \"type\": \"part_payment_with_written_record\",\n      \"date\": \"1996-01-06\",\n      \"end_date\": null,\n      \"note\": \"Interest cheque of Rs 60,000 credited\"\n    }\n  ],\n  \"filing_date\": \"1999-01-06\",\n  \"as_of_date\": \"1999-01-06\",\n  \"missing_facts\": []\n}\n```",
+    "seconds": 19.5
+  },
+  "R17": {
+    "answer": "```json\n{\n  \"proceeding\": \"suit\",\n  \"article\": \"19\",\n  \"claim\": \"Recovery of Rs 2,00,000 lent to Reena\",\n  \"start_event\": {\n    \"type\": \"date_fixed_for_performance\",\n    \"date\": \"2004-11-15\"\n  },\n  \"events\": [\n    {\n      \"type\": \"acknowledgment_signed\",\n      \"date\": \"1999-11-15\",\n      \"end_date\": null,\n      \"note\": \"Written undertaking to repay money by 15.11.2004\"\n    }\n  ],\n  \"filing_date\": \"2005-10-06\",\n  \"as_of_date\": \"2005-10-06\",\n  \"missing_facts\": []\n}\n```",
+    "seconds": 24.1
+  },
+  "R14": {
+    "answer": "```json\n{\n  \"proceeding\": \"application\",\n  \"article\": null,\n  \"claim\": \"Section 7 insolvency application for debt recovery\",\n  \"start_event\": {\n    \"type\": \"right_to_apply_accrued\",\n    \"date\": \"2016-12-01\"\n  },\n  \"events\": [],\n  \"filing_date\": \"2017-10-03\",\n  \"as_of_date\": \"2017-10-03\",\n  \"missing_facts\": [\n    \"article number\",\n    \"specific date of 2012 DRT proceeding\"\n  ]\n}\n```",
+    "seconds": 52.5
+  },
+  "R19": {
+    "answer": "```json\n{\n  \"proceeding\": \"suit\",\n  \"article\": \"65\",\n  \"claim\": \"Possession of land gifted by father\",\n  \"start_event\": {\n    \"type\": \"possession_became_adverse\",\n    \"date\": \"1967-09-05\"\n  },\n  \"events\": [],\n  \"filing_date\": \"1982-12-14\",\n  \"as_of_date\": \"1982-12-14\",\n  \"missing_facts\": [\n    \"Date of Kirpi's suit\"\n  ]\n}\n```",
+    "seconds": 20.1
+  },
+  "R21": {
+    "answer": "```json\n{\n  \"proceeding\": \"suit\",\n  \"article\": \"113\",\n  \"claim\": \"Recovery of outstanding balance of Rs 27,600 from NBCC\",\n  \"start_event\": {\n    \"type\": \"work_done\",\n    \"date\": \"2003-06-13\"\n  },\n  \"events\": [\n    {\n      \"type\": \"part_payment_with_written_record\",\n      \"date\": \"2003-06-18\",\n      \"end_date\": null,\n      \"note\": \"Rs 3,00,000 paid against the bill\"\n    },\n    {\n      \"type\": \"acknowledgment_signed\",\n      \"date\": \"2009-05-30\",\n      \"end_date\": null,\n      \"note\": \"RTI reply admitted Rs 27,600 outstanding\"\n    }\n  ],\n  \"filing_date\": \"2012-09-28\",\n  \"as_of_date\": \"2012-09-28\",\n  \"missing_facts\": [\n    \"Nature and subject matter of the company petition withdrawn\"\n  ]\n}\n```",
+    "seconds": 21.3
+  },
+  "R20": {
+    "answer": "```json\n{\n  \"proceeding\": \"suit\",\n  \"article\": \"113\",\n  \"claim\": \"Recovery of dues for micro-filming and identograph upgrade work\",\n  \"start_event\": {\n    \"type\": \"work_done\",\n    \"date\": \"1997-06-25\"\n  },\n  \"events\": [\n    {\n      \"type\": \"acknowledgment_unsigned_or_oral\",\n      \"date\": \"1999-01-22\",\n      \"end_date\": null,\n      \"note\": \"Deputy Director acknowledged partial claim\"\n    }\n  ],\n  \"filing_date\": \"2002-05-08\",\n  \"as_of_date\": \"2002-05-08\",\n  \"missing_facts\": [\n    \"Total amount of the claim\",\n    \"Whether the Deputy Director's letter was signed\"\n  ]\n}\n```",
+    "seconds": 27.8
+  },
+  "R22": {
+    "answer": "",
+    "seconds": 28.5
+  },
+  "R24": {
+    "answer": "```json\n{\n  \"proceeding\": \"suit\",\n  \"article\": \"55\",\n  \"claim\": \"Recovery of incentive amount promised under MoU with SAIL\",\n  \"start_event\": {\n    \"type\": \"facts_first_known\",\n    \"date\": \"2020-01-23\"\n  },\n  \"events\": [],\n  \"filing_date\": \"2021-03-15\",\n  \"as_of_date\": \"2021-03-15\",\n  \"missing_facts\": [\n    \"date of refusal\",\n    \"incentive amount\"\n  ]\n}\n```",
+    "seconds": 23.7
+  },
+  "R23": {
+    "answer": "```json\n{\n  \"proceeding\": \"suit\",\n  \"article\": \"3\",\n  \"claim\": \"Recovery of balance of Rs 40,138 under hire-purchase agreement\",\n  \"start_event\": {\n    \"type\": \"contract_broken\",\n    \"date\": \"1984-05-20\"\n  },\n  \"events\": [\n    {\n      \"type\": \"acknowledgment_signed\",\n      \"date\": \"1985-07-30\",\n      \"end_date\": null,\n      \"note\": \"Hirers replied to notice\"\n    }\n  ],\n  \"filing_date\": \"1988-05-25\",\n  \"as_of_date\": \"1988-05-25\",\n  \"missing_facts\": []\n}\n```",
+    "seconds": 25.5
+  },
+  "R25": {
+    "answer": "```json\n{\n  \"proceeding\": \"suit\",\n  \"article\": null,\n  \"claim\": \"Return of Rs 6 lakh security deposit\",\n  \"start_event\": {\n    \"type\": \"contract_broken\",\n    \"date\": \"1999-01-21\"\n  },\n  \"events\": [\n    {\n      \"type\": \"acknowledgment_signed\",\n      \"date\": \"2001-03-07\",\n      \"end_date\": null,\n      \"note\": \"Letter confirming deposit balance in books\"\n    }\n  ],\n  \"filing_date\": \"2003-09-15\",\n  \"as_of_date\": \"2003-09-15\",\n  \"missing_facts\": []\n}\n```",
+    "seconds": 25.9
+  },
+  "R26": {
+    "answer": "```json\n{\n  \"proceeding\": \"appeal\",\n  \"article\": null,\n  \"claim\": \"Second appeal against judgment and decree\",\n  \"start_event\": {\n    \"type\": \"decree_date\",\n    \"date\": \"2006-03-23\"\n  },\n  \"events\": [\n    {\n      \"type\": \"certified_copy_applied\",\n      \"date\": \"2006-07-07\",\n      \"end_date\": \"2006-07-14\",\n      \"note\": \"certified copy was ready on 14.07.2006\"\n    }\n  ],\n  \"filing_date\": \"2006-08-08\",\n  \"as_of_date\": \"2006-08-08\",\n  \"missing_facts\": [\n    \"Limitation Act article is not specified\"\n  ]\n}\n```",
+    "seconds": 28.2
+  }
+}

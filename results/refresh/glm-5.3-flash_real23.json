@@ -1,0 +1,119 @@
+{
+  "glm-5.3-flash": {
+    "R01": {
+      "txt": "{\"proceeding\":\"suit\",\"article\":\"59\",\"claim\":\"cancel sale deed obtained by fraud and recover land\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":null},\"events\":[{\"type\":\"prior_proceeding_wrong_court\",\"date\":null,\"end_date\":null,\"note\":\"Collector's permission; not a proceeding, no exclusion\"}],\"filing_date\":\"2014-12-15\",\"as_of_date\":\"2014-12-15\",\"missing_facts\":[\"exact date in 2009 when cheques were discovered fake\",\"whether any acknowledgment or part payment occurred after knowledge\"]}",
+      "seconds": 1.6,
+      "output_tokens": 174
+    },
+    "R05": {
+      "txt": "```json\n{\"proceeding\": \"application\", \"article\": \"137\", \"claim\": \"Appointment of arbitrator for recovery of deducted dues\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2020-06-09\"}, \"events\": [{\"type\": \"contract_broken\", \"date\": \"2014-08-04\", \"end_date\": null, \"note\": \"BSNL rejected claim for Rs 99.7 crore deductions\"}, {\"type\": \"demand_made\", \"date\": \"2020-04-29\", \"end_date\": null, \"note\": \"Invoked arbitration clause seeking arbitrator appointment\"}, {\"type\": \"refusal_noticed\", \"date\": \"2020-06-09\", \"end_date\": null, \"note\": \"BSNL refused arbitration citing file closed\"}], \"filing_date\": \"2020-07-24\", \"as_of_date\": \"2020-07-24\", \"missing_facts\": [\"date work/project completed\", \"terms of purchase order fixing limitation\", \"any intervening correspondence between 2014 and 2020\"]}\n```",
+      "seconds": 2.6,
+      "output_tokens": 345
+    },
+    "R06": {
+      "txt": "```json\n{\"proceeding\": \"suit\", \"article\": \"54\", \"claim\": \"specific performance of sale agreement\", \"start_event\": {\"type\": \"date_fixed_for_performance\", \"date\": \"1990-01-16\"}, \"events\": [], \"filing_date\": \"1993-09-06\", \"as_of_date\": \"1993-09-06\", \"missing_facts\": [\"no acknowledgment, part payment, or disability events stated\"]}\n```",
+      "seconds": 1.4,
+      "output_tokens": 179
+    },
+    "R08": {
+      "txt": "{\"proceeding\":\"suit\",\"article\":\"15\",\"claim\":\"Recovery of Rs 11,25,130 for goods sold and delivered\",\"start_event\":{\"type\":\"goods_delivered\",\"date\":null},\"events\":[{\"type\":\"part_payment_with_written_record\",\"date\":\"2019-08-03\",\"end_date\":null,\"note\":\"Rs 1 lakh paid; fresh limitation from payment\"},{\"type\":\"acknowledgment_unsigned_or_oral\",\"date\":\"2019-08-03\",\"end_date\":null,\"note\":\"cheque/credit note; whether written acknowledgment unclear\"},{\"type\":\"prior_proceeding_wrong_court\",\"date\":null,\"end_date\":null,\"note\":\"mediation earlier this year, non-appearance\"}],\"filing_date\":\"2025-05-22\",\"as_of_date\":\"2025-05-22\",\"missing_facts\":[\"date goods actually delivered (invoice dated 20.09.2018 only)\",\"whether payments recorded in writing/books\",\"dates of earlier part payments\",\"date of mediation application\",\"date cheque issued and dishonoured\",\"date of legal notice service\"]}",
+      "seconds": 5.9,
+      "output_tokens": 335
+    },
+    "R07": {
+      "txt": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"recovery of money lent to Satpal\", \"start_event\": {\"type\": \"loan_made\", \"date\": null}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": \"2009-02-25\", \"end_date\": null, \"note\": \"signed receipt confirming Rs 15 lakh due\"}, {\"type\": \"part_payment_without_written_record\", \"date\": \"2010-04-06\", \"end_date\": null, \"note\": \"Rs 1 lakh cash, nothing in writing\"}, {\"type\": \"part_payment_without_written_record\", \"date\": \"2015-12-25\", \"end_date\": null, \"note\": \"Rs 3 lakh cheque from wife's account\"}, {\"type\": \"demand_made\", \"date\": \"2016-01-16\", \"end_date\": null, \"note\": \"legal notice sent\"}], \"filing_date\": \"2016-02-16\", \"as_of_date\": \"2016-02-16\", \"missing_facts\": [\"exact date(s) of loans in November 2003\", \"whether any credit period was agreed\", \"whether wife's payment or notice acknowledgment was on Satpal's behalf\", \"terms of any bond or instrument for the loans\"]}",
+      "seconds": 12.5,
+      "output_tokens": 648
+    },
+    "R04": {
+      "txt": "```json\n{\"proceeding\": \"suit\", \"article\": \"113\", \"claim\": \"Refund of excess interest and commission charged by bank\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": \"2002-05-08\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2000-07-01\", \"end_date\": null, \"note\": \"company demanded refund of excess charges\"}, {\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2002-05-08\", \"end_date\": null, \"note\": \"bank letter refusing refund claim\"}, {\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2002-07-01\", \"end_date\": null, \"note\": \"further demand letter\"}, {\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2002-09-01\", \"end_date\": null, \"note\": \"further demand letter\"}, {\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2003-03-01\", \"end_date\": null, \"note\": \"further demand letter\"}, {\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2005-01-07\", \"end_date\": null, \"note\": \"legal notice to bank\"}], \"filing_date\": \"2005-02-23\", \"as_of_date\": \"2005-02-23\", \"missing_facts\": [\"exact date in July 2000 when excess charges noticed\", \"exact dates of July 2002, September 2002 and March 2003 letters\"]}\n```",
+      "seconds": 15.4,
+      "output_tokens": 581
+    },
+    "R09": {
+      "txt": "{\"proceeding\": \"suit\", \"article\": \"19\", \"claim\": \"Recovery of money lent, promise to repay within one year\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2016-11-18\"}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": null, \"end_date\": null, \"note\": \"oral promise in November 2018, exact date not given\"}, {\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": null, \"end_date\": null, \"note\": \"oral promise to pay by May 2019, exact date not given\"}], \"filing_date\": \"2020-10-05\", \"as_of_date\": \"2020-10-05\", \"missing_facts\": [\"exact date of November 2018 oral acknowledgment\", \"exact date of promise to pay by May 2019\", \"date borrower refused or default became known if different from credit period expiry\"]}",
+      "seconds": 7.5,
+      "output_tokens": 353
+    },
+    "R10": {
+      "txt": "```json\n{\"proceeding\": \"suit\", \"article\": \"57\", \"claim\": \"recovery of Rs 1 crore loan\", \"start_event\": {\"type\": \"loan_made\", \"date\": \"2018-10-25\"}, \"events\": [{\"type\": \"acknowledgment_signed\", \"date\": null, \"end_date\": null, \"note\": \"none stated; would extend limitation\"}], \"filing_date\": \"2023-10-09\", \"as_of_date\": \"2023-10-09\", \"missing_facts\": [\"any written acknowledgment of debt by borrower\", \"any part payment with written record\", \"promised repayment date, if any\", \"legal disability of borrower\"]}\n```",
+      "seconds": 5.1,
+      "output_tokens": 255
+    },
+    "R14": {
+      "txt": "{\"proceeding\":\"application\",\"article\":\"61\",\"claim\":\"Insolvency application against corporate debtor under IBC\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2016-12-01\"},\"events\":[{\"type\":\"prior_proceeding_wrong_court\",\"date\":\"2012-01-01\",\"end_date\":\"2016-06-10\",\"note\":\"SBI DRT proceedings stayed; exact filing date not given\"},{\"type\":\"certified_copy_applied\",\"date\":null,\"end_date\":null,\"note\":\"no certified copy application mentioned\"}],\"filing_date\":\"2017-10-03\",\"as_of_date\":\"2017-10-03\",\"missing_facts\":[\"exact date SBI filed before DRT in 2012\",\"date certified copy of DRT order applied for\",\"any acknowledgment or part payment by debtor\",\"any prior disability or earlier proceedings dates\"]}",
+      "seconds": 3.4,
+      "output_tokens": 183
+    },
+    "R12": {
+      "txt": "```json\n{\"proceeding\": \"application\", \"article\": \"113\", \"claim\": \"Application under Section 7 IBC by financial creditor\", \"start_event\": {\"type\": \"right_to_apply_accrued\", \"date\": \"2011-07-08\"}, \"events\": [{\"type\": \"prior_proceeding_wrong_court\", \"date\": null, \"end_date\": null, \"note\": \"loan assigned to asset reconstruction company, no date given\"}], \"filing_date\": \"2018-03-21\", \"as_of_date\": \"2018-03-21\", \"missing_facts\": [\"date of assignment of loan to asset reconstruction company\", \"any part payment or acknowledgment dates\", \"any earlier proceeding or adjudication dates\", \"any legal disability or facts first known dates\"]}\n```",
+      "seconds": 8.2,
+      "output_tokens": 262
+    },
+    "R13": {
+      "txt": "```json\n{\"proceeding\": \"application\", \"article\": \"62\", \"claim\": \"IBC Section 7 application to enforce DRT order against corporate debtor\", \"start_event\": {\"type\": \"right_to_apply_accrued\", \"date\": \"2016-11-01\"}, \"events\": [{\"type\": \"prior_proceeding_wrong_court\", \"date\": \"2016-11-01\", \"end_date\": null, \"note\": \"DRT order treated as trigger for right to apply\"}], \"filing_date\": \"2019-10-10\", \"as_of_date\": \"2019-10-10\", \"missing_facts\": [\"loan date\", \"credit period expiration date\", \"any acknowledgment or part payment dates\"]}\n```",
+      "seconds": 8.9,
+      "output_tokens": 378
+    },
+    "R16": {
+      "txt": "```json\n{\"proceeding\": \"suit\", \"article\": \"113\", \"claim\": \"Recovery of certified final bill for completed road works\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2013-09-20\"}, \"events\": [{\"type\": \"work_done\", \"date\": \"2013-09-20\", \"end_date\": null, \"note\": \"work completed and measurements recorded\"}, {\"type\": \"demand_made\", \"date\": \"2022-09-26\", \"end_date\": null, \"note\": \"letter to Executive Engineer demanding payment with interest\"}, {\"type\": \"prior_proceeding_wrong_court\", \"date\": null, \"end_date\": null, \"note\": \"mediation attempted; Corporation absent; date not given\"}], \"filing_date\": \"2023-03-14\", \"as_of_date\": \"2023-03-14\", \"missing_facts\": [\"date mediation attempted\", \"contract terms fixing payment due date\", \"any written acknowledgment or part payment by Corporation\"]}\n```",
+      "seconds": 5.6,
+      "output_tokens": 329
+    },
+    "R15": {
+      "txt": "{\"proceeding\":\"application\",\"article\":\"113\",\"claim\":\"Recovery of bank loan debt in insolvency\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2001-12-24\"},\"events\":[{\"type\":\"part_payment_without_written_record\",\"date\":\"2006-01-01\",\"end_date\":null,\"note\":\"bank merger transferred claim; exact date not given\"}],\"filing_date\":\"2017-07-21\",\"as_of_date\":\"2017-07-21\",\"missing_facts\":[\"date of 2006 bank merger\",\"any acknowledgment or part payment dates\",\"date claim first became due under loan agreement\"]}",
+      "seconds": 6.4,
+      "output_tokens": 375
+    },
+    "R17": {
+      "txt": "{\"proceeding\": \"suit\", \"article\": \"22\", \"claim\": \"Recovery of Rs 2,00,000 loan repayable on fixed date\", \"start_event\": {\"type\": \"date_fixed_for_performance\", \"date\": \"2004-11-15\"}, \"events\": [{\"type\": \"prior_proceeding_wrong_court\", \"date\": \"2005-10-06\", \"end_date\": null, \"note\": \"Suit filed 06.10.2005, within three years\"}], \"filing_date\": \"2005-10-06\", \"as_of_date\": \"2005-10-06\", \"missing_facts\": []}",
+      "seconds": 9.0,
+      "output_tokens": 238
+    },
+    "R18": {
+      "txt": "{\"proceeding\":\"suit\",\"article\":\"19\",\"claim\":\"recovery of Rs 5 lakh loan with interest\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"1995-12-10\"},\"events\":[{\"type\":\"part_payment_with_written_record\",\"date\":\"1996-01-06\",\"end_date\":null,\"note\":\"interest cheque credited; acknowledgment in writing\"}],\"filing_date\":\"1999-01-06\",\"as_of_date\":\"1999-01-06\",\"missing_facts\":[\"whether cheque counts as signed acknowledgment saving limitation\"]}",
+      "seconds": 7.0,
+      "output_tokens": 410
+    },
+    "R19": {
+      "txt": "{\"proceeding\":\"suit\",\"article\":\"65\",\"claim\":\"possession of gifted land under compromise decree\",\"start_event\":{\"type\":\"right_to_sue_accrued\",\"date\":\"1967-09-05\"},\"events\":[{\"type\":\"prior_proceeding_wrong_court\",\"date\":\"1960-01-16\",\"end_date\":\"1981-11-18\",\"note\":\"earlier suit decreed; appeals finally ended in favour\"},{\"type\":\"legal_disability\",\"date\":\"1945-08-03\",\"end_date\":\"1967-09-05\",\"note\":\"mother held life estate under compromise, excluding possession\"}],\"filing_date\":\"1982-12-14\",\"as_of_date\":\"1982-12-14\",\"missing_facts\":[\"whether new suit lies or execution of 1981 decree intended\",\"exact terms of 1945 compromise decree\",\"dates of any possession-related demands\"]}",
+      "seconds": 9.5,
+      "output_tokens": 572
+    },
+    "R20": {
+      "txt": "```json\n{\"proceeding\": \"suit\", \"article\": \"113\", \"claim\": \"recovery of payment for micro-filming and upgradation work\",\n \"start_event\": {\"type\": \"work_done\", \"date\": \"1997-06-25\"},\n \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"1999-01-22\", \"end_date\": null, \"note\": \"Deputy Director refused part of claim in writing\"}],\n \"filing_date\": \"2002-05-08\", \"as_of_date\": \"2002-05-08\",\n \"missing_facts\": [\"dates when earlier invoices' work completed\", \"exact dates of letters from 01.11.1995\"]}\n```",
+      "seconds": 9.8,
+      "output_tokens": 223
+    },
+    "R21": {
+      "txt": "{\"proceeding\": \"suit\", \"article\": \"18\", \"claim\": \"balance price for construction work done for NBCC\", \"start_event\": {\"type\": \"work_done\", \"date\": \"2003-06-13\"}, \"events\": [{\"type\": \"part_payment_without_written_record\", \"date\": \"2003-06-18\", \"end_date\": null, \"note\": \"Rs 3,00,000 paid against final bill\"}, {\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2009-05-30\", \"end_date\": null, \"note\": \"RTI reply admitting Rs 27,600 outstanding\"}, {\"type\": \"prior_proceeding_wrong_court\", \"date\": null, \"end_date\": \"2012-01-05\", \"note\": \"company petition withdrawn; filing date not stated\"}], \"filing_date\": \"2012-09-28\", \"as_of_date\": \"2012-09-28\", \"missing_facts\": [\"date company petition was filed\", \"whether payment of 18.06.2003 acknowledged in contractor's records\", \"contractual terms fixing date for payment\", \"dates of earlier reminders\"]}",
+      "seconds": 11.8,
+      "output_tokens": 633
+    },
+    "R23": {
+      "txt": "```json\n{\n  \"proceeding\": \"suit\",\n  \"article\": \"113\",\n  \"claim\": \"balance due after repossession and sale under hire-purchase\",\n  \"start_event\": {\"type\": \"contract_broken\", \"date\": \"1985-05-30\"},\n  \"events\": [\n    {\"type\": \"part_payment_without_written_record\", \"date\": \"1984-05-20\", \"end_date\": null, \"note\": \"instalment default began; no payments alleged\"},\n    {\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"1985-07-30\", \"end_date\": null, \"note\": \"hired reply to notice may acknowledge liability\"}\n  ],\n  \"filing_date\": \"1988-05-25\",\n  \"as_of_date\": \"1988-05-25\",\n  \"missing_facts\": [\"whether 30.07.1985 reply acknowledged liability in writing\", \"terms on when balance became payable on resale\"]\n}\n```",
+      "seconds": 7.6,
+      "output_tokens": 419
+    },
+    "R22": {
+      "txt": "```json\n{\n  \"proceeding\": \"suit\",\n  \"article\": \"57\",\n  \"claim\": \"Recovery of Rs 2 lakh money loaned to Kartar Singh\",\n  \"start_event\": {\"type\": \"date_fixed_for_performance\", \"date\": \"2011-02-23\"},\n  \"events\": [\n    {\"type\": \"part_payment_with_written_record\", \"date\": \"2010-09-23\", \"end_date\": null, \"note\": \"signed repayment promise for Rs 1,40,000\"},\n    {\"type\": \"part_payment_without_written_record\", \"date\": \"2010-09-27\", \"end_date\": null, \"note\": \"Rs 60,000 second loan, no writing\"},\n    {\"type\": \"acknowledgment_signed\", \"date\": \"2013-12-02\", \"end_date\": null, \"note\": \"signed cheque Rs 1.5 lakh given\"},\n    {\"type\": \"part_payment_without_written_record\", \"date\": \"2013-12-02\", \"end_date\": null, \"note\": \"cheque bounced, no actual payment made\"}\n  ],\n  \"filing_date\": \"2015-10-03\",\n  \"as_of_date\": \"2015-10-03\",\n  \"missing_facts\": [\"date cheque actually bounced\", \"whether any written demand acknowledgment exists\", \"date legal notice served on defendant\"]\n}\n```",
+      "seconds": 13.8,
+      "output_tokens": 771
+    },
+    "R25": {
+      "txt": "{\"proceeding\": \"suit\", \"article\": \"24\", \"claim\": \"Recovery of Rs 6 lakh security deposit from C&F principal\", \"start_event\": {\"type\": \"refusal_noticed\", \"date\": null}, \"events\": [{\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2001-03-07\", \"end_date\": null, \"note\": \"Letter confirming deposit balance in their books\"}, {\"type\": \"part_payment_without_written_record\", \"date\": \"2002-11-29\", \"end_date\": null, \"note\": \"Notice demanding deposit return; no payment made\"}], \"filing_date\": \"2003-09-15\", \"as_of_date\": \"2003-09-15\", \"missing_facts\": [\"Date of express refusal to return deposit\", \"Exact terms governing deposit repayment\"]}",
+      "seconds": 6.7,
+      "output_tokens": 390
+    },
+    "R26": {
+      "txt": "```json\n{\"proceeding\": \"appeal\", \"article\": \"116(a)\", \"claim\": \"Second appeal against District Judge decree\", \"start_event\": {\"type\": \"decree_date\", \"date\": \"2006-03-23\"}, \"events\": [{\"type\": \"certified_copy_applied\", \"date\": \"2006-07-07\", \"end_date\": \"2006-07-14\", \"note\": \"copy applied 07.07, ready 14.07\"}], \"filing_date\": \"2006-08-08\", \"as_of_date\": \"2006-08-08\", \"missing_facts\": [\"nature of suit/decree to confirm applicable article\", \"whether any delay-condonation explanation needed beyond termite damage\"]}\n```",
+      "seconds": 6.1,
+      "output_tokens": 344
+    },
+    "R24": {
+      "txt": "```json\n{\"proceeding\": \"suit\", \"article\": \"113\", \"claim\": \"Incentive payment due under MoU for steel purchases\", \"start_event\": {\"type\": \"facts_first_known\", \"date\": \"2020-01-23\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2014-12-30\", \"end_date\": null, \"note\": \"SAIL refused incentive citing unpublished internal guidelines\"}, {\"type\": \"acknowledgment_unsigned_or_oral\", \"date\": \"2016-04-27\", \"end_date\": null, \"note\": \"Information Commission ordered disclosure, not an acknowledgment\"}, {\"type\": \"prior_proceeding_wrong_court\", \"date\": \"2016-04-27\", \"end_date\": \"2020-01-23\", \"end_note\": null, \"note\": \"SAIL litigated disclosure until guidelines received\"}], \"filing_date\": \"2021-03-15\", \"as_of_date\": \"2021-03-15\", \"missing_facts\": []}\n```\n\nWait — the JSON above contains an invalid key (\"end_note\") and a questionable event typing. Corrected output:\n\n```json\n{\"proceeding\": \"suit\", \"article\": \"113\", \"claim\": \"Incentive payment due under MoU for steel purchases\", \"start_event\": {\"type\": \"facts_first_known\", \"date\": \"2020-01-23\"}, \"events\": [{\"type\": \"refusal_noticed\", \"date\": \"2014-12-30\", \"end_date\": null, \"note\": \"SAIL refused incentive citing unpublished internal guidelines\"}, {\"type\": \"prior_proceeding_wrong_court\", \"date\": \"2016-04-27\", \"end_date\": \"2020-01-23\", \"note\": \"SAIL litigated RTI disclosure until guidelines were received\"}], \"filing_date\": \"2021-03-15\", \"as_of_date\": \"2021-03-15\", \"missing_facts\": []}\n```",
+      "seconds": 15.2,
+      "output_tokens": 663
+    }
+  }
+}
