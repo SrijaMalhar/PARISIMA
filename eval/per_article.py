@@ -62,11 +62,15 @@ def table(name, rows, answers):
 def main():
     bench = load(ROOT / "data/test_299.jsonl")
     real = load(ROOT / "data/real_accounts.jsonl")
+    hard_all = {r["id"]: r for r in load(ROOT / "data/gold_hard.jsonl")}
+    ha = jload(ROOT / "results/candidates/answers_parisima-1927_hard300.json")
+    hard = [hard_all[i] for i in ha if i in hard_all]
     bench_t = table("PARISIMA-Bench, 299 accounts, 7 languages", bench,
                     jload(ROOT / "results/candidates/answers_parisima-1927_bench299.json"))
+    hard_t = table("PARISIMA-Bench Hard, 300 accounts with distractor dates", hard, ha)
     real_t = table("23 accounts from real judgments", real,
                    jload(ROOT / "results/candidates/answers_parisima-1927_real.json"))
-    doc = {"reader": "PARISIMA 4B, verified 1,927 rows (released)", "sets": [bench_t, real_t]}
+    doc = {"reader": "PARISIMA 4B, verified 1,927 rows (released)", "sets": [bench_t, hard_t, real_t]}
     (ROOT / "results/per_article.json").write_text(json.dumps(doc, indent=1, ensure_ascii=False), encoding="utf-8")
 
     L = ["# The released reader, article by article", "",
