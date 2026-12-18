@@ -55,6 +55,30 @@ PARISIMA (परिसीमा, the Act's Hindi title) answers it from the clie
 6. **Is the gold itself right?** PARISIMA ships a [second, independent implementation](#two-counts-of-the-same-act-auditing-the-gold-itself) of the Act and differs it against the first on **5,098 gold case files**: agreement **98.61%**, every **71** disagreement named. No published number moves: the reader is scored on facts it extracts, not arithmetic it never does.
 7. **Try it.** [Live demo](https://srijamalhar.github.io/PARISIMA/) · [78-second video](assets/parisima_video.mp4) · [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark) · [frozen benchmark hashes](results/bench_manifest.md) · [decisions log](docs/decisions.md) · `python tools/verify_numbers.py` recomputes the headline numbers from the saved answers in 5 seconds
 
+## Architecture
+
+```mermaid
+flowchart LR
+    A["📝 <b>Client's account</b><br/><sub>7 Indian languages</sub>"]:::user --> B(["🧠 <b>4B reader</b><br/><sub>LoRA on Qwen3.5-4B<br/>the only model</sub>"]):::model
+    B --> C["📄 <b>Case file</b><br/><sub>article · dates · events</sub>"]:::det
+    C --> D{"🛡️ <b>Grounding guard</b><br/><sub>every date in the account?<br/>right court? right article?</sub>"}:::det
+    D -- "all checks pass" --> E["⚖️ <b>Reckoner</b><br/><sub>counts the days<br/>plain Python</sub>"]:::det
+    D -- "any check fails" --> X["🙋 <b>No deadline given</b><br/><sub>held for the lawyer</sub>"]:::stop
+    E --> F["📅 <b>Last day</b><br/>+ note on file"]:::out
+    C -.->|"same case file"| O["🔍 <b>oracle.py</b><br/><sub>independent count<br/>5,098 case files · 98.61% agree</sub>"]:::audit
+
+    classDef user  fill:#F5F5F5,stroke:#616161,stroke-width:2px,color:#111
+    classDef model fill:#FFE9CC,stroke:#E8710A,stroke-width:2px,color:#111
+    classDef det   fill:#D6E9FA,stroke:#1565C0,stroke-width:2px,color:#111
+    classDef audit fill:#D6EBD6,stroke:#2E7D32,stroke-width:2px,color:#111
+    classDef stop  fill:#FFD6D6,stroke:#C62828,stroke-width:2px,color:#111
+    classDef out   fill:#E8DFF7,stroke:#6A1B9A,stroke-width:2px,color:#111
+```
+
+<sub>🟠 the only model · 🔵 deterministic code · 🟢 independent audit · 🔴 the safe stop. A 4B reader extracts facts; a plain-Python engine, the **Reckoner**, does every calculation; a **grounding guard** refuses any deadline whose dates are not in the client's own words. Same hosted model DeepSeek V4 Flash: **58.2%** exact last day as a reader feeding the engine, **47.5%** when it computed the date itself.</sub>
+
+**Why this is hard.** 137 articles, periods from 10 days to 30 years; acknowledgments and part payments restart the clock (ss. 18, 19); time in the wrong court is excluded (s. 14); certified-copy time for appeals (s. 12); 15.03.2020 to 28.02.2022 excluded by the Supreme Court. One wrong digit is a dismissed case.
+
 ## At a glance
 
 | | |
@@ -113,22 +137,6 @@ No account, key or install is needed for the demo, the engine or the tests.
 | **Real-world impact** | The first question in every Indian civil matter, in the client's language, checked against 26 real judgments, with a note a lawyer can keep and an offline mode for privileged accounts. The deadline envelope adds what a lawyer actually needs: not one date, but the earliest date any reading of the Act allows, and the condition the case turns on. | [Live demo](https://srijamalhar.github.io/PARISIMA/), [Twenty-six real judgments](#twenty-six-real-judgments), [Deadline envelope](#the-deadline-envelope-every-last-day-the-act-allows-not-one), [Offline](#offline-the-reader-on-a-laptop-nothing-leaves-the-machine) |
 | **Use of Adaptive Data, AutoScientist and Visualize** | Every Adaption tool used for a reason, and measured: an AI judge preferred the Adaptive Data model (89.1% vs 68.5%), and the Reckoner showed why that was the wrong call (rewrites changed the legal outcome in 35.8% of rows; 50.2% vs 94.3% exact); AutoScientist trained 21 runs, all listed, including a 2B to 120B size study; Forge reads the Act itself into training data. | [Adaptive Data](#adaptive-data-what-the-judge-missed-and-the-engine-caught), [Adaption, used for real](#adaption-used-for-real), [`docs/model_size_study.md`](docs/model_size_study.md) |
 | **Open release and reproducibility** | Weights on Hugging Face and Kaggle, a 4-bit GGUF, both training sets, PARISIMA-Bench with every hosted-model answer, model cards, CI on every push, and one command per number. Two independent implementations of the statute are differed against each other on every push. | [Released openly](#released-openly), [Reproduce](#reproduce), [CI](https://github.com/SrijaMalhar/PARISIMA/actions), [`results/oracle_diff.md`](results/oracle_diff.md) |
-
-## Architecture
-
-<div align="center">
-<img src="assets/architecture.png" alt="The PARISIMA architecture in three bands. Training: the Act's Schedule is read into case files by Forge, AutoScientist trains the 4B LoRA reader on 1,927 verified rows. Runtime: the client's account goes to the 4B reader, which writes a case file; the grounding guard checks every date and court against the account with no model; the Reckoner counts the days with no model; the lawyer gets the last day, the verdict and a note. Audit: a second, independent implementation of the Act (oracle.py) counts the same case files and disagreements are pinned. If any check fails, no deadline is given." width="100%" />
-<br /><sub>Orange is the only model. Blue is deterministic code. Green is the independent audit. If any guard check fails, no deadline is given.</sub>
-</div>
-
-A 4B model only extracts facts; a plain-Python engine, the **Reckoner**, does every calculation; a **grounding guard** refuses any deadline whose dates are not in the client's own words. Same hosted model DeepSeek V4 Flash: **58.2%** exact last day as a reader feeding the engine, **47.5%** when it computed the date itself.
-
-<div align="center">
-<img src="assets/pipeline.png" alt="The PARISIMA pipeline in a single flow: the client's account goes to the 4B reader, the only model, which writes a case file; the grounding guard checks it against the account with no model; the Reckoner counts the days with no model; the lawyer gets the last day, the verdict and a note. If a check fails, no deadline is given and the lawyer is asked to confirm the named fact." width="92%" />
-<br /><sub>The same runtime path as one linear flow.</sub>
-</div>
-
-**Why this is hard.** 137 articles, periods from 10 days to 30 years; acknowledgments and part payments restart the clock (ss. 18, 19); time in the wrong court is excluded (s. 14); certified-copy time for appeals (s. 12); and 15.03.2020 to 28.02.2022 excluded by the Supreme Court. One wrong digit is a dismissed case.
 
 ## Data: structure first, story second
 
