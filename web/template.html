@@ -76,6 +76,7 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:7
 <section class="band mast" id="top"><div class="wrap">
   <div class="top"><div class="mark">PARISIMA <span>परिसीमा</span></div><div class="mute">The Limitation Act, 1963: 16 articles, sections 3 to 19, and the Supreme Court's COVID-19 order</div></div>
   <h1>Is it too late to go to court?</h1>
+  <div class="row tourgo"><button type="button" class="btn solid" id="tourGo">▶ Take the one-minute tour</button><span>Seven stops, plays by itself. Press Esc to leave it.</span></div>
   <div class="flowfig" id="flowfig" aria-label="How PARISIMA answers: the client's words, the 4B reader, the grounding guard, the Reckoner, then a deadline the lawyer can check"></div>
   <p>Pick a real case, or change the facts. The engine counts the days the way the Act does and shows every step. In PARISIMA a small model reads the client's story; this engine does the counting.</p>
   <div class="kpi" id="kpi"></div>
@@ -100,7 +101,7 @@ ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}ol.steps li{max-width:7
       <div class="row"><button type="button" class="btn" id="reset">Reset to the case</button></div>
     </form>
     <div class="res" aria-live="polite">
-      <div class="headline"><div><div class="mute" id="lbl">Last day to file</div><div class="big" id="last"></div><div class="row" style="margin-top:8px"><span class="pill" id="verdict"></span><span class="mute" id="margin"></span></div></div><svg id="dial" viewBox="0 0 160 160" role="img" aria-label="How much of the time limit was used"></svg></div>
+      <div class="headline" id="headline"><div><div class="mute" id="lbl">Last day to file</div><div class="big" id="last"></div><div class="row" style="margin-top:8px"><span class="pill" id="verdict"></span><span class="mute" id="margin"></span></div></div><svg id="dial" viewBox="0 0 160 160" role="img" aria-label="How much of the time limit was used"></svg></div>
       <div class="env" id="env" hidden></div>
       <svg id="tl" height="190" role="img" aria-label="Timeline of the case"></svg>
       <details class="fold" id="stepsBox"><summary>How the engine got there</summary><ol class="steps" id="steps"></ol></details>
@@ -434,6 +435,14 @@ button.more{background:none;border:0;padding:0;margin:-4px 0 12px;color:inherit;
 .rp .score span.sc{display:grid;gap:4px;min-width:180px}.rp .score span.me{color:var(--ink)}
 .rp .score i.sb{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.rp .score i.sb u{display:block;height:100%;background:var(--mute);border-radius:4px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
 .rp .score span.me i.sb u{background:var(--ok)}
+.tourgo{margin:20px 0 0;gap:14px;align-items:center}.tourgo .btn{font-size:17px;padding:12px 20px}.tourgo span{color:#c3c8e0;font-size:14px}
+.spot{position:fixed;z-index:60;border-radius:14px;box-shadow:0 0 0 9999px rgba(12,15,35,.62),0 0 0 3px #ffd66b;pointer-events:none;transition:left .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1),width .5s,height .5s}
+.tcard{position:fixed;z-index:61;width:min(420px,calc(100vw - 24px));background:var(--sheet);color:var(--ink);border-radius:14px;padding:16px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.35);transition:left .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1)}
+.tcard h4{margin:0 0 4px;font:700 19px var(--serif)}.tcard p{margin:0 0 12px;font-size:15px;line-height:1.45}
+.tcard .tbar{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-bottom:12px}.tcard .tbar u{display:block;height:100%;width:0;background:var(--red)}
+.tcard .tnav{display:flex;align-items:center;gap:8px}.tcard .tnav .k{margin-right:auto;font-size:13px;color:var(--mute)}
+.tcard .tnav button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;font:600 14px var(--sans);cursor:pointer}
+.tcard .tnav button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .dots{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px;max-width:900px}
 .dots i{width:14px;height:14px;border-radius:50%;background:#ff6b5e;transition:background .4s,transform .4s,opacity .4s}
 .dots.big{gap:10px}.dots.big i{width:28px;height:28px}
@@ -1099,6 +1108,51 @@ const PG = makeGuard(__GUARDWORDS__, PE.reckon);
     once(el, () => { if (calm.matches) { order.forEach((i) => dots[i].classList.add("gone")); return; }
       order.forEach((i, k) => setTimeout(() => dots[i].classList.add("gone"), 500 + k * Math.min(40, 2400 / order.length))); }, 0.4);
   });
+  // guided tour: seven stops, each a page, one thing to look at, one sentence
+  {
+    const STOPS = [
+      ["calc", "flowfig", "How PARISIMA answers", "A client tells their story. A small model writes it down as a case file, a guard checks it against the client's words, and the engine counts the days."],
+      ["calc", "dial", "The engine counts like the Act", "Here a real Delhi High Court case: the COVID-19 order and the unused balance give a last day two days after filing, so the suit was in time.", "headline"],
+      ["replay", "rpFlow", "Watch the model read", "A Hindi account. Each date the 4B model used flies into the case file, the guard checks it, then the engine counts.", null, () => $("rpPlay").click()],
+      ["own", "ownGuard", "Invent a date, and the guard stops it", "One date in the case file was moved by three days. The client never said it, so no deadline goes to the lawyer.", null, () => { $("ownSeed").querySelector("[data-s=replay]").click(); $("ownSeed").querySelector("[data-s=date]").click(); }],
+      ["explorer", "exSvg", "Every test case, every system", "299 accounts by 21 systems. A filled square is an exact last day. The two PARISIMA rows at the top are nearly solid."],
+      ["results", "erDots", "Dangerous errors, 201 down to 33", "The same nine hosted models make 201 dangerous errors when they compute the date, and 33 when they only read and the engine counts."],
+      ["real-j", "seals", "Twenty-six real judgments", "Twelve Supreme Court and fourteen Delhi decisions. The engine reaches the court's verdict in every one."]];
+    let at = -1, timer = 0, paused = false, spot = null, card = null, raf = 0, t0 = 0;
+    const DUR = 7500;
+    function place() {
+      if (at < 0) return; const st = STOPS[at], el = $(st[4] || st[1]) || $(st[1]); if (!el) return;
+      const r = el.getBoundingClientRect(), pad = 8;
+      Object.assign(spot.style, { left: r.left - pad + "px", top: r.top - pad + "px", width: r.width + 2 * pad + "px", height: r.height + 2 * pad + "px" });
+      const cw = card.offsetWidth, ch = card.offsetHeight, below = r.bottom + 18 + ch < innerHeight;
+      let top = below ? r.bottom + 18 : Math.max(12, r.top - ch - 18); if (top + ch > innerHeight - 12) top = innerHeight - ch - 12;
+      card.style.left = Math.min(Math.max(12, r.left), innerWidth - cw - 12) + "px"; card.style.top = top + "px";
+    }
+    function loop(t) { if (at < 0) return; place(); const u = card.querySelector(".tbar u");
+      if (!paused) { if (!t0) t0 = t; const k = Math.min(1, (t - t0) / DUR); u.style.width = k * 100 + "%"; if (k >= 1) { go(at + 1); return; } } else t0 = t - parseFloat(u.style.width || 0) / 100 * DUR;
+      raf = requestAnimationFrame(loop); }
+    function go(i) {
+      cancelAnimationFrame(raf); if (i >= STOPS.length || i < 0) { end(); return; }
+      at = i; t0 = 0; const st = STOPS[i];
+      goView(st[0]);
+      setTimeout(() => {
+        const el = $(st[4] || st[1]) || $(st[1]); if (el) el.scrollIntoView({ block: "center", behavior: calm.matches ? "auto" : "smooth" });
+        if (st[5]) setTimeout(st[5], 350);
+        card.innerHTML = `<div class="tbar"><u></u></div><h4>${esc(st[2])}</h4><p>${esc(st[3])}</p><div class="tnav"><span class="k">${i + 1} of ${STOPS.length}</span><button type="button" data-t="back"${i ? "" : " disabled"}>Back</button><button type="button" data-t="pause">${paused ? "Play" : "Pause"}</button><button type="button" class="go" data-t="next">${i === STOPS.length - 1 ? "Finish" : "Next"}</button></div>`;
+        raf = requestAnimationFrame(loop);
+      }, 80);
+    }
+    function end() { cancelAnimationFrame(raf); at = -1; if (spot) spot.remove(); if (card) card.remove(); spot = card = null; removeEventListener("keydown", key, true); }
+    function key(e) { if (at < 0) return; if (e.key === "Escape") { e.stopPropagation(); end(); } else if (e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation(); go(at + 1); } else if (e.key === "ArrowLeft") { e.preventDefault(); e.stopPropagation(); go(at - 1); } else if (e.key === " ") { e.preventDefault(); paused = !paused; } }
+    window.startTour = () => {
+      end(); paused = false; spot = document.createElement("div"); spot.className = "spot"; card = document.createElement("div"); card.className = "tcard"; card.setAttribute("role", "dialog"); card.setAttribute("aria-label", "Guided tour");
+      document.body.append(spot, card); addEventListener("keydown", key, true);
+      card.addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; const t = b.dataset.t;
+        if (t === "next") go(at + 1); else if (t === "back") go(at - 1); else { paused = !paused; b.textContent = paused ? "Play" : "Pause"; } });
+      go(0);
+    };
+    $("tourGo").onclick = () => window.startTour();
+  }
   // replay: each date the reader used flies from the client's words into the case file
   { const _play = rpPlay; rpPlay = function () { _play();
     if (calm.matches) return;
