@@ -225,6 +225,7 @@ section[id]{scroll-margin-top:52px}
   <h2>Letting the engine count cut dangerous errors from 201 to 33</h2>
   <p class="mute">Same nine hosted models, same 299 test cases in seven languages. A dangerous error gives the client more time than the law does: a later last day, or "in time" when the case is already late. The only change is who does the arithmetic.</p>
   <div class="figs"><div class="fig"><b>201</b>when the model computes the deadline itself</div><div class="fig"><b style="color:#ff6b5e">−84%</b>when it only reads and the engine counts</div><div class="fig"><b>33</b>dangerous errors left</div></div>
+  <div class="dots" id="erDots" data-all="201" data-left="33" data-gone="made safe by letting the engine count" data-kept="still dangerous" aria-label="201 dangerous errors, one dot each; 168 disappear when the engine counts, 33 remain"></div>
   <div class="key"><span><i class="b1"></i>Model computes the deadline</span><span><i class="b2"></i>Model reads, engine counts</span></div>
   <div class="pair" id="danger"></div>
 </div></section>
@@ -233,6 +234,7 @@ section[id]{scroll-margin-top:52px}
   <h2>A grounding guard then stopped 30 of the 33 that were left</h2>
   <p class="mute">Before any deadline is given, PARISIMA checks the case file against the client's own words, with no model involved: every date must appear in the account (any of the 7 scripts and date formats), the dates must be in a possible order, the engine must accept the article, and the appeal court must match. That last check matters most: almost every remaining dangerous error was an appeal to a district court (30 days, Article 116(b)) read as an appeal to a High Court (90 days, Article 116(a)).</p>
   <div class="figs"><div class="fig"><b>33 → 3</b>dangerous deadlines from 9 hosted readers</div><div class="fig"><b>36 → 5</b>wrong deadlines of any kind</div><div class="fig"><b>0 of 299</b>correct case files flagged</div></div>
+  <div class="dots" id="gdDots" data-all="33" data-left="3" data-gone="stopped by the guard" data-kept="got through" aria-label="33 dangerous deadlines, one dot each; 30 are stopped by the guard, 3 get through"></div>
   <p class="mute">The guard also held back 9 answers whose last day happened to be right: in each, the case file used the wrong article or a wrong date, and the result was right only by coincidence (mostly the COVID-19 order pulling both readings to the same day). Holding those back is the point.</p>
 </div></section>
 
@@ -429,6 +431,14 @@ button.more{background:none;border:0;padding:0;margin:-4px 0 12px;color:inherit;
 .seals.on i{animation:seal .45s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--i)*55ms)}
 @keyframes seal{to{transform:scale(1)}}
 .seals .lg{width:100%;font-size:13px;color:var(--mute);display:flex;gap:16px}.seals .lg b{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.rp .score span.sc{display:grid;gap:4px;min-width:180px}.rp .score span.me{color:var(--ink)}
+.rp .score i.sb{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.rp .score i.sb u{display:block;height:100%;background:var(--mute);border-radius:4px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.rp .score span.me i.sb u{background:var(--ok)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px;max-width:900px}
+.dots i{width:14px;height:14px;border-radius:50%;background:#ff6b5e;transition:background .4s,transform .4s,opacity .4s}
+.dots.big{gap:10px}.dots.big i{width:28px;height:28px}
+.dots i.gone{background:transparent;box-shadow:inset 0 0 0 2px currentColor;opacity:.35;transform:scale(.8)}
+.dots .lg{width:100%;display:flex;gap:18px;font-size:13px;opacity:.8;margin-top:6px}.dots .lg b{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:#ff6b5e}.dots .lg b.g{background:transparent;box-shadow:inset 0 0 0 2px currentColor}
 .flyer{position:fixed;z-index:50;pointer-events:none;background:#ffd66b;color:#1b2350;border-radius:6px;padding:1px 6px;font:600 14px var(--sans);box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .pipe li.act::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);animation:sweep 1s linear infinite;pointer-events:none}
 @keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
@@ -916,7 +926,7 @@ function rpScore(items) {
   if (rp.set === "oos") { const s = RP.oosSum; $("rpScore").innerHTML = `<span><b>${s.held_back} of ${s.n}</b> held back from the lawyer (${s.stopped_by_the_guard} by the guard, ${s.stopped_by_the_engine} by the engine)</span><span><b>${s.deadlines_given}</b> deadlines given for a dispute the engine does not cover, each named in the repository</span>`; return; }
   const who = SETS[rp.set].who, sc = rp.set === "real" ? "vok" : "ok";
   $("rpScore").innerHTML = Object.entries(who).map(([k, n]) => { const c = items.filter((x) => x.a[k][sc]).length;
-    return `<span${k === rp.who ? ' style="color:var(--ink)"' : ""}>${esc(n)}: <b>${c} of ${items.length}</b> ${rp.set === "real" ? "court verdicts matched" : "exact"} (${pct(c, items.length)})</span>`; }).join("") +
+    return `<span class="sc${k === rp.who ? " me" : ""}"><span>${esc(n)}: <b>${c} of ${items.length}</b> ${rp.set === "real" ? "court verdicts matched" : "exact"} (${pct(c, items.length)})</span><i class="sb"><u style="width:${items.length ? 100 * c / items.length : 0}%"></u></i></span>`; }).join("") +
     (rp.lang === "all" ? "" : `<span>in ${LANG[rp.lang]}</span>`);
 }
 function caseDates(c) { const s = new Set(); if (!c) return s; const add = (d) => d && s.add(String(d)); add(c.start_event && c.start_event.date); (c.events || []).forEach((e) => { if (e) { add(e.date); add(e.end_date); } }); add(c.filing_date); add(c.as_of_date); return s; }
@@ -1280,6 +1290,14 @@ const PG = makeGuard({"zeros": [], "months": {"1": ["january", "jan", "जनव
   if (SE) { SE.innerHTML = D.real.map((c, i) => `<i style="--i:${i}" class="${/Supreme/.test(c.court) ? "sc" : ""}" title="${esc(c.name)} (${esc(c.court)}): the court held ${c.court_verdict === "in_time" ? "in time" : "too late"}, and so does the engine">✓</i>`).join("") +
       `<div class="lg"><span><b style="background:var(--stamp)"></b>Supreme Court</span><span><b style="background:var(--ok)"></b>Delhi courts</span><span>Each seal is one judgment where the engine reached the court's verdict.</span></div>`;
     once(SE, () => SE.classList.add("on"), 0.3); }
+  // dot fields: one dot per dangerous error, and the ones that are made safe empty out
+  document.querySelectorAll(".dots").forEach((el) => {
+    const all = +el.dataset.all, left = +el.dataset.left; el.classList.toggle("big", all < 60);
+    el.innerHTML = Array.from({ length: all }, () => "<i></i>").join("") + `<div class="lg"><span><b></b>${left} ${esc(el.dataset.kept)}</span><span><b class="g"></b>${all - left} ${esc(el.dataset.gone)}</span></div>`;
+    const dots = [...el.querySelectorAll("i")], order = dots.map((_, i) => i).sort(() => Math.random() - .5).slice(0, all - left);
+    once(el, () => { if (calm.matches) { order.forEach((i) => dots[i].classList.add("gone")); return; }
+      order.forEach((i, k) => setTimeout(() => dots[i].classList.add("gone"), 500 + k * Math.min(40, 2400 / order.length))); }, 0.4);
+  });
   // replay: each date the reader used flies from the client's words into the case file
   { const _play = rpPlay; rpPlay = function () { _play();
     if (calm.matches) return;
