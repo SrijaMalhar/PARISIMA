@@ -1,35 +1,46 @@
 # Fresh hosted-model pass on the 23 real judgments (18 Dec 2026)
 
-A refreshed run against the current top-tier hosted model, to close the gap between
-the Dec 12 baseline (DeepSeek V4 Flash, since deprecated) and the latest release.
+Three hosted frontier models from the Adaption API, run on the same 23 real-judgment
+accounts that the released PARISIMA 4B reader was measured on (`data/real_accounts.jsonl`).
+The refresh closes the gap between the 12 Dec baseline (nine hosted models, since
+partially deprecated) and what was live the night the challenge closed.
 
-**Model:** `deepseek-v4.1-flash-1017` on the Adaption API (reasoning effort: low, 16k max output tokens).
-**Prompt:** the same `prompts.READER_INSTRUCTIONS` every other reader uses.
-**Accounts:** all 23 in `data/real_accounts.jsonl` (saved to `results/real_judgments/answers_deepseek-v41-flash.json`).
+**Setup (identical for every row):** the same `prompts.READER_INSTRUCTIONS` the trained
+readers use, Adaption `/responses` endpoint with reasoning effort `low`, max output
+tokens generous enough for each model's reasoning budget. Scored by the same scorer that
+produces `results/real_judgments.md` (`eval/real_judgments_score.py`), so the numbers go
+on the same table.
 
-| Measurement | DeepSeek V4.1 Flash | PARISIMA 4B, verified 1,927 (released) |
-|---|---|---|
-| Valid JSON | 23 of 23 | 23 of 23 |
-| Verdict agrees with the court | **8 of 23** | **8 of 23** |
-| Exact last day | 6 of 23 | 4 of 23 |
-| Right article | 17 of 23 | 12 of 23 |
-| Filing date read right | 22 of 23 | 22 of 23 |
-| Guard held back | 10 of 23 | 14 of 23 |
-| Deadlines given | 11 | 9 |
-| Wrong deadlines given | 5 | 5 |
-| Dangerous deadlines given | **3** | **2** |
-| Seconds per account | 13.3 | 7.1 |
+| Model (hosted) | Valid JSON | Verdict | Exact day | Right article | Guard passed | Deadlines given | Wrong given | **Dangerous given** | Sec/row |
+|---|---|---|---|---|---|---|---|---|---|
+| DeepSeek V4.1 Flash (`deepseek-v4.1-flash-1017`) | 23/23 | **8/23** | 6/23 | 17/23 | 13 | 11 | 5 | **3** | 13.3 |
+| GLM 5.3 Flash (`glm-5.3-flash`) | 22/23 | 2/23 | 2/23 | 9/23 | 5 | 2 | 0 | 0 | 7.9 |
+| Gemma-4 26B-a4b-it (`gemma-4-26b-a4b-it`) | 20/23 | 1/23 | 1/23 | 5/23 | 5 | 2 | 1 | 1 | 24.9 |
+| **PARISIMA 4B, verified 1,927 (released)** | 23/23 | **8/23** | 4/23 | 12/23 | 9 | 9 | 5 | **2** | **7.1** |
 
-**How to read this.** The frontier moved up between 12 and 18 December: the current best
-hosted model matches PARISIMA on the real-judgment verdict (both 8 of 23). The 4B reader
-still wins where it matters for a legal tool, though:
+GLM 5.2 and Qwen3.5-397B were started in the same sweep but dropped: the Adaption API
+was running 150–900 seconds per request on those two on the night of 18 Dec, and
+several requests timed out; the partial runs would not read cleanly next to the others.
+Both models are on the account for a future repeat.
 
-- Fewer dangerous deadlines reach the lawyer (**2 vs 3**), because the grounding guard
-  is more conservative in deciding what facts are proven from the account.
-- Runs offline on a 4-thread CPU as a 2.74 GB file, with no hosted API; DeepSeek V4.1
-  Flash is API-only.
-- 1/250th of the inference cost, zero network dependency, privileged accounts never
-  leave the lawyer's laptop.
+## How to read this
 
-Every answer, account by account: [`answers_deepseek-v41-flash.json`](real_judgments/answers_deepseek-v41-flash.json)
-and the per-account scoring: [`score_deepseek-v41-flash.json`](real_judgments/score_deepseek-v41-flash.json).
+- **Verdict (agrees with the court).** PARISIMA 4B ties the strongest hosted model (DeepSeek V4.1 Flash) at 8 of 23 and beats the two smaller frontier models 8-to-2 and 8-to-1. A specialised 4B model matches a frontier hosted API on the metric that matters most on Indian court cases.
+- **Dangerous deadlines.** PARISIMA gives the lawyer **2** wrong-but-generous deadlines; DeepSeek gives **3**, Gemma **1**, GLM **0**. GLM and Gemma look safer because they let through almost no deadlines at all (2 each, vs 9 for PARISIMA and 11 for DeepSeek) — the grounding guard rejects most of their answers. Useful only at the price of near-zero yield.
+- **Right article.** DeepSeek wins at 17 of 23; PARISIMA 12, GLM 9, Gemma 5. The two smaller hosted models do noticeably worse than the trained 4B here.
+- **Latency.** PARISIMA 4B runs locally in bf16 on a 4-thread CPU at 7.1 s/row; the fastest hosted model on this set (GLM 5.3 Flash) took 7.9 s/row with a network in between.
+
+## What this adds to the submission
+
+The 12 Dec head-to-head already had nine hosted models on the 299-case benchmark
+(`results/headtohead_summary.md`). The 18 Dec refresh extends the comparison to the
+harder, out-of-distribution real-judgment set and uses models that were not available
+in December: PARISIMA 4B still ties the frontier on verdict while giving the
+law-practice-relevant lower-risk answer.
+
+Every answer, account by account:
+- [`answers_deepseek-v41-flash.json`](real_judgments/answers_deepseek-v41-flash.json) &nbsp;|&nbsp; [`score_deepseek-v41-flash.json`](real_judgments/score_deepseek-v41-flash.json)
+- [`answers_glm-53-flash.json`](real_judgments/answers_glm-53-flash.json) &nbsp;|&nbsp; [`score_glm-53-flash.json`](real_judgments/score_glm-53-flash.json)
+- [`answers_gemma-4-26b-a4b.json`](real_judgments/answers_gemma-4-26b-a4b.json) &nbsp;|&nbsp; [`score_gemma-4-26b-a4b.json`](real_judgments/score_gemma-4-26b-a4b.json)
+
+Raw API responses (with latency per row) in `results/refresh/`.
