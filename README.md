@@ -392,7 +392,7 @@ Only an engine that knows every right answer can see why. Run through the Reckon
 | **Forge on the Act** | Limitation Act PDF read into 38 sections (text, headers, tables) under a Blueprint: cite the section, state periods exactly, say when the text does not answer | [`docs/blueprint_policy.md`](docs/blueprint_policy.md) |
 | **Self-improving stack** | `stack/deepseek-v4-flash-1` deployed live; its job is to relabel invented accounts, with every label kept only if the guard and Reckoner accept it | `docs/adaption_stack.md` |
 
-Every feature with its Adaption id: [`docs/adaption_evidence.md`](docs/adaption_evidence.md).
+Every feature with its Adaption id: [`docs/adaption_evidence.md`](docs/adaption_evidence.md). Deadline-night additions (18-19 Dec) — the 9B dense and the Mixtral 8x7B MoE size-study runs on AutoScientist, and three frontier hosted models re-run on `/responses` — are at the end of that page.
 
 ## Released openly
 

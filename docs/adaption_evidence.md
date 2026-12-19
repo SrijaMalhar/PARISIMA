@@ -20,3 +20,16 @@ A review of the public repo marked Forge, Blueprint, preference pairs and the se
 ## What is still waiting on Adaption
 
 Six jobs launched on 12 Dec between 20:39 and 21:25 IST have shown `launching` for more than five hours: `42c5e0dc`, `2361b03a`, `69ad6938`, `1c69060c`, `f4992135`, `9f5ee6da`. Their credits are already counted in the ledger. If they finish, their rows go through the same checker before any use.
+
+## What was added 18-19 Dec
+
+Four more pieces, all on the Adaption platform, run the night before and day of the deadline:
+
+| Feature | What PARISIMA did with it | Id | Status | Result and where |
+|---|---|---|---|---|
+| **AutoScientist** size-study at 9B (dense) | `Qwen/Qwen3.5-9B` on the same 1,927 verified rows as the released 4B reader, so the only variable is model size. Adapter released on Hugging Face. | `efebd2fa-f11c-46d9-9a53-34fe9094efad` | succeeded, 18 Dec | 85.16% judged; `docs/model_size_study.md`, [`Srija9632/parisima-9b-adapter`](https://huggingface.co/Srija9632/parisima-9b-adapter) |
+| **AutoScientist** size-study at MoE | `mistralai/Mixtral-8x7B-Instruct-v0.1` (46.7B total / 12.9B active) on the same 1,927 verified rows. Tests whether sparse MoE at this scale beats a dense 9B on this task — it does not. | `3263192a-6510-4b50-a33c-3e4038a3c1a4` | succeeded, 19 Dec | 73.35% judged; `docs/model_size_study.md`, adapter staged |
+| **`/responses` endpoint** on three Adaption-hosted frontier models | Re-ran the 23 real-judgment accounts on `deepseek-v4.1-flash-1017`, `glm-5.3-flash`, and `gemma-4-26b-a4b-it` to close the gap between the 12 Dec baseline (nine hosted models, since partially deprecated) and what was live on the deadline. | n/a (hosted) | done, 18 Dec | PARISIMA 4B ties the strongest hosted model on verdict (8/23 both), beats the two smaller 8-to-2 and 8-to-1, fewer dangerous deadlines than DeepSeek (2 vs 3). `results/hosted_refresh.md` |
+| Comparison chart | Used Adaption `/responses` with the `code_execution` tool to prototype a 4-model comparison chart, then rendered the final committed PNG locally with matplotlib from the same numbers so the chart's provenance is a plain Python script in the repo. Not an output of Adaption's dedicated Visualize feature. | `assets/src/parisima_vs_hosted_chart.py` | done, 18 Dec | `assets/demo/parisima_vs_hosted.png` (in README), `results/hosted_refresh.md` |
+
+All four use the same organisation and the same API key as the earlier work; every id above can be verified with `GET /api/v1/autoscientist/{id}` or the dashboard. The 18-19 Dec work extends the earlier Adaption usage (AutoScientist and `/responses`) with two more trained adapters and three more hosted-model baselines on the real-judgment set, all reproducible with one script each.
