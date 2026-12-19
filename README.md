@@ -99,6 +99,8 @@ flowchart LR
 </div>
 
 > The chart is the 4-bit offline build, on all 299 cases. The same reader at full precision gets 99.7% (298 of 299, exact McNemar against the untrained base p = 3.9e-90), run in the public [Kaggle notebook](https://www.kaggle.com/code/srijamalhar/parisima-headtohead-benchmark). All 299 accounts are synthetic, written by the same pipeline as the training data; the out-of-distribution check is the [real judgments](#twenty-six-real-judgments).
+>
+> **Dates.** The hosted-model numbers in this table are the 12 Dec 2026 head-to-head on nine models that were live then. A fresh pass on 18 Dec 2026 against the newer live models (DeepSeek V4.1 Flash, GLM 5.3 Flash, Gemma-4 26B-a4b) on the real-judgment set is reported under [Twenty-six real judgments](#twenty-six-real-judgments); PARISIMA still ties the strongest live frontier model on verdict and gives fewer dangerous deadlines.
 
 ## The demo, page by page
 
