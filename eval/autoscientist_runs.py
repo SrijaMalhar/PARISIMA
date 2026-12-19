@@ -30,6 +30,7 @@ NOTES = {
     "342d7cef": "The same candidate retrained with the released reader's recipe. 95.0% exact last day, still behind 99.7%. Not released.",
     "22138d0f": "The gated-rewrites candidate retrained with the released recipe. 90.0% exact last day. Not released.",
     "efebd2fa": "Size study: Qwen3.5-9B on the same 1,927 verified rows as the released 4B reader. 85.16% judged (above the released 4B's 65.9%, below the Adaptive Data ablation's 89.1%). Released as a size-study adapter; not scored on the 299-case benchmark before submission.",
+    "3263192a": "Size study: Mixtral 8x7B Instruct (MoE, 46.7B total / 12.9B active) on the same 1,927 verified rows. 73.35% judged — below the dense 9B run at 85.16% and the dense 2B run at 86.5%. On this task the MoE architecture with 12.9B active parameters does not beat a dense 9B model trained on the same data.",
 }
 
 
