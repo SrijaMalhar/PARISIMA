@@ -688,3 +688,5 @@ Scored by `eval/real_judgments_score.py`; every answer, account by account, is i
 
 Apache-2.0, see [`LICENSE`](LICENSE). The released weights are Apache-2.0 too, like the base model Qwen3.5-4B. The datasets and PARISIMA-Bench are CC BY 4.0.
 
+<sub>Built for the Adaptive Intelligence Challenge 2026 by [Adaption Labs](https://adaptionlabs.ai) × [HackCulture](https://hackculture.io).</sub>
+
