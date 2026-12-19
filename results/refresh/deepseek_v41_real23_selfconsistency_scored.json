@@ -1,0 +1,157 @@
+{
+  "model": "deepseek-v4.1-flash-1017",
+  "n_samples_per_account": 5,
+  "temperature": 0.7,
+  "greedy": {
+    "verdict": 11,
+    "last_day": 8,
+    "total": 23
+  },
+  "majority_vote": {
+    "verdict": 11,
+    "last_day": 8,
+    "total": 23
+  },
+  "fixed_by_majority": [],
+  "broken_by_majority": [],
+  "per_account_majority": {
+    "R01": {
+      "verdict": null,
+      "last_day": null,
+      "verdict_agreement": 0,
+      "n_valid_samples": 0
+    },
+    "R04": {
+      "verdict": null,
+      "last_day": null,
+      "verdict_agreement": 0,
+      "n_valid_samples": 0
+    },
+    "R05": {
+      "verdict": "in_time",
+      "last_day": "2025-02-28",
+      "verdict_agreement": 1.0,
+      "n_valid_samples": 2
+    },
+    "R06": {
+      "verdict": "late",
+      "last_day": "1993-01-16",
+      "verdict_agreement": 1.0,
+      "n_valid_samples": 5
+    },
+    "R07": {
+      "verdict": null,
+      "last_day": null,
+      "verdict_agreement": 0,
+      "n_valid_samples": 0
+    },
+    "R08": {
+      "verdict": "late",
+      "last_day": "2023-09-06",
+      "verdict_agreement": 1.0,
+      "n_valid_samples": 5
+    },
+    "R09": {
+      "verdict": null,
+      "last_day": null,
+      "verdict_agreement": 0,
+      "n_valid_samples": 0
+    },
+    "R10": {
+      "verdict": "in_time",
+      "last_day": "2023-10-11",
+      "verdict_agreement": 1.0,
+      "n_valid_samples": 4
+    },
+    "R12": {
+      "verdict": null,
+      "last_day": null,
+      "verdict_agreement": 0,
+      "n_valid_samples": 0
+    },
+    "R13": {
+      "verdict": "in_time",
+      "last_day": "2019-11-01",
+      "verdict_agreement": 1.0,
+      "n_valid_samples": 3
+    },
+    "R14": {
+      "verdict": null,
+      "last_day": null,
+      "verdict_agreement": 0,
+      "n_valid_samples": 0
+    },
+    "R15": {
+      "verdict": "late",
+      "last_day": "2002-12-23",
+      "verdict_agreement": 1.0,
+      "n_valid_samples": 2
+    },
+    "R16": {
+      "verdict": "late",
+      "last_day": "2016-09-20",
+      "verdict_agreement": 1.0,
+      "n_valid_samples": 4
+    },
+    "R17": {
+      "verdict": "in_time",
+      "last_day": "2007-11-15",
+      "verdict_agreement": 1.0,
+      "n_valid_samples": 1
+    },
+    "R18": {
+      "verdict": null,
+      "last_day": null,
+      "verdict_agreement": 0,
+      "n_valid_samples": 0
+    },
+    "R19": {
+      "verdict": "late",
+      "last_day": "1979-09-05",
+      "verdict_agreement": 1.0,
+      "n_valid_samples": 5
+    },
+    "R20": {
+      "verdict": "late",
+      "last_day": "2002-01-22",
+      "verdict_agreement": 1.0,
+      "n_valid_samples": 5
+    },
+    "R21": {
+      "verdict": null,
+      "last_day": null,
+      "verdict_agreement": 0,
+      "n_valid_samples": 0
+    },
+    "R22": {
+      "verdict": null,
+      "last_day": null,
+      "verdict_agreement": 0,
+      "n_valid_samples": 0
+    },
+    "R23": {
+      "verdict": "late",
+      "last_day": "1987-05-20",
+      "verdict_agreement": 1.0,
+      "n_valid_samples": 5
+    },
+    "R24": {
+      "verdict": null,
+      "last_day": null,
+      "verdict_agreement": 0,
+      "n_valid_samples": 0
+    },
+    "R25": {
+      "verdict": "in_time",
+      "last_day": "2004-03-08",
+      "verdict_agreement": 1.0,
+      "n_valid_samples": 1
+    },
+    "R26": {
+      "verdict": "late",
+      "last_day": "2006-06-21",
+      "verdict_agreement": 1.0,
+      "n_valid_samples": 2
+    }
+  }
+}

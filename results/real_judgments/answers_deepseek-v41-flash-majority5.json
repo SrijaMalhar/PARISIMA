@@ -1,0 +1,94 @@
+{
+  "R01": {
+    "answer": "{\"proceeding\":\"suit\",\"article\":\"59\",\"claim\":\"Cancel sale deed dated 02.07.2009 and recover land\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":null},\"events\":[],\"filing_date\":\"2014-12-15\",\"as_of_date\":\"2014-12-15\",\"missing_facts\":[\"exact date in 2009 when cheques were known not genuine\",\"dates of requests/demands for money\",\"whether any written acknowledgment or part payment occurred\"]}",
+    "seconds": 5.2
+  },
+  "R04": {
+    "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"Accounts and refund of excess interest and commission charged by bank\",\"start_event\":{\"type\":\"facts_first_known\",\"date\":null},\"events\":[],\"filing_date\":\"2005-02-23\",\"as_of_date\":\"2005-02-23\",\"missing_facts\":[\"Exact date in July 2000 when excess charges were noticed\",\"Exact dates of client letters in July 2002, September 2002, and March 2003\",\"Date bank refusal letter dated 08.05.2002 was received\",\"Whether any written acknowledgment or part payment exists\"]}",
+    "seconds": 5.4
+  },
+  "R05": {
+    "answer": "{\"proceeding\":\"application\",\"article\":\"137\",\"claim\":\"Appointment of arbitrator for deducted liquidated damages of Rs 99.7 crore\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2020-06-09\"},\"events\":[],\"filing_date\":\"2020-07-24\",\"as_of_date\":\"2020-07-24\",\"missing_facts\":[\"date of completion of telecom project\",\"date of purchase order/contract\",\"date of final payment deduction\",\"date of arbitration clause\",\"whether any acknowledgment or part payment occurred\"]}",
+    "seconds": 14.9
+  },
+  "R06": {
+    "answer": "{\"proceeding\":\"suit\",\"article\":\"54\",\"claim\":\"Specific performance of agreement to sell plot by executing sale deed\",\"start_event\":{\"type\":\"date_fixed_for_performance\",\"date\":\"1990-01-16\"},\"events\":[],\"filing_date\":\"1993-09-06\",\"as_of_date\":\"1993-09-06\",\"missing_facts\":[\"exact date of agreement in December 1989\",\"date of refusal of performance, if any\"]}",
+    "seconds": 2.7
+  },
+  "R07": {
+    "answer": "{\"proceeding\":\"suit\",\"article\":\"21\",\"claim\":\"Recovery of money lent to Satpal\",\"start_event\":{\"type\":\"loan_made\",\"date\":null},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2009-02-25\",\"end_date\":null,\"note\":\"Satpal signed receipt confirming Rs 15 lakh due\"},{\"type\":\"part_payment_without_written_record\",\"date\":\"2010-04-06\",\"end_date\":null,\"note\":\"Rs 1 lakh cash paid; no writing\"},{\"type\":\"part_payment_with_written_record\",\"date\":\"2015-12-25\",\"end_date\":null,\"note\":\"Rs 3 lakh cheque from wife's account\"}],\"filing_date\":\"2016-02-16\",\"as_of_date\":\"2016-02-16\",\"missing_facts\":[\"Exact dates and amounts of loans from November 2003 onwards\",\"Whether the loan was agreed to be payable on demand\",\"Whether Satpal signed receipts for each loan\",\"Whether the 2015 cheque from his wife's account was authorized for his debt\",\"Whether the 2010 cash payment was recorded anywhere\",\"Terms of the legal notice dated 16.01.2016\"]}",
+    "seconds": 42.2
+  },
+  "R08": {
+    "answer": "{\"proceeding\":\"suit\",\"article\":\"14\",\"claim\":\"Recovery of price of fabric sold and delivered to S.K. Industries\",\"start_event\":{\"type\":\"goods_delivered\",\"date\":\"2018-09-20\"},\"events\":[{\"type\":\"part_payment_without_written_record\",\"date\":\"2019-08-03\",\"end_date\":null,\"note\":\"last Rs 1 lakh payment; written record not stated\"}],\"filing_date\":\"2025-05-22\",\"as_of_date\":\"2025-05-22\",\"missing_facts\":[\"whether any credit period was agreed\",\"date cheque issued and dishonoured\",\"date credit note issued\",\"whether part payments were recorded in writing\",\"date mediation application filed\"]}",
+    "seconds": 5.9
+  },
+  "R09": {
+    "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"Recovery of money lent to Satya Prakash Kansal under oral repayment promises\",\"start_event\":{\"type\":\"credit_period_expired\",\"date\":\"2017-11-18\"},\"events\":[{\"type\":\"acknowledgment_unsigned_or_oral\",\"date\":null,\"end_date\":null,\"note\":\"Oral request for another year; exact date not given\"},{\"type\":\"acknowledgment_unsigned_or_oral\",\"date\":null,\"end_date\":null,\"note\":\"Oral promise to pay by May 2019; exact date not given\"}],\"filing_date\":\"2020-10-05\",\"as_of_date\":\"2020-10-05\",\"missing_facts\":[\"exact date of November 2018 oral request\",\"exact date of oral promise to pay by May 2019\"]}",
+    "seconds": 13.2
+  },
+  "R10": {
+    "answer": "{\"proceeding\":\"suit\",\"article\":\"19\",\"claim\":\"Recovery of Rs 1 crore loan advanced to Hershit's father\",\"start_event\":{\"type\":\"loan_made\",\"date\":\"2018-10-25\"},\"events\":[],\"filing_date\":\"2023-10-09\",\"as_of_date\":\"2023-10-09\",\"missing_facts\":[\"Terms of loan repayment\",\"Whether any acknowledgment or part payment was made\",\"Date of refusal or non-payment\"]}",
+    "seconds": 5.2
+  },
+  "R12": {
+    "answer": "{\"proceeding\":\"application\",\"article\":\"137\",\"claim\":\"Section 7 IBC application for loan default by corporate debtor\",\"start_event\":{\"type\":\"right_to_sue_accrued\",\"date\":\"2011-07-08\"},\"events\":[],\"filing_date\":\"2018-03-21\",\"as_of_date\":\"2018-03-21\",\"missing_facts\":[]}",
+    "seconds": 3.2
+  },
+  "R13": {
+    "answer": "{\"proceeding\":\"application\",\"article\":\"137\",\"claim\":\"Bank's Section 7 IBC application against company\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2016-11-01\"},\"events\":[],\"filing_date\":\"2019-10-10\",\"as_of_date\":\"2019-10-10\",\"missing_facts\":[]}",
+    "seconds": 4.4
+  },
+  "R14": {
+    "answer": "{\"proceeding\":\"application\",\"article\":\"137\",\"claim\":\"Section 7 IBC application to initiate insolvency against corporate debtor\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"2011-07-21\"},\"events\":[{\"type\":\"prior_proceeding_wrong_court\",\"date\":null,\"end_date\":\"2016-06-10\",\"note\":\"SBI DRT recovery cases; tribunal held could not proceed\"}],\"filing_date\":\"2017-10-03\",\"as_of_date\":\"2017-10-03\",\"missing_facts\":[\"exact loan date and terms\",\"exact date of default\",\"whether debtor acknowledged debt in writing\",\"exact DRT filing date\",\"nature and reasons of DRT order\",\"whether assignment deed contains debtor acknowledgment\",\"whether demand was made\",\"whether right to apply accrued on IBC commencement or default\"]}",
+    "seconds": 17.4
+  },
+  "R15": {
+    "answer": "{\"proceeding\":\"application\",\"article\":\"137\",\"claim\":\"initiate insolvency against borrower company for 6.7 crore debt\",\"start_event\":{\"type\":\"right_to_apply_accrued\",\"date\":\"1999-12-23\"},\"events\":[],\"filing_date\":\"2017-07-21\",\"as_of_date\":\"2017-07-21\",\"missing_facts\":[\"exact date of default or debt due\",\"whether any acknowledgment or part payment exists\",\"exact date of 2006 bank merger\",\"terms of Recovery Certificate and whether it is a decree\"]}",
+    "seconds": 27.1
+  },
+  "R16": {
+    "answer": "{\"proceeding\":\"suit\",\"article\":\"18\",\"claim\":\"Recovery of final bill amount for road repair work with interest\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2013-09-20\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2018-11-12\",\"end_date\":null,\"note\":\"Final bill prepared, certified and accepted\"}],\"filing_date\":\"2023-03-14\",\"as_of_date\":\"2023-03-14\",\"missing_facts\":[\"Whether final bill certification was signed by authorized officer\",\"Whether contract fixed payment time after final bill\",\"Whether any earlier written acknowledgment or part payment exists\",\"Date of mediation attempt not given\"]}",
+    "seconds": 11.7
+  },
+  "R17": {
+    "answer": "{\"proceeding\":\"suit\",\"article\":\"55\",\"claim\":\"Recovery of Rs 2,00,000 lent to Reena under written undertaking\",\"start_event\":{\"type\":\"contract_broken\",\"date\":\"2004-11-15\"},\"events\":[],\"filing_date\":\"2005-10-06\",\"as_of_date\":\"2005-10-06\",\"missing_facts\":[\"date of written undertaking\",\"dates of reminders\"]}",
+    "seconds": 13.2
+  },
+  "R18": {
+    "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"Recovery of Rs 5 lakh loan principal with interest\",\"start_event\":{\"type\":\"date_fixed_for_performance\",\"date\":\"1995-12-10\"},\"events\":[{\"type\":\"part_payment_with_written_record\",\"date\":\"1996-01-06\",\"end_date\":null,\"note\":\"Interest cheque dated 04.01.1996 credited\"}],\"filing_date\":\"1999-01-06\",\"as_of_date\":\"1999-01-06\",\"missing_facts\":[\"Whether cheque was signed by Sunil\",\"Whether loan agreement is written\",\"Whether payment was towards interest only\"]}",
+    "seconds": 36.9
+  },
+  "R19": {
+    "answer": "{\"proceeding\":\"suit\",\"article\":\"65\",\"claim\":\"Possession of land from Varinder Prakash based on title\",\"start_event\":{\"type\":\"possession_became_adverse\",\"date\":\"1967-09-05\"},\"events\":[],\"filing_date\":\"1982-12-14\",\"as_of_date\":\"1982-12-14\",\"missing_facts\":[\"Exact date Varinder's possession became adverse\",\"Whether Varinder's possession was adverse or permissive\",\"Whether prior 1959 proceeding was in wrong court\",\"Whether any acknowledgment or part-payment exists\"]}",
+    "seconds": 9.8
+  },
+  "R20": {
+    "answer": "{\"proceeding\":\"suit\",\"article\":\"18\",\"claim\":\"Recovery of dues for micro-filming and identograph upgradation work\",\"start_event\":{\"type\":\"work_done\",\"date\":\"1997-06-25\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"1999-01-22\",\"end_date\":null,\"note\":\"Deputy Director acknowledged part liability and refused balance\"}],\"filing_date\":\"2002-05-08\",\"as_of_date\":\"2002-05-08\",\"missing_facts\":[\"Exact dates of micro-filming work\",\"Whether letters from 01.11.1995 were signed by defendant\",\"Date of service of Section 80 notice\"]}",
+    "seconds": 8.5
+  },
+  "R21": {
+    "answer": "{\"proceeding\":\"suit\",\"article\":\"18\",\"claim\":\"Balance payment for work done under NBCC work orders\",\"start_event\":{\"type\":\"work_done\",\"date\":\"2003-06-13\"},\"events\":[{\"type\":\"part_payment_without_written_record\",\"date\":\"2003-06-18\",\"end_date\":null,\"note\":\"Rs 3,00,000 paid against final bill\"},{\"type\":\"acknowledgment_unsigned_or_oral\",\"date\":\"2009-05-30\",\"end_date\":null,\"note\":\"RTI reply admitted Rs 27,600 outstanding\"},{\"type\":\"prior_proceeding_wrong_court\",\"date\":\"2012-01-05\",\"end_date\":null,\"note\":\"Company petition withdrawn; same claim/court unclear\"}],\"filing_date\":\"2012-09-28\",\"as_of_date\":\"2012-09-28\",\"missing_facts\":[\"payment terms in work orders\",\"whether part payment was recorded in writing\",\"whether RTI reply is signed acknowledgment\",\"whether company petition concerned same claim and court\",\"dates/details of reminders\",\"whether final bill was accepted\"]}",
+    "seconds": 10.7
+  },
+  "R22": {
+    "answer": "{\"proceeding\":\"suit\",\"article\":\"21\",\"claim\":\"Recovery of Rs 2,00,000 interest-free loan\",\"start_event\":{\"type\":\"date_fixed_for_performance\",\"date\":\"2011-02-23\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2013-12-02\",\"end_date\":null,\"note\":\"Signed cheque for Rs 1.50 lakh; later bounced\"}],\"filing_date\":\"2015-10-03\",\"as_of_date\":\"2015-10-03\",\"missing_facts\":[\"Whether the 27.9.2010 Rs 60,000 advance had the same repayment term\",\"Date of cheque dishonour\",\"Whether the cheque was intended as acknowledgment of the loan debt\",\"Whether any other written acknowledgment or part payment exists\"]}",
+    "seconds": 37.1
+  },
+  "R23": {
+    "answer": "{\"proceeding\":\"suit\",\"article\":\"55\",\"claim\":\"Balance due under hire-purchase agreement after vehicle sale\",\"start_event\":{\"type\":\"contract_broken\",\"date\":\"1984-05-20\"},\"events\":[],\"filing_date\":\"1988-05-25\",\"as_of_date\":\"1988-05-25\",\"missing_facts\":[\"Contents of reply dated 30.07.1985\",\"Whether any acknowledgment or part payment was made\",\"Whether hire-purchase agreement was registered\"]}",
+    "seconds": 14.8
+  },
+  "R24": {
+    "answer": "{\"proceeding\":\"suit\",\"article\":\"55\",\"claim\":\"Recovery of incentive under MoU for cold rolled coils\",\"start_event\":{\"type\":\"contract_broken\",\"date\":null},\"events\":[],\"filing_date\":\"2021-03-15\",\"as_of_date\":\"2021-03-15\",\"missing_facts\":[\"Exact date SAIL refused or denied the incentive\",\"Exact date the contract was broken/cause of action accrued\",\"Whether refusal was communicated before 23.01.2020\"]}",
+    "seconds": 8.8
+  },
+  "R25": {
+    "answer": "{\"proceeding\":\"suit\",\"article\":\"113\",\"claim\":\"Refund of Rs 6 lakh security deposit under C&F agency agreement\",\"start_event\":{\"type\":\"right_to_sue_accrued\",\"date\":\"1999-01-21\"},\"events\":[{\"type\":\"acknowledgment_signed\",\"date\":\"2001-03-07\",\"end_date\":null,\"note\":\"letter confirmed deposit balance in books\"}],\"filing_date\":\"2003-09-15\",\"as_of_date\":\"2003-09-15\",\"missing_facts\":[\"date of refusal after demand notice\",\"signature/authority of acknowledgment letter\",\"date acknowledgment letter was received\"]}",
+    "seconds": 16.8
+  },
+  "R26": {
+    "answer": "{\"proceeding\":\"appeal\",\"article\":\"116(a)\",\"claim\":\"Second appeal in High Court against District Judge decree dated 23.03.2006\",\"start_event\":{\"type\":\"decree_date\",\"date\":\"2006-03-23\"},\"events\":[{\"type\":\"certified_copy_applied\",\"date\":\"2006-07-07\",\"end_date\":\"2006-07-14\",\"note\":\"Certified copy ready on 14.07.2006\"}],\"filing_date\":\"2006-08-08\",\"as_of_date\":\"2006-08-08\",\"missing_facts\":[]}",
+    "seconds": 18.1
+  }
+}

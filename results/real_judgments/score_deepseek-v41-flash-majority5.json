@@ -1,0 +1,28 @@
+{
+  "summary": {
+    "n": 23,
+    "valid_json": 23,
+    "verdict": 11,
+    "verdict_ci95": [
+      29.2,
+      67.0
+    ],
+    "last_day": 8,
+    "last_day_ci95": [
+      18.8,
+      55.1
+    ],
+    "article": 16,
+    "dangerous": 2,
+    "start_date": 15,
+    "filing_date": 22,
+    "guard_passed": 18,
+    "deadlines_given": 13,
+    "wrong_given": 5,
+    "dangerous_given": 2,
+    "court_stated_last_day_n": 8,
+    "matches_court_last_day": 3
+  },
+  "n_samples": 5,
+  "temperature": 0.7
+}

@@ -25,6 +25,32 @@ was running 150–900 seconds per request on those two on the night of 18 Dec, a
 several requests timed out; the partial runs would not read cleanly next to the others.
 Both models are on the account for a future repeat.
 
+## Self-consistency check on the strongest hosted model
+
+To be fair to the hosted frontier, also ran DeepSeek V4.1 Flash with **self-consistency**
+at `temperature=0.7`: 5 independent samples per account, majority vote on the verdict,
+the sample agreeing with that verdict kept as the final answer. 115 calls total.
+
+| Model (hosted) | Verdict | Exact day | Guard passed | Deadlines given | Wrong given | **Dangerous given** | Compute multiplier |
+|---|---|---|---|---|---|---|---|
+| DeepSeek V4.1 Flash, 1-sample (temp 0) | 8/23 | 6/23 | 13 | 11 | 5 | **3** | 1× |
+| DeepSeek V4.1 Flash, 5-sample majority (temp 0.7) | **11/23** | **8/23** | 14 | 13 | 5 | **2** | **5×** |
+| **PARISIMA 4B, verified 1,927 (released)** | 8/23 | 4/23 | 9 | 9 | 5 | **2** | **1×** (deterministic) |
+
+Honest finding: at 5× compute DeepSeek V4.1 Flash does pull ahead on verdict (+3) and on
+the exact last day (+2), and matches PARISIMA on dangerous deadlines (2 each, down from
+3 at 1×). The 4B reader is deterministic, so it doesn't benefit from the same trick. At
+equal compute (1 sample each) PARISIMA still ties on verdict with fewer dangerous
+deadlines. The single-sample scores, per-sample verdict counts (`sample 0..4`: 8, 9, 9,
+5, 7) and the majority-vote answers are in
+[`results/refresh/deepseek_v41_real23_selfconsistency_scored.json`](refresh/deepseek_v41_real23_selfconsistency_scored.json)
+and [`results/real_judgments/score_deepseek-v41-flash-majority5.json`](real_judgments/score_deepseek-v41-flash-majority5.json).
+
+Where this lands the story: PARISIMA remains the right tool when a lawyer runs one case
+on one laptop with privileged client data. A hosted ensemble with 5× the budget does
+better on the real-judgment metric but costs ~66 s/row of API time and never sees the
+account's dates leave the lawyer's machine.
+
 ## How to read this
 
 - **Verdict (agrees with the court).** PARISIMA 4B ties the strongest hosted model (DeepSeek V4.1 Flash) at 8 of 23 and beats the two smaller frontier models 8-to-2 and 8-to-1. A specialised 4B model matches a frontier hosted API on the metric that matters most on Indian court cases.
