@@ -81,6 +81,8 @@ flowchart LR
 
 ## At a glance
 
+> **One-page scorecard for judges:** [`assets/demo/judges_scorecard.png`](assets/demo/judges_scorecard.png) — every number and claim on one page.
+
 | | |
 |---|---|
 | **Accuracy, all 299 test cases** (synthetic, held out) | Base Qwen3.5-4B: **0.0%** exact last day. PARISIMA 4B: **99.7%** (1,927 verified rows) and **94.3%** (1,390 verified rows). The trained model fixed 298 cases and broke 0 (exact McNemar p = 3.9e-90). Best of 9 large hosted models on the same 299: 58.2% (95% CI 52.5 to 63.6). All 38 "ask" cases answered by asking, in every language. |
