@@ -55,7 +55,7 @@ Structure first, story second. A rule engine (the PARISIMA Reckoner) sampled eac
 
 ## Scoring
 
-The headline metric is **exact last day** over all 299 cases. A failed or unparseable answer counts as wrong; on "ask" cases the answer is right only if it asks. Always guessing the most common verdict scores 29.4%. `score.py` and `analyze.py` in the PARISIMA repository implement scoring, plus two safety measures:
+The headline metric is **exact last day** over all 299 cases. A failed or unparseable answer counts as wrong; on "ask" cases the answer is right only if it asks. Always guessing the most common verdict scores 29.4%. `score.py` and `eval/analyze.py` at the repository root implement scoring, plus two safety measures:
 
 - **Dangerous errors**: answers that give the client more time than the law does.
 - **Invented deadlines**: answers that give a date on an "ask" case.
