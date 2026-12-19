@@ -1,5 +1,7 @@
 # Fresh hosted-model pass on the 23 real judgments (18 Dec 2026)
 
+![PARISIMA 4B vs frontier hosted models on 23 real Indian court judgments](../assets/demo/parisima_vs_hosted.png)
+
 Three hosted frontier models from the Adaption API, run on the same 23 real-judgment
 accounts that the released PARISIMA 4B reader was measured on (`data/real_accounts.jsonl`).
 The refresh closes the gap between the 12 Dec baseline (nine hosted models, since
