@@ -1,6 +1,6 @@
 # Every AutoScientist run
 
-All 22 training runs on the account, written from the Adaption API by `eval/autoscientist_runs.py`, so this list cannot drift from what was actually run. The win rate is Adaption's own judge (Gemini 3.1 Pro) comparing the trained model with the base model on the dataset's held-out rows, with ties counted as half: it is a preference, not legal accuracy. Which reader is released is decided by the exact last day on PARISIMA-Bench ([`results/headtohead_summary.md`](headtohead_summary.md)) and on the real-judgment accounts ([`results/real_judgments.md`](real_judgments.md)).
+All 23 training runs on the account, written from the Adaption API by `eval/autoscientist_runs.py`, so this list cannot drift from what was actually run. The win rate is Adaption's own judge (Gemini 3.1 Pro) comparing the trained model with the base model on the dataset's held-out rows, with ties counted as half: it is a preference, not legal accuracy. Which reader is released is decided by the exact last day on PARISIMA-Bench ([`results/headtohead_summary.md`](headtohead_summary.md)) and on the real-judgment accounts ([`results/real_judgments.md`](real_judgments.md)).
 
 | Run | Date | Base model | Training data | Rows | Answers trained on | LoRA r | Epochs | LR | Judged win rate | What it was for |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -26,5 +26,6 @@ All 22 training runs on the account, written from the Adaption API by `eval/auto
 | `342d7cef` | 16 Dec | Qwen/Qwen3.5-4B | `parisima_verified1927_plus_hard993` | 2920 | - | 32 | 3 | 0.0001 | 60.0% | The same candidate retrained with the released reader's recipe. 95.0% exact last day, still behind 99.7%. Not released. |
 | `22138d0f` | 16 Dec | Qwen/Qwen3.5-4B | `parisima_adaptive_gated_1927` | 1927 | - | 32 | 3 | 0.0001 | 65.8% | The gated-rewrites candidate retrained with the released recipe. 90.0% exact last day. Not released. |
 | `efebd2fa` | 18 Dec | Qwen/Qwen3.5-9B | `indian_civil_dispute_extraction` | 1927 | - | 32 | 3 | 0.00015 | 85.2% | Size study: Qwen3.5-9B on the same 1,927 verified rows as the released 4B reader. 85.16% judged (above the released 4B's 65.9%, below the Adaptive Data ablation's 89.1%). Released as a size-study adapter; not scored on the 299-case benchmark before submission. |
+| `3263192a` | 19 Dec | mistralai/Mixtral-8x7B-Instruct-v0.1 | `indian_civil_dispute_extraction` | 1927 | as uploaded | 16 | 3 | 5e-05 | 73.4% | Size study: Mixtral 8x7B Instruct (MoE, 46.7B total / 12.9B active) on the same 1,927 verified rows. 73.35% judged — below the dense 9B run at 85.16% and the dense 2B run at 86.5%. On this task the MoE architecture with 12.9B active parameters does not beat a dense 9B model trained on the same data. |
 
 Every run finished. The two readers in the released stack are `18f71f8a` (1,390 rows) and `743ff8f8` (1,927 rows, recommended); nothing else here is released, and each row says why.
